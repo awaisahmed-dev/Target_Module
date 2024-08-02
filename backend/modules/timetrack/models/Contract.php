@@ -1,0 +1,156 @@
+<?php
+
+namespace backend\modules\timetrack\models;
+
+use backend\modules\timetrack\models\query\ContractQuery;
+use Yii;
+use yii\behaviors\BlameableBehavior;
+use yii\behaviors\SluggableBehavior;
+use yii\behaviors\TimestampBehavior;
+/**
+ * This is the model class for table "contract".
+ *
+ * @property int $id
+ * @property int $organization_id
+ * @property int $client_id
+ * @property int $provider_id
+ * @property string|null $title
+ * @property string|null $details
+ * @property int|null $type
+ * @property float|null $provider_fee
+ * @property string|null $additional_fee_label
+ * @property float|null $additional_fee
+ * @property float|null $client_charges
+ * @property int|null $currency
+ * @property string|null $start_date
+ * @property string|null $end_date
+ * @property int|null $status
+ * @property int|null $created_by
+ * @property int|null $updated_by
+ * @property int|null $created_at
+ * @property int|null $updated_at
+ *
+ * @property Client $client
+ * @property Organization $organization
+ * @property Provider $provider
+ */
+class Contract extends \yii\db\ActiveRecord
+{
+    const STATUS_INACTIVE = 0;
+    const STATUS_ACTIVE = 1;
+    const TYPES = [0 => 'Hourly', 1 => 'Per Patient', 3 => 'Fixed'];
+    const CURRENCIES = [ 0 => 'USD', 1 => 'INR'];
+    /**
+     * {@inheritdoc}
+     */
+    public static function tableName()
+    {
+        return 'contract';
+    }
+
+    /**
+     * @return ContractQuery
+     */
+    public static function find()
+    {
+        return new ContractQuery(get_called_class());
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function rules()
+    {
+        return [
+            [[ 'client_id', 'provider_id', 'type'], 'required'],
+            [['organization_id', 'client_id', 'provider_id', 'type', 'currency', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['details'], 'string'],
+            [['provider_fee', 'additional_fee', 'client_charges'], 'number'],
+            [['start_date', 'end_date'], 'safe'],
+            [['title', 'additional_fee_label'], 'string', 'max' => 255],
+            [['client_id'], 'exist', 'skipOnError' => true, 'targetClass' => Client::className(), 'targetAttribute' => ['client_id' => 'id']],
+            [['organization_id'], 'exist', 'skipOnError' => true, 'targetClass' => Organization::className(), 'targetAttribute' => ['organization_id' => 'id']],
+            [['provider_id'], 'exist', 'skipOnError' => true, 'targetClass' => Provider::className(), 'targetAttribute' => ['provider_id' => 'id']],
+        ];
+    }
+
+    public function behaviors()
+    {
+        return [
+            TimestampBehavior::class,
+            BlameableBehavior::class,
+        ];    
+    }
+    
+    /**
+     * {@inheritdoc}
+     */
+    public function attributeLabels()
+    {
+        return [
+            'id' => 'ID',
+            'organization_id' => 'Organization ID',
+            'client_id' => 'Client ID',
+            'provider_id' => 'Provider ID',
+            'title' => 'Title',
+            'details' => 'Details',
+            'type' => 'Type',
+            'provider_fee' => 'Provider Fee',
+            'additional_fee_label' => 'Additional Fee Label',
+            'additional_fee' => 'Additional Fee',
+            'client_charges' => 'Client Charges',
+            'currency' => 'Currency',
+            'start_date' => 'Start Date',
+            'end_date' => 'End Date',
+            'status' => 'Status',
+            'created_by' => 'Created By',
+            'updated_by' => 'Updated By',
+            'created_at' => 'Created At',
+            'updated_at' => 'Updated At',
+        ];
+    }
+
+    /**
+     * Gets query for [[Client]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getClient()
+    {
+        return $this->hasOne(Client::className(), ['id' => 'client_id']);
+    }
+
+    /**
+     * Gets query for [[Organization]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getOrganization()
+    {
+        return $this->hasOne(Organization::className(), ['id' => 'organization_id']);
+    }
+
+    /**
+     * Gets query for [[Provider]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getProvider()
+    {
+        return $this->hasOne(Provider::className(), ['id' => 'provider_id']);
+    }
+
+    public function getTypes(){ return self::TYPES; }
+
+    public function beforeSave($insert) {
+        
+        if (parent::beforeSave($insert)) {
+            
+            if(!isset($this->organization_id) && $insert)
+              $this->organization_id = Yii::$app->user->organization->id;
+
+        }
+
+        return parent::beforeSave($insert);
+    }
+}

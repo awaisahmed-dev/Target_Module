@@ -1,0 +1,141 @@
+<?php
+
+namespace backend\modules\timetrack\models;
+
+use Yii;
+use yii\behaviors\BlameableBehavior;
+use yii\behaviors\SluggableBehavior;
+use yii\behaviors\TimestampBehavior;
+/**
+ * This is the model class for table "time_entry".
+ *
+ * @property int $id
+ * @property int $organization_id
+ * @property int $provider_id
+ * @property int $client_id
+ * @property string|null $title
+ * @property string|null $details
+ * @property int|null $contract_id
+ * @property float|null $provider_fee
+ * @property float|null $client_charge
+ * @property string|null $start_time
+ * @property string|null $end_time
+ * @property int|null $count
+ * @property int|null $is_locked
+ * @property int|null $status
+ * @property int|null $created_by
+ * @property int|null $updated_by
+ * @property int|null $created_at
+ * @property int|null $updated_at
+ *
+ * @property Client $client
+ * @property Organization $organization
+ * @property Provider $provider
+ */
+class TimeEntry extends \yii\db\ActiveRecord
+{
+    /**
+     * {@inheritdoc}
+     */
+    public static function tableName()
+    {
+        return 'time_entry';
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function rules()
+    {
+        return [
+            [['provider_id', 'client_id'], 'required'],
+            [['organization_id', 'provider_id', 'client_id', 'contract_id', 'count', 'is_locked', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['details'], 'string'],
+            [['provider_fee', 'client_charge'], 'number'],
+            [['start_time', 'end_time'], 'safe'],
+            [['title'], 'string', 'max' => 255],
+            [['client_id'], 'exist', 'skipOnError' => true, 'targetClass' => Client::className(), 'targetAttribute' => ['client_id' => 'id']],
+            [['organization_id'], 'exist', 'skipOnError' => true, 'targetClass' => Organization::className(), 'targetAttribute' => ['organization_id' => 'id']],
+            [['provider_id'], 'exist', 'skipOnError' => true, 'targetClass' => Provider::className(), 'targetAttribute' => ['provider_id' => 'id']],
+        ];
+    }
+
+    public function behaviors()
+    {
+        return [
+            TimestampBehavior::class,
+            BlameableBehavior::class,
+        ];    
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function attributeLabels()
+    {
+        return [
+            'id' => 'ID',
+            'organization_id' => 'Organization ID',
+            'provider_id' => 'Provider ID',
+            'client_id' => 'Client ID',
+            'title' => 'Title',
+            'details' => 'Details',
+            'contract_id' => 'Contract ID',
+            'provider_fee' => 'Provider Fee',
+            'client_charge' => 'Client Charge',
+            'start_time' => 'Start Time',
+            'end_time' => 'End Time',
+            'count' => 'Count',
+            'is_locked' => 'Is Locked',
+            'status' => 'Status',
+            'created_by' => 'Created By',
+            'updated_by' => 'Updated By',
+            'created_at' => 'Created At',
+            'updated_at' => 'Updated At',
+        ];
+    }
+
+    /**
+     * Gets query for [[Client]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getClient()
+    {
+        return $this->hasOne(Client::className(), ['id' => 'client_id']);
+    }
+
+    /**
+     * Gets query for [[Organization]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getOrganization()
+    {
+        return $this->hasOne(Organization::className(), ['id' => 'organization_id']);
+    }
+
+    /**
+     * Gets query for [[Provider]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getProvider()
+    {
+        return $this->hasOne(Provider::className(), ['id' => 'provider_id']);
+    }
+
+    public function getHours() { return round((strtotime($this->end_time) - strtotime($this->start_time))/60/60,2) ; }
+
+    public function beforeSave($insert) {
+        
+        if (parent::beforeSave($insert)) {
+            
+            if(!isset($this->organization_id) && $insert)
+              $this->organization_id = Yii::$app->user->organization->id;
+
+        }
+
+        return parent::beforeSave($insert);
+    }
+}
