@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-"# repo101" 
-=======
 # Yii 2 Starter Kit
 
 <!-- BADGES/ -->
@@ -146,7 +143,3 @@ This is a point where you can start your application, rather than creating it fr
 Good luck!
 
 # timetracking
-# timetracking
-# timetracking
-# timetracking
->>>>>>> 94bda68e61546ad06d777d29cd61919e7f7fbc84
