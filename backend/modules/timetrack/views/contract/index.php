@@ -1,0 +1,86 @@
+<?php
+
+use yii\helpers\Html;
+use yii\grid\GridView;
+use yii\helpers\Url;
+/**
+ * @var yii\web\View $this
+ * @var backend\modules\timetrack\models\search\ContractSearch $searchModel
+ * @var yii\data\ActiveDataProvider $dataProvider
+ */
+
+$this->title = 'Contracts';
+$this->params['breadcrumbs'][] = $this->title;
+?>
+<div class="contract-index">
+    <div class="card">
+        <div class="card-header">
+            <?php echo Html::a('Create Contract', ['create'], ['class' => 'btn btn-success']) ?>
+        </div>
+
+        <div class="card-body p-0">
+            <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
+    
+            <?php echo GridView::widget([
+                'layout' => "{items}\n{pager}",
+                'options' => [
+                    'class' => ['gridview', 'table-responsive'],
+                ],
+                'tableOptions' => [
+                    'class' => ['table', 'text-nowrap', 'table-striped', 'table-bordered', 'mb-0'],
+                ],
+                'dataProvider' => $dataProvider,
+                'filterModel' => $searchModel,
+                'columns' => [
+                    ['class' => 'yii\grid\SerialColumn'],
+
+                    'id',
+                    // 'organization_id',
+                    ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'visible'=> Yii::$app->user->role != "client"],
+                    ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }, 'visible'=> Yii::$app->user->role != "provider"],
+                    'title',
+                    // 'details:ntext',
+                    ['attribute' => 'type', 'value' => function($model) { return $model->types[$model->type]; }],
+                    // 'type',
+                    
+                    ['attribute' => 'provider_fee', 'visible'=> Yii::$app->user->role != "client"],
+                    [ 'attribute' =>'client_charges', 'visible'=> Yii::$app->user->role != "provider"],
+                    // 'additional_fee_label',
+                    // 'additional_fee',
+                    
+                    // 'currency',
+                    'start_date:date',
+                    'end_date:date',
+                    'status:statuslabel',
+                    // 'created_by',
+                    // 'updated_by',
+                    'created_at:date',
+                    // 'updated_at',
+                    
+                    ['class' => \common\widgets\ActionColumn::class,
+                    'headerOptions' => ['style' => 'width:10%'],   
+                    'visibleButtons' => [
+                        
+                         'update' =>  (Yii::$app->user->isSuperadmin || Yii::$app->user->role =='general-manager') ,
+                         'delete' =>  (Yii::$app->user->isSuperadmin || Yii::$app->user->role =='school-admin') 
+                        ],   
+                   'template' => '{view}&nbsp;&nbsp;{update}&nbsp;&nbsp;{create-time-entry}&nbsp;{delete}  ',  
+                   'buttons'=>[                
+                       'create-time-entry' => function ($a, $data)  {
+                               $url = Url::to(['/time-track/time-entry/create?contract_id='.$data->id]);
+                           return Html::a('<span class="fas fa-plus"></span>', $url, [
+                                       'title' => Yii::t('app', 'Add Time Entry') , 'class'=>'btn btn-primary btn-xs  text-white', 'data-pjax' => 0
+                           ]);
+                       },
+                    ],
+                    ],
+                ],
+            ]); ?>
+    
+        </div>
+        <div class="card-footer">
+            <?php echo getDataProviderSummary($dataProvider) ?>
+        </div>
+    </div>
+
+</div>
