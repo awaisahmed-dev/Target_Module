@@ -49,4 +49,6 @@ cgi-bin
 
 
 storage/web/source/
-backend/web/.htaccess
+backend/web/assets
+
+
