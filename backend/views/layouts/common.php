@@ -276,7 +276,7 @@ $logEntries[] = [
                                     'visible' => Yii::$app->user->can('viewContracts') || Yii::$app->user->can('manageContract'),
                                 ],
                                 [
-                                    'label' => Yii::t('backend', 'Invoice'),
+                                    'label' => Yii::t('backend', 'Invoices'),
                                     'url' => ['/time-track/invoice/index'],
                                     'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
                                     'active' => Yii::$app->controller->id === 'invoice',
