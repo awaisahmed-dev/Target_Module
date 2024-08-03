@@ -9,7 +9,7 @@
 
 use rmrevin\yii\fontawesome\FAS;
 
-$this->title = Yii::t('backend', 'Time tracking Panel');
+$this->title = Yii::t('backend', 'Time tracking Panel Timeline');
 $icons = [
     'user' => FAS::icon('user', ['bg-blue'])
 ];
