@@ -1,8 +1,8 @@
 <?php
 $config = [
     'homeUrl' => Yii::getAlias('@backendUrl'),
-    // 'timeZone' => 'America/Los_Angeles',
-    'timezone' => 'Asia/Karachi',
+    'timeZone' => 'America/Los_Angeles',
+    // 'timeZone' => 'Asia/Karachi',
 
     'controllerNamespace' => 'backend\controllers',
     'defaultRoute' => 'timeline-event/index',
@@ -30,7 +30,7 @@ $config = [
 			}
 	],
         'formatter' => [
-            'dateFormat' => 'dd.MM.yyyy']        
+            'dateFormat' => 'dd.MM.yyyy', 'timeZone' => 'Asia/Karachi',]        
     ],
     'modules' => [
         'time-track' => [

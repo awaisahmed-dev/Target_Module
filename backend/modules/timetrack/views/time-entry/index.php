@@ -46,8 +46,8 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['attribute' =>'client_charge',  'visible'=> Yii::$app->user->role != "provider"],
                     
                     'hours',
-                    'start_time:datetime',
-                    'end_time:datetime',
+                    'start_time:timelabel',
+                    'end_time:timelabel',
                     // 'count',
                     // 'is_locked:statuslabel',
                     'status:statuslabel',

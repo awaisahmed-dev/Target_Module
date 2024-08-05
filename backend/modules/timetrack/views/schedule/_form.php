@@ -1,0 +1,58 @@
+<?php
+
+use yii\helpers\Html;
+use yii\bootstrap4\ActiveForm;
+use kartik\datetime\DateTimePicker;
+use yii\web\JsExpression;
+/**
+ * @var yii\web\View $this
+ * @var backend\modules\timetrack\models\Schedule $model
+ * @var yii\bootstrap4\ActiveForm $form
+ */
+?>
+
+<div class="schedule-form">
+    <?php $form = ActiveForm::begin(); ?>
+        <div class="card">
+            <div class="card-body">
+                <?php echo $form->errorSummary($model); ?>
+
+                <?php //echo $form->field($model, 'organization_id')->textInput() ?>
+                
+                <?php echo $form->field($model, 'client_id')->dropDownList(\yii\helpers\ArrayHelper::map(
+                $clients,                'id',                'title'            ), ['prompt' => 'Select Client']) ?>
+                
+                <?php echo $form->field($model, 'provider_id')->dropDownList(\yii\helpers\ArrayHelper::map(
+                $providers,                'id',                'title'            ), ['prompt' => 'Select Provider']) ?>
+                <?php echo $form->field($model, 'contract_id')->dropDownList(\yii\helpers\ArrayHelper::map(
+                $contracts,                'id',                'title'            ), ['prompt' => 'Select Contract']) ?>
+                
+                <?php echo $form->field($model, 'title')->textInput(['maxlength' => true]) ?>
+                <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
+                <?php echo $form->field($model, 'day_of_week')->inline()->dropdownList($weekdays, ['prompt' => 'Select Date']) ?>
+                <?php echo $form->field($model, 'date')->widget(
+                    DateTimePicker::class,
+                    [
+                        // 'type' => DateTimePicker::TYPE_INLINE,
+                        'pluginOptions' => [
+                            'format' => 'yyyy-mm-dd',
+                            // 'showMeridian' => true,
+                            'autoclose' => true,
+                            'minView'=> 2,
+
+                            'todayBtn' => true,
+                        ]
+                    ]
+                )->hint(" Set for one time or non repeating schedule") ?>
+                <?php echo $form->field($model, 'start_time')->textInput()->hint("Enter Time in 24 hours like 12:12 or 18:00") ?>
+                <?php echo $form->field($model, 'end_time')->textInput()->hint("Enter Time in 24 hours like 12:12 or 18:00") ?>
+                <?php echo $form->field($model, 'status')->dropdownList(['1' => 'Active', '0' => 'Inactive']) ?>
+                
+                
+            </div>
+            <div class="card-footer">
+                <?php echo Html::submitButton($model->isNewRecord ? 'Create' : 'Update', ['class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+            </div>
+        </div>
+    <?php ActiveForm::end(); ?>
+</div>

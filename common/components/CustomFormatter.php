@@ -96,6 +96,14 @@ class CustomFormatter extends \yii\i18n\Formatter{
                     
             
     }
+    public function asWeekdaylabel($weekday = null) {
+        
+        $format = \backend\modules\timetrack\models\Schedule::WEEKDAYS[$weekday];
+        return  $format;
+                    
+            
+    }
+    public function asTimelabel($datetime){ return date( 'M d, Y, H:i', strtotime($datetime));}
     
     public function asResultformatted($result = null) {
         

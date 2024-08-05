@@ -4,6 +4,7 @@ namespace backend\modules\timetrack\controllers;
 
 use Yii;
 use backend\modules\timetrack\models\TimeEntry;
+use backend\modules\timetrack\models\Schedule;
 use backend\modules\timetrack\models\Contract;
 use backend\modules\timetrack\models\search\TimeEntrySearch;
 use yii\web\Controller;
@@ -61,26 +62,39 @@ class TimeEntryController extends Controller
      * If creation is successful, the browser will be redirected to the 'view' page.
      * @return mixed
      */
-    public function actionCreate()
+    public function actionCreate($schedule_id = null)
     {
         $model = new TimeEntry();
         
         $contracts = Contract::find()->getProviderContracts()->all();
-        
-            if(count($contracts) ==1){
-            $model->contract_id =  $contracts[0]->id;
-            $model->provider_id = Yii::$app->user->provider->id ;
-            $model->provider_fee = $contracts[0]->provider_fee ;
-            $model->client_id = $contracts[0]->client_id ;
-            $model->client_charge = $contracts[0]->client_charges ;
+        if(count($contracts) ==1){ $thisContract = $contracts[0];}
+
+        if($schedule_id){ $thisSchedule = Schedule::findOne($schedule_id);
+            $thisContract =  $thisSchedule->contract;   
         }
+        
+            if(count($contracts) ==1 or $schedule_id){
+
+                $model->title = "At: ".$thisContract->client->title; 
+                
+                $model->contract_id =  $thisContract->id;
+                $model->provider_id = Yii::$app->user->provider->id ;
+                $model->provider_fee = $thisContract->provider_fee ;
+                $model->client_id = $thisContract->client_id ;
+                $model->client_charge = $thisContract->client_charges ;
+
+                if($schedule_id){ 
+                    $model->start_time = date('Y-m-d', strtotime("this ". Schedule::WEEKDAYS[$thisSchedule->day_of_week])). "T". $thisSchedule->start_time; 
+                    $model->end_time = date('Y-m-d', strtotime("this ". Schedule::WEEKDAYS[$thisSchedule->day_of_week])). "T". $thisSchedule->end_time; 
+                }
+            }
         
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
             return $this->redirect(['view', 'id' => $model->id]);
         }
         return $this->render('create', [
             'model' => $model,
-            'contracts' => Contract::find()->getProviderContracts()->all()
+            'contracts' => Yii::$app->user->role == 'provider'?  Contract::find()->getProviderContracts()->all(): Contract::find()->active()->all(),
         ]);
     }
 

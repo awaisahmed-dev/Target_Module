@@ -61,14 +61,20 @@ $this->params['breadcrumbs'][] = $this->title;
                     'headerOptions' => ['style' => 'width:10%'],   
                     'visibleButtons' => [
                         
-                         'update' =>  (Yii::$app->user->isSuperadmin || Yii::$app->user->role =='general-manager') ,
+                         'update' =>  (Yii::$app->user->isSuperadmin || Yii::$app->user->role =='trackAdmin' || Yii::$app->user->role =='general-manager') ,
                          'delete' =>  (Yii::$app->user->isSuperadmin || Yii::$app->user->role =='school-admin') 
                         ],   
-                   'template' => '{view}&nbsp;&nbsp;{update}&nbsp;&nbsp;{create-time-entry}&nbsp;{delete}  ',  
+                   'template' => '{view}&nbsp;&nbsp;{update}&nbsp;&nbsp;{create-time-entry}&nbsp;{create-schedule}&nbsp;{delete}  ',  
                    'buttons'=>[                
+                       'create-schedule' => function ($a, $data)  {
+                               $url = Url::to(['/time-track/schedule/create?contract_id='.$data->id]);
+                           return Html::a('<span class="fas fa-plus"></span> Schedule', $url, [
+                                       'title' => Yii::t('app', 'Add Schedule') , 'class'=>'btn btn-success btn-xs  text-white', 'data-pjax' => 0
+                           ]);
+                       },
                        'create-time-entry' => function ($a, $data)  {
                                $url = Url::to(['/time-track/time-entry/create?contract_id='.$data->id]);
-                           return Html::a('<span class="fas fa-plus"></span>', $url, [
+                           return Html::a('<span class="fas fa-plus"></span>Time Entry', $url, [
                                        'title' => Yii::t('app', 'Add Time Entry') , 'class'=>'btn btn-primary btn-xs  text-white', 'data-pjax' => 0
                            ]);
                        },

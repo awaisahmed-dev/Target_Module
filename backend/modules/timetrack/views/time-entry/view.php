@@ -26,6 +26,7 @@ $this->params['breadcrumbs'][] = $this->title;
             ]) ?>
         </div>
         <div class="card-body">
+            <?php echo Yii::$app->timeZone; ?>
             <?php echo DetailView::widget([
                 'model' => $model,
                 'attributes' => [
@@ -39,8 +40,10 @@ $this->params['breadcrumbs'][] = $this->title;
                     'provider_fee:currency',
                     'client_charge:currency',
                     'hours',
-                    'start_time:datetime',
-                    'end_time:datetime',
+                    'start_time:timelabel',
+                    'end_time:timelabel',
+                    // 'start_time:datetime',
+                    // 'end_time:datetime',
                     'count',
                     'is_locked',
                     'status:statuslabel',

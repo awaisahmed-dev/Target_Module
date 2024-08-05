@@ -1,0 +1,162 @@
+<?php
+
+namespace backend\modules\timetrack\models;
+
+use Yii;
+use yii\behaviors\BlameableBehavior;
+use yii\behaviors\SluggableBehavior;
+use yii\behaviors\TimestampBehavior;
+
+/**
+ * This is the model class for table "schedule".
+ *
+ * @property int $id
+ * @property int $organization_id
+ * @property int $provider_id
+ * @property int $client_id
+ * @property int $contract_id
+ * @property string|null $title
+ * @property int $day_of_week
+ * @property string|null $date
+ * @property string|null $start_time
+ * @property string|null $end_time
+ * @property string|null $expiry_date
+ * @property string|null $details
+ * @property int|null $status
+ * @property int|null $created_by
+ * @property int|null $updated_by
+ * @property int|null $created_at
+ * @property int|null $updated_at
+ *
+ * @property Client $client
+ * @property Contract $contract
+ * @property Organization $organization
+ * @property Provider $provider
+ */
+class Schedule extends \yii\db\ActiveRecord
+{
+    const STATUS_INACTIVE = 0;
+    const STATUS_ACTIVE = 1;
+    const TYPES = [0 => 'Hourly', 1 => 'Per Patient', 3 => 'Fixed'];
+    const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    /**
+     * {@inheritdoc}
+     */
+    public static function tableName()
+    {
+        return 'schedule';
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function rules()
+    {
+        return [
+            [[ 'provider_id', 'client_id', 'contract_id', 'day_of_week'], 'required'],
+            [['organization_id', 'provider_id', 'client_id', 'contract_id', 'day_of_week', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['date', 'expiry_date'], 'safe'],
+            [['details'], 'string'],
+            [['title', 'start_time', 'end_time'], 'string', 'max' => 255],
+            [['client_id'], 'exist', 'skipOnError' => true, 'targetClass' => Client::className(), 'targetAttribute' => ['client_id' => 'id']],
+            [['contract_id'], 'exist', 'skipOnError' => true, 'targetClass' => Contract::className(), 'targetAttribute' => ['contract_id' => 'id']],
+            [['organization_id'], 'exist', 'skipOnError' => true, 'targetClass' => Organization::className(), 'targetAttribute' => ['organization_id' => 'id']],
+            [['provider_id'], 'exist', 'skipOnError' => true, 'targetClass' => Provider::className(), 'targetAttribute' => ['provider_id' => 'id']],
+        ];
+    }
+
+    public function behaviors()
+    {
+        return [
+            TimestampBehavior::class,
+            BlameableBehavior::class,
+        ];    
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function attributeLabels()
+    {
+        return [
+            'id' => 'ID',
+            'organization_id' => 'Organization ID',
+            'provider_id' => 'Provider ID',
+            'client_id' => 'Client ID',
+            'contract_id' => 'Contract ID',
+            'title' => 'Title',
+            'day_of_week' => 'Day Of Week',
+            'date' => 'Date',
+            'start_time' => 'Start Time',
+            'end_time' => 'End Time',
+            'expiry_date' => 'Expiry Date',
+            'details' => 'Details',
+            'status' => 'Status',
+            'created_by' => 'Created By',
+            'updated_by' => 'Updated By',
+            'created_at' => 'Created At',
+            'updated_at' => 'Updated At',
+        ];
+    }
+
+    /**
+     * Gets query for [[Client]].
+     *
+     * @return \yii\db\ActiveQuery|\backend\modules\timetrack\models\query\ClientQuery
+     */
+    public function getClient()
+    {
+        return $this->hasOne(Client::className(), ['id' => 'client_id']);
+    }
+
+    /**
+     * Gets query for [[Contract]].
+     *
+     * @return \yii\db\ActiveQuery|\backend\modules\timetrack\models\query\ContractQuery
+     */
+    public function getContract()
+    {
+        return $this->hasOne(Contract::className(), ['id' => 'contract_id']);
+    }
+
+    /**
+     * Gets query for [[Organization]].
+     *
+     * @return \yii\db\ActiveQuery|\backend\modules\timetrack\models\query\OrganizationQuery
+     */
+    public function getOrganization()
+    {
+        return $this->hasOne(Organization::className(), ['id' => 'organization_id']);
+    }
+
+    /**
+     * Gets query for [[Provider]].
+     *
+     * @return \yii\db\ActiveQuery|\backend\modules\timetrack\models\query\ProviderQuery
+     */
+    public function getProvider()
+    {
+        return $this->hasOne(Provider::className(), ['id' => 'provider_id']);
+    }
+
+    /**
+     * {@inheritdoc}
+     * @return \backend\modules\timetrack\models\query\ScheduleQuery the active query used by this AR class.
+     */
+    public static function find()
+    {
+        return new \backend\modules\timetrack\models\query\ScheduleQuery(get_called_class());
+    }
+
+    public function beforeSave($insert) {
+        
+        if (parent::beforeSave($insert)) {
+            
+            if(!isset($this->organization_id) && $insert)
+              $this->organization_id = Yii::$app->user->organization->id;
+
+        }
+
+        return parent::beforeSave($insert);
+    }
+}

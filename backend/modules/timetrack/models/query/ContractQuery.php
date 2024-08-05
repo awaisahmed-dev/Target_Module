@@ -9,14 +9,14 @@ use Yii;
  */
 class ContractQuery extends \yii\db\ActiveQuery
 {
-    /*public function active()
+    public function active()
     {
         return $this->andWhere('[[status]]=1');
-    }*/
+    }
     
     public function getProviderContracts()
     {
-        return $this->andWhere(['provider_id'=>Yii::$app->user->provider->id]);
+        return $this->andWhere(['provider_id'=> Yii::$app->user->provider->id]);
     }
 
     /**
