@@ -78,7 +78,7 @@ class TimeEntryController extends Controller
                 $model->title = "At: ".$thisContract->client->title; 
                 
                 $model->contract_id =  $thisContract->id;
-                $model->provider_id = Yii::$app->user->provider->id ;
+                $model->provider_id = $thisContract->provider_id; // == Yii::$app->user->provider->id ;
                 $model->provider_fee = $thisContract->provider_fee ;
                 $model->client_id = $thisContract->client_id ;
                 $model->client_charge = $thisContract->client_charges ;
