@@ -80,6 +80,7 @@ class ScheduleController extends Controller
         if( Yii::$app->request->get('contract_id')){
             $contract = Contract::findOne(Yii::$app->request->get('contract_id'));
             $model->contract_id =  Yii::$app->request->get('contract_id');
+            $model->title = "For: ".$contract->client->title;
             $model->client_id = $contract->client_id ;
             $model->provider_id = $contract->provider_id ;
 
