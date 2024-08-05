@@ -263,7 +263,7 @@ $logEntries[] = [
                                 ],
                                 [
                                     'label' => Yii::t('backend', 'Schedules'),
-                                    'url' => ['/time-track/schedule/index'],
+                                    'url' => ['/time-track/schedule/index?calendar=1'],
                                     'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
                                     'active' => Yii::$app->controller->id === 'schedule',
                                     'visible' => Yii::$app->user->can('viewSchedule'),
