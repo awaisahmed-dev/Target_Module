@@ -18,6 +18,11 @@ class ContractQuery extends \yii\db\ActiveQuery
     {
         return $this->andWhere(['provider_id'=> Yii::$app->user->provider->id]);
     }
+    
+    public function getContractsList()
+    {
+        return Yii::$app->user->role == 'provider'?  $this->getProviderContracts() : $this->active();
+    }
 
     /**
      * {@inheritdoc}

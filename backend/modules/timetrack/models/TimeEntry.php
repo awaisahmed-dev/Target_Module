@@ -104,6 +104,15 @@ class TimeEntry extends \yii\db\ActiveRecord
     {
         return $this->hasOne(Client::className(), ['id' => 'client_id']);
     }
+    /**
+     * Gets query for [[Client]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getContract()
+    {
+        return $this->hasOne(Contract::className(), ['id' => 'contract_id']);
+    }
 
     /**
      * Gets query for [[Organization]].

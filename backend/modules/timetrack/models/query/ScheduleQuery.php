@@ -1,7 +1,7 @@
 <?php
 
 namespace backend\modules\timetrack\models\query;
-
+use Yii;
 /**
  * This is the ActiveQuery class for [[\backend\modules\timetrack\models\Schedule]].
  *
@@ -9,10 +9,10 @@ namespace backend\modules\timetrack\models\query;
  */
 class ScheduleQuery extends \yii\db\ActiveQuery
 {
-    /*public function active()
+    public function active()
     {
         return $this->andWhere('[[status]]=1');
-    }*/
+    }
 
     /**
      * {@inheritdoc}
@@ -30,5 +30,15 @@ class ScheduleQuery extends \yii\db\ActiveQuery
     public function one($db = null)
     {
         return parent::one($db);
+    }
+
+    public function getProviderSchedules()
+    {
+        return $this->andWhere(['provider_id'=> Yii::$app->user->provider->id]);
+    }
+    
+    public function getSchedulesList()
+    {
+        return Yii::$app->user->role == 'provider'?  $this->getProviderSchedules() : $this->active();
     }
 }

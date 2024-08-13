@@ -140,6 +140,28 @@ class Contract extends \yii\db\ActiveRecord
         return $this->hasOne(Provider::className(), ['id' => 'provider_id']);
     }
 
+    /**
+     * Gets query for [[Clients]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getSchedules()
+    {
+        return $this->hasMany(Schedule::className(), ['contract_id' => 'id']);
+    }
+
+
+    /**
+     * Gets query for [[Clients]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTimeEntries()
+    {
+        return $this->hasMany(TimeEntry::className(), ['contract_id' => 'id']);
+    }
+
+
     public function getTypes(){ return self::TYPES; }
 
     public function beforeSave($insert) {

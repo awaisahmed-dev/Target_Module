@@ -18,7 +18,8 @@ use yii\web\Response;
  * ScheduleController implements the CRUD actions for Schedule model.
  */
 class ScheduleController extends Controller
-{
+{   
+    public $events = [];
 
     /** @inheritdoc */
     public function behaviors()
@@ -41,12 +42,16 @@ class ScheduleController extends Controller
     {
         $searchModel = new ScheduleSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $dataProvider->query->getSchedulesList();
+        $dataProvider->setSort([
+            'defaultOrder' => ['day_of_week' => SORT_ASC],
+        ]);
         
         $view = ($calendar == 1 )? 'calendar' : 'index';
         if($calendar == 1 && $events == 1){
             // return $this->asJson($array);
             Yii::$app->response->format = Response::FORMAT_JSON;
-            $eventsData = $this->formatEvents($dataProvider);
+            $eventsData = $this->formatEvents($dataProvider); //custom function to format schedules for calendar
             return $eventsData;
 
         }
@@ -134,18 +139,61 @@ class ScheduleController extends Controller
         return $this->redirect(['index']);
     }
 
-    public function formatEvents($dataProvider){
+    public function formatEvents($dataProvider){ // Schedules dataProvider for calendar
 
         $events = [];
-        foreach ($dataProvider->models as $key=> $model) {
-            $events[$key]['title'] = $model->title. " - ".$model->client->title;
-            $events[$key]['start'] = date('Y-m-d', strtotime("this ". Schedule::WEEKDAYS[$model->day_of_week])). "T". $model->start_time;//strtotime("this ". $model->day_of_week);//. $model->start_time;
-            $events[$key]['end'] = date('Y-m-d', strtotime("this ". Schedule::WEEKDAYS[$model->day_of_week])). "T". $model->end_time;//strtotime("this ". $model->day_of_week);//. $model->start_time;
-            $events[$key]['id'] = $model->id;
-            $events[$key]['url'] = "/time-track/time-entry/create?schedule_id=".$model->id;
+        $startDay = Yii::$app->request->get('start');
+        $endDay = Yii::$app->request->get('end');
+
+        //for loop through startdate and enddate to get all the days in between
+        for($start = new \DateTime($startDay); $start < new \DateTime($endDay); $start->modify('+1 day')){
+           
+           $this->loadTodayEvents($dataProvider, $start->format('Y-m-d')); 
             
         }
-        return $events;
+        return $this->events;
+    }
+
+    function loadTodayEvents($dataProvider, $eventsDate){
+
+        $dayOfWeek = date('w', strtotime($eventsDate)); 
+       $evenstKey = count($this->events);
+       $evenstKey++;
+       $event = [];
+        foreach ($dataProvider->models as $key=> $model) { 
+            if($model->day_of_week == $dayOfWeek){ 
+                $event['title'] = $this->generateTitle($model);
+                $event['id'] = $model->id;
+                $event['url'] = "/time-track/time-entry/create?schedule_id=".$model->id;
+                $event['start'] = date('Y-m-d', strtotime( $eventsDate)). "T". $model->start_time;
+                $event['end'] = date('Y-m-d', strtotime( $eventsDate)). "T". $model->end_time;
+                // Set event background color in full calendar if $venetsDate is greated than today
+                if(date('Y-m-d', strtotime( $eventsDate)) < date('Y-m-d')){
+                    $event['color'] = "gray";
+                }
+
+                $this->events[] = $event;
+            }
+        }
+
+        
+
+    }
+
+    public function generateTitle($model){
+
+        if(Yii::$app->user->role == 'provider'){
+            return $model->title. " at ".$model->client->title;
+        }
+        else if(Yii::$app->user->role == 'client'){
+            return $model->title. " by ".$model->provider->title;
+        }else{
+            // if($model->title =="")
+                return $model->title. " - ".$model->provider->title. " at ".$model->client->title;
+            // else
+            // return $model->title;
+
+        }
     }
 
     /**

@@ -2,6 +2,8 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
+use backend\modules\timetrack\models\Contract;
+use yii\helpers\ArrayHelper;
 
 /**
  * @var yii\web\View $this
@@ -41,7 +43,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'visible'=> Yii::$app->user->role != "client"],
                     'title',
                     // 'details:ntext',
-                    // 'contract_id',
+                    ['attribute' => 'contract_id', 'value' => function($model) { return $model->contract->title; }, 'filter' => ArrayHelper::map(Contract::find()->getContractsList()->all(), 'id', 'title'),],
                     ['attribute'=> 'provider_fee', 'visible'=> Yii::$app->user->role != "client"],
                     ['attribute' =>'client_charge',  'visible'=> Yii::$app->user->role != "provider"],
                     

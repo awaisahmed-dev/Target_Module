@@ -3,6 +3,9 @@
 use yii\helpers\Html;
 use yii\grid\GridView;
 use yii\helpers\Url;
+use backend\modules\timetrack\models\Client;
+use backend\modules\timetrack\models\Provider;
+use yii\helpers\ArrayHelper;
 /**
  * @var yii\web\View $this
  * @var backend\modules\timetrack\models\search\ContractSearch $searchModel
@@ -36,8 +39,11 @@ $this->params['breadcrumbs'][] = $this->title;
 
                     'id',
                     // 'organization_id',
-                    ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'visible'=> Yii::$app->user->role != "client"],
-                    ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }, 'visible'=> Yii::$app->user->role != "provider"],
+                    ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'visible'=> Yii::$app->user->role != "client",
+                    'filter' => ArrayHelper::map(Client::find()->all(), 'id', 'title'),
+                    ],
+                    ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }, 'visible'=> Yii::$app->user->role != "provider"
+                    ,'filter' => ArrayHelper::map(Provider::find()->all(), 'id', 'title'),],
                     'title',
                     // 'details:ntext',
                     ['attribute' => 'type', 'value' => function($model) { return $model->types[$model->type]; }],
@@ -62,18 +68,21 @@ $this->params['breadcrumbs'][] = $this->title;
                     'visibleButtons' => [
                         
                          'update' =>  (Yii::$app->user->isSuperadmin || Yii::$app->user->role =='trackAdmin' || Yii::$app->user->role =='general-manager') ,
+                         'create-schedule' =>  (Yii::$app->user->isSuperadmin || Yii::$app->user->role =='trackAdmin' || Yii::$app->user->role =='general-manager') ,
                          'delete' =>  (Yii::$app->user->isSuperadmin || Yii::$app->user->role =='school-admin') 
                         ],   
                    'template' => '{view}&nbsp;&nbsp;{update}&nbsp;&nbsp;{create-time-entry}&nbsp;{create-schedule}&nbsp;{delete}  ',  
                    'buttons'=>[                
                        'create-schedule' => function ($a, $data)  {
                                $url = Url::to(['/time-track/schedule/create?contract_id='.$data->id]);
+                               
                            return Html::a('<span class="fas fa-plus"></span> Schedule', $url, [
                                        'title' => Yii::t('app', 'Add Schedule') , 'class'=>'btn btn-success btn-xs  text-white', 'data-pjax' => 0
                            ]);
                        },
                        'create-time-entry' => function ($a, $data)  {
-                               $url = Url::to(['/time-track/time-entry/create?contract_id='.$data->id]);
+                               //$url = Url::to(['/time-track/time-entry/create?contract_id='.$data->id]);
+                               $url = Url::to(['/time-track/schedule/index?calendar=1']);
                            return Html::a('<span class="fas fa-plus"></span>Time Entry', $url, [
                                        'title' => Yii::t('app', 'Add Time Entry') , 'class'=>'btn btn-primary btn-xs  text-white', 'data-pjax' => 0
                            ]);

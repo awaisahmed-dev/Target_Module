@@ -38,6 +38,8 @@ class ContractController extends Controller
     {
         $searchModel = new ContractSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        // $dataProvider->query->where(['provider_id' => Yii::$app->user->provider->id]);
+        $dataProvider->query->getContractsList();
 
         return $this->render('index', [
             'searchModel' => $searchModel,
