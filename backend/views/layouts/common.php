@@ -248,7 +248,7 @@ $logEntries[] = [
 
                             'items' => [
                                 [
-                                    'label' => Yii::t('backend', 'Clients'),
+                                    'label' => Yii::t('backend', 'Clinics/Clients'),
                                     'url' => ['/time-track/client/index'],
                                     'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
                                     'active' => Yii::$app->controller->id === 'client',

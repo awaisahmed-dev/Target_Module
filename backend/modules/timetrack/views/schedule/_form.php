@@ -20,7 +20,7 @@ use yii\web\JsExpression;
                 <?php //echo $form->field($model, 'organization_id')->textInput() ?>
                 
                 <?php echo $form->field($model, 'client_id')->dropDownList(\yii\helpers\ArrayHelper::map(
-                $clients,                'id',                'title'            ), ['prompt' => 'Select Client']) ?>
+                $clients,                'id',                'title'            ), ['prompt' => 'Select Clinic/Client']) ?>
                 
                 <?php echo $form->field($model, 'provider_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                 $providers,                'id',                'title'            ), ['prompt' => 'Select Provider']) ?>
