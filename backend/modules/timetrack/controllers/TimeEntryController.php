@@ -62,7 +62,7 @@ class TimeEntryController extends Controller
      * If creation is successful, the browser will be redirected to the 'view' page.
      * @return mixed
      */
-    public function actionCreate($schedule_id = null)
+    public function actionCreate($schedule_id = null, $schedule_start = null, $schedule_end = null)
     {
         $model = new TimeEntry();
         
@@ -84,8 +84,10 @@ class TimeEntryController extends Controller
                 $model->client_charge = $thisContract->client_charges ;
 
                 if($schedule_id){ 
-                    $model->start_time = date('Y-m-d', strtotime("this ". Schedule::WEEKDAYS[$thisSchedule->day_of_week])). "T". $thisSchedule->start_time; 
-                    $model->end_time = date('Y-m-d', strtotime("this ". Schedule::WEEKDAYS[$thisSchedule->day_of_week])). "T". $thisSchedule->end_time; 
+                    // $model->start_time = date('Y-m-d', strtotime("this ". Schedule::WEEKDAYS[$thisSchedule->day_of_week])). "T". $thisSchedule->start_time; 
+                    // $model->end_time = date('Y-m-d', strtotime("this ". Schedule::WEEKDAYS[$thisSchedule->day_of_week])). "T". $thisSchedule->end_time; 
+                    $model->start_time = $schedule_start; 
+                    $model->end_time = $schedule_end; 
                 }
             }
         

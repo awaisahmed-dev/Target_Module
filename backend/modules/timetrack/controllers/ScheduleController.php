@@ -4,6 +4,7 @@ namespace backend\modules\timetrack\controllers;
 
 use Yii;
 use backend\modules\timetrack\models\Schedule;
+use backend\modules\timetrack\models\TimeEntry;
 use backend\modules\timetrack\models\Client;
 use backend\modules\timetrack\models\Provider;
 use backend\modules\timetrack\models\Contract;
@@ -164,12 +165,33 @@ class ScheduleController extends Controller
             if($model->day_of_week == $dayOfWeek){ 
                 $event['title'] = $this->generateTitle($model);
                 $event['id'] = $model->id;
-                $event['url'] = "/time-track/time-entry/create?schedule_id=".$model->id;
+                
                 $event['start'] = date('Y-m-d', strtotime( $eventsDate)). "T". $model->start_time;
                 $event['end'] = date('Y-m-d', strtotime( $eventsDate)). "T". $model->end_time;
+                if(date('Y-m-d', strtotime( $eventsDate)) <= date('Y-m-d')){
+                    $event['url'] = "/time-track/time-entry/create?schedule_id=".$model->id."&schedule_start=".$event['start']."&schedule_end=".$event['end'];
+                }
                 // Set event background color in full calendar if $venetsDate is greated than today
                 if(date('Y-m-d', strtotime( $eventsDate)) < date('Y-m-d')){
                     $event['color'] = "gray";
+                }
+                if(date('Y-m-d', strtotime( $eventsDate)) > date('Y-m-d')){
+                    $event['color'] = "SteelBlue";
+                }
+                if(date('Y-m-d', strtotime( $eventsDate)) == date('Y-m-d')){
+                    $event['color'] = "DodgerBlue";
+                }
+                
+                if( TimeEntry::find()->where( [ '>=', 'start_time', $event['start'] ] )
+                            ->andWhere( [ '<=', 'start_time', $event['end'] ] )
+                            ->andWhere( [ 'provider_id' => $model->provider_id ] )
+                            ->exists() ){
+                    $timeEntry = TimeEntry::find()->where( [ '>=', 'start_time', $event['start'] ] )
+                            ->andWhere( [ '<=', 'start_time', $event['end'] ] )
+                            ->andWhere( [ 'provider_id' => $model->provider_id ] )->one();
+                    $event['color'] = "SeaGreen";
+                    $event['borderColor'] = "LimeGreen";
+                    $event['url'] = "/time-track/time-entry/update?id=".$timeEntry->id;
                 }
 
                 $this->events[] = $event;
