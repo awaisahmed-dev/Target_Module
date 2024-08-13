@@ -82,7 +82,7 @@ class Schedule extends \yii\db\ActiveRecord
             'id' => 'ID',
             'organization_id' => 'Organization ID',
             'provider_id' => 'Provider ID',
-            'client_id' => 'Client ID',
+            'client_id' => 'Client/Clinic ID',
             'contract_id' => 'Contract ID',
             'title' => 'Title',
             'day_of_week' => 'Day Of Week',

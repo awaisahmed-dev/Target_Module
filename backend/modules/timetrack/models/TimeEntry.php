@@ -77,7 +77,7 @@ class TimeEntry extends \yii\db\ActiveRecord
             'id' => 'ID',
             'organization_id' => 'Organization ID',
             'provider_id' => 'Provider ID',
-            'client_id' => 'Client ID',
+            'client_id' => 'Client/Clinic ID',
             'title' => 'Title',
             'details' => 'Details',
             'contract_id' => 'Contract ID',

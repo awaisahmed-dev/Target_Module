@@ -262,6 +262,13 @@ $logEntries[] = [
                                     'visible' => Yii::$app->user->can('manageProvider'),
                                 ],
                                 [
+                                    'label' => Yii::t('backend', 'Contracts'),
+                                    'url' => ['/time-track/contract/index'],
+                                    'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
+                                    'active' => Yii::$app->controller->id === 'contract',
+                                    'visible' => Yii::$app->user->can('viewContracts') || Yii::$app->user->can('manageContract'),
+                                ],
+                                [
                                     'label' => Yii::t('backend', 'Schedules'),
                                     'url' => ['/time-track/schedule/index?calendar=1'],
                                     'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
@@ -274,13 +281,6 @@ $logEntries[] = [
                                     'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
                                     'active' => Yii::$app->controller->id === 'time-entry',
                                     'visible' => Yii::$app->user->can('manageTimeEntry'),
-                                ],
-                                [
-                                    'label' => Yii::t('backend', 'Contracts'),
-                                    'url' => ['/time-track/contract/index'],
-                                    'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
-                                    'active' => Yii::$app->controller->id === 'contract',
-                                    'visible' => Yii::$app->user->can('viewContracts') || Yii::$app->user->can('manageContract'),
                                 ],
                                 [
                                     'label' => Yii::t('backend', 'Invoices'),
