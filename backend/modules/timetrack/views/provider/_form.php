@@ -27,7 +27,7 @@ use yii\widgets\Pjax;
                 yii\helpers\Url::to(['/user-management/user-profile/update?user_id='.$model->user_id]), 
                     ['id'=>'update_parent_link', 'class'=>"hide", "targer"=>"_blank", 'style'=>'float: right;']  ): "";?>
                     
-                <?php echo $form->field($model, 'title')
+                <?php echo $form->field($model, 'title') // For Create new display user autocomplete
                 ->widget(AutoComplete::classname(),[
                 'clientOptions' => [
                 'autoFill'=>true,
@@ -37,7 +37,7 @@ use yii\widgets\Pjax;
                     backend\modules\UserManagement\models\iUser::find()
                     
                     ->where('user.organization_id=:organization' , ["organization"=>Yii::$app->user->organization->id ])
-                    ->select(['concat(username,  " (" ,user.email, ")") as value ', 'concat(username, " (" ,user.email, ")") as  label',
+                    ->select(['username as value', 'concat(username, " (" ,user.email, ")") as  label',
                         'user.id as id',
                         ])
                     ->asArray()
@@ -66,8 +66,8 @@ use yii\widgets\Pjax;
         ]);
     ?>
     
-                <?php echo $form->field($model, 'user_id')->hiddenInput()->label(false); ?>
-                <?php //echo $form->field($model, 'title')->textInput(['maxlength' => true]) ?>
+                <?php echo $form->field($model, 'user_id')->hiddenInput()->label(false); //for update display title to update ?>
+                <?php //if(!$model->isNewRecord)  echo $form->field($model, 'title')->textInput(['maxlength' => true]) ?>
                 <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
                 <?php echo $form->field($model, 'per_hour_fee')->textInput() ?>
                 <?php echo $form->field($model, 'status')->dropdownList(['1' => 'Active', '0' => 'Inactive']) ?>
