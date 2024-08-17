@@ -6,6 +6,7 @@ use Yii;
 use yii\behaviors\BlameableBehavior;
 use yii\behaviors\SluggableBehavior;
 use yii\behaviors\TimestampBehavior;
+
 /**
  * This is the model class for table "invoice".
  *
@@ -22,8 +23,10 @@ use yii\behaviors\TimestampBehavior;
  * @property int|null $updated_by
  * @property int|null $created_at
  * @property int|null $updated_at
+ * @property int|null $contract_id
  *
  * @property Client $client
+ * @property Contract $contract
  * @property Organization $organization
  */
 class Invoice extends \yii\db\ActiveRecord
@@ -42,13 +45,14 @@ class Invoice extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['client_id'], 'required'],
-            [['organization_id', 'client_id', 'payment_status', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['organization_id', 'client_id'], 'required'],
+            [['organization_id', 'client_id', 'payment_status', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at', 'contract_id'], 'integer'],
             [['details'], 'string'],
             [['date'], 'safe'],
             [['total_amount'], 'number'],
             [['title'], 'string', 'max' => 255],
             [['client_id'], 'exist', 'skipOnError' => true, 'targetClass' => Client::className(), 'targetAttribute' => ['client_id' => 'id']],
+            [['contract_id'], 'exist', 'skipOnError' => true, 'targetClass' => Contract::className(), 'targetAttribute' => ['contract_id' => 'id']],
             [['organization_id'], 'exist', 'skipOnError' => true, 'targetClass' => Organization::className(), 'targetAttribute' => ['organization_id' => 'id']],
         ];
     }
@@ -60,7 +64,6 @@ class Invoice extends \yii\db\ActiveRecord
             BlameableBehavior::class,
         ];    
     }
-
     /**
      * {@inheritdoc}
      */
@@ -69,7 +72,7 @@ class Invoice extends \yii\db\ActiveRecord
         return [
             'id' => 'ID',
             'organization_id' => 'Organization ID',
-            'client_id' => 'Client/Clinic ID',
+            'client_id' => 'Client ID',
             'title' => 'Title',
             'details' => 'Details',
             'date' => 'Date',
@@ -80,13 +83,14 @@ class Invoice extends \yii\db\ActiveRecord
             'updated_by' => 'Updated By',
             'created_at' => 'Created At',
             'updated_at' => 'Updated At',
+            'contract_id' => 'Contract ID',
         ];
     }
 
     /**
      * Gets query for [[Client]].
      *
-     * @return \yii\db\ActiveQuery
+     * @return \yii\db\ActiveQuery|\backend\modules\timetrack\models\query\ClientQuery
      */
     public function getClient()
     {
@@ -94,13 +98,32 @@ class Invoice extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[Contract]].
+     *
+     * @return \yii\db\ActiveQuery|\backend\modules\timetrack\models\query\ContractQuery
+     */
+    public function getContract()
+    {
+        return $this->hasOne(Contract::className(), ['id' => 'contract_id']);
+    }
+
+    /**
      * Gets query for [[Organization]].
      *
-     * @return \yii\db\ActiveQuery
+     * @return \yii\db\ActiveQuery|\backend\modules\timetrack\models\query\OrganizationQuery
      */
     public function getOrganization()
     {
         return $this->hasOne(Organization::className(), ['id' => 'organization_id']);
+    }
+
+    /**
+     * {@inheritdoc}
+     * @return \backend\modules\timetrack\models\query\InvoiceQuery the active query used by this AR class.
+     */
+    public static function find()
+    {
+        return new \backend\modules\timetrack\models\query\InvoiceQuery(get_called_class());
     }
 
     public function beforeSave($insert) {

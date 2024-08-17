@@ -22,7 +22,9 @@ use yii\behaviors\TimestampBehavior;
  * @property int|null $updated_by
  * @property int|null $created_at
  * @property int|null $updated_at
+ * @property int|null $contract_id
  *
+ * @property Contract $contract
  * @property Organization $organization
  * @property Provider $provider
  */
@@ -42,12 +44,13 @@ class DuePayments extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['provider_id'], 'required'],
-            [['organization_id', 'provider_id', 'payment_status', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['organization_id', 'provider_id'], 'required'],
+            [['organization_id', 'provider_id', 'payment_status', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at', 'contract_id'], 'integer'],
             [['details'], 'string'],
             [['date'], 'safe'],
             [['total_amount'], 'number'],
             [['title'], 'string', 'max' => 255],
+            [['contract_id'], 'exist', 'skipOnError' => true, 'targetClass' => Contract::className(), 'targetAttribute' => ['contract_id' => 'id']],
             [['organization_id'], 'exist', 'skipOnError' => true, 'targetClass' => Organization::className(), 'targetAttribute' => ['organization_id' => 'id']],
             [['provider_id'], 'exist', 'skipOnError' => true, 'targetClass' => Provider::className(), 'targetAttribute' => ['provider_id' => 'id']],
         ];
@@ -59,7 +62,7 @@ class DuePayments extends \yii\db\ActiveRecord
             TimestampBehavior::class,
             BlameableBehavior::class,
         ];    
-    }
+    }    
 
     /**
      * {@inheritdoc}
@@ -80,13 +83,24 @@ class DuePayments extends \yii\db\ActiveRecord
             'updated_by' => 'Updated By',
             'created_at' => 'Created At',
             'updated_at' => 'Updated At',
+            'contract_id' => 'Contract ID',
         ];
+    }
+
+    /**
+     * Gets query for [[Contract]].
+     *
+     * @return \yii\db\ActiveQuery|\backend\modules\timetrack\models\query\ContractQuery
+     */
+    public function getContract()
+    {
+        return $this->hasOne(Contract::className(), ['id' => 'contract_id']);
     }
 
     /**
      * Gets query for [[Organization]].
      *
-     * @return \yii\db\ActiveQuery
+     * @return \yii\db\ActiveQuery|\backend\modules\timetrack\models\query\OrganizationQuery
      */
     public function getOrganization()
     {
@@ -96,11 +110,20 @@ class DuePayments extends \yii\db\ActiveRecord
     /**
      * Gets query for [[Provider]].
      *
-     * @return \yii\db\ActiveQuery
+     * @return \yii\db\ActiveQuery|\backend\modules\timetrack\models\query\ProviderQuery
      */
     public function getProvider()
     {
         return $this->hasOne(Provider::className(), ['id' => 'provider_id']);
+    }
+
+    /**
+     * {@inheritdoc}
+     * @return \backend\modules\timetrack\models\query\DuePaymentsQuery the active query used by this AR class.
+     */
+    public static function find()
+    {
+        return new \backend\modules\timetrack\models\query\DuePaymentsQuery(get_called_class());
     }
 
     public function beforeSave($insert) {

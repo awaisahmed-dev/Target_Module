@@ -4,6 +4,7 @@ namespace backend\modules\timetrack\controllers;
 
 use Yii;
 use backend\modules\timetrack\models\Contract;
+use backend\modules\timetrack\models\PaymentCalculation;
 use backend\modules\timetrack\models\Client;
 use backend\modules\timetrack\models\Provider;
 use backend\modules\timetrack\models\search\ContractSearch;
@@ -16,7 +17,7 @@ use yii\filters\VerbFilter;
  */
 class ContractController extends Controller
 {
-
+    use PaymentCalculation;
     /** @inheritdoc */
     public function behaviors()
     {
@@ -34,12 +35,19 @@ class ContractController extends Controller
      * Lists all Contract models.
      * @return mixed
      */
-    public function actionIndex()
+    public function actionIndex($process=Null)
     {
         $searchModel = new ContractSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         // $dataProvider->query->where(['provider_id' => Yii::$app->user->provider->id]);
         $dataProvider->query->getContractsList();
+
+        if($process and $process= 1){ 
+            Yii::$app->session->setFlash('success', 'Contracts Payments Processed successfully.');
+
+            $this->processContracts();
+
+        }
 
         return $this->render('index', [
             'searchModel' => $searchModel,

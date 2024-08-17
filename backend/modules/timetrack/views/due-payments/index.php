@@ -2,7 +2,8 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
-
+use yii\helpers\ArrayHelper;
+use backend\modules\timetrack\models\Contract;
 /**
  * @var yii\web\View $this
  * @var backend\modules\timetrack\models\search\DuePaymentsSearch $searchModel
@@ -36,18 +37,20 @@ $this->params['breadcrumbs'][] = $this->title;
 
                     'id',
                     // 'organization_id',
-                    ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }],
-                    
+                    ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }, 'visible'=> Yii::$app->user->role != "provider"],
+                    ['attribute' => 'contract_id', 'value' => function($model) { return $model->contract->title; }, 'filter' => ArrayHelper::map(Contract::find()->getContractsList()->all(), 'id', 'title'),],
+                    'total_amount:currency',
                     'title',
-                    'details:ntext',
-                    // 'date',
-                    // 'total_amount',
-                    'payment_status:paymentstatuslabel',
+                    // 'details:ntext',
+                    'date:date',
+                    
+                    'payment_status:statuslabel',
                     'status:statuslabel',
-                    // 'created_by',
+                    'created_by:userlabel',
                     // 'updated_by',
                     'created_at:date',
                     // 'updated_at',
+                    // 'contract_id',
                     
                     ['class' => \common\widgets\ActionColumn::class],
                 ],

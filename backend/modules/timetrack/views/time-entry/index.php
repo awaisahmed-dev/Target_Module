@@ -51,11 +51,11 @@ $this->params['breadcrumbs'][] = $this->title;
                     'start_time:timelabel',
                     'end_time:timelabel',
                     // 'count',
-                    // 'is_locked:statuslabel',
+                    'is_locked:locklabel',
                     'status:statuslabel',
                     // 'created_by',
                     // 'updated_by',
-                    'created_at:datetime',
+                    'created_at:date',
                     // 'updated_at',
                     
                     ['class' => \common\widgets\ActionColumn::class],

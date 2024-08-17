@@ -137,4 +137,20 @@ class CustomFormatter extends \yii\i18n\Formatter{
                     
             
     }
+    public function asLocklabel($status = null) {
+        
+         if($status == '1' )   $statuslabel = "<i class ='fa-fw fas fa-lock text-error bg-error'></i>";
+         else if($status == '5')
+            $statuslabel = "<span class='badge badge-primary'>Completed</span>";
+         else if($status == '0' or $status == NULL)
+            $statuslabel = "<i class ='fa-fw fas fa-clock text-success'></i>";
+         else if($status == '10')
+            $statuslabel = "<span class='badge badge-primary'>Draft</span>";
+         else if($status == '-10')
+            $statuslabel = "<span class='badge badge-warning'>Cancelled</span>";
+         else $statuslabel = $status;
+        return $statuslabel;
+                    
+            
+    }
 }

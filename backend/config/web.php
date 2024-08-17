@@ -30,7 +30,7 @@ $config = [
 			}
 	],
         'formatter' => [
-            'dateFormat' => 'dd.MM.yyyy', 'timeZone' => 'Asia/Karachi',]        
+            'dateFormat' => 'MM.dd.yyyy', 'timeZone' => 'America/Los_Angeles',]        
     ],
     'modules' => [
         'time-track' => [

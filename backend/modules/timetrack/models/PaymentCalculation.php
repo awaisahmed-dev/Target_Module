@@ -1,0 +1,87 @@
+<?php
+namespace backend\modules\timetrack\models;
+
+use Yii;
+use backend\modules\timetrack\models\Contract;
+use backend\modules\timetrack\models\Schedule;
+use backend\modules\timetrack\models\TimeEntry;
+
+trait PaymentCalculation
+{
+    /** 
+     * Loop through all contracts and generate due payments and invoice
+     *  
+     * */
+    
+     public $thisContract; 
+    public function processContracts(){
+
+        $contractsData = Contract::find()->active()->all();
+
+         foreach($contractsData as $contract){
+        
+            $this->thisContract = $contract;
+            
+            if(count($this->thisContract->newTimeEntries )>0){
+                $this->thisContract = $contract;
+                $this->processContract($contract);}
+          }
+        
+    } 
+
+    public function processContract($contract)
+    {      
+        $this->genareteDuePayments($contract);
+        $this->generateInvoices($contract);
+        $this->lockTimeEntries($contract);
+    }
+
+    public function doHourlyDifferenceCalculation()
+    {
+        return TimeEntry::find()->sum('(UNIX_TIMESTAMP(end_time)-UNIX_TIMESTAMP(start_time))/3600');
+        
+    }
+
+    public function getContractAmount(){
+        
+    }
+    /** This will generate due payment calculation for all Time Entries of any provider */
+    public function genareteDuePayments()
+    {
+        $duePayments = new DuePayments();
+        $duePayments->organization_id = $this->thisContract->organization_id;
+        $duePayments->contract_id = $this->thisContract->id;
+        $duePayments->provider_id = $this->thisContract->provider_id;
+        $duePayments->title = 'Due Payment created for '.$this->thisContract->title. ", Time Entries: ". $this->thisContract->getNewTimeEntries()->count();
+        
+        $duePayments->date = date('Y-m-d');
+        $duePayments->total_amount = $this->thisContract->getDuePaymentsAmount();
+        $duePayments->payment_status = 1;
+        $duePayments->status = 1;
+        $duePayments->save();
+        
+        // return $this->thisContract->getDuePaymentsAmount();
+
+    }
+    /** This will generate invoice calculation for all Time Entries of any client */
+    public function generateInvoices()
+    {
+
+        $invoice = new Invoice();
+        $invoice->organization_id = $this->thisContract->organization_id;
+        $invoice->contract_id = $this->thisContract->id;
+        $invoice->client_id = $this->thisContract->client_id;
+        $invoice->title = 'Invoice created for '.$this->thisContract->title. ", Time Entries: ". $this->thisContract->getNewTimeEntries()->count();;
+        $invoice->date = date('Y-m-d');
+        $invoice->total_amount = $this->thisContract->getInvoiceAmount();
+        $invoice->payment_status = 1;
+        $invoice->status = 1;
+        $invoice->save();
+        // return $this->thisContract->getInvoiceAmount();
+    }
+
+    public function lockTimeEntries()
+    {
+        TimeEntry::updateAll(['is_locked' => 1], ['contract_id' => $this->thisContract->id]);
+    }
+}

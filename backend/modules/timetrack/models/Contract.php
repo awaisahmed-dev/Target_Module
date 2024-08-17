@@ -160,7 +160,30 @@ class Contract extends \yii\db\ActiveRecord
     {
         return $this->hasMany(TimeEntry::className(), ['contract_id' => 'id']);
     }
+    public function getNewTimeEntries()
+    {
+        return $this->hasMany(TimeEntry::className(), ['contract_id' => 'id'])->where(['status' => 1, 'is_locked'=>NULL]);
+    }
 
+    public function getActiveHours()
+    {
+        // return $this->timeEntries->sum('(UNIX_TIMESTAMP(end_time)-UNIX_TIMESTAMP(start_time))/3600')->where(['status' => 1, 'is_locked'=>0]);
+        return TimeEntry::find()
+        ->where(['contract_id' => $this->id])
+        ->andWhere(['status' => 1, 'is_locked'=>NULL])
+        ->sum('(UNIX_TIMESTAMP(end_time)-UNIX_TIMESTAMP(start_time))/3600')
+        ;
+    }
+
+    public function getDuePaymentsAmount()
+    {
+        return $this->activeHours*$this->provider_fee;
+    }
+
+    public function getInvoiceAmount()
+    {
+        return $this->activeHours*$this->client_charges;
+    }
 
     public function getTypes(){ return self::TYPES; }
 

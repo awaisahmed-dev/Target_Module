@@ -18,7 +18,7 @@ class DuePaymentsSearch extends DuePayments
     public function rules()
     {
         return [
-            [['id', 'organization_id', 'provider_id', 'payment_status', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['id', 'organization_id', 'provider_id', 'payment_status', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at', 'contract_id'], 'integer'],
             [['title', 'details', 'date'], 'safe'],
             [['total_amount'], 'number'],
         ];
@@ -64,6 +64,7 @@ class DuePaymentsSearch extends DuePayments
             'updated_by' => $this->updated_by,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
+            'contract_id' => $this->contract_id,
         ]);
 
         $query->andFilterWhere(['like', 'title', $this->title])

@@ -30,6 +30,7 @@ use yii\bootstrap4\ActiveForm;
     <?php // echo $form->field($model, 'updated_by') ?>
     <?php // echo $form->field($model, 'created_at') ?>
     <?php // echo $form->field($model, 'updated_at') ?>
+    <?php // echo $form->field($model, 'contract_id') ?>
 
     <div class="form-group">
         <?php echo Html::submitButton('Search', ['class' => 'btn btn-primary']) ?>
