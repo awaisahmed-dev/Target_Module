@@ -33,6 +33,9 @@ $config = [
             'dateFormat' => 'MM.dd.yyyy', 'timeZone' => 'America/Los_Angeles',]        
     ],
     'modules' => [
+        'general-options' => [
+            'class' => backend\modules\general_options\Module::class,
+        ],
         'time-track' => [
             'class' => backend\modules\timetrack\Module::class,
         ],

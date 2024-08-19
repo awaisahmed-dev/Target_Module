@@ -1,0 +1,120 @@
+<?php
+
+namespace backend\modules\timetrack\models;
+
+use Yii;
+
+/**
+ * This is the model class for table "service_feedback".
+ *
+ * @property int $id
+ * @property int $organization_id
+ * @property int|null $provider_id
+ * @property int|null $time_entry_id
+ * @property string|null $time_entry_date
+ * @property int|null $scheduled_patients
+ * @property int|null $new_patients
+ * @property int|null $follow_up
+ * @property int|null $no_show
+ * @property string|null $details
+ * @property int|null $is_private
+ * @property int|null $status
+ * @property int|null $created_by
+ * @property int|null $updated_by
+ * @property int|null $created_at
+ * @property int|null $updated_at
+ *
+ * @property Organization $organization
+ * @property Provider $provider
+ * @property TimeEntry $timeEntry
+ */
+class ServiceFeedback extends \yii\db\ActiveRecord
+{
+    /**
+     * {@inheritdoc}
+     */
+    public static function tableName()
+    {
+        return 'service_feedback';
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function rules()
+    {
+        return [
+            [['organization_id'], 'required'],
+            [['organization_id', 'provider_id', 'time_entry_id', 'scheduled_patients', 'new_patients', 'follow_up', 'no_show', 'is_private', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['time_entry_date'], 'safe'],
+            [['details'], 'string'],
+            [['organization_id'], 'exist', 'skipOnError' => true, 'targetClass' => Organization::className(), 'targetAttribute' => ['organization_id' => 'id']],
+            [['provider_id'], 'exist', 'skipOnError' => true, 'targetClass' => Provider::className(), 'targetAttribute' => ['provider_id' => 'id']],
+            [['time_entry_id'], 'exist', 'skipOnError' => true, 'targetClass' => TimeEntry::className(), 'targetAttribute' => ['time_entry_id' => 'id']],
+        ];
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function attributeLabels()
+    {
+        return [
+            'id' => 'ID',
+            'organization_id' => 'Organization ID',
+            'provider_id' => 'Provider ID',
+            'time_entry_id' => 'Time Entry ID',
+            'time_entry_date' => 'Time Entry Date',
+            'scheduled_patients' => 'Scheduled Patients',
+            'new_patients' => 'New Patients',
+            'follow_up' => 'Follow Up',
+            'no_show' => 'No Show',
+            'details' => 'Details',
+            'is_private' => 'Is Private',
+            'status' => 'Status',
+            'created_by' => 'Created By',
+            'updated_by' => 'Updated By',
+            'created_at' => 'Created At',
+            'updated_at' => 'Updated At',
+        ];
+    }
+
+    /**
+     * Gets query for [[Organization]].
+     *
+     * @return \yii\db\ActiveQuery|\backend\modules\timetrack\models\query\OrganizationQuery
+     */
+    public function getOrganization()
+    {
+        return $this->hasOne(Organization::className(), ['id' => 'organization_id']);
+    }
+
+    /**
+     * Gets query for [[Provider]].
+     *
+     * @return \yii\db\ActiveQuery|\backend\modules\timetrack\models\query\ProviderQuery
+     */
+    public function getProvider()
+    {
+        return $this->hasOne(Provider::className(), ['id' => 'provider_id']);
+    }
+
+    /**
+     * Gets query for [[TimeEntry]].
+     *
+     * @return \yii\db\ActiveQuery|\backend\modules\timetrack\models\query\TimeEntryQuery
+     */
+    public function getTimeEntry()
+    {
+        return $this->hasOne(TimeEntry::className(), ['id' => 'time_entry_id']);
+    }
+
+    /**
+     * {@inheritdoc}
+     * @return \backend\modules\timetrack\models\query\ServiceFeedbackQuery the active query used by this AR class.
+     */
+    public static function find()
+    {
+        return new \backend\modules\timetrack\models\query\ServiceFeedbackQuery(get_called_class());
+    }
+}
