@@ -3,6 +3,7 @@
 namespace backend\modules\timetrack\controllers;
 
 use Yii;
+use backend\modules\timetrack\models\Provider;
 use backend\modules\timetrack\models\ServiceFeedback;
 use backend\modules\timetrack\models\search\ServiceFeedbackSearch;
 use yii\web\Controller;
@@ -69,6 +70,7 @@ class ServiceFeedbackController extends Controller
         }
         return $this->render('create', [
             'model' => $model,
+            'providers' => Provider::find()->where(['status' => Provider::STATUS_ACTIVE])->all(),
         ]);
     }
 
@@ -87,6 +89,7 @@ class ServiceFeedbackController extends Controller
         }
         return $this->render('update', [
             'model' => $model,
+            'providers' => Provider::find()->where(['status' => Provider::STATUS_ACTIVE])->all(),
         ]);
     }
 

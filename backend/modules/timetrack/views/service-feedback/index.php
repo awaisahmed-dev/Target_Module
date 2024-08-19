@@ -2,7 +2,8 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
-
+use backend\modules\timetrack\models\Provider;
+use yii\helpers\ArrayHelper;
 /**
  * @var yii\web\View $this
  * @var backend\modules\timetrack\models\search\ServiceFeedbackSearch $searchModel
@@ -35,20 +36,21 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['class' => 'yii\grid\SerialColumn'],
 
                     'id',
-                    'organization_id',
-                    'provider_id',
-                    'time_entry_id:datetime',
-                    'time_entry_date',
-                    // 'scheduled_patients',
-                    // 'new_patients',
-                    // 'follow_up',
-                    // 'no_show',
+                    // 'organization_id',
+                    ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }, 'visible'=> Yii::$app->user->role != "provider"
+                    ,'filter' => ArrayHelper::map(Provider::find()->all(), 'id', 'title'),],
+                    // 'time_entry_id',
+                    'time_entry_date:datetime',
+                    'scheduled_patients',
+                    'new_patients',
+                    'follow_up',
+                    'no_show',
                     // 'details:ntext',
                     // 'is_private',
-                    // 'status',
-                    // 'created_by',
+                    'status',
+                    'created_by:userlabel',
                     // 'updated_by',
-                    // 'created_at',
+                    'created_at:date',
                     // 'updated_at',
                     
                     ['class' => \common\widgets\ActionColumn::class],

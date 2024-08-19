@@ -235,6 +235,42 @@ $logEntries[] = [
                             'visible' => Yii::$app->user->can('administrator'),
                         ],
                         [
+                            'label' => Yii::t('backend', 'General Options'),
+                            'url' => '#',
+                            'icon' => FAS::icon('gear', ['class' => ['nav-icon']]),
+                            'options' => ['class' => 'nav-item has-treeview'],
+                            'active' => 'general-options' === Yii::$app->controller->module->id &&
+                                ('category' === Yii::$app->controller->id || 'service' === Yii::$app->controller->id 
+                                || 'location' === Yii::$app->controller->id
+                            
+                                ),
+                            
+
+                            'items' => [
+                                [
+                                    'label' => Yii::t('backend', 'Categories'),
+                                    'url' => ['/general-options/category/index'],
+                                    'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
+                                    'active' => Yii::$app->controller->id === 'cateory',
+                                    'visible' => Yii::$app->user->can('general_permission'),
+                                ],
+                                [
+                                    'label' => Yii::t('backend', 'Services'),
+                                    'url' => ['/general-options/service/index'],
+                                    'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
+                                    'active' => Yii::$app->controller->id === 'service',
+                                    'visible' => Yii::$app->user->can('general_permission'),
+                                ],
+                                [
+                                    'label' => Yii::t('backend', 'Locations'),
+                                    'url' => ['/general-options/location/index'],
+                                    'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
+                                    'active' => Yii::$app->controller->id === 'location',
+                                    'visible' => Yii::$app->user->can('general_permission'),
+                                ],
+                            ]
+                        ],
+                        [
                             'label' => Yii::t('backend', 'Time Tracks'),
                             'url' => '#',
                             'icon' => FAS::icon('clock', ['class' => ['nav-icon']]),
@@ -281,6 +317,13 @@ $logEntries[] = [
                                     'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
                                     'active' => Yii::$app->controller->id === 'time-entry',
                                     'visible' => Yii::$app->user->can('manageTimeEntry'),
+                                ],
+                                [
+                                    'label' => Yii::t('backend', 'Progress / Feeback'),
+                                    'url' => ['/time-track/service-feedback/index'],
+                                    'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
+                                    'active' => Yii::$app->controller->id === 'service-feedback',
+                                    'visible' => Yii::$app->user->can('manage-feedback'),
                                 ],
                                 [
                                     'label' => Yii::t('backend', 'Invoices'),

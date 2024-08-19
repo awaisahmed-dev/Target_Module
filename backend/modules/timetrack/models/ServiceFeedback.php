@@ -3,6 +3,9 @@
 namespace backend\modules\timetrack\models;
 
 use Yii;
+use yii\behaviors\BlameableBehavior;
+use yii\behaviors\SluggableBehavior;
+use yii\behaviors\TimestampBehavior;
 
 /**
  * This is the model class for table "service_feedback".
@@ -44,7 +47,7 @@ class ServiceFeedback extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['organization_id'], 'required'],
+            [['time_entry_date'], 'required'],
             [['organization_id', 'provider_id', 'time_entry_id', 'scheduled_patients', 'new_patients', 'follow_up', 'no_show', 'is_private', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['time_entry_date'], 'safe'],
             [['details'], 'string'],
@@ -52,6 +55,14 @@ class ServiceFeedback extends \yii\db\ActiveRecord
             [['provider_id'], 'exist', 'skipOnError' => true, 'targetClass' => Provider::className(), 'targetAttribute' => ['provider_id' => 'id']],
             [['time_entry_id'], 'exist', 'skipOnError' => true, 'targetClass' => TimeEntry::className(), 'targetAttribute' => ['time_entry_id' => 'id']],
         ];
+    }
+
+    public function behaviors()
+    {
+        return [
+            TimestampBehavior::class,
+            BlameableBehavior::class,
+        ];    
     }
 
     /**
@@ -116,5 +127,17 @@ class ServiceFeedback extends \yii\db\ActiveRecord
     public static function find()
     {
         return new \backend\modules\timetrack\models\query\ServiceFeedbackQuery(get_called_class());
+    }
+
+    public function beforeSave($insert) {
+        
+        if (parent::beforeSave($insert)) {
+            
+            if(!isset($this->organization_id) && $insert)
+              $this->organization_id = Yii::$app->user->organization->id;
+
+        }
+
+        return parent::beforeSave($insert);
     }
 }
