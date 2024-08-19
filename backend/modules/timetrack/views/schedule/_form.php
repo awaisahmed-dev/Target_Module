@@ -29,7 +29,11 @@ use yii\web\JsExpression;
                 
                 <?php echo $form->field($model, 'title')->textInput(['maxlength' => true]) ?>
                 <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
-                <?php echo $form->field($model, 'day_of_week')->inline()->dropdownList($weekdays, ['prompt' => 'Select Date']) ?>
+                <?php if($model->isNewRecord):
+                        echo $form->field($model, 'day_of_week')->inline()->checkBoxList($weekdays, ['prompt' => 'Select Date']) ;
+                     else: 
+                        echo $form->field($model, 'day_of_week')->inline()->dropDownList($weekdays, ['prompt' => 'Select Date']); 
+                     endif ?>    
                 <?php echo $form->field($model, 'date')->widget(
                     DateTimePicker::class,
                     [

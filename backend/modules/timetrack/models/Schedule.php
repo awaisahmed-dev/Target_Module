@@ -54,8 +54,8 @@ class Schedule extends \yii\db\ActiveRecord
     {
         return [
             [[ 'provider_id', 'client_id', 'contract_id', 'day_of_week'], 'required'],
-            [['organization_id', 'provider_id', 'client_id', 'contract_id', 'day_of_week', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
-            [['date', 'expiry_date'], 'safe'],
+            [['organization_id', 'provider_id', 'client_id', 'contract_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['date', 'expiry_date', 'day_of_week'], 'safe'],
             [['details'], 'string'],
             [['title', 'start_time', 'end_time'], 'string', 'max' => 255],
             [['client_id'], 'exist', 'skipOnError' => true, 'targetClass' => Client::className(), 'targetAttribute' => ['client_id' => 'id']],

@@ -45,7 +45,7 @@ class ScheduleController extends Controller
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->query->getSchedulesList();
         $dataProvider->setSort([
-            'defaultOrder' => ['day_of_week' => SORT_ASC],
+            'defaultOrder' => ['id' => SORT_DESC],
         ]);
         
         $view = ($calendar == 1 )? 'calendar' : 'index';
@@ -98,8 +98,17 @@ class ScheduleController extends Controller
             
         }
 
-        if ($model->load(Yii::$app->request->post()) && $model->save()) {
-            return $this->redirect(['view', 'id' => $model->id]);
+        // if ($model->load(Yii::$app->request->post()) && $model->save()) {
+        if ($model->load(Yii::$app->request->post()) ) {
+
+            foreach($model->day_of_week as $day){
+                $schedule = new Schedule();
+                $schedule->attributes = $model->attributes;
+                $schedule->day_of_week = $day;
+                $schedule->save();
+            }
+            
+            return $this->redirect(['index', 'calendar' => 1]);
         }
         return $this->render('create', [
             'model' => $model,
