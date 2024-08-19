@@ -16,10 +16,11 @@ $this->params['breadcrumbs'][] = $this->title;
     <div class="card">
         <div class="card-header">
             <?php echo Html::a('Create Schedule', ['create'], ['class' => 'btn btn-success']) ?>
+            <?php echo Html::a('Search', '#scheduleSearch', ['class' => 'btn btn-primary float-right', 'data-toggle'=>"collapse", 'role'=>"button"]) ?>
         </div>
 
-        <div class="card-body p-0">
-            <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
+        <div class="card-body p-0 ">
+            <?php  echo $this->render('_search', ['model' => $searchModel, 'clients' => $clients, 'providers' => $providers, 'weekdays'=>$weekdays]); ?>
 
             <div id='calendar'></div>
     
@@ -32,7 +33,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'class' => ['table', 'text-nowrap', 'table-striped', 'table-bordered', 'mb-0'],
                 ],
                 'dataProvider' => $dataProvider,
-                'filterModel' => $searchModel,
+                // 'filterModel' => $searchModel,
                 'columns' => [
                     ['class' => 'yii\grid\SerialColumn'],
 
@@ -91,7 +92,7 @@ document.addEventListener('DOMContentLoaded', function() {
       startTime: '09:00', // a start time (10am in this example)
       endTime: '22:00', // an end time (6pm in this example)
     },
-       events: 'index?calendar=1&events=1',
+    events: '<?php echo  yii\helpers\Url::current(["calendar"=>1, "events"=>1])?>', // This will pass query string & calendar parameters
     // events: [
     //   {
     //     title: 'All Day Event',

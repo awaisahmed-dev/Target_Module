@@ -49,7 +49,7 @@ class ScheduleController extends Controller
         ]);
         
         $view = ($calendar == 1 )? 'calendar' : 'index';
-        if($calendar == 1 && $events == 1){
+        if($calendar == 1 && $events == 1){ 
             // return $this->asJson($array);
             Yii::$app->response->format = Response::FORMAT_JSON;
             $eventsData = $this->formatEvents($dataProvider); //custom function to format schedules for calendar
@@ -59,6 +59,10 @@ class ScheduleController extends Controller
         return $this->render($view, [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
+            'clients' => Client::find()->where(['status' => Client::STATUS_ACTIVE])->all(),
+            'providers' => Provider::find()->where(['status' => Provider::STATUS_ACTIVE])->all(),
+            'contracts' => Contract::find()->where(['status' => Contract::STATUS_ACTIVE])->all(),
+            'weekdays' => Schedule::WEEKDAYS, 
         ]);
     }
 
@@ -71,6 +75,7 @@ class ScheduleController extends Controller
     {
         return $this->render('view', [
             'model' => $this->findModel($id),
+            
         ]);
     }
 
