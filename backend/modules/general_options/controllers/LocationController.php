@@ -3,6 +3,7 @@
 namespace backend\modules\general_options\controllers;
 
 use Yii;
+use backend\modules\timetrack\models\Client;
 use backend\modules\general_options\models\Location;
 use backend\modules\general_options\models\search\LocationSearch;
 use yii\web\Controller;
@@ -69,6 +70,7 @@ class LocationController extends Controller
         }
         return $this->render('create', [
             'model' => $model,
+            'clients' => Client::find()->where(['status' => Client::STATUS_ACTIVE])->all(),
         ]);
     }
 
@@ -87,6 +89,7 @@ class LocationController extends Controller
         }
         return $this->render('update', [
             'model' => $model,
+            'clients' => Client::find()->where(['status' => Client::STATUS_ACTIVE])->all(),
         ]);
     }
 

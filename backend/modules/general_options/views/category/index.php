@@ -35,13 +35,13 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['class' => 'yii\grid\SerialColumn'],
 
                     'id',
-                    'organization_id',
+                    // 'organization_id',
                     'name',
                     'details:ntext',
-                    'status',
-                    // 'created_by',
+                    'status:statuslabel',
+                    'created_by:userlabel',
                     // 'updated_by',
-                    // 'created_at',
+                    'created_at:date',
                     // 'updated_at',
                     
                     ['class' => \common\widgets\ActionColumn::class],

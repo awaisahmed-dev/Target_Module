@@ -23,7 +23,7 @@ class m240819_094709_create_time_off_table extends Migration
             'start_date' => $this->date(),
             'end_date' => $this->date(),
             'shift' => $this->string(),
-            'satus' => $this->integer(),
+            'status' => $this->integer(),
             'created_by' => $this->integer(),
             'updated_by' => $this->integer(),
             'created_at' => $this->integer(),

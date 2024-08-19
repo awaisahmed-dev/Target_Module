@@ -2,7 +2,9 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
+use backend\modules\timetrack\models\Client;
 
+use yii\helpers\ArrayHelper;
 /**
  * @var yii\web\View $this
  * @var backend\modules\general_options\models\search\LocationSearch $searchModel
@@ -35,13 +37,16 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['class' => 'yii\grid\SerialColumn'],
 
                     'id',
-                    ' organization_id',
+                    // 'organization_id',
+                    ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'visible'=> Yii::$app->user->role != "client",
+                    'filter' => ArrayHelper::map(Client::find()->all(), 'id', 'title'),
+                    ],
                     'name',
                     'details:ntext',
-                    'status',
-                    // 'created_by',
+                    'status:statuslabel',
+                    'created_by:userlabel',
                     // 'updated_by',
-                    // 'created_at',
+                    'created_at:date',
                     // 'updated_at',
                     
                     ['class' => \common\widgets\ActionColumn::class],

@@ -18,7 +18,7 @@ class LocationSearch extends Location
     public function rules()
     {
         return [
-            [['id', ' organization_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['id', 'organization_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['name', 'details'], 'safe'],
         ];
     }
@@ -53,7 +53,7 @@ class LocationSearch extends Location
 
         $query->andFilterWhere([
             'id' => $this->id,
-            ' organization_id' => $this-> organization_id,
+            'organization_id' => $this->organization_id,
             'status' => $this->status,
             'created_by' => $this->created_by,
             'updated_by' => $this->updated_by,

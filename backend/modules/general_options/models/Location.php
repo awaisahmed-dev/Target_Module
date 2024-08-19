@@ -4,11 +4,16 @@ namespace backend\modules\general_options\models;
 
 use Yii;
 use backend\modules\timetrack\models\Organization;
+use backend\modules\timetrack\models\Client;
+use yii\behaviors\BlameableBehavior;
+use yii\behaviors\SluggableBehavior;
+use yii\behaviors\TimestampBehavior;
 /**
  * This is the model class for table "location".
  *
  * @property int $id
- * @property int $ organization_id
+ * @property int $organization_id
+ * @property int $client_id
  * @property string|null $name
  * @property string|null $details
  * @property int|null $status
@@ -36,12 +41,20 @@ class Location extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [[' organization_id'], 'required'],
-            [[' organization_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['name'], 'required'],
+            [['organization_id', 'client_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['details'], 'string'],
             [['name'], 'string', 'max' => 255],
-            [[' organization_id'], 'exist', 'skipOnError' => true, 'targetClass' => Organization::className(), 'targetAttribute' => [' organization_id' => 'id']],
+            [['organization_id'], 'exist', 'skipOnError' => true, 'targetClass' => Organization::className(), 'targetAttribute' => ['organization_id' => 'id']],
         ];
+    }
+
+    public function behaviors()
+    {
+        return [
+            TimestampBehavior::class,
+            BlameableBehavior::class,
+        ];    
     }
 
     /**
@@ -51,7 +64,7 @@ class Location extends \yii\db\ActiveRecord
     {
         return [
             'id' => 'ID',
-            ' organization_id' => 'Organization ID',
+            'organization_id' => 'Organization ID',
             'name' => 'Name',
             'details' => 'Details',
             'status' => 'Status',
@@ -69,7 +82,12 @@ class Location extends \yii\db\ActiveRecord
      */
     public function getOrganization()
     {
-        return $this->hasOne(Organization::className(), ['id' => ' organization_id']);
+        return $this->hasOne(Organization::className(), ['id' => 'organization_id']);
+    }
+
+    public function getClient()
+    {
+        return $this->hasOne(Client::className(), ['id' => 'client_id']);
     }
 
     /**
@@ -89,5 +107,17 @@ class Location extends \yii\db\ActiveRecord
     public static function find()
     {
         return new \backend\modules\general_options\models\query\LocationQuery(get_called_class());
+    }
+
+    public function beforeSave($insert) {
+        
+        if (parent::beforeSave($insert)) {
+            
+            if(!isset($this->organization_id) && $insert)
+              $this->organization_id = Yii::$app->user->organization->id;
+
+        }
+
+        return parent::beforeSave($insert);
     }
 }

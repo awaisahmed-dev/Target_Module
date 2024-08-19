@@ -1,0 +1,65 @@
+<?php
+
+use yii\helpers\Html;
+use yii\grid\GridView;
+use backend\modules\timetrack\models\Client;
+use backend\modules\timetrack\models\Provider;
+use yii\helpers\ArrayHelper;
+/**
+ * @var yii\web\View $this
+ * @var backend\modules\timetrack\models\search\TimeOffSearch $searchModel
+ * @var yii\data\ActiveDataProvider $dataProvider
+ */
+
+$this->title = 'Time Offs';
+$this->params['breadcrumbs'][] = $this->title;
+?>
+<div class="time-off-index">
+    <div class="card">
+        <div class="card-header">
+            <?php echo Html::a('Create Time Off', ['create'], ['class' => 'btn btn-success']) ?>
+        </div>
+
+        <div class="card-body p-0">
+            <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
+    
+            <?php echo GridView::widget([
+                'layout' => "{items}\n{pager}",
+                'options' => [
+                    'class' => ['gridview', 'table-responsive'],
+                ],
+                'tableOptions' => [
+                    'class' => ['table', 'text-nowrap', 'table-striped', 'table-bordered', 'mb-0'],
+                ],
+                'dataProvider' => $dataProvider,
+                'filterModel' => $searchModel,
+                'columns' => [
+                    ['class' => 'yii\grid\SerialColumn'],
+
+                    'id',
+                    // 'organization_id',
+                    ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }, 'visible'=> Yii::$app->user->role != "provider"
+                    ,'filter' => ArrayHelper::map(Provider::find()->all(), 'id', 'title'),],
+                    // 'details:ntext',
+                    'start_date:date',
+                    'end_date:date',
+                    'shift',
+                    'approved_at:date',
+                    'approved_by:userlabel',
+                    'status:statuslabel',
+                    'created_by:userlabel',
+                    // 'updated_by',
+                    'created_at:date',
+                    // 'updated_at',
+                    
+                    ['class' => \common\widgets\ActionColumn::class],
+                ],
+            ]); ?>
+    
+        </div>
+        <div class="card-footer">
+            <?php echo getDataProviderSummary($dataProvider) ?>
+        </div>
+    </div>
+
+</div>
