@@ -3,6 +3,8 @@
 namespace backend\modules\timetrack\controllers;
 
 use Yii;
+use backend\modules\general_options\models\Service;
+use backend\modules\general_options\models\Location;
 use backend\modules\timetrack\models\Schedule;
 use backend\modules\timetrack\models\TimeEntry;
 use backend\modules\timetrack\models\Client;
@@ -92,6 +94,7 @@ class ScheduleController extends Controller
             $contract = Contract::findOne(Yii::$app->request->get('contract_id'));
             $model->contract_id =  Yii::$app->request->get('contract_id');
             $model->title = "For: ".$contract->client->title;
+            $model->service_id = $contract->service_id ;
             $model->client_id = $contract->client_id ;
             $model->provider_id = $contract->provider_id ;
 
@@ -112,9 +115,11 @@ class ScheduleController extends Controller
         }
         return $this->render('create', [
             'model' => $model,
+            'services' => Service::find()->where(['status' => Service::STATUS_ACTIVE])->all(),
             'clients' => Client::find()->where(['status' => Client::STATUS_ACTIVE])->all(),
             'providers' => Provider::find()->where(['status' => Provider::STATUS_ACTIVE])->all(),
             'contracts' => Contract::find()->where(['status' => Contract::STATUS_ACTIVE])->all(),
+            'locations' => Location::find()->where(['status' => Location::STATUS_ACTIVE])->all(),
             'weekdays' => Schedule::WEEKDAYS, 
         ]);
     }
@@ -134,9 +139,11 @@ class ScheduleController extends Controller
         }
         return $this->render('update', [
             'model' => $model,
+            'services' => Service::find()->where(['status' => Service::STATUS_ACTIVE])->all(),
             'clients' => Client::find()->where(['status' => Client::STATUS_ACTIVE])->all(),
             'providers' => Provider::find()->where(['status' => Provider::STATUS_ACTIVE])->all(),
             'contracts' => Contract::find()->where(['status' => Contract::STATUS_ACTIVE])->all(),
+            'locations' => Location::find()->where(['status' => Location::STATUS_ACTIVE])->all(),
             'weekdays' => Schedule::WEEKDAYS, 
         ]);
     }

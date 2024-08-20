@@ -2,6 +2,7 @@
 
 namespace backend\modules\timetrack\models;
 
+use backend\modules\general_options\models\Service;
 use backend\modules\timetrack\models\query\ContractQuery;
 use Yii;
 use yii\behaviors\BlameableBehavior;
@@ -63,9 +64,9 @@ class Contract extends \yii\db\ActiveRecord
     {
         return [
             [[ 'client_id', 'provider_id', 'type'], 'required'],
-            [['organization_id', 'client_id', 'provider_id', 'type', 'currency', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['organization_id', 'service_id',  'client_id', 'provider_id', 'type', 'currency', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['details'], 'string'],
-            [['provider_fee', 'additional_fee', 'client_charges'], 'number'],
+            [['provider_fee', 'additional_fee', 'client_charges', 'threshold'], 'number'],
             [['start_date', 'end_date'], 'safe'],
             [['title', 'additional_fee_label'], 'string', 'max' => 255],
             [['client_id'], 'exist', 'skipOnError' => true, 'targetClass' => Client::className(), 'targetAttribute' => ['client_id' => 'id']],
@@ -110,6 +111,15 @@ class Contract extends \yii\db\ActiveRecord
         ];
     }
 
+    /**
+     * Gets query for [[Service]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getService()
+    {
+        return $this->hasOne(Service::className(), ['id' => 'service_id']);
+    }
     /**
      * Gets query for [[Client]].
      *

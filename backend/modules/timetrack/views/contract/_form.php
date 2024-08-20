@@ -18,6 +18,9 @@ use yii\web\JsExpression;
             <div class="card-body">
                 <?php echo $form->errorSummary($model); ?>
 
+                <?php echo $form->field($model, 'service_id')->dropDownList(\yii\helpers\ArrayHelper::map(
+                $services,                'id',                'name'            ), ['prompt' => 'Select Service']) ?>
+
                 <?php echo $form->field($model, 'client_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                 $clients,                'id',                'title'            ), ['prompt' => 'Select Client']) ?>
                 
@@ -64,6 +67,8 @@ use yii\web\JsExpression;
                         ]
                     ]
                 ) ?>
+
+                <?php echo $form->field($model, 'threshold')->textInput(['maxlength' => true]) ?>
                 <?php echo $form->field($model, 'status')->dropdownList(['1' => 'Active', '0' => 'Inactive']) ?>
                 
             </div>

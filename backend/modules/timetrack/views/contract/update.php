@@ -14,6 +14,7 @@ $this->params['breadcrumbs'][] = 'Update';
 
     <?php echo $this->render('_form', [
         'model' => $model,
+        'services' => $services,
         'clients' => $clients,
         'providers' => $providers,
         'types' => $types, 

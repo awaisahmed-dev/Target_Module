@@ -13,6 +13,7 @@ $this->params['breadcrumbs'][] = $this->title;
 
     <?php echo $this->render('_form', [
         'model' => $model,
+        'services' => $services,
         'clients' => $clients,
         'providers' => $providers,
         'types' => $types, 

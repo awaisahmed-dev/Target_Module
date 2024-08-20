@@ -3,6 +3,7 @@
 namespace backend\modules\timetrack\controllers;
 
 use Yii;
+use backend\modules\general_options\models\Service;
 use backend\modules\timetrack\models\Contract;
 use backend\modules\timetrack\models\PaymentCalculation;
 use backend\modules\timetrack\models\Client;
@@ -81,6 +82,7 @@ class ContractController extends Controller
         }
         return $this->render('create', [
             'model' => $model,
+            'services' => Service::find()->where(['status' => Service::STATUS_ACTIVE])->all(),
             'clients' => Client::find()->where(['status' => Client::STATUS_ACTIVE])->all(),
             'providers' => Provider::find()->where(['status' => Provider::STATUS_ACTIVE])->all(),
             'types' => Contract::TYPES, 'currencies' => Contract::CURRENCIES,
@@ -103,6 +105,7 @@ class ContractController extends Controller
         }
         return $this->render('update', [
             'model' => $model,
+            'services' => Service::find()->where(['status' => Service::STATUS_ACTIVE])->all(),
             'clients' => Client::find()->where(['status' => Client::STATUS_ACTIVE])->all(),
             'providers' => Provider::find()->where(['status' => Provider::STATUS_ACTIVE])->all(),
             'types' => Contract::TYPES, 'currencies' => Contract::CURRENCIES

@@ -30,6 +30,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 'attributes' => [
                     'id',
                     // 'organization_id',
+                     'service.name',
                     ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'visible'=> Yii::$app->user->role != "client"],
                     ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }, 'visible'=> Yii::$app->user->role != "provider"],
                     'title',
@@ -43,6 +44,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'currency',
                     'start_date:date',
                     'end_date:date',
+                    'threshold',
                     'status:statuslabel',
                     'created_by:userlabel',
                     'updated_by:userlabel',

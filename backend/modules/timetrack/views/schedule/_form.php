@@ -18,7 +18,10 @@ use yii\web\JsExpression;
                 <?php echo $form->errorSummary($model); ?>
 
                 <?php //echo $form->field($model, 'organization_id')->textInput() ?>
-                
+
+                <?php echo $form->field($model, 'service_id')->dropDownList(\yii\helpers\ArrayHelper::map(
+                $services,                'id',                'name'            ), ['prompt' => 'Select Service']) ?>
+
                 <?php echo $form->field($model, 'client_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                 $clients,                'id',                'title'            ), ['prompt' => 'Select Clinic/Client']) ?>
                 
@@ -50,6 +53,9 @@ use yii\web\JsExpression;
                 )->hint(" Set for one time or non repeating schedule") ?>
                 <?php echo $form->field($model, 'start_time')->textInput()->hint("Enter Time in 24 hours like 12:12 or 18:00") ?>
                 <?php echo $form->field($model, 'end_time')->textInput()->hint("Enter Time in 24 hours like 12:12 or 18:00") ?>
+
+                <?php echo $form->field($model, 'location_id')->dropDownList(\yii\helpers\ArrayHelper::map(
+                $locations,                'id',                'name'            ), ['prompt' => 'Select Location']) ?>
                 <?php echo $form->field($model, 'status')->dropdownList(['1' => 'Active', '0' => 'Inactive']) ?>
                 
                 
