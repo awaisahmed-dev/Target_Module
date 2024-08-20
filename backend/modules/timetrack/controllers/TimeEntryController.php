@@ -88,6 +88,8 @@ class TimeEntryController extends Controller
                     // $model->end_time = date('Y-m-d', strtotime("this ". Schedule::WEEKDAYS[$thisSchedule->day_of_week])). "T". $thisSchedule->end_time; 
                     $model->start_time = $schedule_start; 
                     $model->end_time = $schedule_end; 
+                    $model->duration = $model->getDifferenceHours($schedule_start, $schedule_end)[0];
+                    // Add here differerence in minutes to load in form $model->getDifferenceHours($schedule_start, $schedule_end)[1];
                 }
             }
         

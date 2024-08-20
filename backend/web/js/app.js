@@ -1,57 +1,5 @@
 $(function() {
     
-    /* Fee Amount input on application approval */
-    if( parseInt( $("#applicationdetail-status").val()) !== 1 || $('#applicationdetail-feeamount').val() != "" ) {
-        $('.field-applicationdetail-feeamount').hide();
-    }
-        $("#applicationdetail-status").change( function(){ console.log(">>" + $(this).val() );
-
-        if( $(this).val()  == 1 ){
-            $('.field-applicationdetail-feeamount').show();
-        }else{
-            $('.field-applicationdetail-feeamount').hide();
-        } 
-
-     });
-     /* Fee payment confirmation on application enrollment */
-    if( parseInt( $("#applicationdetail-status").val()) !== 10) {$('.field-applicationdetail-feepaid').hide();}
-    $("#applicationdetail-status").change( function(){ console.log(">>" + $(this).val() );
-
-        if( $(this).val()  == 10 ){
-            $('.field-applicationdetail-feepaid').show();
-        }else{
-            $('.field-applicationdetail-feepaid').hide();
-        } 
-
-     });
-     
-     
-     /* Fee Paymenr Amount*/
-     if( parseInt( $("#studentfee-status").val()) !== 1 || $('#studentfee-feeamount').val() == 0) {// 
-        $('.field-studentfee-paymentamount').hide();
-    }
-     
-     
-     $("#studentfee-status").change( function(){ console.log(">>" + $(this).val() );
-
-        if( $(this).val()  == 1 ){
-            $('.field-studentfee-paymentamount').show();
-        }else{
-            $('.field-studentfee-paymentamount').hide();
-        } 
-
-     });
-     
-     /** Student Attendance */
-     
-     $('.student-checkbox').change(function(){
-//            console.log($(this).attr('value'));
-//            console.log($('.student-checkbox:checked').length  );
-            $('.present-span').html($('.student-checkbox:checked').length );
-            $('.absent-span').html($('.student-checkbox:not(:checked)').length );
-            $(this).parent().addClass('text-danger bg-danger')
-            if( $(this).is(':checked')) $(this).parent().removeClass('text-danger bg-danger')
-        })
         
     /** Print */
     var cdate ;
@@ -147,60 +95,65 @@ $(function() {
    
     })
    
-  $('._approve_assessment').click(function(e){
+  $('.duration-calculator').click(function(e){
       e.preventDefault();
-      console.log('Lets Approve');
-       var appBtn = $(this);  
-      var _url = $(this).attr('href');
-        $.ajax({
+      console.log('Lets Calculate');
+      if($(this).hasClass('increase')) {
+        
+        if($("#time-entry-minutes").val() >= 45) {
+            document.getElementById("time-entry-hours").stepUp(1);
+            $("#time-entry-minutes").val('00'); 
+        }else{
+            document.getElementById("time-entry-minutes").stepUp(1);
+            
+        }
+        
+      }
+      if($(this).hasClass('decrease')) {
+        if($("#time-entry-minutes").val() == 0 && $("#time-entry-hours").val() > 1) {
+            document.getElementById("time-entry-hours").stepDown(1); 
+             $("#time-entry-minutes").val(45);
+        }else{
+            document.getElementById("time-entry-minutes").stepDown(1);
+           
+        }
+      }
+      $("#timeentry-duration").val(parseInt($("#time-entry-hours").val())+parseInt($("#time-entry-minutes").val())/60);
+      
+      var sHours = parseInt($("#time-entry-hours").val())+parseInt($("#time-entry-minutes").val())/60;
+      var sMins = parseInt($("#time-entry-minutes").val());
+        $("#timeentry-end_time").val(
+            addHoursToDate( $("#timeentry-start_time").val(), sHours, sMins )
+        );
 
-                            type: "GET",
-
-                            data: $( "#x_payment_form" ).serialize(),		
-
-                            url:  _url,
-
-                            cache: false,
-
-                            success: function(response){ //isPaymentDone = 1; $('#x_payment_form').submit()
-
-                                console.log('response: '. response);
-                                 if(response  == 1) appBtn.addClass('d-none');
-                                appBtn.parent().append('Approved')
-                                
-                            }
-
-        })
+     
   });
+
+  $('#time-entry-minutes, #time-entry-hours').change(function(e){
+        
+    var sHours = parseInt($("#time-entry-hours").val())+parseInt($("#time-entry-minutes").val())/60;
+    var sMins = parseInt($("#time-entry-minutes").val());
+        
+       $("#timeentry-duration").val(sHours);
+
+       $("#timeentry-end_time").val(
+            addHoursToDate( $("#timeentry-start_time").val(), sHours, sMins )
+        );
+
+  })
   
 });
 
-function ifbootstrap(gridData){
-    if(gridData.bootstrap_layout ==1)
-        return  '<!-- Bootstrap 3.3.6 -->  <link href="/assets/46fe9aec/css/bootstrap.css?v=1549641543" rel="stylesheet">';
-    
-}
+function addHoursToDate(dateStr, sHours, sMins) {
 
- $('.module-checkbox').click(function(){
-     $('.core-error').addClass('d-none');
-	if($(this).attr('data')== 'core') {
-//            alert("You can not un check a core module"); 
-            $('.core-error').removeClass('d-none');
-            return false;}
-        countCredits();
-        $(this).parent('tr').addClass('bg bg-success')
-       
-})
-if($('.module-checkbox').length > 0) countCredits();
-function countCredits(){
-    
-     var mcount= 0;
-	$.each($('.module-checkbox'), function(i,v){
+    var sdate = new Date(dateStr);
+       sdate.setHours(sdate.getHours()+sHours);
+       sdate.setMinutes(sdate.getMinutes()+sMins);
+        console.log(sHours+":"+sMins);
+       // Add leading zero if necessary to month and minutes
+       sMonth = sdate.getMonth() < 10 ? "0"+(sdate.getMonth()+1) : sdate.getMonth()+1; 
+       sMinutes = sdate.getMinutes() < 10 ? "0"+(sdate.getMinutes()) : sdate.getMinutes(); 
 
-	if($(this).is(':checked') ){
-		console.log($(this).val()+ ">>"+ mcount);
-				 mcount = mcount+parseInt($(this).attr('data-credits')); 
-		}
-	})
-	$('.total-credits').html(mcount);
+       return `${sdate.getFullYear()}-${sMonth}-${sdate.getDate()}T${sdate.getHours()}:${sMinutes }`;
+
 }

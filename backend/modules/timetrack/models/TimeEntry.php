@@ -34,6 +34,7 @@ use yii\behaviors\TimestampBehavior;
  */
 class TimeEntry extends \yii\db\ActiveRecord
 {
+    public $reasons = [0=>'Clinic Went Over', 1 =>'Complicated Patient', 3=>'Other (Check deatils )'];
     /**
      * {@inheritdoc}
      */
@@ -49,10 +50,10 @@ class TimeEntry extends \yii\db\ActiveRecord
     {
         return [
             [['provider_id', 'client_id'], 'required'],
-            [['organization_id', 'provider_id', 'client_id', 'contract_id', 'count', 'is_locked', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
-            [['details'], 'string'],
-            [['provider_fee', 'client_charge'], 'number'],
-            [['start_time', 'end_time'], 'safe'],
+            [['organization_id', 'provider_id', 'client_id', 'contract_id', 'service_id', 'location_id', 'reason_for_change', 'is_private', 'is_approved', 'approved_by', 'count', 'is_locked', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['details', 'remarks', 'feedback'], 'string'],
+            [['provider_fee', 'client_charge', 'duration', 'per_hour_rate', 'addon_sum', 'total_fee', 'rate',], 'number'],
+            [['start_time', 'end_time', 'approval_date'], 'safe'],
             [['title'], 'string', 'max' => 255],
             [['client_id'], 'exist', 'skipOnError' => true, 'targetClass' => Client::className(), 'targetAttribute' => ['client_id' => 'id']],
             [['organization_id'], 'exist', 'skipOnError' => true, 'targetClass' => Organization::className(), 'targetAttribute' => ['organization_id' => 'id']],
@@ -132,6 +133,15 @@ class TimeEntry extends \yii\db\ActiveRecord
     public function getProvider()
     {
         return $this->hasOne(Provider::className(), ['id' => 'provider_id']);
+    }
+
+    public function getDurationHours() { return round((strtotime($this->end_time) - strtotime($this->start_time))/60,2) ; }
+
+    public function getDifferenceHours($datetime, $datetime2) {
+        $date1=date_create($datetime);
+        $date2=date_create($datetime2);
+        $diff=date_diff($date1,$date2);
+        return [$diff->format('%h'), $diff->format('%m')];
     }
 
     public function getHours() { return round((strtotime($this->end_time) - strtotime($this->start_time))/60/60,2) ; }

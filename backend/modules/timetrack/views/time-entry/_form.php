@@ -43,6 +43,15 @@ use yii\web\JsExpression;
                         ]
                     ]
                 ) ?>
+                <label>Hours: </label>   
+                <div>
+                    <button class="btn btn-primary btn-md decrease duration-calculator">-</button>
+                    <input type="number" id="time-entry-hours" name="time-entry-hours" step="1" max="8" min="1" value="<?php echo $model->duration?>">:
+                    <input type="number" id="time-entry-minutes" name="time-entry-minutes" step="15" max="60" min="00" value="00">
+                    <button class="btn btn-primary btn-md increase duration-calculator">+</button>
+                </div>    
+                <?php echo $form->field($model, 'duration')->textInput(['maxlength' => true]) ?>
+
                 <?php echo $form->field($model, 'end_time')->widget(
                     DateTimePicker::class,
                     [
@@ -58,11 +67,21 @@ use yii\web\JsExpression;
                         ]
                     ]
                 ) ?>
+                  
+                  <!-- document.getElementById("myminutes").stepUp(2); -->
+                  <!-- document.getElementById("myminutes").stepDown(2); -->
+
+
+                
+                <?php echo $form->field($model, 'reason_for_change')->dropDownList($model->reasons, ['prompt' => 'Select Reason']) ?>
                 
                 <?php echo $form->field($model, 'provider_id')->hiddenInput()->label(false) ?>
                 <?php echo $form->field($model, 'client_id')->hiddenInput()->label(false) ?>
                 <?php echo $form->field($model, 'title')->textInput(['maxlength' => true]) ?>
                 <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
+                <?php echo $form->field($model, 'remarks')->textarea(['rows' => 3]) ?>
+                <?php echo $form->field($model, 'feedback')->textarea(['rows' => 3]) ?>
+                <?php echo $form->field($model, 'is_approved')->checkbox() ?>
                 
                 <?php echo $form->field($model, 'provider_fee')->hiddenInput()->label(false) ?>
                 <?php echo $form->field($model, 'client_charge')->hiddenInput()->label(false) ?>
