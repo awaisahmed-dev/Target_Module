@@ -16,6 +16,8 @@ use yii\filters\VerbFilter;
  */
 class TimeEntryController extends Controller
 {
+    public $freeAccessActions = ['create-multiple', 'report'];
+    public $thisSchedules;
 
     /** @inheritdoc */
     public function behaviors()
@@ -103,6 +105,39 @@ class TimeEntryController extends Controller
     }
 
     /**
+     * Creates a new TimeEntry model.
+     * If creation is successful, the browser will be redirected to the 'view' page.
+     * @return mixed
+     */
+    public function actionCreateMultiple()
+    {
+        $model = new TimeEntry();
+
+        if ($model->load(Yii::$app->request->post()) ) {
+          
+            if($this->createMultipleRelations()){
+                Yii::$app->getSession()->setFlash('alert', [
+                          'body' => Yii::t(
+                              'backend',
+                              'Time entries added total: <strong>'
+                      .count(Yii::$app->request->post('TimeEntry')). '</strong>  '
+                          ),
+                          'options' => ['class' => 'alert-success']
+                      ]);
+            };
+           
+            return $this->redirect(['index']);
+        }
+        $this->loadMultipleSchedules();
+        return $this->render('create-multiple', [
+            'model' => $model,
+            'contracts' => Yii::$app->user->role == 'provider'?  Contract::find()->getProviderContracts()->all(): Contract::find()->active()->all(),
+            'schedules' => $this->thisSchedules,
+            'modelsEntries' => (empty($modelsEntries)) ? [new TimeEntry, new TimeEntry, new TimeEntry] : $modelsEntries
+        ]);
+    }
+
+    /**
      * Updates an existing TimeEntry model.
      * If update is successful, the browser will be redirected to the 'view' page.
      * @param integer $id
@@ -148,4 +183,112 @@ class TimeEntryController extends Controller
         }
         throw new NotFoundHttpException('The requested page does not exist.');
     }
+
+    public function createMultipleRelations() {
+        
+        $models = Model::createMultiple(TimeEntry::classname());
+        
+            Model::loadMultiple($models, Yii::$app->request->post());
+            //print count(Yii::$app->request->post('TimeEntry'));
+			//var_dump(Yii::$app->request->post('TimeEntry')); die;
+            // ajax validation
+//            if (Yii::$app->request->isAjax) {
+//                Yii::$app->response->format = Response::FORMAT_JSON;
+//                return ArrayHelper::merge(
+//                    ActiveForm::validateMultiple($models),
+//                    ActiveForm::validate($model)
+//                );
+//            }
+            // validate all models
+            $valid = Model::validateMultiple($models);
+           
+            if ($valid) { 
+                $transaction = \Yii::$app->db->beginTransaction();
+                try { 
+//                    if ($flag = $model->save(false)) {
+                        foreach ($models as $thisModel) {
+                            $thisModel->provider_id = Yii::$app->user->id;
+                           if (! ($flag = $thisModel->save(false))) {
+                                
+                                $transaction->rollBack();
+                                break;
+                            }
+                        }
+//                    }
+                    if ($flag) {
+                        $transaction->commit();   
+                        return true;
+//                        return $this->redirect(['view', 'id' => $model->application_id, 'print' => '-now']);
+                    }
+                } catch (Exception $e) {
+                    $transaction->rollBack();
+                }
+            }
+        }
+
+        public function loadMultipleSchedules(){ 
+
+            
+            $startDay = date('Y-m-01');
+            $endDay = date('Y-m-31');
+            $thisSchedules = [];
+            //for loop through startdate and enddate to get all the days in between
+            for($start = new \DateTime($startDay); $start < new \DateTime($endDay); $start->modify('+1 day')){
+               
+                  $this->loadTodayEvents( $start->format('Y-m-d')); 
+                 
+                
+            }
+        }
+    
+        function loadTodayEvents( $eventsDate){
+           $dayOfWeek = date('w', strtotime($eventsDate)); 
+           
+           $event = [];
+            $schedules = Schedule::find()->where(['status' => Schedule::STATUS_ACTIVE])->all();
+            foreach ($schedules as $key=> $model) { 
+                if($model->day_of_week == $dayOfWeek){ 
+                    $event['title'] = $this->generateTitle($model);
+                    $event['id'] = $model->id;
+                    $event['schedule'] = $model;
+                    
+                    $event['start'] = date('Y-m-d', strtotime( $eventsDate)). "T". $model->start_time;
+                    $event['end'] = date('Y-m-d', strtotime( $eventsDate)). "T". $model->end_time;
+                    $event['contract_id'] = $model->contract->id;
+                    // $event['contract'] = $model->contract;
+                    if( TimeEntry::find()->where( [ '>=', 'start_time', $event['start'] ] )
+                                ->andWhere( [ '<=', 'start_time', $event['end'] ] )
+                                ->andWhere( [ 'provider_id' => $model->provider_id ] )
+                                ->exists() ){
+                        $timeEntry = TimeEntry::find()->where( [ '>=', 'start_time', $event['start'] ] )
+                                ->andWhere( [ '<=', 'start_time', $event['end'] ] )
+                                ->andWhere( [ 'provider_id' => $model->provider_id ] )->one();
+                        $event['color'] = "SeaGreen";
+                        $event['borderColor'] = "LimeGreen";
+                        $event['url'] = "/time-track/time-entry/update?id=".$timeEntry->id;
+                        // $event['timeEntry'] = $timeEntry;
+                       
+                    }
+    
+                    $this->thisSchedules[] = $event;
+                }
+            }
+    
+        }
+    
+        public function generateTitle($model){
+    
+            if(Yii::$app->user->role == 'provider'){
+                return $model->title. " at ".$model->client->title;
+            }
+            else if(Yii::$app->user->role == 'client'){
+                return $model->title. " by ".$model->provider->title;
+            }else{
+                // if($model->title =="")
+                    return $model->title. " - ".$model->provider->title. " at ".$model->client->title;
+                // else
+                // return $model->title;
+    
+            }
+        }
 }
