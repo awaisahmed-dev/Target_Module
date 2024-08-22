@@ -34,7 +34,7 @@ use yii\behaviors\TimestampBehavior;
  */
 class TimeEntry extends \yii\db\ActiveRecord
 {
-    public $reasons = [0=>'Clinic Went Over', 1 =>'Complicated Patient', 3=>'Other (Check deatils )'];
+    public $reasons = [0=>'Clinic Went Over', 1 =>'Complicated Patient', 3=>'Other (Provide more deatils )'];
     /**
      * {@inheritdoc}
      */
@@ -50,7 +50,7 @@ class TimeEntry extends \yii\db\ActiveRecord
     {
         return [
             [['provider_id', 'client_id'], 'required'],
-            [['organization_id', 'provider_id', 'client_id', 'contract_id', 'service_id', 'location_id', 'reason_for_change', 'is_private', 'is_approved', 'approved_by', 'count', 'is_locked', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['organization_id', 'provider_id', 'client_id', 'contract_id', 'service_id', 'location_id', 'reason_for_change', 'is_private', 'is_approved', 'approved_by', 'count', 'initial_count', 'is_locked', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['details', 'remarks', 'feedback'], 'string'],
             [['provider_fee', 'client_charge', 'duration', 'per_hour_rate', 'addon_sum', 'total_fee', 'rate',], 'number'],
             [['start_time', 'end_time', 'approval_date'], 'safe'],
@@ -137,6 +137,9 @@ class TimeEntry extends \yii\db\ActiveRecord
 
     public function getDurationHours() { return round((strtotime($this->end_time) - strtotime($this->start_time))/60,2) ; }
 
+    /**
+     * Return the difference in hours between start and end time provided
+     *  */
     public function getDifferenceHours($datetime, $datetime2) {
         $date1=date_create($datetime);
         $date2=date_create($datetime2);
@@ -144,7 +147,19 @@ class TimeEntry extends \yii\db\ActiveRecord
         return [$diff->format('%h'), $diff->format('%m')];
     }
 
+    /**
+     * Return the difference in hours between start and end time of this time entry
+     *  */ 
     public function getHours() { return round((strtotime($this->end_time) - strtotime($this->start_time))/60/60,2) ; }
+
+    public function calculateTotalFee(){
+        
+        $totalFee = ($this->duration * $this->provider_fee);
+        if($this->contract->type == 1){
+            $totalFee = (($this->count+$this->initial_count) * $this->provider_fee);
+        }
+        return $totalFee;
+    }
 
     public function beforeSave($insert) {
         
@@ -152,6 +167,12 @@ class TimeEntry extends \yii\db\ActiveRecord
             
             if(!isset($this->organization_id) && $insert)
               $this->organization_id = Yii::$app->user->organization->id;
+            
+              // required for create multiple time entries
+            if($this->end_time == null){  //Add duration to start time to get endtime
+                $this->end_time = date('Y-m-d H:i:s', strtotime($this->start_time."+".($this->duration*60)." minutes")); 
+            }
+            $this->total_fee = $this->calculateTotalFee();
 
         }
 

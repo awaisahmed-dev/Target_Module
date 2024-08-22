@@ -6,7 +6,8 @@ use Yii;
 use yii\behaviors\BlameableBehavior;
 use yii\behaviors\SluggableBehavior;
 use yii\behaviors\TimestampBehavior;
-
+use backend\modules\general_options\models\Service;
+use backend\modules\general_options\models\Location;
 /**
  * This is the model class for table "schedule".
  *
@@ -137,6 +138,20 @@ class Schedule extends \yii\db\ActiveRecord
     public function getProvider()
     {
         return $this->hasOne(Provider::className(), ['id' => 'provider_id']);
+    }
+    /**
+     * Gets query for [[Location]].
+     *
+     * @return \yii\db\ActiveQuery|\backend\modules\genaral_options\models\query\LocationQuery
+     */
+    public function getLocation()
+    {
+        return $this->hasOne(Location::className(), ['id' => 'location_id']);
+    }
+
+    public function getWeekday()
+    {
+        return self::WEEKDAYS[$this->day_of_week];;
     }
 
     /**

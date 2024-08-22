@@ -7,6 +7,7 @@ use yii\behaviors\BlameableBehavior;
 use yii\behaviors\SluggableBehavior;
 use yii\behaviors\TimestampBehavior;
 use backend\modules\UserManagement\models\iUser as User;
+use backend\modules\timetrack\models\query\ProviderQuery;
 /**
  * This is the model class for table "provider".
  *
@@ -36,6 +37,14 @@ class Provider extends \yii\db\ActiveRecord
     public static function tableName()
     {
         return 'provider';
+    }
+
+    /**
+     * @return ProviderQuery
+     */
+    public static function find()
+    {
+        return new ProviderQuery(get_called_class());
     }
 
     /**

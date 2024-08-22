@@ -19,6 +19,7 @@ $this->params['breadcrumbs'][] = $this->title;
     <div class="card">
         <div class="card-header">
             <?php echo Html::a('Create Time Entry', ['create'], ['class' => 'btn btn-success']) ?>
+            <?php echo Html::a('Create Multiple Time Entries', ['create-multiple'], ['class' => 'btn btn-primary']) ?>
         </div>
 
         <div class="card-body p-0">

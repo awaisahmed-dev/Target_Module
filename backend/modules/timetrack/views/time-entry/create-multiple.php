@@ -16,69 +16,136 @@ $this->params['breadcrumbs'][] = $this->title;
 
 ?>
 
+<div class="card" >
+    <div class="card-header">
+        <h1 class="card-title"> Select Contract to create multiple time entries</h1>
+    </div>
+    <div class="card-body">
+
+    <?php if(Yii::$app->session->getFlash('success')):?>
+                    <div class="alert alert-success">
+                    <?php echo Yii::$app->session->getFlash('success');?>
+                </div>
+                <?php endif;?>
+        <?php echo Html::beginForm('/time-track/time-entry/create-multiple', 'GET'); ?>
+            <div class="row">
+                <div class="col-md-12">
+                <?php echo Html::label("Contract"); ?>
+                <?php echo Html::dropDownList('schedule_contract',Yii::$app->request->get('schedule_contract'), \yii\helpers\ArrayHelper::map(
+                                $contracts , 'id',  'title'  ),
+                                ['prompt' => 'Select Contract', 'class' => 'form-control']) ?>
+                <?php //echo Html::label("Provider"); ?>
+                <?php //echo Html::dropDownList('schedule_provider', Yii::$app->request->get('schedule_provider'), \yii\helpers\ArrayHelper::map(
+                        //        $providers , 'id',  'title'  ),
+                        //        ['prompt' => 'Select Provider', 'class' => 'form-control']) ?>
+                
+                </div>
+            </div>
+    </div>
+    <div class="card-footer">
+        <?php echo Html::submitButton( 'Submit', ['class' =>  'btn btn-primary']) ?>
+        
+    </div>
+        <?php echo \yii\helpers\Html::endForm() ?>
+    
+</div>
+
 <div class="time-entries-form">
 
 	
-    <?php if(count($schedules) > 0): ?>
+    <?php if(Yii::$app->request->get('schedule_contract') !== null and count($schedules) > 0): ?>
     <?php $form = ActiveForm::begin(); ?>
     <div class="card">
+        <div class="card-header">
+                <b>Clinic/Client: </b> <?php echo $schedules[0]['schedule']->contract->client->title?>, <b>Provider: </b><?php echo $schedules[0]['schedule']->provider->title;?>, <b>Provider Fee:</b> $<?php echo $schedules[0]['schedule']->contract->provider_fee?>USD
+        </div>
             <div class="card-body">
                 <?php echo $form->errorSummary($model); ?>
-                <?php //print_r($schedules)?>
-                <?php foreach($schedules as $key=> $moduleSchedule): ?>
+                
+                <div class="row">
+                    <div class="col-md-2">
+                        <b>Site /Location</b>
+                    </div>
+                    
+                    <div class="col-md-2">
+                       <b> Date/Time </b>
+                    </div>
+                    <div class="col-md-1">
+                       <b> Day </b>
+                    </div>
+                    <?php if($schedules[0]['schedule']->contract->type == 0):?> 
+                            <div class="col-md-2"><b> Hours / Duration </b>  </div>
+                    <?php endif;?>
+                    <?php //if($schedules[0]['schedule']->contract->type == 1): ?>
+                            <div class="col-md-1">
+                                <b> Initail Count </b> 
+                            </div>
+                            <div class="col-md-1">
+                                <b> F/U Pts. Count </b>
+                            </div>
+                            
+                    <div class="col-md-2">
+                        <b> Reason for change </b>
+                    </div>
+                </div>   
+                <?php foreach($schedules as $key=> $modelSchedule): ?>
                      <?php 
                         $modelsEntries[$key] = new backend\modules\timetrack\models\TimeEntry();
                         
-						$modelsEntries[$key]->contract_id = $moduleSchedule['contract_id'];
-						$modelsEntries[$key]->start_time = $moduleSchedule['start'];
-						$modelsEntries[$key]->duration = 10;
+						$modelsEntries[$key]->provider_id = $modelSchedule["schedule"]->provider_id;
+						$modelsEntries[$key]->client_id = $modelSchedule["schedule"]->client_id;
+						$modelsEntries[$key]->contract_id = $modelSchedule["schedule"]->contract_id;
+						$modelsEntries[$key]->location_id = $modelSchedule["schedule"]->location_id;
+						$modelsEntries[$key]->provider_fee = $modelSchedule["schedule"]->contract->provider_fee;
+						$modelsEntries[$key]->per_hour_rate = $modelSchedule["schedule"]->contract->provider_fee;
+						$modelsEntries[$key]->client_charge = $modelSchedule["schedule"]->contract->client_charges;
+						$modelsEntries[$key]->status = 1;
+						$modelsEntries[$key]->start_time = $modelSchedule['start'];
+                        $schedule_start = $modelSchedule['start']; $schedule_end = $modelSchedule['end'];
+						$modelsEntries[$key]->duration = $modelsEntries[$key]->getDifferenceHours($schedule_start, $schedule_end)[0];
                         $modelsEntries[$key]->status = 1;
                         
+                        
                      ?>
-                        <?php echo $form->field($modelsEntries[$key], "[{$key}]provider_id")->hiddenInput()->label(false)?>
+                    <?php echo $form->field($modelsEntries[$key], "[{$key}]provider_id")->hiddenInput()->label(false)?>
                     
                     <?php echo $form->field($modelsEntries[$key], "[{$key}]client_id")->hiddenInput()->label(false)?>
+
+                    <?php echo $form->field($modelsEntries[$key], "[{$key}]contract_id")->hiddenInput()->label(false)?>
+                    <?php echo $form->field($modelsEntries[$key], "[{$key}]location_id")->hiddenInput()->label(false)?>
+                    <?php echo $form->field($modelsEntries[$key], "[{$key}]per_hour_rate")->hiddenInput()->label(false)?>
                         
                     <?php echo $form->field($modelsEntries[$key], "[{$key}]provider_fee")->hiddenInput()->label(false)?>
                     
                     <?php echo $form->field($modelsEntries[$key], "[{$key}]client_charge")->hiddenInput()->label(false)?>
     
                     <?php echo $form->field($modelsEntries[$key], "[{$key}]status")->hiddenInput()->label(false)?>   
+                    <?php echo $form->field($modelsEntries[$key], "[{$key}]start_time")->hiddenInput()->label(false)?>   
                     
-                     Clinic/Client : <?php echo $contracts[0]->client->title?>, Provider Fee : $<?php echo $moduleSchedule['schedule']->contract->provider_fee;?>USD  
+                    
+
                 <div class="row">
-                    <div class="col-md-4">
-                    <?php echo $form->field($modelsEntries[$key], "[{$key}]contract_id")
-                    ->dropDownList(\yii\helpers\ArrayHelper::map(
-                        $contracts , 'id',  'title'  ),
-                        ['prompt' => 'Select Contract']) ?>
+                    <div class="col-md-2">
+                            <?php echo $key+1 .". "; echo $modelSchedule['schedule']->location->name;?>
                     
                     </div> 
-                     <div class="col-md-4">      
-
-             
-                        
-                <?php echo $form->field($modelsEntries[$key], "[{$key}]start_time")->widget(
-                                    DateTimePicker::class,
-                                    [
-                                        // 'type' => DateTimePicker::TYPE_INLINE,
-                                        'pluginOptions' => [
-                                            'dateFormat'=> 'dd/mm/yy',
-                                            'timeFormat'=> 'hh:mm:ss',
-                                            'showMeridian' => true,
-                                            'autoclose' => true,
-                                            'stepHour'=> 2,
-                                            'stepMinute'=> 10,
-
-                                            // 'minView'=> 2,
-
-                                            'todayBtn' => true,
-                                        ]
-                                    ]
-                                ) ?>
+                    
+                     <div class="col-md-2">      
+                        <?php echo date("m-d-Y, H:i", strtotime($modelsEntries[$key]->start_time)) ?>
                         </div>
-                        <div class="col-md-4">
-                        <?php echo $form->field($modelsEntries[$key], 'duration')->textInput(['maxlength' => true]) ?>                                
+                        <div class="col-md-1">
+                            <?php echo $modelSchedule['schedule']->weekday;?>
+                        </div> 
+                        <?php if($modelSchedule['schedule']->contract->type == 0): ?>
+                            <div class="col-md-2">
+                            <?php echo $form->field($modelsEntries[$key], "[{$key}]duration")->textInput(['maxlength' => true])->label(false)->hint('Scheduled: '.$modelsEntries[$key]->duration.' Hours') ?></div>
+                        <?php endif;?>
+                        <?php //if($modelSchedule['schedule']->contract->type == 1):  ?>
+                            <div class="col-md-1"> <?php echo  $form->field($modelsEntries[$key], "[{$key}]initial_count")->textInput(['maxlength' => true])->label(false)?></div>
+                            <div class="col-md-1"> <?php echo  $form->field($modelsEntries[$key], "[{$key}]count")->textInput(['maxlength' => true])->label(false)?></div>
+                            
+                        <div class="col-md-2">
+                            <?php echo $form->field($modelsEntries[$key], "[{$key}]reason_for_change")->dropDownList($modelsEntries[$key]->reasons, ['prompt' => 'Select Reason'])->label(false) ?>
                         </div>
                 </div>
                
@@ -89,8 +156,8 @@ $this->params['breadcrumbs'][] = $this->title;
             </div>
         </div>
     <?php ActiveForm::end(); ?>
-	<?php else: ?>
-	<div class = "alert alert-info">There are no schedules in this contract.</div>
+	<?php elseif(Yii::$app->request->get('schedule_contract')!== null): ?>
+	<div class = "alert alert-info">Please select contract, either contract is not seleted or there are no schedules in this contract.</div>
     <?php endif;?>
 	
 </div>

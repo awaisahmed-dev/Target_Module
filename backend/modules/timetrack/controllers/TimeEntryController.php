@@ -5,8 +5,10 @@ namespace backend\modules\timetrack\controllers;
 use Yii;
 use backend\modules\timetrack\models\TimeEntry;
 use backend\modules\timetrack\models\Schedule;
+use backend\modules\timetrack\models\Provider;
 use backend\modules\timetrack\models\Contract;
 use backend\modules\timetrack\models\search\TimeEntrySearch;
+use backend\models\Model;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
@@ -114,24 +116,45 @@ class TimeEntryController extends Controller
         $model = new TimeEntry();
 
         if ($model->load(Yii::$app->request->post()) ) {
-          
-            if($this->createMultipleRelations()){
-                Yii::$app->getSession()->setFlash('alert', [
-                          'body' => Yii::t(
-                              'backend',
-                              'Time entries added total: <strong>'
-                      .count(Yii::$app->request->post('TimeEntry')). '</strong>  '
-                          ),
-                          'options' => ['class' => 'alert-success']
-                      ]);
-            };
+            //  $this->createMultipleRelations();
+            $modelsEntries = Model::createMultiple(TimeEntry::classname());
+        
+            Model::loadMultiple($modelsEntries, Yii::$app->request->post());
+
+            // validate all models
+            $valid = Model::validateMultiple($modelsEntries);
+            
+            if ($valid) { 
+                $transaction = \Yii::$app->db->beginTransaction();
+                try { 
+//                    if ($flag = $model->save(false)) {
+                        foreach ($modelsEntries as $key => $thisModel) {
+                            // $thisModel->provider_id = Yii::$app->user->id;
+                           if (! ($flag = $thisModel->save(false))) {
+                                
+                                $transaction->rollBack();
+                                break;
+                            }
+                        }
+//                    }
+                    if ($flag) {
+                        $transaction->commit();   
+                        // Set flash message
+                        Yii::$app->session->setFlash('success', count($modelsEntries).' Time Entries created successfully.');
+                        return $this->redirect(['create-multiple']);
+                    }
+                } catch (Exception $e) {
+                    $transaction->rollBack();
+                }
+            } 
            
-            return $this->redirect(['index']);
+            
         }
-        $this->loadMultipleSchedules();
+        $this->loadMultipleSchedules(); // This will load schedules in thisSchedules
         return $this->render('create-multiple', [
             'model' => $model,
-            'contracts' => Yii::$app->user->role == 'provider'?  Contract::find()->getProviderContracts()->all(): Contract::find()->active()->all(),
+            'contracts' => Contract::find()->getContractsList()->all(),
+            'providers' => Provider::find()->active()->all(),
             'schedules' => $this->thisSchedules,
             'modelsEntries' => (empty($modelsEntries)) ? [new TimeEntry, new TimeEntry, new TimeEntry] : $modelsEntries
         ]);
@@ -189,8 +212,9 @@ class TimeEntryController extends Controller
         $models = Model::createMultiple(TimeEntry::classname());
         
             Model::loadMultiple($models, Yii::$app->request->post());
-            //print count(Yii::$app->request->post('TimeEntry'));
-			//var_dump(Yii::$app->request->post('TimeEntry')); die;
+            // print count(Yii::$app->request->post('TimeEntry'));
+			// var_dump(Yii::$app->request->post('TimeEntry')[0]); //die;
+			// var_dump($models[0]); //die;
             // ajax validation
 //            if (Yii::$app->request->isAjax) {
 //                Yii::$app->response->format = Response::FORMAT_JSON;
@@ -201,18 +225,19 @@ class TimeEntryController extends Controller
 //            }
             // validate all models
             $valid = Model::validateMultiple($models);
-           
-            if ($valid) { 
+            // print "Going to valid ";
+            if ($valid) {  print "I am valid ";
                 $transaction = \Yii::$app->db->beginTransaction();
                 try { 
 //                    if ($flag = $model->save(false)) {
                         foreach ($models as $thisModel) {
-                            $thisModel->provider_id = Yii::$app->user->id;
+                            // $thisModel->provider_id = Yii::$app->user->id;
                            if (! ($flag = $thisModel->save(false))) {
                                 
                                 $transaction->rollBack();
                                 break;
                             }
+                            print_r($thisModel->getErrors());
                         }
 //                    }
                     if ($flag) {
@@ -223,7 +248,8 @@ class TimeEntryController extends Controller
                 } catch (Exception $e) {
                     $transaction->rollBack();
                 }
-            }
+            } 
+            return $models;
         }
 
         public function loadMultipleSchedules(){ 
@@ -245,7 +271,9 @@ class TimeEntryController extends Controller
            $dayOfWeek = date('w', strtotime($eventsDate)); 
            
            $event = [];
-            $schedules = Schedule::find()->where(['status' => Schedule::STATUS_ACTIVE])->all();
+            $schedules = Schedule::find()->where(['status' => Schedule::STATUS_ACTIVE])
+            ->andFilterWhere(['contract_id' => Yii::$app->request->get('schedule_contract')])
+            ->all();
             foreach ($schedules as $key=> $model) { 
                 if($model->day_of_week == $dayOfWeek){ 
                     $event['title'] = $this->generateTitle($model);

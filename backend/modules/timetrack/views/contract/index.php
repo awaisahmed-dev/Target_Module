@@ -72,7 +72,7 @@ $this->params['breadcrumbs'][] = $this->title;
                          'create-schedule' =>  (Yii::$app->user->isSuperadmin || Yii::$app->user->role =='trackAdmin' || Yii::$app->user->role =='general-manager') ,
                          'delete' =>  (Yii::$app->user->isSuperadmin || Yii::$app->user->role =='school-admin') 
                         ],   
-                   'template' => '{view}&nbsp;&nbsp;{update}&nbsp;&nbsp;{create-time-entry}&nbsp;{create-schedule}&nbsp;{delete}  ',  
+                   'template' => '{view}&nbsp;&nbsp;{update}&nbsp;&nbsp;{create-time-entry}&nbsp;&nbsp;{create-multiple-time-entries}&nbsp;{create-schedule}&nbsp;{delete}  ',  
                    'buttons'=>[                
                        'create-schedule' => function ($a, $data)  {
                                $url = Url::to(['/time-track/schedule/create?contract_id='.$data->id]);
@@ -86,6 +86,12 @@ $this->params['breadcrumbs'][] = $this->title;
                                $url = Url::to(['/time-track/schedule/index?calendar=1']);
                            return Html::a('<span class="fas fa-plus"></span>Time Entry', $url, [
                                        'title' => Yii::t('app', 'Add Time Entry') , 'class'=>'btn btn-primary btn-xs  text-white', 'data-pjax' => 0
+                           ]);
+                       },
+                       'create-multiple-time-entries' => function ($a, $data)  {
+                               $url = Url::to(['/time-track/time-entry/create-multiple?schedule_contract='.$data->id]);
+                           return Html::a('<span class="fas fa-list"></span>Multiple Time Entry', $url, [
+                                       'title' => Yii::t('app', 'Add Multiple Time Entry') , 'class'=>'btn btn-primary btn-xs  text-white', 'data-pjax' => 0
                            ]);
                        },
                     ],
