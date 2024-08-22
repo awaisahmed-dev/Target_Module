@@ -3,7 +3,7 @@
 use yii\db\Migration;
 
 /**
- * Handles the creation of table `{{%location}}`.
+ * Handles the creationof table `{{%location}}`.
  * Has foreign keys to the tables:
  *
  * - `{{%organization}}`
@@ -27,18 +27,18 @@ class m240819_094655_create_location_table extends Migration
             'updated_at' => $this->integer(),
         ]);
 
-        // creates index for column ` organization_id`
+        // creates index for column `organization_id`
         $this->createIndex(
             '{{%idx-location-organization_id}}',
             '{{%location}}',
-            ' organization_id'
+            'organization_id'
         );
 
         // add foreign key for table `{{%organization}}`
         $this->addForeignKey(
             '{{%fk-location-organization_id}}',
             '{{%location}}',
-            ' organization_id',
+            'organization_id',
             '{{%organization}}',
             'id',
             'CASCADE'
@@ -56,7 +56,7 @@ class m240819_094655_create_location_table extends Migration
             '{{%location}}'
         );
 
-        // drops index for column ` organization_id`
+        // drops index for column `organization_id`
         $this->dropIndex(
             '{{%idx-location-organization_id}}',
             '{{%location}}'
