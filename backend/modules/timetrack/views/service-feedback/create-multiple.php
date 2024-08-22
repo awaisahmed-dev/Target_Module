@@ -28,6 +28,11 @@ $this->params['breadcrumbs'][] = $this->title;
                     <?php echo Yii::$app->session->getFlash('success');?>
                 </div>
                 <?php endif;?>
+            <?php if(Yii::$app->session->getFlash('warning')):?>
+                    <div class="alert alert-warning">
+                    <?php echo Yii::$app->session->getFlash('warning');?>
+                </div>
+                <?php endif;?>
              
             <div class="row">
                 <div class="col-md-12">
@@ -66,7 +71,7 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="time-entries-form">
 
 	
-    <?php if(Yii::$app->request->get('schedule_contract') !== null and count($schedules) > 0): ?>
+    <?php if(Yii::$app->request->get('schedule_contract') != null and count($schedules) > 0): ?>
     <?php $form = ActiveForm::begin(); ?>
     <div class="card">
         <div class="card-header">
@@ -132,6 +137,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     
                      <div class="col-md-2">      
                         <?php echo date("m-d-Y, H:i", strtotime($modelsFeedcacks[$key]->time_entry_date)) ?>
+                        <?php if($modelSchedule["is_exists"] == 1):?> <i class="fa fa-exclamation text-warning"></i><?php endif; ?>
                         </div>
                         <div class="col-md-1">
                             <?php echo $modelSchedule['schedule']->weekday;?>

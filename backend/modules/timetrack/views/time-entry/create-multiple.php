@@ -65,7 +65,7 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="time-entries-form">
 
 	
-    <?php if(Yii::$app->request->get('schedule_contract') !== null and count($schedules) > 0): ?>
+    <?php if(Yii::$app->request->get('schedule_contract') != null and count($schedules) > 0): ?>
     <?php $form = ActiveForm::begin(); ?>
     <div class="card">
         <div class="card-header">
@@ -144,6 +144,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     
                      <div class="col-md-2">      
                         <?php echo date("m-d-Y, H:i", strtotime($modelsEntries[$key]->start_time)) ?>
+                        <?php if($modelSchedule["is_exists"] == 1):?> <i class="fa fa-exclamation text-warning"></i><?php endif; ?>
                         </div>
                         <div class="col-md-1">
                             <?php echo $modelSchedule['schedule']->weekday;?>

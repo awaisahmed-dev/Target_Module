@@ -128,21 +128,25 @@ class TimeEntryController extends Controller
             
             if ($valid) { 
                 $transaction = \Yii::$app->db->beginTransaction();
-                try { 
+                try { $successCount = 0;
 //                    if ($flag = $model->save(false)) {
                         foreach ($modelsEntries as $key => $thisModel) {
                             // $thisModel->provider_id = Yii::$app->user->id;
-                           if (! ($flag = $thisModel->save(false))) {
-                                
-                                $transaction->rollBack();
-                                break;
+                            $isExist = TimeEntry::findOne(["start_time"=>$thisModel->start_time, "contract_id"=>$thisModel->contract_id]);
+                            if(!$isExist and (($thisModel->contract->type == 0 and $thisModel->duration > 0) or $thisModel->count > 0)){ 
+                                $successCount++;
+                                if (! ($flag = $thisModel->save(false))) {
+                                    
+                                    $transaction->rollBack();
+                                    break;
+                                }
                             }
                         }
 //                    }
                     if ($flag) {
                         $transaction->commit();   
                         // Set flash message
-                        Yii::$app->session->setFlash('success', count($modelsEntries).' Time Entries created successfully.');
+                        Yii::$app->session->setFlash('success', $successCount.' Time Entries created successfully.');
                         return $this->redirect(['create-multiple']);
                     }
                 } catch (Exception $e) {

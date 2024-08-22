@@ -37,6 +37,7 @@ trait MultipleScheduleTrait{
        $dayOfWeek = date('w', strtotime($eventsDate)); 
        
        $event = [];
+       if(Yii::$app->request->get('schedule_contract') <= 0  ) return;
         $schedules = Schedule::find()->where(['status' => Schedule::STATUS_ACTIVE])
         ->andFilterWhere(['contract_id' => Yii::$app->request->get('schedule_contract')])
         ->all();
@@ -49,15 +50,19 @@ trait MultipleScheduleTrait{
                 $event['start'] = date('Y-m-d', strtotime( $eventsDate)). "T". $model->start_time;
                 $event['end'] = date('Y-m-d', strtotime( $eventsDate)). "T". $model->end_time;
                 $event['contract_id'] = $model->contract->id;
+                $event['is_exists'] = 0;
                 // $event['contract'] = $model->contract;
-                if( TimeEntry::find()->where( [ '>=', 'start_time', $event['start'] ] )
-                            ->andWhere( [ '<=', 'start_time', $event['end'] ] )
-                            ->andWhere( [ 'provider_id' => $model->provider_id ] )
+                // if( TimeEntry::find()->where( [ '>=', 'start_time', $event['start'] ] )
+                //             ->andWhere( [ '<=', 'start_time', $event['end'] ] )
+                //             ->andWhere( [ 'provider_id' => $model->provider_id ] )
+                //             ->exists() ){
+                if( TimeEntry::find()->where(["start_time"=>($eventsDate." " .$model->start_time), "contract_id"=>$model->contract_id])
                             ->exists() ){
                     $timeEntry = TimeEntry::find()->where( [ '>=', 'start_time', $event['start'] ] )
                             ->andWhere( [ '<=', 'start_time', $event['end'] ] )
                             ->andWhere( [ 'provider_id' => $model->provider_id ] )->one();
                     $event['color'] = "SeaGreen";
+                    $event['is_exists'] = 1;
                     $event['borderColor'] = "LimeGreen";
                     $event['url'] = "/time-track/time-entry/update?id=".$timeEntry->id;
                     // $event['timeEntry'] = $timeEntry;

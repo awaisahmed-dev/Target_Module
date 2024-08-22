@@ -156,7 +156,7 @@ class TimeEntry extends \yii\db\ActiveRecord
         
         $totalFee = ($this->duration * $this->provider_fee);
         if($this->contract->type == 1){
-            $totalFee = (($this->count+$this->initial_count) * $this->provider_fee);
+            $totalFee = ( ( (int) $this->count + (int) $this->initial_count) * $this->provider_fee);
         }
         return $totalFee;
     }

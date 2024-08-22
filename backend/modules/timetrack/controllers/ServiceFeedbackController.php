@@ -3,6 +3,7 @@
 namespace backend\modules\timetrack\controllers;
 
 use Yii;
+
 use backend\modules\timetrack\models\MultipleScheduleTrait;
 use backend\modules\timetrack\models\Provider;
 use backend\modules\timetrack\models\Contract;
@@ -10,6 +11,7 @@ use backend\modules\timetrack\models\Schedule;
 use backend\modules\timetrack\models\TimeEntry;
 use backend\modules\timetrack\models\ServiceFeedback;
 use backend\modules\timetrack\models\search\ServiceFeedbackSearch;
+use backend\models\Model;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
@@ -96,25 +98,29 @@ class ServiceFeedbackController extends Controller
             
             if ($valid) { 
                 $transaction = \Yii::$app->db->beginTransaction();
-                try { 
+                try { $successCount = 0;
 //                    if ($flag = $model->save(false)) {
                         foreach ($modelsFeedcacks as $key => $thisModel) {
                             // $thisModel->provider_id = Yii::$app->user->id;
-                           if (! ($flag = $thisModel->save(false))) {
-                                
-                                $transaction->rollBack();
-                                break;
+                            if($thisModel->scheduled_patients > 0 and $thisModel->follow_up > 0){
+                                $successCount++;
+                                if (! ($flag = $thisModel->save(false))) {
+                                        
+                                        $transaction->rollBack();
+                                        break;
+                                    }
                             }
                         }
 //                    }
                     if ($flag) {
                         $transaction->commit();   
                         // Set flash message
-                        Yii::$app->session->setFlash('success', count($modelsFeedcacks).' Time Entries created successfully.');
+                        Yii::$app->session->setFlash('success', $successCount.' Feedback(s) created successfully.');
                         return $this->redirect(['create-multiple']);
                     }
                 } catch (Exception $e) {
                     $transaction->rollBack();
+                    Yii::$app->session->setFlash('warning', 'There are some errors in your form. Please correct them and try again.');
                 }
             } 
            
