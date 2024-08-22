@@ -86,7 +86,7 @@ class TimeEntry extends \yii\db\ActiveRecord
             'client_charge' => 'Client Charge',
             'start_time' => 'Start Time',
             'end_time' => 'End Time',
-            'count' => 'Count',
+            'count' => 'Pts. Count',
             'is_locked' => 'Is Locked',
             'status' => 'Status',
             'created_by' => 'Created By',
@@ -150,7 +150,7 @@ class TimeEntry extends \yii\db\ActiveRecord
     /**
      * Return the difference in hours between start and end time of this time entry
      *  */ 
-    public function getHours() { return round((strtotime($this->end_time) - strtotime($this->start_time))/60/60,2) ; }
+    public function getHours() { $hours = round((strtotime($this->end_time) - strtotime($this->start_time))/60/60,2);return  $hours > 0? $hours: "N/A"; }
 
     public function calculateTotalFee(){
         

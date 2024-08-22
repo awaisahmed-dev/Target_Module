@@ -47,11 +47,12 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['attribute' => 'contract_id', 'value' => function($model) { return $model->contract->title; }, 'filter' => ArrayHelper::map(Contract::find()->getContractsList()->all(), 'id', 'title'),],
                     ['attribute'=> 'provider_fee', 'visible'=> Yii::$app->user->role != "client"],
                     ['attribute' =>'client_charge',  'visible'=> Yii::$app->user->role != "provider"],
-                    
-                    'hours',
+                    ['attribute' =>'duration', 'visible'=> Yii::$app->request->get('TimeEntrySearch')['contract_id'] == null || Contract::findOne(Yii::$app->request->get('TimeEntrySearch')['contract_id'])->type ==0],
+                    ['attribute' =>'count', 'visible'=> Yii::$app->request->get('TimeEntrySearch')['contract_id'] == null || Contract::findOne(Yii::$app->request->get('TimeEntrySearch')['contract_id'])->type ==1],
+                    'total_fee:currency',
                     'start_time:timelabel',
                     'end_time:timelabel',
-                    // 'count',
+                    
                     'is_locked:locklabel',
                     'status:statuslabel',
                     // 'created_by',
