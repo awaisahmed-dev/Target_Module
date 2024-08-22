@@ -152,7 +152,7 @@ class TimeEntryController extends Controller
            
             
         }
-        $this->loadMultipleSchedules(); // This will load schedules in thisSchedules
+        $this->loadMultipleSchedules(Yii::$app->request->get('schedule_month'), Yii::$app->request->get('schedule_year')); // This will load schedules in thisSchedules
         return $this->render('create-multiple', [
             'model' => $model,
             'contracts' => Contract::find()->getContractsList()->all(),

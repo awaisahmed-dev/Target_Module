@@ -41,6 +41,18 @@ $this->params['breadcrumbs'][] = $this->title;
                 
                 </div>
             </div>
+            <div class="row">
+                <div class="col-md-6">        
+                <?php echo  Html::label("Month"); ?>
+                <?php echo Html::dropDownList('schedule_month', Yii::$app->request->get('schedule_month')? Yii::$app->request->get('schedule_month'):date('m'), Yii::$app->params['_months'],
+                                ['prompt' => 'Select Months', 'class' => 'form-control']) ?>                
+                </div>
+                <div class="col-md-6">
+                <?php echo Html::label("Year"); ?>
+                <?php echo Html::dropDownList('schedule_year', Yii::$app->request->get('schedule_year')?Yii::$app->request->get('schedule_year'):date('Y') , Yii::$app->params['_years'],
+                                ['prompt' => 'Select Year', 'class' => 'form-control']) ?>                
+                </div>
+            </div>
     </div>
     <div class="card-footer">
         <?php echo Html::submitButton( 'Submit', ['class' =>  'btn btn-primary']) ?>
