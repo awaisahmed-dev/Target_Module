@@ -29,14 +29,14 @@ class m240819_094655_create_location_table extends Migration
 
         // creates index for column ` organization_id`
         $this->createIndex(
-            '{{%idx-location- organization_id}}',
+            '{{%idx-location-organization_id}}',
             '{{%location}}',
             ' organization_id'
         );
 
         // add foreign key for table `{{%organization}}`
         $this->addForeignKey(
-            '{{%fk-location- organization_id}}',
+            '{{%fk-location-organization_id}}',
             '{{%location}}',
             ' organization_id',
             '{{%organization}}',
@@ -52,13 +52,13 @@ class m240819_094655_create_location_table extends Migration
     {
         // drops foreign key for table `{{%organization}}`
         $this->dropForeignKey(
-            '{{%fk-location- organization_id}}',
+            '{{%fk-location-organization_id}}',
             '{{%location}}'
         );
 
         // drops index for column ` organization_id`
         $this->dropIndex(
-            '{{%idx-location- organization_id}}',
+            '{{%idx-location-organization_id}}',
             '{{%location}}'
         );
 
