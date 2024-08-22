@@ -3,19 +3,26 @@
 namespace backend\modules\timetrack\controllers;
 
 use Yii;
+use backend\modules\timetrack\models\MultipleScheduleTrait;
 use backend\modules\timetrack\models\Provider;
+use backend\modules\timetrack\models\Contract;
+use backend\modules\timetrack\models\Schedule;
+use backend\modules\timetrack\models\TimeEntry;
 use backend\modules\timetrack\models\ServiceFeedback;
 use backend\modules\timetrack\models\search\ServiceFeedbackSearch;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
 
+
 /**
  * ServiceFeedbackController implements the CRUD actions for ServiceFeedback model.
  */
 class ServiceFeedbackController extends Controller
 {
-
+    use MultipleScheduleTrait;
+    public $thisSchedules;
+    public $freeAccessActions = ['create-multiple', 'report'];
     /** @inheritdoc */
     public function behaviors()
     {
@@ -71,6 +78,55 @@ class ServiceFeedbackController extends Controller
         return $this->render('create', [
             'model' => $model,
             'providers' => Provider::find()->where(['status' => Provider::STATUS_ACTIVE])->all(),
+        ]);
+    }
+
+    public function actionCreateMultiple()
+    {
+        $model = new ServiceFeedback();
+
+        if ($model->load(Yii::$app->request->post()) ) {
+           
+            $modelsFeedcacks = Model::createMultiple(ServiceFeedback::classname());
+        
+            Model::loadMultiple($modelsFeedcacks, Yii::$app->request->post());
+
+            // validate all models
+            $valid = Model::validateMultiple($modelsFeedcacks);
+            
+            if ($valid) { 
+                $transaction = \Yii::$app->db->beginTransaction();
+                try { 
+//                    if ($flag = $model->save(false)) {
+                        foreach ($modelsFeedcacks as $key => $thisModel) {
+                            // $thisModel->provider_id = Yii::$app->user->id;
+                           if (! ($flag = $thisModel->save(false))) {
+                                
+                                $transaction->rollBack();
+                                break;
+                            }
+                        }
+//                    }
+                    if ($flag) {
+                        $transaction->commit();   
+                        // Set flash message
+                        Yii::$app->session->setFlash('success', count($modelsFeedcacks).' Time Entries created successfully.');
+                        return $this->redirect(['create-multiple']);
+                    }
+                } catch (Exception $e) {
+                    $transaction->rollBack();
+                }
+            } 
+           
+            
+        }
+        $this->loadMultipleSchedules(Yii::$app->request->get('schedule_month'), Yii::$app->request->get('schedule_year')); // This will load schedules in thisSchedules
+        return $this->render('create-multiple', [
+            'model' => $model,
+            'contracts' => Contract::find()->getContractsList()->all(),
+            'providers' => Provider::find()->active()->all(),
+            'schedules' => $this->thisSchedules,
+            'modelsFeedcacks' => (empty($modelsFeedcacks)) ? [new ServiceFeedback, new ServiceFeedback, new ServiceFeedback] : $modelsFeedcacks
         ]);
     }
 

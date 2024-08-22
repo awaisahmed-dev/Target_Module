@@ -1,0 +1,159 @@
+<?php
+
+use kartik\datetime\DateTimePicker;
+use yii\helpers\Html;
+use yii\bootstrap4\ActiveForm;
+
+/**
+ * @var yii\web\View $this
+ * @var backend\modules\timetrack\models\ServiceFeedback $model
+ * @var yii\bootstrap4\ActiveForm $form
+ */
+
+$this->title = 'Create Multiple Service Feedbacks';
+$this->params['breadcrumbs'][] = ['label' => 'Service Feedback', 'url' => ['index']];
+$this->params['breadcrumbs'][] = $this->title;
+
+?>
+
+<div class="card" >
+    <div class="card-header">
+        <h1 class="card-title"> Select Contract to create multiple Service Feedback  </h1>
+    </div>
+    <?php echo Html::beginForm('/time-track/service-feedback/create-multiple', 'GET'); ?>
+    <div class="card-body">
+
+            <?php if(Yii::$app->session->getFlash('success')):?>
+                    <div class="alert alert-success">
+                    <?php echo Yii::$app->session->getFlash('success');?>
+                </div>
+                <?php endif;?>
+             
+            <div class="row">
+                <div class="col-md-12">
+                <?php echo Html::label("Contract"); ?>
+                <?php echo Html::dropDownList('schedule_contract',Yii::$app->request->get('schedule_contract'), \yii\helpers\ArrayHelper::map(
+                                $contracts , 'id',  'title'  ),
+                                ['prompt' => 'Select Contract', 'class' => 'form-control']) ?>
+                </div>                
+            </div>                
+                <?php //echo Html::label("Provider"); ?>
+                <?php //echo Html::dropDownList('schedule_provider', Yii::$app->request->get('schedule_provider'), \yii\helpers\ArrayHelper::map(
+                        //        $providers , 'id',  'title'  ),
+                        //        ['prompt' => 'Select Provider', 'class' => 'form-control']) ?>
+            <div class="row">
+                <div class="col-md-6">        
+                <?php echo  Html::label("Month"); ?>
+                <?php echo Html::dropDownList('schedule_month', Yii::$app->request->get('schedule_month')? Yii::$app->request->get('schedule_month'):date('m'), Yii::$app->params['_months'],
+                                ['prompt' => 'Select Months', 'class' => 'form-control']) ?>                
+                </div>
+                <div class="col-md-6">
+                <?php echo Html::label("Year"); ?>
+                <?php echo Html::dropDownList('schedule_year', Yii::$app->request->get('schedule_year')?Yii::$app->request->get('schedule_year'):date('Y') , Yii::$app->params['_years'],
+                                ['prompt' => 'Select Year', 'class' => 'form-control']) ?>                
+                </div>
+            </div>
+    </div>
+            
+    <div class="card-footer">
+        <?php echo Html::submitButton( 'Submit', ['class' =>  'btn btn-primary']) ?>
+        
+    </div>
+    <?php echo \yii\helpers\Html::endForm() ?>
+    
+</div>
+
+<div class="time-entries-form">
+
+	
+    <?php if(Yii::$app->request->get('schedule_contract') !== null and count($schedules) > 0): ?>
+    <?php $form = ActiveForm::begin(); ?>
+    <div class="card">
+        <div class="card-header">
+                <b>Clinic/Client: </b> <?php echo $schedules[0]['schedule']->contract->client->title?>, <b>Provider: </b><?php echo $schedules[0]['schedule']->provider->title;?>, <b>Provider Fee:</b> $<?php echo $schedules[0]['schedule']->contract->provider_fee?>USD
+        </div>
+            <div class="card-body">
+                <?php echo $form->errorSummary($model); ?>
+                
+                <div class="row">
+                    <div class="col-md-2">
+                        <b>Site /Location</b>
+                    </div>
+                    
+                    <div class="col-md-2">
+                       <b> Date/Time </b>
+                    </div>
+                    <div class="col-md-1">
+                       <b> Day </b>
+                    </div>
+            
+            
+                    <div class="col-md-2">
+                        <b> Scheduled Pts. </b> 
+                    </div>
+                    <div class="col-md-1">
+                        <b> New Pts. </b>
+                    </div>
+                    <div class="col-md-1">
+                        <b> Follow Up </b>
+                    </div>
+                    <div class="col-md-2">
+                        <b> No Show Pts. </b>
+                    </div>
+                    
+                </div>   
+                <?php foreach($schedules as $key=> $modelSchedule): ?>
+                     <?php 
+                        $modelsFeedcacks[$key] = new backend\modules\timetrack\models\ServiceFeedback();
+                        
+						$modelsFeedcacks[$key]->provider_id = $modelSchedule["schedule"]->provider_id;
+						
+						$modelsFeedcacks[$key]->status = 1;
+						$modelsFeedcacks[$key]->time_entry_date = $modelSchedule['start'];
+                        
+                        $modelsFeedcacks[$key]->status = 1;
+                        
+                        
+                     ?>
+                    <?php echo $form->field($modelsFeedcacks[$key], "[{$key}]provider_id")->hiddenInput()->label(false)?>
+                    
+                    
+    
+                    <?php echo $form->field($modelsFeedcacks[$key], "[{$key}]status")->hiddenInput()->label(false)?>   
+                    <?php echo $form->field($modelsFeedcacks[$key], "[{$key}]time_entry_date")->hiddenInput()->label(false)?>   
+                    
+                    
+
+                <div class="row">
+                    <div class="col-md-2">
+                            <?php echo $key+1 .". "; echo $modelSchedule['schedule']->location->name;?>
+                    
+                    </div> 
+                    
+                     <div class="col-md-2">      
+                        <?php echo date("m-d-Y, H:i", strtotime($modelsFeedcacks[$key]->time_entry_date)) ?>
+                        </div>
+                        <div class="col-md-1">
+                            <?php echo $modelSchedule['schedule']->weekday;?>
+                        </div> 
+                       
+                            <div class="col-md-2"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]scheduled_patients")->textInput(['maxlength' => true])->label(false)?></div>
+                            <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]new_patients")->textInput(['maxlength' => true])->label(false)?></div>
+                            <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]follow_up")->textInput(['maxlength' => true])->label(false)?></div>
+                            <div class="col-md-2"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]no_show")->textInput(['maxlength' => true])->label(false)?></div>
+                            
+                        
+                </div>
+               
+            <?php endforeach;?>    
+            </div>
+            <div class="card-footer">
+                <?php echo Html::submitButton($model->isNewRecord ? 'Submit' : 'Update', ['class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+            </div>
+        </div>
+    <?php ActiveForm::end(); ?>
+	<?php elseif(Yii::$app->request->get('schedule_contract')!== null): ?>
+	<div class = "alert alert-info">Please select contract, either contract is not seleted or there are no schedules in this contract.</div>
+    <?php endif;?>
+	
+</div>

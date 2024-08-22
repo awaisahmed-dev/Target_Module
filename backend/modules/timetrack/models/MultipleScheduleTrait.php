@@ -1,0 +1,95 @@
+<?php
+namespace backend\modules\timetrack\models;
+
+use Yii;
+use backend\modules\timetrack\models\Contract;
+use backend\modules\timetrack\models\Schedule;
+use backend\modules\timetrack\models\TimeEntry;
+
+trait MultipleScheduleTrait{
+
+    public $thisSchedules;
+    public function loadMultipleSchedules($month = null, $year = null, $start_date=null, $end_date=null){ 
+
+            
+        $startDay = date('Y-m-01');
+        $endDay = date('Y-m-31');
+
+        if($start_date && $end_date){
+            $startDay = $start_date;
+            $endDay = $end_date;
+        }
+        if($month && $year){
+            $startDay = $year.'-'.$month.'-01';
+            $endDay = $year.'-'.$month.'-31';
+        }
+        $thisSchedules = [];
+        //for loop through startdate and enddate to get all the days in between
+        for($start = new \DateTime($startDay); $start < new \DateTime($endDay); $start->modify('+1 day')){
+           
+              $this->loadTodayEvents( $start->format('Y-m-d')); 
+             
+            
+        }
+    }
+
+    function loadTodayEvents( $eventsDate){
+       $dayOfWeek = date('w', strtotime($eventsDate)); 
+       
+       $event = [];
+        $schedules = Schedule::find()->where(['status' => Schedule::STATUS_ACTIVE])
+        ->andFilterWhere(['contract_id' => Yii::$app->request->get('schedule_contract')])
+        ->all();
+        foreach ($schedules as $key=> $model) { 
+            if($model->day_of_week == $dayOfWeek){ 
+                $event['title'] = $this->generateTitle($model);
+                $event['id'] = $model->id;
+                $event['schedule'] = $model;
+                
+                $event['start'] = date('Y-m-d', strtotime( $eventsDate)). "T". $model->start_time;
+                $event['end'] = date('Y-m-d', strtotime( $eventsDate)). "T". $model->end_time;
+                $event['contract_id'] = $model->contract->id;
+                // $event['contract'] = $model->contract;
+                if( TimeEntry::find()->where( [ '>=', 'start_time', $event['start'] ] )
+                            ->andWhere( [ '<=', 'start_time', $event['end'] ] )
+                            ->andWhere( [ 'provider_id' => $model->provider_id ] )
+                            ->exists() ){
+                    $timeEntry = TimeEntry::find()->where( [ '>=', 'start_time', $event['start'] ] )
+                            ->andWhere( [ '<=', 'start_time', $event['end'] ] )
+                            ->andWhere( [ 'provider_id' => $model->provider_id ] )->one();
+                    $event['color'] = "SeaGreen";
+                    $event['borderColor'] = "LimeGreen";
+                    $event['url'] = "/time-track/time-entry/update?id=".$timeEntry->id;
+                    // $event['timeEntry'] = $timeEntry;
+                   
+                }
+
+                $this->thisSchedules[] = $event;
+            }
+        }
+
+    }
+
+    public function generateTitle($model){
+
+        if(Yii::$app->user->role == 'provider'){
+            return $model->title. " at ".$model->client->title;
+        }
+        else if(Yii::$app->user->role == 'client'){
+            return $model->title. " by ".$model->provider->title;
+        }else{
+            // if($model->title =="")
+                return $model->title. " - ".$model->provider->title. " at ".$model->client->title;
+            // else
+            // return $model->title;
+
+        }
+    }
+
+    public function getYears(){
+        
+        return $yearOptions = Yii::$app->params['_years'];
+
+    }
+}
+?>

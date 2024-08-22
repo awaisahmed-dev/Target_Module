@@ -1,7 +1,10 @@
 <?php
+$params = require(__DIR__ . '/params.php');
+
 $config = [
     'homeUrl' => Yii::getAlias('@backendUrl'),
     'timeZone' => 'America/Los_Angeles',
+    'params' => $params,
     // 'timeZone' => 'Asia/Karachi',
 
     'controllerNamespace' => 'backend\controllers',
