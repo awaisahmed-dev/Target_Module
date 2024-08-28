@@ -68,11 +68,11 @@ class UserProfile extends ActiveRecord
             [['gender'], 'in', 'range' => [NULL, self::GENDER_FEMALE, self::GENDER_MALE]],
             [['full_name'], 'string', 'max' => 50 ],
             [[ 'firstname', 'middlename', 'lastname', 'surname', 'father_name', 'mother_name', 'email_alternate',
-                'date_of_birth', 'CNIC', 'nationality', 'passport_number', 'domicile', 'address', 'qualification', 'profession',
+                'date_of_birth', 'CNIC', 'nationality', 'passport_number', 'domicile',  'qualification', 'profession',
                 'job_title', 'join_date', 'last_date', 'is_working', 'disablity', 'medical_concern', 
                 'social_activity', 'languages', 'phone', 
                 'visit_abroad', 'work_at'], 'string', 'max' => 15],
-            [['firstname', 'middlename', 'lastname' , 'emergency_contact', 'cell_number', 'information', 'avatar_path', 'avatar_base_url'], 'string', 'max' => 255],
+            [['firstname', 'middlename', 'lastname' , 'address', 'emergency_contact', 'cell_number', 'information', 'avatar_path', 'avatar_base_url'], 'string', 'max' => 255],
             ['locale', 'default', 'value' => Yii::$app->language],
             ['locale', 'in', 'range' => array_keys(Yii::$app->params['availableLocales'])],
             
@@ -87,9 +87,9 @@ class UserProfile extends ActiveRecord
     {
         return [
             'user_id' => Yii::t('common', 'User ID'),
-            'firstname' => Yii::t('common', 'Firstname'),
-            'middlename' => Yii::t('common', 'Middlename'),
-            'lastname' => Yii::t('common', 'Lastname'),
+            'firstname' => Yii::t('common', 'First name'),
+            'middlename' => Yii::t('common', 'Middle name'),
+            'lastname' => Yii::t('common', 'Last name'),
             'locale' => Yii::t('common', 'Locale'),
             'picture' => Yii::t('common', 'Picture'),
             'gender' => Yii::t('common', 'Gender'),
