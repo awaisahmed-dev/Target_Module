@@ -2,7 +2,8 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
-
+use yii\helpers\Url;
+use yii\helpers\ArrayHelper;
 /**
  * @var yii\web\View $this
  * @var backend\modules\timetrack\models\search\ProviderSearch $searchModel
@@ -45,7 +46,26 @@ $this->params['breadcrumbs'][] = $this->title;
                     'created_at:date',
                     // 'updated_at',
                     
-                    ['class' => \common\widgets\ActionColumn::class],
+                    ['class' => \common\widgets\ActionColumn::class,
+                    'headerOptions' => ['style' => 'width:10%'],   
+                    'visibleButtons' => [
+                        
+                         'update' =>  (Yii::$app->user->isSuperadmin || Yii::$app->user->role =='trackAdmin' || Yii::$app->user->role =='general-manager') ,
+                         'create-schedule' =>  (Yii::$app->user->isSuperadmin || Yii::$app->user->role =='trackAdmin' || Yii::$app->user->role =='general-manager') ,
+                         'delete' =>  (Yii::$app->user->isSuperadmin || Yii::$app->user->role =='trackAdmin') 
+                        ],   
+                   'template' => '{view}&nbsp;&nbsp;{update}&nbsp;&nbsp;{update-profile}&nbsp;&nbsp;',  //{delete}
+                   'buttons'=>[                
+                       'update-profile' => function ($a, $data)  {
+                               $url = Url::to('/user-management/user-profile/update?user_id=' . $data->user_id);
+                               
+                           return Html::a('<span class="fas fa-edit"></span> Profile', $url, [
+                                       'title' => Yii::t('app', 'Upadte Profile') , 'class'=>'btn btn-success btn-xs  text-white', 'data-pjax' => 0
+                           ]);
+                       },
+                       
+                    ],
+                    ],
                 ],
             ]); ?>
     

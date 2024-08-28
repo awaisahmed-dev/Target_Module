@@ -23,6 +23,8 @@ $this->params['breadcrumbs'][] = $this->title;
                     'method' => 'post',
                 ],
             ]) ?>
+
+        <?php echo Html::a('Update Profile', ['/user-management/user-profile/update', 'user_id' => $model->user_id], ['class' => 'btn btn-success float-right']) ?>
         </div>
         <div class="card-body">
             <?php echo DetailView::widget([
@@ -30,7 +32,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 'attributes' => [
                     'id',
                     // 'organization_id',
-                    // 'user.username',
+                    'user.username',
                     'title',
                     'details:ntext',
                     'per_hour_fee',

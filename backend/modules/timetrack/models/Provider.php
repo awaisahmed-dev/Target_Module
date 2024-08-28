@@ -78,7 +78,8 @@ class Provider extends \yii\db\ActiveRecord
         return [
             'id' => 'ID',
             'organization_id' => 'Organization ID',
-            'title' => 'User Name    ',
+            'user_id' => 'User Name',
+            'title' => 'Provider Name    ',
             'details' => 'Details',
             'per_hour_fee' => 'Per Hour Fee',
             'status' => 'Status',
