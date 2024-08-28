@@ -61,7 +61,7 @@ $this->params['breadcrumbs'][] = $this->title;
     </div>
             
     <div class="card-footer">
-        <?php echo Html::submitButton( 'Submit', ['class' =>  'btn btn-primary']) ?>
+        <?php echo Html::submitButton( 'Filter', ['class' =>  'btn btn-primary']) ?>
         
     </div>
     <?php echo \yii\helpers\Html::endForm() ?>
@@ -126,30 +126,55 @@ $this->params['breadcrumbs'][] = $this->title;
     
                     <?php echo $form->field($modelsFeedcacks[$key], "[{$key}]status")->hiddenInput()->label(false)?>   
                     <?php echo $form->field($modelsFeedcacks[$key], "[{$key}]time_entry_date")->hiddenInput()->label(false)?>   
-                    
-                    
 
-                <div class="row">
-                    <div class="col-md-2">
-                            <?php echo $key+1 .". "; echo $modelSchedule['schedule']->location->name;?>
-                    
-                    </div> 
-                    
-                     <div class="col-md-2">      
-                        <?php echo date("m-d-Y, H:i", strtotime($modelsFeedcacks[$key]->time_entry_date)) ?>
-                        <?php if($modelSchedule["is_exists"] == 1):?> <i class="fa fa-exclamation text-warning"></i><?php endif; ?>
-                        </div>
-                        <div class="col-md-1">
-                            <?php echo $modelSchedule['schedule']->weekday;?>
-                        </div> 
-                       
-                            <div class="col-md-2"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]scheduled_patients")->textInput(['maxlength' => true])->label(false)?></div>
-                            <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]new_patients")->textInput(['maxlength' => true])->label(false)?></div>
-                            <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]follow_up")->textInput(['maxlength' => true])->label(false)?></div>
-                            <div class="col-md-2"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]no_show")->textInput(['maxlength' => true])->label(false)?></div>
-                            
+                <?php if($modelSchedule["is_exists"] == 1): ?>   
+                    <div class="row <?php if($modelSchedule["is_exists"] == 1) echo "bg-light";?>">
+                        <div class="col-md-2">
+                                <?php echo $key+1 .". "; echo $modelSchedule['schedule']->location->name;?>
                         
-                </div>
+                        </div> 
+                        
+                        <div class="col-md-2">      
+                            <?php echo date("m-d-Y, H:i", strtotime($modelsFeedcacks[$key]->time_entry_date)) ?>
+                            <?php if($modelSchedule["is_exists"] == 1):?> <i class="fa fa-check text-success"></i>
+                                <?php else:?><i class="fa fa-exclamation text-warning"></i><?php endif; ?>
+                            </div>
+                            <div class="col-md-1">
+                                <?php echo $modelSchedule['schedule']->weekday;?>
+                            </div> 
+                        
+                                <div class="col-md-2"> --</div>
+                                <div class="col-md-1"> --</div>
+                                <div class="col-md-1"> --</div>
+                                <div class="col-md-2"> --</div>
+                                
+                            
+                    </div>
+                <?php else:?>    
+                
+                    <div class="row <?php if($modelSchedule["is_exists"] == 1) echo "bg-light";?>">
+                        <div class="col-md-2">
+                                <?php echo $key+1 .". "; echo $modelSchedule['schedule']->location->name;?>
+                        
+                        </div> 
+                        
+                        <div class="col-md-2">      
+                            <?php echo date("m-d-Y, H:i", strtotime($modelsFeedcacks[$key]->time_entry_date)) ?>
+                            <?php if($modelSchedule["is_exists"] == 1):?> <i class="fa fa-check text-success"></i>
+                                <?php else:?><i class="fa fa-exclamation text-warning"></i><?php endif; ?>
+                            </div>
+                            <div class="col-md-1">
+                                <?php echo $modelSchedule['schedule']->weekday;?>
+                            </div> 
+                        
+                                <div class="col-md-2"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]scheduled_patients")->textInput(['maxlength' => true])->label(false)?></div>
+                                <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]new_patients")->textInput(['maxlength' => true])->label(false)?></div>
+                                <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]follow_up")->textInput(['maxlength' => true])->label(false)?></div>
+                                <div class="col-md-2"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]no_show")->textInput(['maxlength' => true])->label(false)?></div>
+                                
+                            
+                    </div>
+                <?php endif;?>    
                
             <?php endforeach;?>    
             </div>

@@ -261,12 +261,27 @@ $logEntries[] = [
                                     'active' => Yii::$app->controller->id === 'service',
                                     'visible' => Yii::$app->user->can('general_permission'),
                                 ],
+                                
                                 [
-                                    'label' => Yii::t('backend', 'Locations'),
+                                    'label' => Yii::t('backend', 'Clinics/Clients'),
+                                    'url' => ['/time-track/client/index'],
+                                    'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
+                                    'active' => Yii::$app->controller->id === 'client',
+                                    'visible' => Yii::$app->user->can('manageClient'),
+                                ],
+                                [
+                                    'label' => Yii::t('backend', 'Sites/Locations'),
                                     'url' => ['/general-options/location/index'],
                                     'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
                                     'active' => Yii::$app->controller->id === 'location',
                                     'visible' => Yii::$app->user->can('general_permission'),
+                                ],
+                                [
+                                    'label' => Yii::t('backend', 'Providers'),
+                                    'url' => ['/time-track/provider/index'],
+                                    'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
+                                    'active' => Yii::$app->controller->id === 'provider',
+                                    'visible' => Yii::$app->user->can('manageProvider'),
                                 ],
                             ]
                         ],
@@ -283,20 +298,7 @@ $logEntries[] = [
                             'active' =>true,    
 
                             'items' => [
-                                [
-                                    'label' => Yii::t('backend', 'Clinics/Clients'),
-                                    'url' => ['/time-track/client/index'],
-                                    'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
-                                    'active' => Yii::$app->controller->id === 'client',
-                                    'visible' => Yii::$app->user->can('manageClient'),
-                                ],
-                                [
-                                    'label' => Yii::t('backend', 'Providers'),
-                                    'url' => ['/time-track/provider/index'],
-                                    'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
-                                    'active' => Yii::$app->controller->id === 'provider',
-                                    'visible' => Yii::$app->user->can('manageProvider'),
-                                ],
+                                
                                 [
                                     'label' => Yii::t('backend', 'Contracts'),
                                     'url' => ['/time-track/contract/index'],

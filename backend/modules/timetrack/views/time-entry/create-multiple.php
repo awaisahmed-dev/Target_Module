@@ -55,7 +55,7 @@ $this->params['breadcrumbs'][] = $this->title;
             </div>
     </div>
     <div class="card-footer">
-        <?php echo Html::submitButton( 'Submit', ['class' =>  'btn btn-primary']) ?>
+        <?php echo Html::submitButton( 'Filter', ['class' =>  'btn btn-primary']) ?>
         
     </div>
         <?php echo \yii\helpers\Html::endForm() ?>
@@ -64,8 +64,7 @@ $this->params['breadcrumbs'][] = $this->title;
 
 <div class="time-entries-form">
 
-	
-    <?php if(Yii::$app->request->get('schedule_contract') != null and count($schedules) > 0): ?>
+    <?php if((Yii::$app->request->get('schedule_contract') != null or Yii::$app->user->role=='provider') and count($schedules) > 0): ?>
     <?php $form = ActiveForm::begin(); ?>
     <div class="card">
         <div class="card-header">
@@ -88,14 +87,14 @@ $this->params['breadcrumbs'][] = $this->title;
                     <?php if($schedules[0]['schedule']->contract->type == 0):?> 
                             <div class="col-md-2"><b> Hours / Duration </b>  </div>
                     <?php endif;?>
-                    <?php //if($schedules[0]['schedule']->contract->type == 1): ?>
+                    <?php if($schedules[0]['schedule']->contract->type == 1): ?>
                             <div class="col-md-1">
                                 <b> Initail Count </b> 
                             </div>
                             <div class="col-md-1">
                                 <b> F/U Pts. Count </b>
                             </div>
-                            
+                    <?php endif;?>
                     <div class="col-md-2">
                         <b> Reason for change </b>
                     </div>
@@ -135,37 +134,66 @@ $this->params['breadcrumbs'][] = $this->title;
                     <?php echo $form->field($modelsEntries[$key], "[{$key}]start_time")->hiddenInput()->label(false)?>   
                     
                     
-
-                <div class="row">
-                    <div class="col-md-2">
-                            <?php echo $key+1 .". "; echo $modelSchedule['schedule']->location->name;?>
-                    
-                    </div> 
-                    
-                     <div class="col-md-2">      
-                        <?php echo date("m-d-Y, H:i", strtotime($modelsEntries[$key]->start_time)) ?>
-                        <?php if($modelSchedule["is_exists"] == 1):?> <i class="fa fa-exclamation text-warning"></i><?php endif; ?>
-                        </div>
-                        <div class="col-md-1">
-                            <?php echo $modelSchedule['schedule']->weekday;?>
-                        </div> 
-                        <?php if($modelSchedule['schedule']->contract->type == 0): ?>
-                            <div class="col-md-2">
-                            <?php echo $form->field($modelsEntries[$key], "[{$key}]duration")->textInput(['maxlength' => true])->label(false)->hint('Scheduled: '.$modelsEntries[$key]->duration.' Hours') ?></div>
-                        <?php endif;?>
-                        <?php //if($modelSchedule['schedule']->contract->type == 1):  ?>
-                            <div class="col-md-1"> <?php echo  $form->field($modelsEntries[$key], "[{$key}]initial_count")->textInput(['maxlength' => true])->label(false)?></div>
-                            <div class="col-md-1"> <?php echo  $form->field($modelsEntries[$key], "[{$key}]count")->textInput(['maxlength' => true])->label(false)?></div>
-                            
+                <?php if($modelSchedule["is_exists"] == 1):?>        
+                    <div class="row <?php if($modelSchedule["is_exists"] == 1):?> bg-light <?php endif;?>" >
                         <div class="col-md-2">
-                            <?php echo $form->field($modelsEntries[$key], "[{$key}]reason_for_change")->dropDownList($modelsEntries[$key]->reasons, ['prompt' => 'Select Reason'])->label(false) ?>
-                        </div>
-                </div>
-               
+                                <?php echo $key+1 .". "; echo $modelSchedule['schedule']->location->name;?>
+                        
+                        </div> 
+                        
+                        <div class="col-md-2">      
+                            <?php echo date("m-d-Y, H:i", strtotime($modelsEntries[$key]->start_time)) ?>
+                            <?php if($modelSchedule["is_exists"] == 1):?> <i class="fa fa-check text-success"></i>
+                                <?php else: ?> <i class="fa fa-exclamation text-warning"></i>
+                                <?php endif; ?>
+                            </div>
+                            <div class="col-md-1">
+                                <?php echo $modelSchedule['schedule']->weekday;?>
+                            </div> 
+                            <?php if($modelSchedule['schedule']->contract->type == 0): ?>
+                                <div class="col-md-2">Scheduled:  <?php echo $modelsEntries[$key]->duration?> Hours</div>
+                            <?php endif;?>
+                            <?php if($modelSchedule['schedule']->contract->type == 1):  ?>
+                                <div class="col-md-1"> -- </div>
+                                <div class="col-md-1"> -- </div>
+                            <?php endif;?>
+                            <div class="col-md-2">
+                                --
+                            </div>
+                    </div>
+               <?php else: ?> 
+                <div class="row <?php if($modelSchedule["is_exists"] == 1):?> bg-light <?php endif;?>" >
+                        <div class="col-md-2">
+                                <?php echo $key+1 .". "; echo $modelSchedule['schedule']->location->name;?>
+                        
+                        </div> 
+                        
+                        <div class="col-md-2">      
+                            <?php echo date("m-d-Y, H:i", strtotime($modelsEntries[$key]->start_time)) ?>
+                            <?php if($modelSchedule["is_exists"] == 1):?> <i class="fa fa-check text-success"></i>
+                                <?php else: ?> <i class="fa fa-exclamation text-warning"></i>
+                                <?php endif; ?>
+                            </div>
+                            <div class="col-md-1">
+                                <?php echo $modelSchedule['schedule']->weekday;?>
+                            </div> 
+                            <?php if($modelSchedule['schedule']->contract->type == 0): ?>
+                                <div class="col-md-2">
+                                <?php echo $form->field($modelsEntries[$key], "[{$key}]duration")->textInput(['maxlength' => true])->label(false)->hint('Scheduled: '.$modelsEntries[$key]->duration.' Hours') ?></div>
+                            <?php endif;?>
+                            <?php if($modelSchedule['schedule']->contract->type == 1):  ?>
+                                <div class="col-md-1"> <?php echo  $form->field($modelsEntries[$key], "[{$key}]initial_count")->textInput(['maxlength' => true])->label(false)?></div>
+                                <div class="col-md-1"> <?php echo  $form->field($modelsEntries[$key], "[{$key}]count")->textInput(['maxlength' => true])->label(false)?></div>
+                            <?php endif;?>
+                            <div class="col-md-2">
+                                <?php echo $form->field($modelsEntries[$key], "[{$key}]reason_for_change")->dropDownList($modelsEntries[$key]->reasons, ['prompt' => 'Select Reason'])->label(false) ?>
+                            </div>
+                    </div>    
+               <?php endif;?>
             <?php endforeach;?>    
             </div>
             <div class="card-footer">
-                <?php echo Html::submitButton($model->isNewRecord ? 'Submit' : 'Update', ['class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+                <?php echo Html::submitButton($model->isNewRecord ? 'Filter' : 'Update', ['class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
             </div>
         </div>
     <?php ActiveForm::end(); ?>

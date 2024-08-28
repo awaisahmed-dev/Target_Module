@@ -37,9 +37,10 @@ trait MultipleScheduleTrait{
        $dayOfWeek = date('w', strtotime($eventsDate)); 
        
        $event = [];
-       if(Yii::$app->request->get('schedule_contract') <= 0  ) return;
+       if(Yii::$app->request->get('schedule_contract') <= 0  && Yii::$app->user->role != 'provider') return;
         $schedules = Schedule::find()->where(['status' => Schedule::STATUS_ACTIVE])
         ->andFilterWhere(['contract_id' => Yii::$app->request->get('schedule_contract')])
+        ->andFilterWhere(['provider_id' => Yii::$app->user->provider->id])
         ->all();
         foreach ($schedules as $key=> $model) { 
             if($model->day_of_week == $dayOfWeek){ 

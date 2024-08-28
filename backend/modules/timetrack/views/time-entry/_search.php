@@ -37,7 +37,7 @@ use yii\bootstrap4\ActiveForm;
     <?php // echo $form->field($model, 'updated_at') ?>
 
     <div class="form-group">
-        <?php echo Html::submitButton('Search', ['class' => 'btn btn-primary']) ?>
+        <?php echo Html::submitButton('Filter', ['class' => 'btn btn-primary']) ?>
         <?php echo Html::resetButton('Reset', ['class' => 'btn btn-secondary']) ?>
     </div>
 

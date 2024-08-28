@@ -43,7 +43,7 @@ use yii\bootstrap4\ActiveForm;
         <?php  echo $form->field($model, 'day_of_week')->dropDownList($weekdays, ['prompt' => 'Select Week day']) ?>
         </div>
         <div class="col-md-6">
-        <?php  echo $form->field($model, 'title')?>
+        <?php  echo $form->field($model, 'title')->label("Schedule Title") ?>
         </div>
     </div>
     <?php // echo $form->field($model, 'start_time') ?>
@@ -55,7 +55,7 @@ use yii\bootstrap4\ActiveForm;
     <?php // echo $form->field($model, 'updated_at') ?>
 
     <div class="form-group">
-        <?php echo Html::submitButton('Search', ['class' => 'btn btn-primary']) ?>
+        <?php echo Html::submitButton('Fliter', ['class' => 'btn btn-primary']) ?>
         <?php echo Html::resetButton('Reset', ['class' => 'btn btn-secondary']) ?>
     </div>
 

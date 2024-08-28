@@ -30,7 +30,7 @@ use yii\web\JsExpression;
                 <?php echo $form->field($model, 'contract_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                 $contracts,                'id',                'title'            ), ['prompt' => 'Select Contract']) ?>
                 
-                <?php echo $form->field($model, 'title')->textInput(['maxlength' => true]) ?>
+                <?php echo $form->field($model, 'title')->textInput(['maxlength' => true])->label("Schedule Title") ?>
                 <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
                 <?php if($model->isNewRecord):
                         echo $form->field($model, 'day_of_week')->inline()->checkBoxList($weekdays, ['prompt' => 'Select Date']) ;

@@ -15,7 +15,7 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="schedule-index">
     <div class="card">
         <div class="card-header">
-            <?php echo Html::a('Create Schedule', ['create'], ['class' => 'btn btn-success']) ?>
+            <?php echo GhostHtml::a('Create Schedule', ['create'], ['class' => 'btn btn-success']) ?>
         </div>
 
         <div class="card-body p-0">
