@@ -13,7 +13,7 @@ use webvimark\modules\UserManagement\UserManagementModule;
 /* @var $this yii\web\View */
 /* @var $model app\models\UserProfile */
 
-$this->title = $model->full_name;
+$this->title = $model->full_name."'s Profile view";
 $this->params['breadcrumbs'][] = ['label' => 'User Profiles',
     'url' => ['/user-management/user/index']];//'index'
 $this->params['breadcrumbs'][] = $this->title;
@@ -22,7 +22,7 @@ $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="user-profile-view">
 
-    <h1> <?= Html::encode($this->title) ?>'s Profile view</h1>
+    <!-- <h1> <?= Html::encode($this->title) ?>'s Profile view</h1> -->
     
     <p>
     <?= GhostHtml::a(UserManagementModule::t('back', 'Update Profile'), ['/user-management/user-profile/update', 'user_id' => $model->user_id], ['class' => 'btn btn-sm btn-primary pull-right']) ?>
@@ -35,9 +35,9 @@ $this->params['breadcrumbs'][] = $this->title;
             ],
         ]);  ?>
     </p>
-    <div class=""> 
+    <!-- <div class=""> 
         <img src="<?= $model->avatar_base_url."/".$model->avatar_path;?>" width="250px">
-    </div>
+    </div> -->
     <?php
    $detailView =  
     DetailView::widget([
@@ -50,13 +50,15 @@ $this->params['breadcrumbs'][] = $this->title;
             'full_name',
             'user.username',
             'user.email',
-            'job_title',
-            'information:ntext',
             'phone',
             'cell_number',
+            'work_at',
+            'date_of_birth:date',
+            'address:ntext',
             'emergency_contact:ntext',
             'email_alternate:email',
-          
+            'information:ntext',
+            // 'updated_at:date',          
         ],
     ]);
    if($userRole != 'Instructor'){

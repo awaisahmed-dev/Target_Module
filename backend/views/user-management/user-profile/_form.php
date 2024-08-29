@@ -4,6 +4,8 @@ use trntv\filekit\widget\Upload;
 use yii\helpers\Html;
 use yii\widgets\ActiveForm;
 use webvimark\modules\UserManagement\models\rbacDB\Role;
+use kartik\datetime\DateTimePicker;
+use yii\web\JsExpression;
 
 /* @var $this yii\web\View */
 /* @var $model app\models\UserProfile */
@@ -40,7 +42,27 @@ use webvimark\modules\UserManagement\models\rbacDB\Role;
     </div>
     <div class="row">
                 <div class="col-md-6">
-    <?= $form->field($model, 'date_of_birth')->textInput(['maxlength' => true]) ?>    
+    <?= $form->field($model, 'date_of_birth')->textInput(['maxlength' => true]) ?> 
+    <?php
+    // if date of birth is not set set to 30 years ago
+    if (!$model->date_of_birth) {
+        $model->date_of_birth = date('Y-m-d', strtotime('-30 years'));
+    }
+    ?>
+    <?php echo $form->field($model, 'date_of_birth')->widget(
+                    DateTimePicker::class,
+                    [
+                        // 'type' => DateTimePicker::TYPE_INLINE,
+                        'pluginOptions' => [
+                            'format' => 'yyyy-mm-dd',
+                            // 'showMeridian' => true,
+                            'autoclose' => true,
+                            'minView'=> 2,
+
+                            'todayBtn' => true,
+                        ]
+                    ]
+                )?>   
                 </div>
                 <div class="col-md-6">
     <?= $form->field($model, 'CNIC')->textInput(['maxlength' => true])->label("Identity Number") ?>    
@@ -139,12 +161,13 @@ use webvimark\modules\UserManagement\models\rbacDB\Role;
         </div>
         
         
-            <?php echo $form->field($model, 'picture')->widget(
-                Upload::className(),
-                [
-                    'url' => ['/file-storage/upload'],
-                    'maxFileSize' => 5000000, // 5 MiB
-                ]);
+            <?php
+            //  echo $form->field($model, 'picture')->widget(
+            //     Upload::className(),
+            //     [
+            //         'url' => ['/file-storage/upload'],
+            //         'maxFileSize' => 5000000, // 5 MiB
+            //     ]);
             ?>
     </div>
     
