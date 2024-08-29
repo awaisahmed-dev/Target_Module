@@ -239,9 +239,9 @@ $logEntries[] = [
                             'url' => '#',
                             'icon' => FAS::icon('gear', ['class' => ['nav-icon']]),
                             'options' => ['class' => 'nav-item has-treeview'],
-                            'active' => 'general-options' === Yii::$app->controller->module->id &&
+                            'active' => 'general-options' === Yii::$app->controller->module->id ||
                                 ('category' === Yii::$app->controller->id || 'service' === Yii::$app->controller->id 
-                                || 'location' === Yii::$app->controller->id
+                                || 'location' === Yii::$app->controller->id  || 'client' === Yii::$app->controller->id || 'provider' === Yii::$app->controller->id
                             
                                 ),
                             
@@ -251,7 +251,7 @@ $logEntries[] = [
                                     'label' => Yii::t('backend', 'Categories'),
                                     'url' => ['/general-options/category/index'],
                                     'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
-                                    'active' => Yii::$app->controller->id === 'cateory',
+                                    'active' => Yii::$app->controller->id === 'category',
                                     'visible' => Yii::$app->user->can('general_permission'),
                                 ],
                                 [
