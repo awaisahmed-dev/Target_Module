@@ -85,6 +85,7 @@ document.addEventListener('DOMContentLoaded', function() {
       center: 'title',
       right: 'dayGridMonth,timeGridWeek,listWeek,timeGridDay'
     },
+    allDaySlot: false,
     businessHours: {
       // days of week. an array of zero-based day of week integers (0=Sunday)
       // daysOfWeek: [ 1, 2, 3, 4 ], // Monday - Thursday
