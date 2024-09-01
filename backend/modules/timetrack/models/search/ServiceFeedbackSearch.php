@@ -18,7 +18,7 @@ class ServiceFeedbackSearch extends ServiceFeedback
     public function rules()
     {
         return [
-            [['id', 'organization_id', 'provider_id', 'time_entry_id', 'scheduled_patients', 'new_patients', 'follow_up', 'no_show', 'is_private', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['id', 'organization_id', 'provider_id', 'time_entry_id', 'scheduled_patients', 'new_patients', 'follow_up', 'no_show', 'canceled_patients', 'unutilized_time', 'is_private', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['time_entry_date', 'details'], 'safe'],
         ];
     }
@@ -61,6 +61,8 @@ class ServiceFeedbackSearch extends ServiceFeedback
             'new_patients' => $this->new_patients,
             'follow_up' => $this->follow_up,
             'no_show' => $this->no_show,
+            'canceled_patients' => $this->canceled_patients,
+            'unutilized_time' => $this->unutilized_time,
             'is_private' => $this->is_private,
             'status' => $this->status,
             'created_by' => $this->created_by,

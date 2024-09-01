@@ -93,7 +93,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     </div>
             
             
-                    <div class="col-md-2">
+                    <div class="col-md-1">
                         <b> Scheduled Pts. </b> 
                     </div>
                     <div class="col-md-1">
@@ -102,8 +102,14 @@ $this->params['breadcrumbs'][] = $this->title;
                     <div class="col-md-1">
                         <b> Follow Up </b>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-md-1">
                         <b> No Show Pts. </b>
+                    </div>
+                    <div class="col-md-1">
+                        <b> Cancelled Pts. </b>
+                    </div>
+                    <div class="col-md-1">
+                        <b> Un Utilized Time. </b>
                     </div>
                     
                 </div>   
@@ -159,19 +165,21 @@ $this->params['breadcrumbs'][] = $this->title;
                         </div> 
                         
                         <div class="col-md-2">      
-                            <?php echo date("m-d-Y, H:i", strtotime($modelsFeedcacks[$key]->time_entry_date)) ?>
-                            <?php if($modelSchedule["is_exists"] == 1):?> <i class="fa fa-check text-success"></i>
-                                <?php else:?><i class="fa fa-exclamation text-warning"></i><?php endif; ?>
-                            </div>
-                            <div class="col-md-1">
-                                <?php echo $modelSchedule['schedule']->weekday;?>
-                            </div> 
-                        
-                                <div class="col-md-2"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]scheduled_patients")->textInput(['maxlength' => true])->label(false)?></div>
-                                <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]new_patients")->textInput(['maxlength' => true])->label(false)?></div>
-                                <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]follow_up")->textInput(['maxlength' => true])->label(false)?></div>
-                                <div class="col-md-2"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]no_show")->textInput(['maxlength' => true])->label(false)?></div>
-                                
+                        <?php echo date("m-d-Y, H:i", strtotime($modelsFeedcacks[$key]->time_entry_date)) ?>
+                        <?php if($modelSchedule["is_exists"] == 1):?> <i class="fa fa-check text-success"></i>
+                            <?php else:?><i class="fa fa-exclamation text-warning"></i><?php endif; ?>
+                        </div>
+                        <div class="col-md-1">
+                            <?php echo $modelSchedule['schedule']->weekday;?>
+                        </div> 
+                    
+                        <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]scheduled_patients")->textInput(['maxlength' => true])->label(false)?></div>
+                        <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]new_patients")->textInput(['maxlength' => true])->label(false)?></div>
+                        <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]follow_up")->textInput(['maxlength' => true])->label(false)?></div>
+                        <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]no_show")->textInput(['maxlength' => true])->label(false)?></div>
+                        <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]canceled_patients")->textInput(['maxlength' => true])->label(false)?></div>
+                        <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]unutilized_time")->textInput(['maxlength' => true])->label(false)?></div>
+                            
                             
                     </div>
                 <?php endif;?>    

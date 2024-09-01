@@ -19,6 +19,8 @@ use yii\behaviors\TimestampBehavior;
  * @property int|null $new_patients
  * @property int|null $follow_up
  * @property int|null $no_show
+ * @property int|null $canceled_patients
+ * @property int|null $unutilized_time
  * @property string|null $details
  * @property int|null $is_private
  * @property int|null $status
@@ -48,7 +50,7 @@ class ServiceFeedback extends \yii\db\ActiveRecord
     {
         return [
             [['time_entry_date'], 'required'],
-            [['organization_id', 'provider_id', 'time_entry_id', 'scheduled_patients', 'new_patients', 'follow_up', 'no_show', 'is_private', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['organization_id', 'provider_id', 'time_entry_id', 'scheduled_patients', 'new_patients', 'follow_up', 'no_show', 'canceled_patients', 'unutilized_time', 'is_private', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['time_entry_date'], 'safe'],
             [['details'], 'string'],
             [['organization_id'], 'exist', 'skipOnError' => true, 'targetClass' => Organization::className(), 'targetAttribute' => ['organization_id' => 'id']],

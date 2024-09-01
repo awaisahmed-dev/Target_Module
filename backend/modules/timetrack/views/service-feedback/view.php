@@ -37,6 +37,8 @@ $this->params['breadcrumbs'][] = $this->title;
                     'new_patients',
                     'follow_up',
                     'no_show',
+                    'canceled_patients',
+                    'unutilized_time',
                     'details:ntext',
                     'is_private',
                     'status:statuslabel',

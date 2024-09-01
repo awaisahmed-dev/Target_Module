@@ -45,10 +45,15 @@ $this->params['breadcrumbs'][] = $this->title;
                     'scheduled_patients',
                     'new_patients',
                     'follow_up',
-                    'no_show',
+                    ['attribute'=> 'no_show', 'value' => function($model) { return $model->no_show
+                        . " (" .round($model->no_show*100 / $model->scheduled_patients, 2)."%)"; }],
+                    ['attribute'=> 'canceled_patients', 'value' => function($model) { return $model->canceled_patients
+                        . " (" .round($model->canceled_patients*100 / $model->scheduled_patients,2)."%)"; }],
+                    ['label'=>'Confirmed', 'value' => function($model){ return $model->new_patients+$model->follow_up;}     ],
+                    'unutilized_time',
                     // 'details:ntext',
                     // 'is_private',
-                    'status',
+                    'status:statuslabel',
                     'created_by:userlabel',
                     // 'updated_by',
                     'created_at:date',

@@ -39,6 +39,8 @@ use yii\web\JsExpression;
                 <?php echo $form->field($model, 'new_patients')->textInput() ?>
                 <?php echo $form->field($model, 'follow_up')->textInput() ?>
                 <?php echo $form->field($model, 'no_show')->textInput() ?>
+                <?php echo $form->field($model, 'canceled_patients')->textInput() ?>
+                <?php echo $form->field($model, 'unutilized_time')->textInput() ?>
                 <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
                 
                 <?php echo $form->field($model, 'is_private')->dropdownList(['1' => 'Yes', '0' => 'No']) ?>
