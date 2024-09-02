@@ -30,6 +30,9 @@ use yii\web\JsExpression;
                 <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
                 <?php echo $form->field($model, 'type')->inline(true)->radioList($types) ?>
                 <?php echo $form->field($model, 'provider_fee')->textInput() ?>
+
+                <?php echo $form->field($model, 'per_occurence_initial_fee')->textInput() ?>
+                
                 <div class="row">
                     <div class="col-md-6">
                 <?php echo $form->field($model, 'additional_fee_label')->textInput(['maxlength' => true]) ?>
