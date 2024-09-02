@@ -20,7 +20,7 @@ class ProviderSearch extends Provider
         return [
             [['id', 'organization_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['title', 'details'], 'safe'],
-            [['per_hour_fee'], 'number'],
+            [['per_hour_fee', 'per_occurence_initial_fee', 'per_occurence_follow_up_fee', 'np_supervision_fee', 'per_day_fee'], 'number'],
         ];
     }
 

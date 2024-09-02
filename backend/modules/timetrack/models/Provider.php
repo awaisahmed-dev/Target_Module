@@ -56,7 +56,7 @@ class Provider extends \yii\db\ActiveRecord
             [['user_id', 'title', 'status'], 'required'],
             [['organization_id', 'user_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['details'], 'string'],
-            [['per_hour_fee'], 'number'],
+            [['per_hour_fee', 'per_occurence_initial_fee', 'per_occurence_follow_up_fee', 'np_supervision_fee', 'per_day_fee'], 'number'],
             [['title'], 'string', 'max' => 255],
             [['organization_id'], 'exist', 'skipOnError' => true, 'targetClass' => Organization::className(), 'targetAttribute' => ['organization_id' => 'id']],
             [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['user_id' => 'id']],

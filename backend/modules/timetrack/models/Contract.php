@@ -66,7 +66,7 @@ class Contract extends \yii\db\ActiveRecord
             [[ 'client_id', 'provider_id', 'type'], 'required'],
             [['organization_id', 'service_id',  'client_id', 'provider_id', 'type', 'currency', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['details'], 'string'],
-            [['provider_fee', 'additional_fee', 'client_charges', 'threshold'], 'number'],
+            [['provider_fee', 'additional_fee', 'client_charges', 'threshold', 'per_occurence_initial_fee'], 'number'],
             [['start_date', 'end_date'], 'safe'],
             [['title', 'additional_fee_label'], 'string', 'max' => 255],
             [['client_id'], 'exist', 'skipOnError' => true, 'targetClass' => Client::className(), 'targetAttribute' => ['client_id' => 'id']],
