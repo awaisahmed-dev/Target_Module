@@ -37,7 +37,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'details:ntext',
                     'type',
                     ['attribute' => 'provider_fee', 'visible'=> Yii::$app->user->role != "client", 'format'=>'currency'],
-                    ['attribute' => 'per_occurence_initial_fee:currency', 'visible'=> Yii::$app->user->role != "client", 'format'=>'currency'],
+                    ['attribute' => 'per_occurence_initial_fee', 'visible'=> Yii::$app->user->role != "client", 'format'=>'currency'],
                     [ 'attribute' =>'client_charges', 'visible'=> Yii::$app->user->role != "provider" , 'format'=>'currency'],
                     'additional_fee_label',
                     'additional_fee:currency',
