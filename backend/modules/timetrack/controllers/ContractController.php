@@ -49,6 +49,8 @@ class ContractController extends Controller
             $this->processContracts();
 
         }
+        //Set Flash message 
+        if(Yii::$app->request->get('selectcontract')) {Yii::$app->session->setFlash('info', 'Please navigate to any contract, Add schedule.');}
 
         return $this->render('index', [
             'searchModel' => $searchModel,

@@ -571,6 +571,30 @@ $logEntries[] = [
         <!-- /content header -->
 
         <!-- main content -->
+         <!-- Main content -->
+         <section class="content">
+                <?php if ( Yii::$app->session->hasFlash('success') ): ?>
+	<div class="alert alert-success text-center">
+		<?= Yii::$app->session->getFlash('success') ?>
+	</div>
+    <?php endif;
+        if ( Yii::$app->session->hasFlash('info') ): ?> 
+        <div class="alert alert-info text-center">
+		<?= Yii::$app->session->getFlash('info') ?>
+	</div>
+    <?php endif; 
+        if ( Yii::$app->session->hasFlash('warning') ): ?> 
+        <div class="alert alert-warning text-center">
+		<?= Yii::$app->session->getFlash('warning') ?>
+	</div>
+    <?php endif; 
+        if ( Yii::$app->session->hasFlash('danger') ): ?> 
+        <div class="alert alert-danger text-center">
+		<?= Yii::$app->session->getFlash('danger') ?>
+	</div>
+    <?php endif; ?>
+                
+            </section><!-- /.content -->
         <section class="content">
             <div class="container-fluid">
                 <?php if (Yii::$app->session->hasFlash('alert')) : ?>
