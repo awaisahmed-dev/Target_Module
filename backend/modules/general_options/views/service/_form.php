@@ -20,9 +20,11 @@ use yii\bootstrap4\ActiveForm;
                 <?php echo $form->field($model, 'name')->textInput(['maxlength' => true]) ?>
                 <?php echo $form->field($model, 'category_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                 $categories,                'id',                'name'            ), ['prompt' => 'Select Category']) ?>
-                <?php echo $form->field($model, 'type_id')->textInput() ?>
+                <?php echo $form->field($model, 'type_id')->dropDownList(\yii\helpers\ArrayHelper::map(
+                $serviceTypes,                'id',                'name'            ), ['prompt' => 'Select Service Type']) ?>
+                
                 <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
-                <?php echo $form->field($model, 'basic_fee')->textInput() ?>
+                <?php //echo $form->field($model, 'basic_fee')->textInput() ?>
                 <?php echo $form->field($model, 'status')->dropdownList(['1' => 'Active', '0' => 'Inactive']) ?>
                 
             </div>

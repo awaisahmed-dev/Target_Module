@@ -35,7 +35,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['class' => 'yii\grid\SerialColumn'],
 
                     'id',
-                    'organization_id',
+                    // 'organization_id',
                     'name',
                     // 'details:ntext',
                     'status:statuslabel',

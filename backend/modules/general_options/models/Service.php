@@ -94,13 +94,23 @@ class Service extends \yii\db\ActiveRecord
     }
 
     /**
-     * Gets query for [[Organization]].
+     * Gets query for [[Category]].
      *
-     * @return \yii\db\ActiveQuery|\backend\modules\general_options\models\query\OrganizationQuery
+     * @return \yii\db\ActiveQuery|\backend\modules\general_options\models\query\CategoryQuery
      */
     public function getOrganization()
     {
         return $this->hasOne(Organization::className(), ['id' => 'organization_id']);
+    }
+
+    /**
+     * Gets query for [[Organization]].
+     *
+     * @return \yii\db\ActiveQuery|\backend\modules\general_options\models\query\OrganizationQuery
+     */
+    public function getServiceType()
+    {
+        return $this->hasOne(ServiceType::className(), ['id' => 'type_id']);
     }
     
     /**

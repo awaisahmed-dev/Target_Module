@@ -29,14 +29,14 @@ $this->params['breadcrumbs'][] = $this->title;
                 'model' => $model,
                 'attributes' => [
                     'id',
-                    'organization_id',
+                    // 'organization_id',
                     'name',
                     'details:ntext',
-                    'status',
-                    'created_by',
-                    'updated_by',
-                    'created_at',
-                    'updated_at',
+                    'status:statuslabel',
+                    'created_by:userlabel',
+                    'updated_by:userlabel',
+                    'created_at:date',
+                    'updated_at:date',
                     
                 ],
             ]) ?>

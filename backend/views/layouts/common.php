@@ -261,6 +261,13 @@ $logEntries[] = [
                                     'active' => Yii::$app->controller->id === 'service',
                                     'visible' => Yii::$app->user->can('general_permission'),
                                 ],
+                                [
+                                    'label' => Yii::t('backend', 'Service Types'),
+                                    'url' => ['/general-options/service-type/index'],
+                                    'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
+                                    'active' => Yii::$app->controller->id === 'service-type',
+                                    'visible' => Yii::$app->user->can('general_permission'),
+                                ],
                                 
                                 [
                                     'label' => Yii::t('backend', 'Clinics/Clients'),
