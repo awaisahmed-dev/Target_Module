@@ -3,6 +3,7 @@
 namespace backend\modules\general_options\controllers;
 
 use Yii;
+use backend\modules\general_options\models\Category;
 use backend\modules\general_options\models\Service;
 use backend\modules\general_options\models\search\ServiceSearch;
 use yii\web\Controller;
@@ -69,6 +70,7 @@ class ServiceController extends Controller
         }
         return $this->render('create', [
             'model' => $model,
+            'categories' => Category::find()->where(['status' => Category::STATUS_ACTIVE])->all(),
         ]);
     }
 
@@ -87,6 +89,7 @@ class ServiceController extends Controller
         }
         return $this->render('update', [
             'model' => $model,
+            'categories' => Category::find()->where(['status' => Category::STATUS_ACTIVE])->all(),
         ]);
     }
 

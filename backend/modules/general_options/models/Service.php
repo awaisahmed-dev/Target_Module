@@ -102,6 +102,16 @@ class Service extends \yii\db\ActiveRecord
     {
         return $this->hasOne(Organization::className(), ['id' => 'organization_id']);
     }
+    
+    /**
+     * Gets query for [[Category]].
+     *
+     * @return \yii\db\ActiveQuery|\backend\modules\general_options\models\query\CategoryQuery
+     */
+    public function getCategory()
+    {
+        return $this->hasOne(Category::className(), ['id' => 'category_id']);
+    }
 
     /**
      * Gets query for [[TimeEntries]].

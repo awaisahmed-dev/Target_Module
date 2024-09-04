@@ -2,7 +2,8 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
-
+use yii\helpers\ArrayHelper;
+use backend\modules\general_options\models\Category;
 /**
  * @var yii\web\View $this
  * @var backend\modules\general_options\models\search\ServiceSearch $searchModel
@@ -37,7 +38,11 @@ $this->params['breadcrumbs'][] = $this->title;
                     'id',
                     // 'organization_id',
                     'name',
-                    'category.title',
+                    ['attribute' =>'category_id', 
+                    'value'=>function($model){ return $model->name;},
+                    'label' =>'Category', 
+                    'filter' => ArrayHelper::map(Category::find()->where(['status' => Category::STATUS_ACTIVE])->all(), 'id', 'name'),
+                    ] ,
                     'type_id',
                     // 'details:ntext',
                     'basic_fee:currency',

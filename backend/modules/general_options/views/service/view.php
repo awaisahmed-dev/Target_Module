@@ -31,7 +31,10 @@ $this->params['breadcrumbs'][] = $this->title;
                     'id',
                     // 'organization_id',
                     'name',
-                    'category.title',
+                   ['attribute' =>'category_id', 
+                    'value'=>function($model){ return $model->name;},
+                    'label' =>'Category' 
+                   ] ,
                     'type_id',
                     'details:ntext',
                     'basic_fee:currency',
