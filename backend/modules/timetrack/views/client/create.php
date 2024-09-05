@@ -6,7 +6,7 @@
  */
 
 $this->title = 'Create Clinic/Client';
-$this->params['breadcrumbs'][] = ['label' => 'Clinics/Clients', 'url' => ['index']];
+$this->params['breadcrumbs'][] = ['label' => 'Clients', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="client-create">

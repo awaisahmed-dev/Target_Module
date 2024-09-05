@@ -3,9 +3,7 @@
 namespace backend\modules\timetrack\models;
 
 use Yii;
-use yii\behaviors\BlameableBehavior;
-use yii\behaviors\SluggableBehavior;
-use yii\behaviors\TimestampBehavior;
+use backend\modules\UserManagement\models\iUser as User;
 /**
  * This is the model class for table "client".
  *
@@ -21,16 +19,37 @@ use yii\behaviors\TimestampBehavior;
  * @property int|null $updated_by
  * @property int|null $created_at
  * @property int|null $updated_at
+ * @property int|null $user_id
+ * @property string|null $phone
+ * @property string|null $website
+ * @property string|null $address
+ * @property string|null $city
+ * @property string|null $postal_code
+ * @property string|null $state
+ * @property string|null $county
+ * @property string|null $type
+ * @property string|null $dmh_level
+ * @property string|null $clinic_license
+ * @property string|null $dea_status
+ * @property string|null $schedule_II_IV
+ * @property string|null $emr
+ * @property string|null $emr_staff_id
+ * @property string|null $camera_ext
+ * @property string|null $polycom_ip_address
+ * @property int|null $ma_user_id
+ * @property int|null $client_user_id
  *
  * @property Contract[] $contracts
  * @property Invoice[] $invoices
+ * @property Location[] $locations
  * @property Organization $organization
+ * @property Schedule[] $schedules
  * @property TimeEntry[] $timeEntries
+ * @property User $user
  */
 class Client extends \yii\db\ActiveRecord
 {
-    const STATUS_INACTIVE = 0;
-    const STATUS_ACTIVE = 1;
+    public $ma_user; public $client_user;
     /**
      * {@inheritdoc}
      */
@@ -45,23 +64,16 @@ class Client extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['title'], 'required'],
-            [['organization_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
-            [['details'], 'string'],
+            [['organization_id'], 'required'],
+            [['organization_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at', 'user_id', 'ma_user_id', 'client_user_id'], 'integer'],
+            [['details', 'address'], 'string'],
             [['per_hour_charge', 'monthly_charge', 'fix_charge'], 'number'],
-            [['title'], 'string', 'max' => 255],
+            [['title', 'phone', 'website', 'city', 'postal_code', 'state', 'county', 'type', 'dmh_level', 'clinic_license', 'dea_status', 'schedule_II_IV', 'emr', 'emr_staff_id', 'camera_ext', 'polycom_ip_address'], 'string', 'max' => 255],
             [['organization_id'], 'exist', 'skipOnError' => true, 'targetClass' => Organization::className(), 'targetAttribute' => ['organization_id' => 'id']],
+            [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['user_id' => 'id']],
         ];
     }
 
-    public function behaviors()
-    {
-        return [
-            TimestampBehavior::class,
-            BlameableBehavior::class,
-        ];    
-    }
-    
     /**
      * {@inheritdoc}
      */
@@ -75,6 +87,25 @@ class Client extends \yii\db\ActiveRecord
             'per_hour_charge' => 'Per Hour Charge',
             'monthly_charge' => 'Monthly Charge',
             'fix_charge' => 'Fix Charge',
+            'phone' => 'Phone',
+            'website' => 'Website',
+            'address' => 'Address',
+            'city' => 'City',
+            'postal_code' => 'Postal Code',
+            'state' => 'State',
+            'county' => 'County',
+            'type' => 'Type',
+            'dmh_level' => 'DMH Level',
+            'clinic_license' => 'Clinic License',
+            'dea_status' => 'DEA Status',
+            'schedule_II_IV' => 'Schedule II IV',
+            'emr' => 'EMR',
+            'emr_staff_id' => 'EMR Staff ID',
+            'camera_ext' => 'Camera Ext',
+            'polycom_ip_address' => 'Polycom IP Address',
+            'ma_user_id' => 'Ma User ID',
+            'client_user_id' => 'Client User ID',
+            'user_id' => 'User ID',
             'status' => 'Status',
             'created_by' => 'Created By',
             'updated_by' => 'Updated By',
@@ -86,7 +117,7 @@ class Client extends \yii\db\ActiveRecord
     /**
      * Gets query for [[Contracts]].
      *
-     * @return \yii\db\ActiveQuery
+     * @return \yii\db\ActiveQuery|\backend\modules\timetrack\models\query\ContractQuery
      */
     public function getContracts()
     {
@@ -96,7 +127,7 @@ class Client extends \yii\db\ActiveRecord
     /**
      * Gets query for [[Invoices]].
      *
-     * @return \yii\db\ActiveQuery
+     * @return \yii\db\ActiveQuery|\backend\modules\timetrack\models\query\InvoiceQuery
      */
     public function getInvoices()
     {
@@ -104,9 +135,19 @@ class Client extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[Locations]].
+     *
+     * @return \yii\db\ActiveQuery|\backend\modules\timetrack\models\query\LocationQuery
+     */
+    public function getLocations()
+    {
+        return $this->hasMany(Location::className(), ['client_id' => 'id']);
+    }
+
+    /**
      * Gets query for [[Organization]].
      *
-     * @return \yii\db\ActiveQuery
+     * @return \yii\db\ActiveQuery|\backend\modules\timetrack\models\query\OrganizationQuery
      */
     public function getOrganization()
     {
@@ -114,23 +155,50 @@ class Client extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[Schedules]].
+     *
+     * @return \yii\db\ActiveQuery|\backend\modules\timetrack\models\query\ScheduleQuery
+     */
+    public function getSchedules()
+    {
+        return $this->hasMany(Schedule::className(), ['client_id' => 'id']);
+    }
+
+    /**
      * Gets query for [[TimeEntries]].
      *
-     * @return \yii\db\ActiveQuery
+     * @return \yii\db\ActiveQuery|\backend\modules\timetrack\models\query\TimeEntryQuery
      */
     public function getTimeEntries()
     {
         return $this->hasMany(TimeEntry::className(), ['client_id' => 'id']);
     }
 
-    public function beforeSave($insert) {
-        
-        if (parent::beforeSave($insert)) {
-            
-            if(!isset($this->organization_id) && $insert)
-              $this->organization_id = Yii::$app->user->organization->id;
-        }
+    /**
+     * Gets query for [[User]].
+     *
+     * @return \yii\db\ActiveQuery|\backend\modules\timetrack\models\query\UserQuery
+     */
+    public function getUser()
+    {
+        return $this->hasOne(User::className(), ['id' => 'user_id']);
+    }
+    public function getMauser()
+    {
+        return $this->hasOne(User::className(), ['id' => 'ma_user_id']);
+    }
+    
+    public function getClientuser()
+    {
+        return $this->hasOne(User::className(), ['id' => 'client_user_id']);
+    }
 
-        return parent::beforeSave($insert);
-    }        
+    /**
+     * {@inheritdoc}
+     * @return \backend\modules\timetrack\models\query\ClientQuery the active query used by this AR class.
+     */
+    public static function find()
+    {
+        return new \backend\modules\timetrack\models\query\ClientQuery(get_called_class());
+    }
 }

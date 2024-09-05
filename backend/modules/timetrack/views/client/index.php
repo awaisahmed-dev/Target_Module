@@ -9,13 +9,13 @@ use yii\grid\GridView;
  * @var yii\data\ActiveDataProvider $dataProvider
  */
 
-$this->title = 'Clinics/Clients';
+$this->title = 'Clinics / Clients';
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="client-index">
     <div class="card">
         <div class="card-header">
-            <?php echo Html::a('Create Clinic/Client', ['create'], ['class' => 'btn btn-success']) ?>
+            <?php echo Html::a('Create Client', ['create'], ['class' => 'btn btn-success']) ?>
         </div>
 
         <div class="card-body p-0">
@@ -37,15 +37,35 @@ $this->params['breadcrumbs'][] = $this->title;
                     'id',
                     // 'organization_id',
                     'title',
-                    'details:ntext',
+                    // 'details:ntext',
                     'per_hour_charge',
                     // 'monthly_charge',
                     // 'fix_charge',
-                    'status:statuslabel',
-                    // 'created_by',
+                    
+                    'phone',
+                    // 'website',
+                    // 'address:ntext',
+                    'city',
+                    'postal_code',
+                    'state',
+                    // 'county',
+                    // 'type',
+                    // 'dmh_level',
+                    // 'clinic_license',
+                    // 'dea_status',
+                    // 'schedule_II_IV',
+                    // 'emr',
+                    // 'emr_staff_id',
+                    // 'camera_ext',
+                    // 'polycom_ip_address',
+                    // 'ma_user_id',
+                    // 'client_user_id',
+                     'status:statuslabel',
+                    'created_by:userlabel',
                     // 'updated_by',
                     'created_at:date',
                     // 'updated_at',
+                    // 'user_id',
                     
                     ['class' => \common\widgets\ActionColumn::class],
                 ],

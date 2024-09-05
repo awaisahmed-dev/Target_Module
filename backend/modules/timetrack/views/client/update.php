@@ -6,7 +6,7 @@
  */
 
 $this->title = 'Update Clinic/Client: ' . ' ' . $model->title;
-$this->params['breadcrumbs'][] = ['label' => 'Clinic/Clients', 'url' => ['index']];
+$this->params['breadcrumbs'][] = ['label' => 'Clients', 'url' => ['index']];
 $this->params['breadcrumbs'][] = ['label' => $model->title, 'url' => ['view', 'id' => $model->id]];
 $this->params['breadcrumbs'][] = 'Update';
 ?>

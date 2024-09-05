@@ -9,7 +9,7 @@ use yii\widgets\DetailView;
  */
 
 $this->title = $model->title;
-$this->params['breadcrumbs'][] = ['label' => 'Clinic/Clients', 'url' => ['index']];
+$this->params['breadcrumbs'][] = ['label' => 'Clients', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="client-view">
@@ -35,11 +35,32 @@ $this->params['breadcrumbs'][] = $this->title;
                     'per_hour_charge:currency',
                     'monthly_charge:currency',
                     'fix_charge:currency',
+                    
+                    'phone',
+                    'website:url',
+                    'address:ntext',
+                    'city',
+                    'postal_code',
+                    'state',
+                    'county',
+                    'type',
+                    'dmh_level',
+                    'clinic_license',
+                    'dea_status',
+                    'schedule_II_IV',
+                    'emr',
+                    'emr_staff_id',
+                    'camera_ext',
+                    'polycom_ip_address',
+                    'ma_user_id:userlabel',
+                    'client_user_id:userlabel',
+                    // 'user_id',
                     'status:statuslabel',
                     'created_by:userlabel',
                     'updated_by:userlabel',
                     'created_at:date',
                     'updated_at:date',
+                    
                     
                 ],
             ]) ?>
