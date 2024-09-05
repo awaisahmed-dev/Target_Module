@@ -242,7 +242,7 @@ $logEntries[] = [
                             'active' => 'general-options' === Yii::$app->controller->module->id ||
                                 ('category' === Yii::$app->controller->id || 'service' === Yii::$app->controller->id 
                                 || 'location' === Yii::$app->controller->id  || 'client' === Yii::$app->controller->id || 'provider' === Yii::$app->controller->id
-                            
+                                || 'credentials' === Yii::$app->controller->id
                                 ),
                             
 
