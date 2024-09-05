@@ -56,7 +56,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 ],
             ]) ?>
         </div>
-        
+        <?php if($model->credentials):?>
         <div class="card-body">
             <h2>Credentails</h2>
             <?php echo DetailView::widget([
@@ -79,5 +79,6 @@ $this->params['breadcrumbs'][] = $this->title;
                 ],
             ]) ?>
         </div>
+        <?php endif;?>
     </div>
 </div>
