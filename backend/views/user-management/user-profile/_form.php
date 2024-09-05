@@ -94,6 +94,113 @@ use yii\web\JsExpression;
 
     <div class="row " >
         <div class="col-md-12">
+        <a data-toggle="collapse" href="#collapseProviderDetails" aria-expanded="false" aria-controls="collapseProviderDetails" class="float-right btn btn-primary mb-2">Provider Details</a>
+        </div>
+    </div >
+
+   <div class="collapse collapsed" id="collapseProviderDetails">
+    <h2>Provider Details </h2>
+        <div class="row">
+            <div class="col-md-6">
+            <?= $form->field($model, 'npi_number')->textInput(['maxlength' => true]) ?>
+            </div>
+            <div class="col-md-6">
+            <?= $form->field($model, 'dmv_state')->textInput(['maxlength' => true]) ?>
+            </div>
+        </div>
+        
+        <?php echo $form->field($model, 'dl_expiration')->widget(
+                    DateTimePicker::class,
+                    [
+                        // 'type' => DateTimePicker::TYPE_INLINE,
+                        'pluginOptions' => [
+                            'format' => 'yyyy-mm-dd',
+                            // 'showMeridian' => true,
+                            'autoclose' => true,
+                            'minView'=> 2,
+
+                            'todayBtn' => true,
+                        ]
+                    ]
+                )?>  
+
+        <div class="row">
+            <div class="col-md-6">
+            <?= $form->field($model, 'cv_uploaded')->textInput(['maxlength' => true]) ?>
+            </div>
+            <div class="col-md-6">
+            
+            <?php echo $form->field($model, 'cv_date')->widget(
+                    DateTimePicker::class,
+                    [
+                        // 'type' => DateTimePicker::TYPE_INLINE,
+                        'pluginOptions' => [
+                            'format' => 'yyyy-mm-dd',
+                            // 'showMeridian' => true,
+                            'autoclose' => true,
+                            'minView'=> 2,
+
+                            'todayBtn' => true,
+                        ]
+                    ]
+                )?>  
+            
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6">
+            <?= $form->field($model, 'npdb_reviewed')->textInput(['maxlength' => true]) ?>
+            </div>
+            <div class="col-md-6">
+            
+            <?php echo $form->field($model, 'npdb_date')->widget(
+                    DateTimePicker::class,
+                    [
+                        // 'type' => DateTimePicker::TYPE_INLINE,
+                        'pluginOptions' => [
+                            'format' => 'yyyy-mm-dd',
+                            // 'showMeridian' => true,
+                            'autoclose' => true,
+                            'minView'=> 2,
+
+                            'todayBtn' => true,
+                        ]
+                    ]
+                )?>  
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6">
+            <?= $form->field($model, 'cme_60_day')->textInput(['maxlength' => true]) ?>
+            </div>
+            <div class="col-md-6">
+            <?= $form->field($model, 'cahq_number')->textInput(['maxlength' => true]) ?>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6">
+            <?= $form->field($model, 'cahq_username')->textInput(['maxlength' => true]) ?>
+            </div>
+            <div class="col-md-6">
+            <?= $form->field($model, 'cahq_password')->textInput(['maxlength' => true]) ?>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6">
+            <?= $form->field($model, 'pecos_login')->textInput(['maxlength' => true]) ?>
+            </div>
+            <div class="col-md-6">
+            <?= $form->field($model, 'pecos_password')->textInput(['maxlength' => true]) ?>
+            </div>
+        </div>
+
+    </div>
+    <div class="row " >
+        <div class="col-md-12">
         <a data-toggle="collapse" href="#collapseProfile" aria-expanded="false" aria-controls="collapseProfile" class="float-right btn btn-primary mb-2">More Details</a>
         </div>
     </div >
