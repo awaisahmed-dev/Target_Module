@@ -99,6 +99,15 @@ class Provider extends \yii\db\ActiveRecord
     {
         return $this->hasMany(Contract::className(), ['provider_id' => 'id']);
     }
+    /**
+     * Gets query for [[Credentials]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getCredentials()
+    {
+        return $this->hasMany(Credentials::className(), ['provider_id' => 'id']);
+    }
 
     /**
      * Gets query for [[DuePayments]].

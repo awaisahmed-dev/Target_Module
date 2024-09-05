@@ -1,0 +1,113 @@
+<?php
+
+namespace backend\modules\timetrack\models;
+
+use Yii;
+
+/**
+ * This is the model class for table "credentials".
+ *
+ * @property int $id
+ * @property int $organization_id
+ * @property int $provider_id
+ * @property string|null $medical_license
+ * @property string|null $medical_license_expiration_date
+ * @property string|null $medical_license_issuance_date
+ * @property string|null $dea_number
+ * @property string|null $dea_expiration_date
+ * @property string|null $malpractice_insurance
+ * @property string|null $malpractice_expiration_date
+ * @property string|null $credentialing
+ * @property string|null $pave_username
+ * @property string|null $pave_password
+ *
+ * @property Organization $organization
+ * @property Provider $provider
+ */
+class Credentials extends \yii\db\ActiveRecord
+{
+    /**
+     * {@inheritdoc}
+     */
+    public static function tableName()
+    {
+        return 'credentials';
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function rules()
+    {
+        return [
+            [[ 'provider_id'], 'required'],
+            [['organization_id', 'provider_id'], 'integer'],
+            [['medical_license_expiration_date', 'medical_license_issuance_date', 'dea_expiration_date', 'malpractice_expiration_date'], 'safe'],
+            [['medical_license', 'dea_number', 'malpractice_insurance', 'credentialing', 'pave_username', 'pave_password'], 'string', 'max' => 255],
+            [['organization_id'], 'exist', 'skipOnError' => true, 'targetClass' => Organization::className(), 'targetAttribute' => ['organization_id' => 'id']],
+            [['provider_id'], 'exist', 'skipOnError' => true, 'targetClass' => Provider::className(), 'targetAttribute' => ['provider_id' => 'id']],
+        ];
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function attributeLabels()
+    {
+        return [
+            'id' => 'ID',
+            'organization_id' => 'Organization ID',
+            'provider_id' => 'Provider ID',
+            'medical_license' => 'Medical License',
+            'medical_license_expiration_date' => 'Medical License Expiration ',
+            'medical_license_issuance_date' => 'Medical License Issuance ',
+            'dea_number' => 'DEA Number',
+            'dea_expiration_date' => 'DEA Expiration ',
+            'malpractice_insurance' => 'Malpractice Insurance',
+            'malpractice_expiration_date' => 'Malpractice Expiration ',
+            'credentialing' => 'Credentialing',
+            'pave_username' => 'PAVE Username',
+            'pave_password' => 'PAVE Password',
+        ];
+    }
+
+    /**
+     * Gets query for [[Organization]].
+     *
+     * @return \yii\db\ActiveQuery|\backend\modules\timetrack\models\query\OrganizationQuery
+     */
+    public function getOrganization()
+    {
+        return $this->hasOne(Organization::className(), ['id' => 'organization_id']);
+    }
+
+    /**
+     * Gets query for [[Provider]].
+     *
+     * @return \yii\db\ActiveQuery|\backend\modules\timetrack\models\query\ProviderQuery
+     */
+    public function getProvider()
+    {
+        return $this->hasOne(Provider::className(), ['id' => 'provider_id']);
+    }
+
+    /**
+     * {@inheritdoc}
+     * @return \backend\modules\timetrack\models\query\CredentialsQuery the active query used by this AR class.
+     */
+    public static function find()
+    {
+        return new \backend\modules\timetrack\models\query\CredentialsQuery(get_called_class());
+    }
+
+    public function beforeSave($insert) {
+        
+        if (parent::beforeSave($insert)) {
+            
+            if(!isset($this->organization_id) && $insert)
+              $this->organization_id = Yii::$app->user->organization->id;
+        }
+
+        return parent::beforeSave($insert);
+    }
+}
