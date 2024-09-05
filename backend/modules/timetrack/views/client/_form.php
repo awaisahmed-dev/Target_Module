@@ -58,15 +58,40 @@ use yii\widgets\Pjax;
                 <?php echo $form->field($model, 'county')->textInput(['maxlength' => true]) ?>
                     </div>
                 </div>
+                <div class="row">
+                    <div class="col-md-6">
                 <?php echo $form->field($model, 'type')->textInput(['maxlength' => true]) ?>
+                    </div>  
+                    <div class="col-md-6">
                 <?php echo $form->field($model, 'dmh_level')->textInput(['maxlength' => true]) ?>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
                 <?php echo $form->field($model, 'clinic_license')->textInput(['maxlength' => true]) ?>
+                    </div>
+                    <div class="col-md-6">
                 <?php echo $form->field($model, 'dea_status')->textInput(['maxlength' => true]) ?>
+                    </div>
+                </div>
                 <?php echo $form->field($model, 'schedule_II_IV')->textInput(['maxlength' => true]) ?>
+                <div class="row">
+                    <div class="col-md-6">
                 <?php echo $form->field($model, 'emr')->textInput(['maxlength' => true]) ?>
+                    </div>
+                    <div class="col-md-6">
                 <?php echo $form->field($model, 'emr_staff_id')->textInput(['maxlength' => true]) ?>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
                 <?php echo $form->field($model, 'camera_ext')->textInput(['maxlength' => true]) ?>
+                    </div>
+                    <div class="col-md-6">
                 <?php echo $form->field($model, 'polycom_ip_address')->textInput(['maxlength' => true]) ?>
+                    </div>
+                </div>
                 
                 <?php if($model->isNewRecord or !$model->mauser):?>
                 <a href="/user-management/user/create?role=provider" style="float: right; margin: 0 5px;" >
