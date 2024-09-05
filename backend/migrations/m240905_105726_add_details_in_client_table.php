@@ -51,7 +51,7 @@ class m240905_105726_add_details_in_client_table extends Migration
         $this->dropColumn('{{%client}}', 'dmh_level');
         $this->dropColumn('{{%client}}', 'clinic_license');
         $this->dropColumn('{{%client}}', 'dea_status');
-        $this-dropdColumn('{{%client}}', 'schedule_II_IV');
+        $this->dropColumn('{{%client}}', 'schedule_II_IV');
         
         $this->dropColumn('{{%client}}', 'emr');
         $this->dropColumn('{{%client}}', 'emr_staff_id');
