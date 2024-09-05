@@ -49,6 +49,8 @@ use backend\modules\UserManagement\models\iUser as User;
  */
 class Client extends \yii\db\ActiveRecord
 {
+    const STATUS_INACTIVE = 0;
+    const STATUS_ACTIVE = 1;
     public $ma_user; public $client_user;
     /**
      * {@inheritdoc}
