@@ -78,6 +78,7 @@ class ProviderController extends Controller
                 $userModel->assignRole($userModel->id, 'provider');
                 $profileModel->user_id = $userModel->id; $model->user_id = $userModel->id;}
               if($profileModel->save()){
+                $model->title = $profileModel->firstname. " ". $profileModel->lastname;
                 $model->save();
                 return $this->redirect(['view', 'id' => $model->id]);
             }
