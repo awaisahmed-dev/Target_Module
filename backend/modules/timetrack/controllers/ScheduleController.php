@@ -119,7 +119,8 @@ class ScheduleController extends Controller
             'clients' => Client::find()->where(['status' => Client::STATUS_ACTIVE])->all(),
             'providers' => Provider::find()->where(['status' => Provider::STATUS_ACTIVE])->all(),
             'contracts' => Contract::find()->where(['status' => Contract::STATUS_ACTIVE])->all(),
-            'locations' => Location::find()->where(['status' => Location::STATUS_ACTIVE])->all(),
+            'locations' => Location::find()->where(['status' => Location::STATUS_ACTIVE])
+            ->andWhere(['client_id' => $model->client_id])->all(),
             'weekdays' => Schedule::WEEKDAYS, 
         ]);
     }
@@ -143,7 +144,8 @@ class ScheduleController extends Controller
             'clients' => Client::find()->where(['status' => Client::STATUS_ACTIVE])->all(),
             'providers' => Provider::find()->where(['status' => Provider::STATUS_ACTIVE])->all(),
             'contracts' => Contract::find()->where(['status' => Contract::STATUS_ACTIVE])->all(),
-            'locations' => Location::find()->where(['status' => Location::STATUS_ACTIVE])->all(),
+            'locations' => Location::find()->where(['status' => Location::STATUS_ACTIVE])
+            ->andWhere(['client_id' => $model->client_id])->all(),
             'weekdays' => Schedule::WEEKDAYS, 
         ]);
     }
