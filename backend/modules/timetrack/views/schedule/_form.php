@@ -18,7 +18,9 @@ use yii\web\JsExpression;
                 <?php echo $form->errorSummary($model); ?>
 
                 <?php //echo $form->field($model, 'organization_id')->textInput() ?>
-
+<!-- Button to show contract -->
+                <a class="btn btn-primary float-right mb-2" data-toggle="collapse" href="#collapseContract" role="button" aria-expanded="false" aria-controls="collapseContract">Contract Details</a>
+                <div class="collapse" id="collapseContract">
                 <?php echo $form->field($model, 'service_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                 $services,                'id',                'name'            ), ['prompt' => 'Select Service']) ?>
 
@@ -29,7 +31,7 @@ use yii\web\JsExpression;
                 $providers,                'id',                'title'            ), ['prompt' => 'Select Provider']) ?>
                 <?php echo $form->field($model, 'contract_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                 $contracts,                'id',                'title'            ), ['prompt' => 'Select Contract']) ?>
-                
+                </div>
                 <?php echo $form->field($model, 'title')->textInput(['maxlength' => true])->label("Schedule Title") ?>
                 <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
                 <?php if($model->isNewRecord):
