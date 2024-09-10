@@ -2,6 +2,8 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
+use webvimark\modules\UserManagement\components\GhostHtml;
+
 
 /**
  * @var yii\web\View $this
