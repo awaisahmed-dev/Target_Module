@@ -191,7 +191,7 @@ class ScheduleController extends Controller
                 
                 $event['start'] = date('Y-m-d', strtotime( $eventsDate)). "T". $model->start_time;
                 $event['end'] = date('Y-m-d', strtotime( $eventsDate)). "T". $model->end_time;
-                if(date('Y-m-d', strtotime( $eventsDate)) <= date('Y-m-d')){
+                if(date('Y-m-d', strtotime( $eventsDate)) <= date('Y-m-d') && $model->status != 0){
                     $event['url'] = "/time-track/time-entry/create?schedule_id=".$model->id."&schedule_start=".$event['start']."&schedule_end=".$event['end'];
                 }
                 // Set event background color in full calendar if $venetsDate is greated than today
