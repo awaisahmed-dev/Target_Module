@@ -76,9 +76,9 @@ class ProviderController extends Controller
             $profileModel->load(Yii::$app->request->post());
             if($userModel->save()) {
                 $userModel->assignRole($userModel->id, 'provider');
-                $profileModel->user_id = $userModel->id; $model->user_id = $userModel->id;}
+                $profileModel->user_id = $userModel->id; $model->user_id = $userModel->id;} //set prfile and provider user id
               if($profileModel->save()){
-                $model->title = $profileModel->firstname. " ". $profileModel->lastname;
+                $model->title = $profileModel->firstname. " ". $profileModel->lastname;// Set default provider label to firstname and lastname
                 $model->save();
                 return $this->redirect(['view', 'id' => $model->id]);
             }
