@@ -3,6 +3,8 @@
 namespace backend\modules\timetrack\controllers;
 
 use Yii;
+use backend\modules\UserManagement\models\iUser as User;
+use backend\modules\UserManagement\models\UserProfile;
 use backend\modules\timetrack\models\Provider;
 use backend\modules\timetrack\models\search\ProviderSearch;
 use yii\web\Controller;
@@ -63,12 +65,22 @@ class ProviderController extends Controller
     public function actionCreate()
     {
         $model = new Provider();
+        $userModel = new User();
+        $profileModel = new UserProfile();
+        $profileModel->scenario = 'create_provider';
 
-        if ($model->load(Yii::$app->request->post()) && $model->save()) {
-            return $this->redirect(['view', 'id' => $model->id]);
+        if ($model->load(Yii::$app->request->post()) ) {
+            $userModel->load(Yii::$app->request->post());
+            $profileModel->load(Yii::$app->request->post());
+            if($userModel->save()) {$profileModel->user_id = $userModel->id; $model->user_id = $userModel->id;}
+              if($profileModel->save()){
+                $model->save();
+                return $this->redirect(['view', 'id' => $model->id]);
+            }
+            
         }
         return $this->render('create', [
-            'model' => $model,
+            'model' => $model, 'userModel' => $userModel, 'profileModel' => $profileModel
         ]);
     }
 
@@ -81,12 +93,20 @@ class ProviderController extends Controller
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
+        $profileModel = new UserProfile();
+        $profileModel = $model->user->profile;
 
-        if ($model->load(Yii::$app->request->post()) && $model->save()) {
-            return $this->redirect(['view', 'id' => $model->id]);
+        if ($model->load(Yii::$app->request->post()) ) {
+            $profileModel->load(Yii::$app->request->post());
+           
+              if($profileModel->save()){
+                $model->title = $profileModel->firstname. " ". $profileModel->lastname;
+                $model->save();
+                return $this->redirect(['view', 'id' => $model->id]);
+            }
         }
         return $this->render('update', [
-            'model' => $model,
+            'model' => $model, 'profileModel' => $profileModel
         ]);
     }
 

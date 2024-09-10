@@ -36,6 +36,11 @@ class iUser
     extends \webvimark\modules\UserManagement\models\User
 {
 	public $user_student_id;
+
+	public function getProfile()
+    {
+        return $this->hasOne(UserProfile::className(), ['user_id' => 'id']);
+    }
 	
 	public function beforeSave($insert) {
         

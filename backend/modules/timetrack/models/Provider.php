@@ -53,7 +53,7 @@ class Provider extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['user_id', 'title', 'status'], 'required'],
+            [['status'], 'required'],
             [['organization_id', 'user_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['details'], 'string'],
             [['per_hour_fee', 'per_occurence_initial_fee', 'per_occurence_follow_up_fee', 'np_supervision_fee', 'per_day_fee'], 'number'],
@@ -79,7 +79,7 @@ class Provider extends \yii\db\ActiveRecord
             'id' => 'ID',
             'organization_id' => 'Organization ID',
             'user_id' => 'User Name',
-            'title' => 'Provider Name    ',
+            'title' => 'Provider Label',
             'details' => 'Details',
             'per_hour_fee' => 'Per Hour Fee',
             'status' => 'Status',

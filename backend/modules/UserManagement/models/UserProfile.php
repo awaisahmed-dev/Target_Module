@@ -64,6 +64,7 @@ class UserProfile extends ActiveRecord
     {
         return [
             [['user_id'], 'required'],
+            [['firstname', 'lastname'], 'required', 'on' => 'create_provider'],
             [['user_id', 'gender', ], 'integer'],
             [['gender'], 'in', 'range' => [NULL, self::GENDER_FEMALE, self::GENDER_MALE]],
             [['full_name'], 'string', 'max' => 50 ],
