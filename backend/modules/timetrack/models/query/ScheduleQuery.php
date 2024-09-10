@@ -39,6 +39,6 @@ class ScheduleQuery extends \yii\db\ActiveQuery
     
     public function getSchedulesList()
     {
-        return Yii::$app->user->role == 'provider'?  $this->getProviderSchedules() : $this->active();
+        return Yii::$app->user->role == 'provider'?  $this->getProviderSchedules()->active() : $this->all();
     }
 }

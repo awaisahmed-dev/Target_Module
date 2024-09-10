@@ -204,6 +204,9 @@ class ScheduleController extends Controller
                 if(date('Y-m-d', strtotime( $eventsDate)) == date('Y-m-d')){
                     $event['color'] = "DodgerBlue";
                 }
+                if($model->status == 0){
+                    $event['color'] = "lightpink";
+                }
                 
                 if( TimeEntry::find()->where( [ '>=', 'start_time', $event['start'] ] )
                             ->andWhere( [ '<=', 'start_time', $event['end'] ] )
@@ -214,7 +217,7 @@ class ScheduleController extends Controller
                             ->andWhere( [ 'provider_id' => $model->provider_id ] )->one();
                     $event['color'] = "SeaGreen";
                     $event['borderColor'] = "LimeGreen";
-                    $event['url'] = "/time-track/time-entry/update?id=".$timeEntry->id;
+                    if($model->status != 0){$event['url'] = "/time-track/time-entry/update?id=".$timeEntry->id;}
                 }
 
                 $this->events[] = $event;
