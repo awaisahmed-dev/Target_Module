@@ -18,8 +18,8 @@ class CredentialsSearch extends Credentials
     public function rules()
     {
         return [
-            [['id', 'organization_id', 'provider_id'], 'integer'],
-            [['medical_license', 'medical_license_expiration_date', 'medical_license_issuance_date', 'dea_number', 'dea_expiration_date', 'malpractice_insurance', 'malpractice_expiration_date', 'credentialing', 'pave_username', 'pave_password'], 'safe'],
+            [['id', 'organization_id', 'status', 'provider_id'], 'integer'],
+            [['state', 'medical_license', 'medical_license_expiration_date', 'medical_license_issuance_date', 'dea_number', 'dea_expiration_date', 'malpractice_insurance', 'malpractice_expiration_date', 'credentialing', 'pave_username', 'pave_password'], 'safe'],
         ];
     }
 
@@ -59,9 +59,11 @@ class CredentialsSearch extends Credentials
             'medical_license_issuance_date' => $this->medical_license_issuance_date,
             'dea_expiration_date' => $this->dea_expiration_date,
             'malpractice_expiration_date' => $this->malpractice_expiration_date,
+            'status' => $this->status,
         ]);
 
         $query->andFilterWhere(['like', 'medical_license', $this->medical_license])
+            ->andFilterWhere(['like', 'state', $this->state])
             ->andFilterWhere(['like', 'dea_number', $this->dea_number])
             ->andFilterWhere(['like', 'malpractice_insurance', $this->malpractice_insurance])
             ->andFilterWhere(['like', 'credentialing', $this->credentialing])

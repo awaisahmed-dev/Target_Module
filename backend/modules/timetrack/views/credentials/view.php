@@ -41,6 +41,11 @@ $this->params['breadcrumbs'][] = $this->title;
                     'credentialing',
                     'pave_username',
                     'pave_password',
+                    'status:statuslabel',
+                    'created_by:userlabel',
+                    'updated_by:userlabel',
+                    'created_at:date',
+                    'updated_at:date',
                     
                 ],
             ]) ?>

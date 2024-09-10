@@ -76,6 +76,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     // 'id',
                     // 'organization_id',
                     ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }],
+                    'state',
                     'medical_license',
                     'medical_license_expiration_date:date',
                     'medical_license_issuance_date:Date',
@@ -86,6 +87,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'credentialing',
                     'pave_username',
                     'pave_password',
+                    'status:statuslabel',
                     
                 ],
             ]) ?>
