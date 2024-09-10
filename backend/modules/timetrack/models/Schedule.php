@@ -104,6 +104,15 @@ class Schedule extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[Service]].
+     *
+     * @return \yii\db\ActiveQuery|\backend\modules\timetrack\models\query\ServiceQuery
+     */
+    public function getService()
+    {
+        return $this->hasOne(Service::className(), ['id' => 'service_id']);
+    }
+    /**
      * Gets query for [[Client]].
      *
      * @return \yii\db\ActiveQuery|\backend\modules\timetrack\models\query\ClientQuery

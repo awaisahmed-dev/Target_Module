@@ -21,17 +21,21 @@ use yii\web\JsExpression;
 <!-- Button to show contract -->
                 <a class="btn btn-primary float-right mb-2" data-toggle="collapse" href="#collapseContract" role="button" aria-expanded="false" aria-controls="collapseContract">Contract Details</a>
                 <div class="collapse" id="collapseContract">
-                <?php echo $form->field($model, 'service_id')->dropDownList(\yii\helpers\ArrayHelper::map(
-                $services,                'id',                'name'            ), ['prompt' => 'Select Service']) ?>
+                    <?php echo $form->field($model, 'service_id')->dropDownList(\yii\helpers\ArrayHelper::map(
+                    $services,                'id',                'name'            ), ['prompt' => 'Select Service']) ?>
 
-                <?php echo $form->field($model, 'client_id')->dropDownList(\yii\helpers\ArrayHelper::map(
-                $clients,                'id',                'title'            ), ['prompt' => 'Select Clinic/Client']) ?>
-                
-                <?php echo $form->field($model, 'provider_id')->dropDownList(\yii\helpers\ArrayHelper::map(
-                $providers,                'id',                'title'            ), ['prompt' => 'Select Provider']) ?>
-                <?php echo $form->field($model, 'contract_id')->dropDownList(\yii\helpers\ArrayHelper::map(
-                $contracts,                'id',                'title'            ), ['prompt' => 'Select Contract']) ?>
+                    <?php echo $form->field($model, 'client_id')->dropDownList(\yii\helpers\ArrayHelper::map(
+                    $clients,                'id',                'title'            ), ['prompt' => 'Select Clinic/Client']) ?>
+                    
+                    <?php echo $form->field($model, 'provider_id')->dropDownList(\yii\helpers\ArrayHelper::map(
+                    $providers,                'id',                'title'            ), ['prompt' => 'Select Provider']) ?>
+                    <?php echo $form->field($model, 'contract_id')->dropDownList(\yii\helpers\ArrayHelper::map(
+                    $contracts,                'id',                'title'            ), ['prompt' => 'Select Contract']) ?>
                 </div>
+                <p><strong>Service:</strong> <?= $model->service? $model->service->name : 'N/A' ?></p>
+                <p><strong>Client:</strong> <?= $model->client? $model->client->title : 'N/A' ?></p>
+                <p><strong>Provider:</strong> <?= $model->provider? $model->provider->title : 'N/A' ?></p>
+                <p><strong>Contract:</strong> <?= $model->contract? $model->contract->title : 'N/A' ?></p>
                 <?php echo $form->field($model, 'title')->textInput(['maxlength' => true])->label("Schedule Title") ?>
                 <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
                 <?php if($model->isNewRecord):
