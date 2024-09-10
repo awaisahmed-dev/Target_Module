@@ -40,10 +40,10 @@ class Credentials extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [[ 'provider_id'], 'required'],
+            [['provider_id', 'state', 'medical_license'], 'required'],
             [['organization_id', 'provider_id'], 'integer'],
             [['medical_license_expiration_date', 'medical_license_issuance_date', 'dea_expiration_date', 'malpractice_expiration_date'], 'safe'],
-            [['medical_license', 'dea_number', 'malpractice_insurance', 'credentialing', 'pave_username', 'pave_password'], 'string', 'max' => 255],
+            [['state', 'medical_license', 'dea_number', 'malpractice_insurance', 'credentialing', 'pave_username', 'pave_password'], 'string', 'max' => 255],
             [['organization_id'], 'exist', 'skipOnError' => true, 'targetClass' => Organization::className(), 'targetAttribute' => ['organization_id' => 'id']],
             [['provider_id'], 'exist', 'skipOnError' => true, 'targetClass' => Provider::className(), 'targetAttribute' => ['provider_id' => 'id']],
         ];
