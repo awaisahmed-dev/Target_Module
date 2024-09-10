@@ -70,9 +70,13 @@ class ProviderController extends Controller
         $profileModel->scenario = 'create_provider';
 
         if ($model->load(Yii::$app->request->post()) ) {
-            $userModel->load(Yii::$app->request->post());
+            $userModel->load(Yii::$app->request->post()); 
+            $userModel->password = $userModel->username;
+            
             $profileModel->load(Yii::$app->request->post());
-            if($userModel->save()) {$profileModel->user_id = $userModel->id; $model->user_id = $userModel->id;}
+            if($userModel->save()) {
+                $userModel->assignRole($userModel->id, 'provider');
+                $profileModel->user_id = $userModel->id; $model->user_id = $userModel->id;}
               if($profileModel->save()){
                 $model->save();
                 return $this->redirect(['view', 'id' => $model->id]);
