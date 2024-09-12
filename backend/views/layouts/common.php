@@ -357,7 +357,14 @@ $logEntries[] = [
                                     'visible' => Yii::$app->user->can('viewDuePayments'),
                                 ],
                             ]
-                        ],    
+                        ], 
+                        [
+                            'label' => '<i class="fas fa-tasks nav-icon"></i> ' . Yii::t('backend', 'Issue Tracker'),
+            'url' => ['/issuetracker/issue-tracker/index'],
+            'encode' => false, // Ensure HTML is not escaped
+                        ],
+                        
+                          
                         [
                             'label' => Yii::t('backend', 'Articles'),
                             'url' => '#',
@@ -547,6 +554,9 @@ $logEntries[] = [
                             ],
                             'visible' => Yii::$app->user->can('administrator'),
                         ],
+
+                        
+                        
                     ],
                 ]) ?>
             </nav>
