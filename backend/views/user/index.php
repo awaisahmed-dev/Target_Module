@@ -7,6 +7,7 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use rmrevin\yii\fontawesome\FAS;
 
+
 /**
  * @var yii\web\View $this
  * @var backend\models\search\UserSearch $searchModel

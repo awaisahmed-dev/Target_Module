@@ -2,6 +2,7 @@
 
 use yii\helpers\Html;
 use yii\bootstrap4\ActiveForm;
+use kartik\datetime\DateTimePicker;
 
 /**
  * @var yii\web\View $this
@@ -9,6 +10,7 @@ use yii\bootstrap4\ActiveForm;
  * @var yii\bootstrap4\ActiveForm $form 
  */
 ?>
+
 
 <div class="issue-tracker-form">
     <?php $form = ActiveForm::begin(); ?>
@@ -19,10 +21,10 @@ use yii\bootstrap4\ActiveForm;
                 <!-- Auto-populate logged_by with the logged-in user's name -->
                 <?php echo $form->field($model, 'logged_by')->textInput(['value' => Yii::$app->user->identity->username, 'readonly' => true]) ?>
 
-                <!-- Subject field remains the same -->
+                <!-- Subject field  -->
                 <?php echo $form->field($model, 'subject')->textInput(['maxlength' => true]) ?>
 
-                <!-- Details text area remains the same -->
+                <!-- Details text area  -->
                 <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
 
                 <!-- Dropdown for type (Issue/Question/Enhancement) -->
@@ -70,14 +72,25 @@ use yii\bootstrap4\ActiveForm;
                 <?php echo $form->field($model, 'related_to')->textInput(['value' => $relatedTo ?? '', 'readonly' => true]) ?>
 
 
-                <!-- Auto-populate date_created with current date -->
-                <?php echo $form->field($model, 'date_created')->textInput(['value' => date('Y-m-d H:i:s'), 'readonly' => true]) ?>
+              <!-- Auto-populate date_created with current date -->
+<?php echo $form->field($model, 'date_created')->textInput(['value' => date('Y-m-d'), 'readonly' => true]) ?>
 
                 <!-- Date Requested By with date picker -->
-                <?php echo $form->field($model, 'date_requested_by')->widget(\yii\jui\DatePicker::class, [
-                    'dateFormat' => 'yyyy-MM-dd',
-                    'options' => ['class' => 'form-control']
-                ]) ?>
+<?php echo $form->field($model, 'date_requested_by')->widget(
+    \kartik\datetime\DateTimePicker::class,
+    [
+        'pluginOptions' => [
+            'format' => 'yyyy-mm-dd', // Correct date format
+            'autoclose' => true,
+            'minView' => 2, // Disables selection of hours and minutes, focusing on date only
+            'todayBtn' => true,
+        ],
+    ]
+)->hint(" Set for one time or non repeating schedule") ?>
+
+
+
+
 
                 <!-- Assigned To auto-assign based on type -->
                 <?php echo $form->field($model, 'assigned_to')->textInput(['value' => ($model->type == 'Issue' || $model->type == 'Question') ? 'Office Admin X' : 'System Admin', 'readonly' => true]) ?>

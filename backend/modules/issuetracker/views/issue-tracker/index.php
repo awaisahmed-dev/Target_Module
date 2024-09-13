@@ -14,14 +14,13 @@ $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="issue-tracker-index">
     <div class="card">
-    <div class="card-header">
-    <?php 
-    echo Html::a(Yii::t('backend', 'Create {modelClass}', [
-        'modelClass' => 'Issue Tracker',
-    ]), ['create', 'related_to' => $relatedToValue], ['class' => 'btn btn-success']); 
-    ?>
-</div>
-
+        <div class="card-header">
+            <?php 
+            echo Html::a(Yii::t('backend', 'Create {modelClass}', [
+                'modelClass' => 'Issue Tracker',
+            ]), ['create', 'related_to' => $relatedToValue], ['class' => 'btn btn-success']); 
+            ?>
+        </div>
 
         <div class="card-body p-0">
             <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
@@ -47,8 +46,23 @@ $this->params['breadcrumbs'][] = $this->title;
                     'status',
                     'priority',
                     'related_to',
-                    'date_created',
-                    'date_requested_by',
+
+                    // Format date_created column
+                    [
+                        'attribute' => 'date_created',
+                        'value' => function($model) {
+                            return Yii::$app->formatter->asDate($model->date_created, 'php:m.d.Y');
+                        },
+                    ],
+
+                    // Format date_requested_by column
+                    [
+                        'attribute' => 'date_requested_by',
+                        'value' => function($model) {
+                            return Yii::$app->formatter->asDate($model->date_requested_by, 'php:m.d.Y');
+                        },
+                    ],
+
                     'assigned_to',
                     'resolution:ntext',
                     'testing_steps:ntext',
@@ -62,5 +76,4 @@ $this->params['breadcrumbs'][] = $this->title;
             <?php echo getDataProviderSummary($dataProvider) ?>
         </div>
     </div>
-
 </div>
