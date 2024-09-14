@@ -30,7 +30,7 @@ use yii\bootstrap4\ActiveForm;
         <?php if(Yii::$app->user->role != "client"):?>
         <div class="col-md-6">
     <?php echo $form->field($model, 'client_id')->dropDownList(\yii\helpers\ArrayHelper::map(
-                $clients,                'id',                'title'            ), ['prompt' => 'Select Client']) ?>
+                $clients,                'id',                'title'            ), ['prompt' => 'Select Clinic Group']) ?>
         </div>
         <?php endif; ?>
     </div>

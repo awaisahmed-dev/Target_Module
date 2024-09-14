@@ -11,7 +11,7 @@ use webvimark\extensions\BootstrapSwitch\BootstrapSwitch;
  * @var webvimark\modules\UserManagement\models\User $model
  * @var yii\bootstrap\ActiveForm $form
  */
-$rolesArray = ['provider'=>'Provider', 'client'=>'Client'];
+$rolesArray = ['provider'=>'Provider', 'client'=>'Clinic Group'];
 
 if(Yii::$app->user->role =='track-admin')
 $rolesArray = ['general-manager'  =>'General Manager', 'teacher'=>'Teacher', 'accounts-manager'=>'Accounts Manager',

@@ -2,7 +2,7 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
-use backend\modules\timetrack\models\Client;
+use backend\modules\timetrack\models\Clinic Group;
 use backend\modules\timetrack\models\Provider;
 use yii\helpers\ArrayHelper;
 /**

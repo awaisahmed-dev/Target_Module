@@ -18,7 +18,7 @@ use yii\bootstrap4\ActiveForm;
 
                 <?php //echo $form->field($model, 'organization_id')->textInput() ?>
                 <?php echo $form->field($model, 'client_id')->dropDownList(\yii\helpers\ArrayHelper::map(
-                $clients,                'id',                'title'            ), ['prompt' => 'Select Client']) ?>
+                $clients,                'id',                'title'            ), ['prompt' => 'Select Clinic Group']) ?>
                 <?php echo $form->field($model, 'name')->textInput(['maxlength' => true]) ?>
                 <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
                 <?php echo $form->field($model, 'status')->dropdownList(['1' => 'Active', '0' => 'Inactive']) ?>

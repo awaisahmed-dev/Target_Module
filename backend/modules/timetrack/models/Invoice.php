@@ -72,7 +72,7 @@ class Invoice extends \yii\db\ActiveRecord
         return [
             'id' => 'ID',
             'organization_id' => 'Organization ID',
-            'client_id' => 'Client ID',
+            'client_id' => 'Clinic Group ID',
             'title' => 'Title',
             'details' => 'Details',
             'date' => 'Date',

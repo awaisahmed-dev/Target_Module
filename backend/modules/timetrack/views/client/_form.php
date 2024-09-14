@@ -149,7 +149,7 @@ use yii\widgets\Pjax;
                 yii\helpers\Url::to(['/user-management/user-profile/update?user_id='.$model->client_user_id]), 
                     ['id'=>'update_parent_link', 'class'=>"hide", "targer"=>"_blank", 'style'=>'float: right;']  ): "";?>
                     
-                <?php echo $form->field($model, 'client_user')->label( "Client User Name") // For Create new display user autocomplete
+                <?php echo $form->field($model, 'client_user')->label( "Clinic Group User Name") // For Create new display user autocomplete
                 ->widget(AutoComplete::classname(),[
                 'clientOptions' => [
                 'autoFill'=>true,

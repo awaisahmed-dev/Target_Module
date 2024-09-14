@@ -5,7 +5,7 @@ use yii\bootstrap4\ActiveForm;
 
 /**
  * @var yii\web\View $this
- * @var backend\modules\timetrack\models\Client $model
+ * @var backend\modules\timetrack\models\Clinic Group $model
  * @var yii\bootstrap4\ActiveForm $form
  */
 ?>
