@@ -33,7 +33,13 @@ $this->params['breadcrumbs'][] = $this->title;
                     'subject',
                     'details:ntext',
                     'type',
-                    'status',
+                    [
+                        'attribute' => 'status',
+                        'value' => function($model) {
+                            return Yii::$app->formatter->asIssueStatuslabel($model->status);
+                        },
+                        'format' => 'raw', // Ensure that the formatter output is not escaped
+                    ],
                     'priority',
                     'related_to',
                     'date_created',
@@ -41,7 +47,20 @@ $this->params['breadcrumbs'][] = $this->title;
                     'assigned_to',
                     'resolution:ntext',
                     'testing_steps:ntext',
-                    
+
+                    // [
+                    //     'attribute' => 'updated_by',
+                    //     'value' => function($model) {
+                    //         return $model->updatedBy ? $model->updatedBy->username : '(not set)';
+                    //     },
+                    // ],
+                    // [
+                    //     'attribute' => 'updated_at',
+                    //     'value' => function($model) {
+                    //         return Yii::$app->formatter->asDate($model->updated_at, 'php:m.d.Y');
+                    //     },
+                    // ],
+                
                 ],
             ]) ?>
         </div>

@@ -43,7 +43,6 @@ $this->params['breadcrumbs'][] = $this->title;
                     'subject',
                     'details:ntext',
                     'type',
-                    'status',
                     'priority',
                     'related_to',
 
@@ -63,9 +62,39 @@ $this->params['breadcrumbs'][] = $this->title;
                         },
                     ],
 
+                    // Format status column
+                    [
+                        'attribute' => 'status',
+                        'value' => function($model) {
+                            return Yii::$app->formatter->asIssueStatuslabel($model->status);
+                        },
+                        'format' => 'raw',
+                    ],
+
+                    
+
                     'assigned_to',
                     'resolution:ntext',
                     'testing_steps:ntext',
+
+                    [
+                        'attribute' => 'created_by',
+                        'value' => function($model) {
+                            return $model->createdBy ? $model->createdBy->username : '(not set)';
+                        },
+                    ],
+                    // [
+                    //     'attribute' => 'updated_by',
+                    //     'value' => function($model) {
+                    //         return $model->updatedBy ? $model->updatedBy->username : '(not set)';
+                    //     },
+                    // ],
+                    // [
+                    //     'attribute' => 'updated_at',
+                    //     'value' => function($model) {
+                    //         return Yii::$app->formatter->asDate($model->updated_at, 'php:m.d.Y');
+                    //     },
+                    // ],
                     
                     ['class' => \common\widgets\ActionColumn::class],
                 ],

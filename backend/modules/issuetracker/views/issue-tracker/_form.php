@@ -3,6 +3,13 @@
 use yii\helpers\Html;
 use yii\bootstrap4\ActiveForm;
 use kartik\datetime\DateTimePicker;
+use yii\jui\AutoComplete;
+use yii\web\JsExpression;
+use common\grid\EnumColumn;
+use common\models\ArticleCategory;
+use yii\grid\GridView;
+
+use backend\modules\issuetracker\models\IssueTracker;
 
 /**
  * @var yii\web\View $this
@@ -18,8 +25,49 @@ use kartik\datetime\DateTimePicker;
             <div class="card-body">
                 <?php echo $form->errorSummary($model); ?>
 
-                <!-- Auto-populate logged_by with the logged-in user's name -->
-                <?php echo $form->field($model, 'logged_by')->textInput(['value' => Yii::$app->user->identity->username, 'readonly' => true]) ?>
+                <!-- Autocomplete user logged by  -->
+                <?php echo $form->field($model, 'logged_by')->label( "Logged by") // For Create new display user autocomplete
+                ->widget(AutoComplete::classname(),[
+                'clientOptions' => [
+                'autoFill'=>true,
+                'source' => ['USA', 'RUS', 'pakistan'],
+                'minLength' => 3,
+                'source' =>  !Yii::$app->user->isSuperadmin?
+                    backend\modules\UserManagement\models\iUser::find()
+                    
+                    ->where('user.organization_id=:organization' , ["organization"=>Yii::$app->user->organization->id ])
+                    ->select(['username as value', 'concat(username, " (" ,user.email, ")") as  label',
+                        'user.id as id',
+                        ])
+                    ->asArray()
+                    ->all()
+                    :
+                    backend\modules\UserManagement\models\iUser::find()
+                    
+                    ->where('user.organization_id=:organization' , ["organization"=>Yii::$app->user->organization->id ])
+                    ->select(['concat(username,  " (" ,user.email, ")") as value ', 'concat(username, " (" ,user.email, ")") as  label',
+                        'user.id as id',
+                        ])
+                    ->asArray()
+                    ->all()
+                ,
+            'select' => new JsExpression("function( event, ui ) {
+                console.log('>>'+ui.item.class)
+                $('#client-ma_user_id').val(ui.item.id);//#user_id is the id of hiddenInput.
+                
+                
+                $('#hash-button').click(); //$('form')[1].submit();
+             }")
+
+            ], 'options'=>['class'=>"form-control", 
+                 'placeholder' => 'Please Enter User Name or Email to search',
+                
+                'value' =>( $model->isNewRecord or !$model->logged_by) ? "" :$model->logged_by->username ." (" .$model->logged_by->email .")"
+                ] ,
+                ]);
+            ?>
+
+                
 
                 <!-- Subject field  -->
                 <?php echo $form->field($model, 'subject')->textInput(['maxlength' => true]) ?>
@@ -34,31 +82,14 @@ use kartik\datetime\DateTimePicker;
                     'Enhancement' => 'Enhancement'
                 ], ['prompt' => 'Select Type']) ?>
 
-                <!-- Dropdown for status, auto-default to New and disabled -->
-                <?php
-    // Check if the model is new (record creation)
-    if ($model->isNewRecord) {
-        // Auto-populate with 'New' and disable the field
-        echo $form->field($model, 'status')->dropDownList([
-            'New' => 'New', 
-            'Hold-Future Fix' => 'Hold-Future Fix', 
-            'Need More Details' => 'Need More Details', 
-            'In Progress' => 'In Progress', 
-            'Ready for Testing' => 'Ready for Testing', 
-            'Fixed or Completed' => 'Fixed or Completed'
-        ], ['value' => 'New', 'disabled' => true]);
-    } else {
-        // Allow the user to select from the dropdown when updating the record
-        echo $form->field($model, 'status')->dropDownList([
-            'New' => 'New', 
-            'Hold-Future Fix' => 'Hold-Future Fix', 
-            'Need More Details' => 'Need More Details', 
-            'In Progress' => 'In Progress', 
-            'Ready for Testing' => 'Ready for Testing', 
-            'Fixed or Completed' => 'Fixed or Completed'
-        ], ['prompt' => 'Select Status']);
-    }
-?>
+<?= $form->field($model, 'status')->dropDownList(
+    IssueTracker::getStatusOptions(), 
+    [
+        'prompt' => 'Select Status',
+        'value' => $model->status ?? IssueTracker::STATUS_NEW // Default to 'New' if status is not set
+    ]
+) ?>
+
 
 
                 <!-- Dropdown for priority (High/Medium/Low) -->
@@ -72,8 +103,22 @@ use kartik\datetime\DateTimePicker;
                 <?php echo $form->field($model, 'related_to')->textInput(['value' => $relatedTo ?? '', 'readonly' => true]) ?>
 
 
-              <!-- Auto-populate date_created with current date -->
-<?php echo $form->field($model, 'date_created')->textInput(['value' => date('Y-m-d'), 'readonly' => true]) ?>
+             <!-- Date Created field with date picker and current date auto-populated -->
+<?php echo $form->field($model, 'date_created')->widget(
+    \kartik\datetime\DateTimePicker::class,
+    [
+        'pluginOptions' => [
+            'format' => 'yyyy-mm-dd', // Correct date format
+            'autoclose' => true,
+            'minView' => 2, // Disables hours and minutes selection
+            'todayBtn' => true, // Show the today button
+            'todayHighlight' => true, // Highlight today's date
+        ],
+        'options' => [
+            'value' => $model->isNewRecord ? date('Y-m-d') : $model->date_created, // Default to current date if new record
+        ],
+    ]
+) ?>
 
                 <!-- Date Requested By with date picker -->
 <?php echo $form->field($model, 'date_requested_by')->widget(
@@ -92,8 +137,10 @@ use kartik\datetime\DateTimePicker;
 
 
 
-                <!-- Assigned To auto-assign based on type -->
-                <?php echo $form->field($model, 'assigned_to')->textInput(['value' => ($model->type == 'Issue' || $model->type == 'Question') ? 'Office Admin X' : 'System Admin', 'readonly' => true]) ?>
+<?php if (Yii::$app->user->role== 'admin'): ?>
+    <?php echo $form->field($model, 'assigned_to')->textInput(['value' => $model->assigned_to ?? '', 'readonly' => false]) ?>
+<?php endif; ?>
+
 
                 <!-- Resolution and Testing Steps text areas remain the same -->
                 <?php echo $form->field($model, 'resolution')->textarea(['rows' => 6]) ?>
