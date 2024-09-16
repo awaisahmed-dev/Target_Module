@@ -83,6 +83,13 @@ $this->params['breadcrumbs'][] = $this->title;
                             return $model->createdBy ? $model->createdBy->username : '(not set)';
                         },
                     ],
+
+                    [
+                        'attribute' => 'created_at',
+                        'value' => function($model) {
+                            return Yii::$app->formatter->asDate($model->created_at, 'php:m.d.Y');
+                        },
+                    ],
                     // [
                     //     'attribute' => 'updated_by',
                     //     'value' => function($model) {

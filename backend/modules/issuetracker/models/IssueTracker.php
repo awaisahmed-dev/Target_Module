@@ -69,7 +69,7 @@ class IssueTracker extends \yii\db\ActiveRecord
     return [
         [['logged_by', 'subject', 'type', 'date_created'], 'required'],
         [['details', 'resolution', 'testing_steps'], 'string'],
-        [['date_created', 'date_requested_by', 'updated_at'], 'safe'],
+        [['date_created', 'date_requested_by', 'updated_at','created_at'], 'safe'],
         [['created_by', 'updated_by'], 'integer'],
         [['subject', 'type', 'status', 'priority', 'related_to'], 'string', 'max' => 255],
         [['logged_by', 'assigned_to'], 'string', 'max' => 255],
@@ -113,7 +113,7 @@ class IssueTracker extends \yii\db\ActiveRecord
             'status' => 'Status',
             'priority' => 'Priority',
             'related_to' => 'Related To',
-            'date_created' => 'Created At',
+            'date_created' => 'Date Created',
             'date_requested_by' => 'Date Requested By',
             'assigned_to' => 'Assigned To',
             'resolution' => 'Resolution',
@@ -121,6 +121,7 @@ class IssueTracker extends \yii\db\ActiveRecord
             'created_by' => 'Created By',
             'updated_by' => 'Updated By',
             'updated_at' => 'Updated At',
+            'created_at' => 'Created At',
         ];
     }
 

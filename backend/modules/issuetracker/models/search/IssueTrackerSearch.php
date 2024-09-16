@@ -55,6 +55,10 @@ class IssueTrackerSearch extends IssueTracker
             'id' => $this->id,
             'logged_by' => $this->logged_by,
             'date_created' => $this->date_created,
+            'created_at' =>$this->created_at,
+            'created_by' =>$this->created_by,
+            'updated_at' =>$this->updated_at,
+            'updated_by' =>$this->updated_by,
             'date_requested_by' => $this->date_requested_by,
             'assigned_to' => $this->assigned_to,
         ]);
