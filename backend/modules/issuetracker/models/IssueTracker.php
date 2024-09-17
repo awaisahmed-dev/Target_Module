@@ -51,6 +51,21 @@ class IssueTracker extends \yii\db\ActiveRecord
         ];
     }
 
+public const PRIORITY_HIGH = 'high';
+public const PRIORITY_MEDIUM = 'medium';
+public const PRIORITY_LOW = 'low';
+
+public const PRIORITIES = [
+    self::PRIORITY_HIGH => 'High',
+    self::PRIORITY_MEDIUM => 'Medium',
+    self::PRIORITY_LOW => 'Low',
+];
+
+public static function getPriorityOptions()
+{
+    return self::PRIORITIES;
+}
+
     /**
      * {@inheritdoc}
      */

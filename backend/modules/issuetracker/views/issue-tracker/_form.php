@@ -92,12 +92,13 @@ use backend\modules\issuetracker\models\IssueTracker;
 
 
 
-                <!-- Dropdown for priority (High/Medium/Low) -->
-                <?php echo $form->field($model, 'priority')->dropDownList([
-                    'High' => 'High', 
-                    'Medium' => 'Medium', 
-                    'Low' => 'Low'
-                ], ['prompt' => 'Select Priority']) ?>
+<?= $form->field($model, 'priority')->dropDownList(
+    IssueTracker::getPriorityOptions(), 
+    [
+        'prompt' => 'Select Priority',
+        
+    ]
+) ?>
 
                 <!-- Related To auto-populate (assumed $relatedTo is passed from the controller) -->
                 <?php echo $form->field($model, 'related_to')->textInput(['value' => $relatedTo ?? '', 'readonly' => true]) ?>

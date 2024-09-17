@@ -43,7 +43,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'subject',
                     'details:ntext',
                     'type',
-                    'priority',
+                    'priority:prioritylabel',
                     'related_to',
 
                     // Format date_created column
@@ -61,19 +61,9 @@ $this->params['breadcrumbs'][] = $this->title;
                             return Yii::$app->formatter->asDate($model->date_requested_by, 'php:m.d.Y');
                         },
                     ],
+                    'status:issuestatuslabel',
+                    //Yii::$app->user->role === 'admin' ? 'assigned_to' : null,
 
-                    // Format status column
-                    [
-                        'attribute' => 'status',
-                        'value' => function($model) {
-                            return Yii::$app->formatter->asIssueStatuslabel($model->status);
-                        },
-                        'format' => 'raw',
-                    ],
-
-                    
-
-                    'assigned_to',
                     'resolution:ntext',
                     'testing_steps:ntext',
 
@@ -90,18 +80,6 @@ $this->params['breadcrumbs'][] = $this->title;
                             return Yii::$app->formatter->asDate($model->created_at, 'php:m.d.Y');
                         },
                     ],
-                    // [
-                    //     'attribute' => 'updated_by',
-                    //     'value' => function($model) {
-                    //         return $model->updatedBy ? $model->updatedBy->username : '(not set)';
-                    //     },
-                    // ],
-                    // [
-                    //     'attribute' => 'updated_at',
-                    //     'value' => function($model) {
-                    //         return Yii::$app->formatter->asDate($model->updated_at, 'php:m.d.Y');
-                    //     },
-                    // ],
                     
                     ['class' => \common\widgets\ActionColumn::class],
                 ],
