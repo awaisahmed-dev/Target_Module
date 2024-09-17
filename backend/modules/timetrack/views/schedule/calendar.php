@@ -91,11 +91,17 @@ $this->params['breadcrumbs'][] = $this->title;
 </div>
 <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js'></script>
 <style>
+
 .legend-color {
     display: inline-block;
     width: 20px;
     height: 20px;
     margin-right: 10px;
+}
+.legend {
+    text-align: center; 
+    margin-left:125px;
+    align
 }
 </style>
 <script> 
