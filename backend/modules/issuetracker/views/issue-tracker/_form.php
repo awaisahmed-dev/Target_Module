@@ -89,9 +89,6 @@ use backend\modules\issuetracker\models\IssueTracker;
         'value' => $model->status ?? IssueTracker::STATUS_NEW // Default to 'New' if status is not set
     ]
 ) ?>
-
-
-
 <?= $form->field($model, 'priority')->dropDownList(
     IssueTracker::getPriorityOptions(), 
     [

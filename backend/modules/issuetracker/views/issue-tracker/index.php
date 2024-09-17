@@ -41,7 +41,6 @@ $this->params['breadcrumbs'][] = $this->title;
                     'id',
                     'logged_by',
                     'subject',
-                    'details:ntext',
                     'type',
                     'priority:prioritylabel',
                     'related_to',
