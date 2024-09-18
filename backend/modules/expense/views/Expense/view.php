@@ -32,16 +32,21 @@ $this->params['breadcrumbs'][] = $this->title;
                     'expense_report_by_user',
                     'subject',
                     'details_description:ntext',
-                    'type',
-                    'client',
-                    'status',
-                    'date',
+                    [
+                        'attribute' => 'type',
+                        'value' => function($model) {
+                            return backend\modules\expense\models\Expense::TYPES[$model->type] ?? 'Unknown';
+                        },
+                    ],
+                    'client.title',
+                    'status:expensestatuslabel',
+                    'date:date',
                     'total_amount',
-                    'upload_receipt',
-                    'created_by',
-                    'updated_by',
-                    'created_at',
-                    'updated_at',
+                    //'upload_receipt',
+                    'created_by:userlabel',
+                    'updated_by:userlabel',
+                    'created_at:date',
+                    'updated_at:date',
                     
                 ],
             ]) ?>

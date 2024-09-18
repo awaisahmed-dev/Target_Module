@@ -2,7 +2,7 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
-
+use backend\modules\expense\models\Expense; 
 /**
  * @var yii\web\View $this
  * @var backend\modules\expense\models\search\expenseSearch $searchModel
@@ -40,11 +40,15 @@ $this->params['breadcrumbs'][] = $this->title;
                     'expense_report_by_user',
                     'subject',
                     'details_description:ntext',
-                    'type',
-                    // 'client',
+                    //['attribute' => 'type', 'value' => function($model) { return $model->types[$model->type]; }],
+                    ['attribute' => 'type', 'value' => function($model) { return Expense::TYPES[$model->type]; }],
+
+                    ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'visible'=> Yii::$app->user->role != "client",
+                    'filter' => ArrayHelper::map(Client::find()->all(), 'id', 'title'),
+                    ],
                     // 'status',
                     // 'date',
-                    // 'total_amount',
+                'total_amount:currency',
                     // 'upload_receipt',
                     // 'created_by',
                     // 'updated_by',

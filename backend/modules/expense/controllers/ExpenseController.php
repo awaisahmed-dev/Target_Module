@@ -5,6 +5,7 @@ namespace backend\modules\expense\controllers;
 use Yii;
 use backend\modules\expense\models\expense;
 use backend\modules\expense\models\search\expenseSearch;
+use backend\modules\timetrack\models\Client;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
@@ -69,6 +70,7 @@ class ExpenseController extends Controller
         }
         return $this->render('create', [
             'model' => $model,
+            'clients' => Client::find()->where(['status' => Client::STATUS_ACTIVE])->all(),
         ]);
     }
 
@@ -87,6 +89,8 @@ class ExpenseController extends Controller
         }
         return $this->render('update', [
             'model' => $model,
+            'clients' => Client::find()->where(['status' => Client::STATUS_ACTIVE])->all(),
+
         ]);
     }
 

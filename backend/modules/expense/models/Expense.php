@@ -1,6 +1,9 @@
 <?php
 
 namespace backend\modules\expense\models;
+use yii\behaviors\TimestampBehavior;
+use yii\behaviors\BlameableBehavior;
+use backend\modules\timetrack\models\Client;
 
 use Yii;
 
@@ -21,9 +24,37 @@ use Yii;
  * @property int|null $updated_by
  * @property int|null $created_at
  * @property int|null $updated_at
+ * @property string $TYPES
  */
 class Expense extends \yii\db\ActiveRecord
 {
+
+    public const STATUS_DRAFT = 1;
+    public const STATUS_SUBMITTED = 2;
+    public const STATUS_PAID = 3;
+
+    public const TYPES = [0 => 'client billable', 1 => 'Internal Billable'];
+
+
+    // public static function getTypeOptions()
+    // {
+    //     return [
+    //         self::TYPE_CLIENT_BILLABLE => 'Client Billable',
+    //         self::TYPE_INTERNAL_BILLABLE => 'Internal Billable',
+    //     ];
+    // }
+    
+    public const STATUSES = [
+        self::STATUS_DRAFT => 'Draft',
+        self::STATUS_SUBMITTED => 'Submitted',
+        self::STATUS_PAID => 'Paid',
+    ];
+
+    
+    public static function getStatusOptions()
+    {
+        return self::STATUSES;
+    }
     /**
      * {@inheritdoc}
      */
@@ -40,13 +71,20 @@ class Expense extends \yii\db\ActiveRecord
         return [
             [['expense_report_by_user', 'subject', 'type', 'client', 'date'], 'required'],
             [['details_description'], 'string'],
+            [['client_id'], 'integer'],
             [['status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['date'], 'safe'],
             [['total_amount'], 'number'],
-            [['expense_report_by_user', 'subject', 'type', 'client', 'upload_receipt'], 'string', 'max' => 255],
+            [['expense_report_by_user', 'subject', 'type', 'upload_receipt'], 'string', 'max' => 255],
         ];
     }
-
+    public function behaviors()
+    {
+        return [
+            TimestampBehavior::class,
+            BlameableBehavior::class,
+        ];    
+    }
     /**
      * {@inheritdoc}
      */
@@ -77,5 +115,10 @@ class Expense extends \yii\db\ActiveRecord
     public static function find()
     {
         return new ExpenseQuery(get_called_class());
+    }
+
+    public function getClient()
+    {
+        return $this->hasOne(Client::className(), ['id' => 'client_id']);
     }
 }
