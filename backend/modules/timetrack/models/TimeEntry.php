@@ -3,6 +3,8 @@
 namespace backend\modules\timetrack\models;
 
 use Yii;
+use backend\modules\general_options\models\Location;
+
 use yii\behaviors\BlameableBehavior;
 use yii\behaviors\SluggableBehavior;
 use yii\behaviors\TimestampBehavior;
@@ -104,6 +106,11 @@ class TimeEntry extends \yii\db\ActiveRecord
     public function getClient()
     {
         return $this->hasOne(Client::className(), ['id' => 'client_id']);
+    }
+
+    public function getLocation()
+    {
+        return $this->hasOne(Location::className(), ['id' => 'location_id']);
     }
     /**
      * Gets query for [[Client]].
