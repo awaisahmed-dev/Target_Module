@@ -196,7 +196,7 @@ class ScheduleController extends Controller
                 }
                 // Set event background color in full calendar if $venetsDate is greated than today
                 if(date('Y-m-d', strtotime( $eventsDate)) < date('Y-m-d')){
-                    $event['color'] = "gray";
+                    $event['color'] = "orange";
                 }
                 if(date('Y-m-d', strtotime( $eventsDate)) > date('Y-m-d')){
                     $event['color'] = "SteelBlue";
