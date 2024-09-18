@@ -23,30 +23,21 @@ $this->params['breadcrumbs'][] = $this->title;
 
         
             <?php  echo $this->render('_search', ['model' => $searchModel, 'clients' => $clients, 'providers' => $providers, 'weekdays'=>$weekdays]); ?>
-<!-- Legend  -->
-<div class="legend">
-                <h5>Schedule Legend</h5>
-                <ul class="list-group list-group-horizontal-sm">
-                    <li class="list-group-item d-flex align-items-center">
-                        <span class="legend-color" style="background-color: grey;"></span> Time off
-                    </li>
-                    <li class="list-group-item d-flex align-items-center">
-                        <span class="legend-color" style="background-color: lightyellow;"></span> Past Not Submitted
-                    </li>
-                    <li class="list-group-item d-flex align-items-center">
-                        <span class="legend-color" style="background-color: green;"></span> Submitted
-                    </li>
-                    <li class="list-group-item d-flex align-items-center">
-                        <span class="legend-color" style="background-color: pink;"></span> Inactive
-                    </li>
-                    <li class="list-group-item d-flex align-items-center">
-                        <span class="legend-color" style="background-color: blue;"></span> Today
-                    </li>
-                    <li class="list-group-item d-flex align-items-center">
-                        <span class="legend-color" style="background-color: #6a9fb5;"></span> Future
-                    </li>
-                </ul>
-            </div>
+            <!-- Legend  -->
+            
+                <div class="legend text-center">
+                    <h5>Schedule Legend</h5>
+                    <div class="row d-flex justify-content-center ml-1 mr-1">
+                        <div class="col-md-2 bg-blue">Today</div>
+                        <div class="col-md-2 bg-yellow">Past Not Submitted</div>
+                        <div class="col-md-2 bg-green">Submitted</div>
+                        <div class="col-md-2" style="background-color: SteelBlue">Future</div>
+                        <div class="col-md-2" style="background-color: lightpink">Inactive</div>
+                        <div class="col-md-2 bg-gray">Time off</div>
+                    </div>
+                    
+                </div>
+            
             <div id='calendar'></div>
     
             <?php echo GridView::widget([
@@ -90,20 +81,6 @@ $this->params['breadcrumbs'][] = $this->title;
 
 </div>
 <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js'></script>
-<style>
-
-.legend-color {
-    display: inline-block;
-    width: 20px;
-    height: 20px;
-    margin-right: 10px;
-}
-.legend {
-    text-align: center; 
-    margin-left:125px;
-    align
-}
-</style>
 <script> 
 
 document.addEventListener('DOMContentLoaded', function() {
