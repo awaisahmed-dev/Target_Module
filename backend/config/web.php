@@ -57,6 +57,10 @@ $config = [
         'translation' => [
             'class' => backend\modules\translation\Module::class,
         ],
+
+        'issuetracker' => [
+            'class' => 'backend\modules\issuetracker\Module',
+        ],
 //        'rbac' => [
 //            'class' => backend\modules\rbac\Module::class,
 //            'defaultRoute' => 'rbac-auth-item/index',
@@ -96,7 +100,9 @@ $config = [
 		'user-profile' => 'backend\modules\UserManagement\controllers\UserProfileController',
         ],                        
                 'viewPath' => '@app/views/user-management',                
-	    ],                       
+	    ], 
+        
+        
     ],
 //    'as globalAccess' => [
 //        'class' => common\behaviors\GlobalAccessBehavior::class,

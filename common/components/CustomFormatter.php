@@ -153,4 +153,55 @@ class CustomFormatter extends \yii\i18n\Formatter{
                     
             
     }
+
+
+    public function asIssueStatuslabel($status = null) {
+      $statusOptions = \backend\modules\issuetracker\models\IssueTracker::getStatusOptions();
+      if (isset($statusOptions[$status])) {
+          return "<span class='badge badge-" . $this->getBadgeClass($status) . "'>" . $statusOptions[$status] . "</span>";
+      }
+      return $status;
+  }
+  
+  private function getBadgeClass($status) {
+      switch ($status) {
+          case \backend\modules\issuetracker\models\IssueTracker::STATUS_NEW:
+            return 'success';
+          case \backend\modules\issuetracker\models\IssueTracker::STATUS_HOLD:
+              return 'secondary';
+          case \backend\modules\issuetracker\models\IssueTracker::STATUS_NEED_MORE_DETAILS:
+              return 'warning';
+          case \backend\modules\issuetracker\models\IssueTracker::STATUS_IN_PROGRESS:
+              return 'primary';
+          case \backend\modules\issuetracker\models\IssueTracker::STATUS_READY_FOR_TESTING:
+              return 'success';
+          case \backend\modules\issuetracker\models\IssueTracker::STATUS_FIXED_COMPLETED:
+              return 'dark';
+          default:
+              return 'default';
+      }
+  }
+
+  public function asPrioritylabel($priority = null) {
+    $priorityOptions = \backend\modules\issuetracker\models\IssueTracker::getPriorityOptions();
+    if (isset($priorityOptions[$priority])) {
+        return "<span class='badge badge-" . $this->getPriorityBadgeClass($priority) . "'>" . $priorityOptions[$priority] . "</span>";
+    }
+    return $priority;
+}
+
+private function getPriorityBadgeClass($priority) {
+    switch ($priority) {
+        case \backend\modules\issuetracker\models\IssueTracker::PRIORITY_HIGH:
+            return 'danger';
+        case \backend\modules\issuetracker\models\IssueTracker::PRIORITY_MEDIUM:
+            return 'warning';
+        case \backend\modules\issuetracker\models\IssueTracker::PRIORITY_LOW:
+            return 'success';
+        default:
+            return 'default';
+    }
+}
+
+  
 }
