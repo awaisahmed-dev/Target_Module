@@ -359,9 +359,11 @@ $logEntries[] = [
                             ]
                         ], 
                         [
-                            'label' => '<i class="fas fa-tasks nav-icon"></i> ' . Yii::t('backend', 'Issue Tracker'),
-            'url' => ['/issuetracker/issue-tracker/index'],
-            'encode' => false, // Ensure HTML is not escaped
+                            'label' => Yii::t('backend', 'Issue Tracker'),
+                            'icon' => FAS::icon('tasks', ['class' => ['nav-icon']]),
+                            'url' => ['/issuetracker/issue-tracker/index'],
+                            'encode' => false, // Ensure HTML is not escaped
+                            'visible' => !Yii::$app->user->isGuest,
                         ],
                         
                           
