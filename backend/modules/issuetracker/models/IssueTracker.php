@@ -3,6 +3,9 @@
 namespace backend\modules\issuetracker\models;
 use common\models\User; 
 use Yii;
+use yii\behaviors\BlameableBehavior;
+use yii\behaviors\SluggableBehavior;
+use yii\behaviors\TimestampBehavior;
 
 /**
  * This is the model class for table "issue_tracker".
@@ -95,27 +98,13 @@ public static function getPriorityOptions()
 
     }
 
-    /**
-     * {@inheritdoc}
-     */ 
-    public function beforeSave($insert)
+    public function behaviors()
     {
-        Yii::info('beforeSave called. Insert: ' . ($insert ? 'Yes' : 'No'), __METHOD__);
-        if (parent::beforeSave($insert)) {
-            if (!$insert) {
-                Yii::info('Updating record', __METHOD__);
-                $this->updated_at = date('Y-m-d H:i:s');
-                $this->updated_by = Yii::$app->user->id;
-            }
-            return true;
-        }
-        return false;
+        return [
+            TimestampBehavior::class,
+            BlameableBehavior::class,
+        ];    
     }
-    
-
-
-
-
 
     public function attributeLabels()
     {
@@ -153,32 +142,29 @@ public static function getPriorityOptions()
  * Get the status label
  * @return string
  */
-public function getStatusLabel()
-{
-    return self::getStatusOptions()[$this->status] ?? 'Unknown';
-}
+    public function getStatusLabel()
+    {
+        return self::getStatusOptions()[$this->status] ?? 'Unknown';
+    }
 
 
-public function behaviors()
-{
-    return [
-        [
-            'class' => \yii\behaviors\BlameableBehavior::class,
-            'createdByAttribute' => 'created_by',
-            
-        ],
-    ];
-}
-
-
-    public function getCreatedBy()
+    public function getLoggedBy()
     {
         return $this->hasOne(User::class, ['id' => 'created_by']);
     }
 
-    public function getUpdatedBy()
-    {
-        return $this->hasOne(User::class, ['id' => 'updated_by']);
+    public function beforeSave($insert) {
+        
+        if (parent::beforeSave($insert)) {
+            
+            // if(!isset($this->organization_id) && $insert)
+            //   $this->organization_id = Yii::$app->user->organization->id;
+            if(!isset($this->logged_by) && $insert)
+              $this->logged_by = Yii::$app->user->id;
+
+        }
+
+        return parent::beforeSave($insert);
     }
 
 }

@@ -44,41 +44,16 @@ $this->params['breadcrumbs'][] = $this->title;
                     'type',
                     'priority:prioritylabel',
                     'related_to',
-
-                    // Format date_created column
-                    [
-                        'attribute' => 'date_created',
-                        'value' => function($model) {
-                            return Yii::$app->formatter->asDate($model->date_created, 'php:m.d.Y');
-                        },
-                    ],
-
-                    // Format date_requested_by column
-                    [
-                        'attribute' => 'date_requested_by',
-                        'value' => function($model) {
-                            return Yii::$app->formatter->asDate($model->date_requested_by, 'php:m.d.Y');
-                        },
-                    ],
+                    'date_created:date',
+                    'date_requested_by:date',
+                    
                     'status:issuestatuslabel',
                     //Yii::$app->user->role === 'admin' ? 'assigned_to' : null,
 
-                    'resolution:ntext',
-                    'testing_steps:ntext',
-
-                    [
-                        'attribute' => 'created_by',
-                        'value' => function($model) {
-                            return $model->createdBy ? $model->createdBy->username : '(not set)';
-                        },
-                    ],
-
-                    [
-                        'attribute' => 'created_at',
-                        'value' => function($model) {
-                            return Yii::$app->formatter->asDate($model->created_at, 'php:m.d.Y');
-                        },
-                    ],
+                    // 'resolution:ntext',
+                    // 'testing_steps:ntext',
+                    'created_by:userlabel',
+                    'created_at:date',
                     
                     ['class' => \common\widgets\ActionColumn::class],
                 ],

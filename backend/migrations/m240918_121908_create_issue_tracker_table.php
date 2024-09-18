@@ -28,8 +28,8 @@ class m240918_121908_create_issue_tracker_table extends Migration
             'testing_steps' => $this->text(),
             'created_by' => $this->integer(),
             'updated_by' => $this->integer(),
-            'created_at' => $this->timestamp()->defaultExpression('CURRENT_TIMESTAMP'),
-            'updated_at' => $this->timestamp()->defaultExpression('CURRENT_TIMESTAMP')->append('ON UPDATE CURRENT_TIMESTAMP'),
+            'created_at' => $this->integer(),
+            'updated_at' => $this->integer(),
         ]);
     }
 

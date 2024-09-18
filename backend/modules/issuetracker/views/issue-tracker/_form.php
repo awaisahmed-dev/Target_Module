@@ -24,7 +24,7 @@ use backend\modules\issuetracker\models\IssueTracker;
         <div class="card">
             <div class="card-body">
                 <?php echo $form->errorSummary($model); ?>
-
+                <?php if (Yii::$app->user->role== 'trackAdmin'): ?>
                 <!-- Autocomplete user logged by  -->
                 <?php echo $form->field($model, 'logged_by')->label( "Logged by") // For Create new display user autocomplete
                 ->widget(AutoComplete::classname(),[
@@ -62,9 +62,11 @@ use backend\modules\issuetracker\models\IssueTracker;
             ], 'options'=>['class'=>"form-control", 
                  'placeholder' => 'Please Enter User Name or Email to search',
                 
-                'value' =>( $model->isNewRecord or !$model->logged_by) ? "" :$model->logged_by->username ." (" .$model->logged_by->email .")"
+                'value' =>( $model->isNewRecord or !$model->logged_by) ? Yii::$app->user->profile->fullName. " -".Yii::$app->user->username :$model->loggedBy->userProfile->fullName ." (" .$model->loggedBy->email .")"
                 ] ,
                 ]);
+
+            endif;
             ?>
 
                 
@@ -98,7 +100,7 @@ use backend\modules\issuetracker\models\IssueTracker;
 ) ?>
 
                 <!-- Related To auto-populate (assumed $relatedTo is passed from the controller) -->
-                <?php echo $form->field($model, 'related_to')->textInput(['value' => $relatedTo ?? '', 'readonly' => true]) ?>
+                <?php echo $form->field($model, 'related_to')->textInput() ?>
 
 
              <!-- Date Created field with date picker and current date auto-populated -->
@@ -135,7 +137,7 @@ use backend\modules\issuetracker\models\IssueTracker;
 
 
 
-<?php if (Yii::$app->user->role== 'admin'): ?>
+<?php if (Yii::$app->user->role== 'trackAdmin'): ?>
     <?php echo $form->field($model, 'assigned_to')->textInput(['value' => $model->assigned_to ?? '', 'readonly' => false]) ?>
 <?php endif; ?>
 
