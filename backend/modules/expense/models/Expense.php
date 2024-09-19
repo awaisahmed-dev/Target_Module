@@ -34,7 +34,7 @@ class Expense extends \yii\db\ActiveRecord
     public const STATUS_SUBMITTED = 2;
     public const STATUS_PAID = 3;
 
-    public const TYPES = [0 => 'client billable', 1 => 'Internal Billable'];
+    public const TYPES = [0 => 'Client billable', 1 => 'Internal Billable'];
 
     public $uploadAttr;
 
@@ -71,10 +71,13 @@ class Expense extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['expense_report_by_user', 'subject', 'type', 'client', 'date'], 'required'],
+            [[ 'subject', 'type', 'date'], 'required'],
+            [['client_id'], 'required', 
+            //'when' => function($model) {return $model->type == 0;},'skipOnEmpty' => true, 'enableClientValidation' => false
+            ],
+            
             [['details_description'], 'string'],
-            [['client_id'], 'integer'],
-            [['status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['client_id','status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['date', 'uploadAttr'], 'safe'],
             [['total_amount'], 'number'],
             [['expense_report_by_user', 'subject', 'type', 'upload_receipt', 'upload_receipt_base_url'], 'string', 'max' => 255],

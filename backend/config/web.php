@@ -67,7 +67,7 @@ $config = [
 //           'class' => backend\modules\rbac\Module::class,
 //            'defaultRoute' => 'rbac-auth-item/index',
 //        ],
-        'expense' => [
+        'expense-log' => [
             'class' => 'backend\modules\expense\Module',
         ],
         'user-management' => [

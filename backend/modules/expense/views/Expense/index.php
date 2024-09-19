@@ -43,7 +43,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'id',
                     'expense_report_by_user:userlabel',
                     'subject',
-                    'details_description:ntext',
+                    // 'details_description:ntext',
                     //['attribute' => 'type', 'value' => function($model) { return $model->types[$model->type]; }],
                     ['attribute' => 'type', 'value' => function($model) { return Expense::TYPES[$model->type]; }],
 

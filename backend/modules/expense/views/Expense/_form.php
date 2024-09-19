@@ -25,7 +25,10 @@ use backend\modules\expense\models\Expense;
 
                 
                 <!-- Autocomplete user logged by  -->
-                <?php echo $form->field($model, 'expense_report_by_user_label')->label( "Expense Report by") // For Create new display user autocomplete
+                <?php 
+                if(Yii::$app->user->role ==  "trackAdmin")
+                
+                echo $form->field($model, 'expense_report_by_user_label')->label( "By Provider / User") // For Create new display user autocomplete
                 ->widget(AutoComplete::classname(),[
                 'clientOptions' => [
                 'autoFill'=>true,
