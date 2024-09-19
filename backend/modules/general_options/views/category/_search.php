@@ -11,7 +11,7 @@ use yii\bootstrap4\ActiveForm;
 ?>
 
 <div class="category-search">
-
+<p> Hello </p>
     <?php $form = ActiveForm::begin([
         'action' => ['index'],
         'method' => 'get',
