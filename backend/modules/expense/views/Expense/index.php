@@ -41,7 +41,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['class' => 'yii\grid\SerialColumn'],
 
                     'id',
-                    'expense_report_by_user',
+                    'expense_report_by_user:userlabel',
                     'subject',
                     'details_description:ntext',
                     //['attribute' => 'type', 'value' => function($model) { return $model->types[$model->type]; }],

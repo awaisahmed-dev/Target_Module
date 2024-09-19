@@ -29,7 +29,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 'model' => $model,
                 'attributes' => [
                     'id',
-                    'expense_report_by_user',
+                    'expense_report_by_user:userlabel',
                     'subject',
                     'details_description:ntext',
                     [

@@ -1,6 +1,7 @@
 <?php
 
 namespace backend\modules\expense\models;
+use trntv\filekit\behaviors\UploadBehavior;
 use yii\behaviors\TimestampBehavior;
 use yii\behaviors\BlameableBehavior;
 use backend\modules\timetrack\models\Client;
@@ -35,6 +36,7 @@ class Expense extends \yii\db\ActiveRecord
 
     public const TYPES = [0 => 'client billable', 1 => 'Internal Billable'];
 
+    public $uploadAttr;
 
     // public static function getTypeOptions()
     // {
@@ -73,9 +75,9 @@ class Expense extends \yii\db\ActiveRecord
             [['details_description'], 'string'],
             [['client_id'], 'integer'],
             [['status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
-            [['date'], 'safe'],
+            [['date', 'uploadAttr'], 'safe'],
             [['total_amount'], 'number'],
-            [['expense_report_by_user', 'subject', 'type', 'upload_receipt'], 'string', 'max' => 255],
+            [['expense_report_by_user', 'subject', 'type', 'upload_receipt', 'upload_receipt_base_url'], 'string', 'max' => 255],
         ];
     }
     public function behaviors()
@@ -83,6 +85,12 @@ class Expense extends \yii\db\ActiveRecord
         return [
             TimestampBehavior::class,
             BlameableBehavior::class,
+            [
+                'class' => UploadBehavior::class,
+                'attribute' => 'uploadAttr',
+                'pathAttribute' => 'upload_receipt',
+                'baseUrlAttribute' => 'upload_receipt_base_url',
+            ],
         ];    
     }
     /**
@@ -92,7 +100,7 @@ class Expense extends \yii\db\ActiveRecord
     {
         return [
             'id' => 'ID',
-            'expense_report_by_user' => 'Expense Report By User',
+            'expense_report_by_user' => 'By Provider / User',
             'subject' => 'Subject',
             'details_description' => 'Details Description',
             'type' => 'Type',
@@ -100,7 +108,8 @@ class Expense extends \yii\db\ActiveRecord
             'status' => 'Status',
             'date' => 'Date',
             'total_amount' => 'Total Amount',
-            'upload_receipt' => 'Upload Receipt',
+            'uploadAttr' =>  'Upload Receipt',
+            'upload_receipt' =>  'Upload Receipt',
             'created_by' => 'Created By',
             'updated_by' => 'Updated By',
             'created_at' => 'Created At',

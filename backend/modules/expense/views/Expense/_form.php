@@ -25,7 +25,7 @@ use backend\modules\expense\models\Expense;
 
                 
                 <!-- Autocomplete user logged by  -->
-                <?php echo $form->field($model, 'expense_report_by_user')->label( "Expense Report by") // For Create new display user autocomplete
+                <?php echo $form->field($model, 'expense_report_by_user_label')->label( "Expense Report by") // For Create new display user autocomplete
                 ->widget(AutoComplete::classname(),[
                 'clientOptions' => [
                 'autoFill'=>true,
@@ -52,9 +52,7 @@ use backend\modules\expense\models\Expense;
                 ,
             'select' => new JsExpression("function( event, ui ) {
                 console.log('>>'+ui.item.class)
-                $('#client-ma_user_id').val(ui.item.id);//#user_id is the id of hiddenInput.
-                
-                
+                $('.expense-expense_report_by_user').val(ui.item.id);//#user_id is the id of hiddenInput.
                 $('#hash-button').click(); //$('form')[1].submit();
              }")
 
@@ -67,6 +65,7 @@ use backend\modules\expense\models\Expense;
 
             
             ?>
+                <?php echo $form->field($model, 'expense_report_by_user')->hiddenInput(['maxlength' => true, 'class'=> 'form-control expense-expense_report_by_user'])->label(false) ?>
                 <?php echo $form->field($model, 'subject')->textInput(['maxlength' => true]) ?>
                 <?php echo $form->field($model, 'details_description')->textarea(['rows' => 6]) ?>
                 <?php 
@@ -92,7 +91,7 @@ use backend\modules\expense\models\Expense;
                     ]
                 )->hint(" Set for one time or non repeating schedule") ?>
                 <?php echo $form->field($model, 'total_amount')->textInput() ?>
-                <?php echo $form->field($model, 'upload_receipt')->widget(
+                <?php echo $form->field($model, 'uploadAttr')->widget(
                 \trntv\filekit\widget\Upload::class,
                 [
                    'url' => ['/file/storage/upload'],
