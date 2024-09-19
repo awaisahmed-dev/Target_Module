@@ -23,7 +23,9 @@ use backend\modules\expense\models\Expense;
             <div class="card-body">
                 <?php echo $form->errorSummary($model); ?>
 
-                <?php echo $form->field($model, 'expense_report_by_user')->label( "Expense Report By") // For Create new display user autocomplete
+                
+                <!-- Autocomplete user logged by  -->
+                <?php echo $form->field($model, 'expense_report_by_user')->label( "Expense Report by") // For Create new display user autocomplete
                 ->widget(AutoComplete::classname(),[
                 'clientOptions' => [
                 'autoFill'=>true,
@@ -59,9 +61,10 @@ use backend\modules\expense\models\Expense;
             ], 'options'=>['class'=>"form-control", 
                  'placeholder' => 'Please Enter User Name or Email to search',
                 
-                'value' =>( $model->isNewRecord or !$model->expense_report_by_user) ? "" :$model->expense_report_by_user->username ." (" .$model->expense_report_by_user->email .")"
+                'value' =>''
                 ] ,
                 ]);
+
             
             ?>
                 <?php echo $form->field($model, 'subject')->textInput(['maxlength' => true]) ?>
@@ -71,7 +74,8 @@ use backend\modules\expense\models\Expense;
                 ?>
                 <?php echo $form->field($model, 'client_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                 $clients,                'id',                'title'            ), ['prompt' => 'Select Client']) ?>
-                <?php echo $form->field($model, 'status')->dropDownList(Expense::getStatusOptions(), ['prompt' => 'Select Status']) ?? Expense::STATUS_DRAFT?>
+       
+        <?php echo $form->field($model, 'status')->dropDownList(Expense::getStatusOptions(), ['prompt' => 'Select Status','value' => $model->status ?? Expense::STATUS_DRAFT, ]) ?>
 
                 <?php echo $form->field($model, 'date')->widget(
                     DateTimePicker::class,

@@ -41,7 +41,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'client.title',
                     'status:expensestatuslabel',
                     'date:date',
-                    'total_amount',
+                    'total_amount:currency',
                     //'upload_receipt',
                     'created_by:userlabel',
                     'updated_by:userlabel',

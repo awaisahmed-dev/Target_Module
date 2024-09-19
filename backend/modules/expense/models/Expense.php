@@ -96,7 +96,7 @@ class Expense extends \yii\db\ActiveRecord
             'subject' => 'Subject',
             'details_description' => 'Details Description',
             'type' => 'Type',
-            'client' => 'Client',
+            'client_id' => 'Client',
             'status' => 'Status',
             'date' => 'Date',
             'total_amount' => 'Total Amount',
@@ -120,5 +120,25 @@ class Expense extends \yii\db\ActiveRecord
     public function getClient()
     {
         return $this->hasOne(Client::className(), ['id' => 'client_id']);
+    }
+
+
+    public function getLoggedBy()
+    {
+        return $this->hasOne(User::class, ['id' => 'created_by']);
+    }
+
+    public function beforeSave($insert) {
+        
+        if (parent::beforeSave($insert)) {
+            
+            // if(!isset($this->organization_id) && $insert)
+            //   $this->organization_id = Yii::$app->user->organization->id;
+            if(!isset($this->expense_report_by_user) && $insert)
+              $this->expense_report_by_user = Yii::$app->user->id;
+
+        }
+
+        return parent::beforeSave($insert);
     }
 }
