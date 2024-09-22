@@ -55,8 +55,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     [
                         'attribute' => 'status',
                         'value' => function ($model) {
-                            return Yii::$app->formatter->asStatuslabel($model->status);
-                        },
+                        return Yii::$app->formatter->asStatuslabel($model->status);},
                         'label' => 'Status',
                         'filter' => [
                             1 => 'Active',
