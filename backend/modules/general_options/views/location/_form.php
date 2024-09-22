@@ -21,29 +21,30 @@ use yii\widgets\Pjax;
 
                 <?php echo $form->field($model, 'client_id')->dropDownList(\yii\helpers\ArrayHelper::map($clients, 'id', 'title'), ['prompt' => 'Select Clinic Group']) ?>
                 <?php echo $form->field($model, 'name')->textInput(['maxlength' => true]) ?>
-                
                 <div class="row">
-                    <div class="col-md-4">
+                    <div class="col-md-3">
                         <?php echo $form->field($model, 'per_hour_charge')->textInput() ?>
                     </div>
-                    <div class="col-md-4">
+                    <div class="col-md-3">
                         <?php echo $form->field($model, 'monthly_charge')->textInput() ?>
                     </div>
-                    <div class="col-md-4">
+                    <div class="col-md-3">
                         <?php echo $form->field($model, 'fix_charge')->textInput() ?>
+                    </div>
+
+                    <div class="col-md-3">
+                        <?php echo $form->field($model, 'per_pt')->textInput(['maxlength' => true]) ?>
                     </div>
                 </div>
                 
                 <div class="row">
-                    <div class="col-md-4">
+                    <div class="col-md-6">
                         <?php echo $form->field($model, 'phone')->textInput(['maxlength' => true]) ?>
                     </div>
-                    <div class="col-md-4">
+                    <div class="col-md-6">
                         <?php echo $form->field($model, 'fax')->textInput(['maxlength' => true]) ?>
                     </div>
-                    <div class="col-md-4">
-                        <?php echo $form->field($model, 'per_pt')->textInput(['maxlength' => true]) ?>
-                    </div>
+                    
                 </div>
 
                 <div class="row">
@@ -110,25 +111,93 @@ use yii\widgets\Pjax;
                         <?php echo $form->field($model, 'polycom_ip_address')->textInput(['maxlength' => true]) ?>
                     </div>
                 </div>
-
-                <?php if ($model->isNewRecord || !$model->mauser): ?>
-                    <a href="/user-management/user/create?role=provider" style="float: right; margin: 0 5px;">
-                        <strong> <i class="fa fa-plus"></i> Add User</strong>
-                    </a>
-                <?php endif; ?>
-
-                <?= $model->mauser ? Html::a("<i class='fa fa-pencil'></i><strong>Update User</strong>", yii\helpers\Url::to(['/user-management/user-profile/update?user_id=' . $model->ma_user_id]), ['class' => "hide", 'style' => 'float: right;']) : ""; ?>
+                <?php echo $form->field($model, 'ma_user')->label( "MA User Name") // For Create new display user autocomplete
+                ->widget(AutoComplete::classname(),[
+                'clientOptions' => [
+                'autoFill'=>true,
+                'source' => ['USA', 'RUS', 'pakistan'],
+                'minLength' => 3,
+                'source' =>  !Yii::$app->user->isSuperadmin?
+                    backend\modules\UserManagement\models\iUser::find()
                     
-                <?php echo $form->field($model, 'ma_user')->label("MA User Name")->widget(AutoComplete::classname(), [
-                    'clientOptions' => [
-                        'autoFill' => true,
-                        'minLength' => 3,
-                        'source' => backend\modules\UserManagement\models\iUser::find()->select(['username as value', 'concat(username, " (", user.email, ")") as label', 'user.id as id'])->asArray()->all(),
-                        'select' => new JsExpression("function(event, ui) { $('#client-ma_user_id').val(ui.item.id); }")
-                    ],
-                    'options' => ['class' => "form-control", 'placeholder' => 'Please Enter User Name or Email to search', 'value' => ($model->isNewRecord || !$model->mauser) ? "" : $model->mauser->username . " (" . $model->mauser->email . ")"]
-                ]); ?>
+                    ->where('user.organization_id=:organization' , ["organization"=>Yii::$app->user->organization->id ])
+                    ->select(['username as value', 'concat(username, " (" ,user.email, ")") as  label',
+                        'user.id as id',
+                        ])
+                    ->asArray()
+                    ->all()
+                    :
+                    backend\modules\UserManagement\models\iUser::find()
+                    
+                    ->where('user.organization_id=:organization' , ["organization"=>Yii::$app->user->organization->id ])
+                    ->select(['concat(username,  " (" ,user.email, ")") as value ', 'concat(username, " (" ,user.email, ")") as  label',
+                        'user.id as id',
+                        ])
+                    ->asArray()
+                    ->all()
+                ,
+            'select' => new JsExpression("function( event, ui ) {
+                console.log('>>'+ui.item.class)
+                $('#client-ma_user_id').val(ui.item.id);//#user_id is the id of hiddenInput.
                 
+                
+                $('#hash-button').click(); //$('form')[1].submit();
+             }")
+
+            ], 'options'=>['class'=>"form-control", 
+                 'placeholder' => 'Please Enter User Name or Email to search',
+                
+                'value' =>( $model->isNewRecord or !$model->mauser) ? "" :$model->mauser->username ." (" .$model->mauser->email .")"
+                ] ,
+                ]);
+            ?>
+                <?php if($model->isNewRecord or !$model->clientuser):?>
+                <a href="/user-management/user/create?role=provider" style="float: right; margin: 0 5px;" >
+                <strong> <i class="fa fa-plus"></i>Add User</strong> </a>
+                <?php endif;?>
+                <?= $model->clientuser? Html::a("<i class='fa fa-pencil'></i><strong>Update User</strong>", 
+                yii\helpers\Url::to(['/user-management/user-profile/update?user_id='.$model->client_user_id]), 
+                    ['id'=>'update_parent_link', 'class'=>"hide", "targer"=>"_blank", 'style'=>'float: right;']  ): "";?>
+                    
+                <?php echo $form->field($model, 'client_user')->label( "Clinic Group User Name") // For Create new display user autocomplete
+                ->widget(AutoComplete::classname(),[
+                'clientOptions' => [
+                'autoFill'=>true,
+                'source' => ['USA', 'RUS', 'pakistan'],
+                'minLength' => 3,
+                'source' =>  !Yii::$app->user->isSuperadmin?
+                    backend\modules\UserManagement\models\iUser::find()
+                    
+                    ->where('user.organization_id=:organization' , ["organization"=>Yii::$app->user->organization->id ])
+                    ->select(['username as value', 'concat(username, " (" ,user.email, ")") as  label',
+                        'user.id as id',
+                        ])
+                    ->asArray()
+                    ->all()
+                    :
+                    backend\modules\UserManagement\models\iUser::find()
+                    
+                    ->where('user.organization_id=:organization' , ["organization"=>Yii::$app->user->organization->id ])
+                    ->select(['concat(username,  " (" ,user.email, ")") as value ', 'concat(username, " (" ,user.email, ")") as  label',
+                        'user.id as id',
+                        ])
+                    ->asArray()
+                    ->all()
+                ,
+            'select' => new JsExpression("function( event, ui ) {
+                console.log('>>'+ui.item.class)
+                $('#client-client_user_id').val(ui.item.id);//#user_id is the id of hiddenInput.
+                
+                
+                $('#hash-button').click(); //$('form')[1].submit();
+             }")
+
+            ], 'options'=>['class'=>"form-control", 
+                'placeholder' => 'Please Enter User Name or Email to search',
+                'value' => ($model->isNewRecord or !$model->clientuser) ? "" :$model->clientuser->username ." (" .$model->clientuser->email .")"
+                ] ,
+                ]);
+            ?>
                 <?php echo $form->field($model, 'ma_user_id')->hiddenInput()->label(false); ?>
                 <?php echo $form->field($model, 'client_user_id')->hiddenInput()->label(false); ?>
                 <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
