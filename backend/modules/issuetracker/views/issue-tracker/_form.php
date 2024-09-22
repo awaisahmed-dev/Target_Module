@@ -62,7 +62,7 @@ use backend\modules\issuetracker\models\IssueTracker;
             ], 'options'=>['class'=>"form-control", 
                  'placeholder' => 'Please Enter User Name or Email to search',
                 
-                'value' =>( $model->isNewRecord or !$model->logged_by) ? Yii::$app->user->profile->fullName. " -".Yii::$app->user->username :$model->loggedBy->userProfile->fullName ." (" .$model->loggedBy->email .")"
+                'value'=>''
                 ] ,
                 ]);
 
