@@ -5,7 +5,7 @@
  * @var backend\modules\general_options\models\Location $model
  */
 
-$this->title = 'Create Location';
+$this->title = 'Create Site/Location';
 $this->params['breadcrumbs'][] = ['label' => 'Locations', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
