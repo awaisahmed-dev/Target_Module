@@ -26,7 +26,15 @@ use backend\modules\issuetracker\models\IssueTracker;
                 <?php echo $form->errorSummary($model); ?>
                 <?php if (Yii::$app->user->role== 'trackAdmin'): ?>
                 <!-- Autocomplete user logged by  -->
-                <?php echo $form->field($model, 'logged_by')->label( "Logged by") // For Create new display user autocomplete
+                <?php if($model->isNewRecord or !$model->logged_by):?>
+                <a href="/user-management/user/create?role=provider" style="float: right; margin: 0 5px;" >
+                <strong> <i class="fa fa-plus"></i>Add User</strong> </a>
+                <?php endif;?>
+                <?= $model->logged_by? Html::a("<i class='fa fa-pencil'></i><strong>Update User</strong>", 
+                yii\helpers\Url::to(['/user-management/user-profile/update?user_id='.$model->logged_by]), 
+                    ['id'=>'update_parent_link', 'class'=>"hide", "targer"=>"_blank", 'style'=>'float: right;']  ): "";?>
+                    
+                <?php echo $form->field($model, 'logged_by')->label( "Logged By") // For Create new display user autocomplete
                 ->widget(AutoComplete::classname(),[
                 'clientOptions' => [
                 'autoFill'=>true,
@@ -53,7 +61,7 @@ use backend\modules\issuetracker\models\IssueTracker;
                 ,
             'select' => new JsExpression("function( event, ui ) {
                 console.log('>>'+ui.item.class)
-                $('#client-ma_user_id').val(ui.item.id);//#user_id is the id of hiddenInput.
+                $('#issue-logged_by').val(ui.item.id);//#user_id is the id of hiddenInput.
                 
                 
                 $('#hash-button').click(); //$('form')[1].submit();
@@ -62,12 +70,13 @@ use backend\modules\issuetracker\models\IssueTracker;
             ], 'options'=>['class'=>"form-control", 
                  'placeholder' => 'Please Enter User Name or Email to search',
                 
-                'value' =>( $model->isNewRecord or !$model->logged_by) ? Yii::$app->user->profile->fullName. " -".Yii::$app->user->username :$model->loggedBy->userProfile->fullName ." (" .$model->loggedBy->email .")"
+                'value' =>( $model->isNewRecord or !$model->logged_by) ? "" :$model->logged_by->username ." (" .$model->logged_by->email .")"
                 ] ,
                 ]);
-
+            
             endif;
             ?>
+            
 
                 
 

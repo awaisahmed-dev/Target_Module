@@ -2,6 +2,7 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
+use backend\modules\issuetracker\models\IssueTracker;
 
 /**
  * @var yii\web\View $this
@@ -43,9 +44,39 @@ $this->params['breadcrumbs'][] = $this->title;
                     'subject',
                     'details:ntext',
                     'related_to',
-                    'type',
-                    'priority:prioritylabel',
-                    'status:issuestatuslabel',
+                    [
+                        'attribute' => 'type',
+                        'value'=>function($model){ return $model->type;},
+                        'label' => 'Type',
+                        'filter' => [
+                            'Issue' => 'Issue',
+                            'Question' => 'Question',
+                            'Enhancement' => 'Enhancement',
+
+                        ],
+                        
+                    ],
+                    [
+                        'attribute' => 'priority',
+                        'value' => function ($model) {
+                            return Yii::$app->formatter->asPrioritylabel($model->priority);
+                        },
+                        'label' => 'Priority',
+                        'filter' => IssueTracker::getPriorityOptions(),
+                    
+                    'format'=>'raw',
+                ],
+                    [
+                        'attribute' => 'status',
+                        'value' => function ($model) {
+                            return Yii::$app->formatter->asIssueStatuslabel($model->status);
+                        },
+                        'label' => 'Status',
+                        'filter' => IssueTracker::getStatusOptions(),
+                    
+                    'format'=>'raw',
+                ],
+                
                     'related_to',
                     'date_created:date',
                     'date_requested_by:date',
