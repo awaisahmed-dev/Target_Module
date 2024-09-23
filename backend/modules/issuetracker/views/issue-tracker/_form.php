@@ -34,7 +34,7 @@ use backend\modules\issuetracker\models\IssueTracker;
                 yii\helpers\Url::to(['/user-management/user-profile/update?user_id='.$model->logged_by]), 
                     ['id'=>'update_parent_link', 'class'=>"hide", "targer"=>"_blank", 'style'=>'float: right;']  ): "";?>
                     
-                <?php echo $form->field($model, 'logged_by')->label( "Logged By") // For Create new display user autocomplete
+                <?php echo $form->field($model, 'logged_by')->label( " Reported By") // For Create new display user autocomplete
                 ->widget(AutoComplete::classname(),[
                 'clientOptions' => [
                 'autoFill'=>true,
