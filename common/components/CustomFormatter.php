@@ -7,6 +7,7 @@
  */
 
 namespace common\components;
+use backend\modules\issuetracker\models\IssueTracker;
 
 /**
  * Description of Statuslabel
@@ -163,24 +164,26 @@ class CustomFormatter extends \yii\i18n\Formatter{
       return $status;
   }
   
-  private function getBadgeClass($status) {
-      switch ($status) {
-          case \backend\modules\issuetracker\models\IssueTracker::STATUS_NEW:
-            return 'success';
-          case \backend\modules\issuetracker\models\IssueTracker::STATUS_HOLD:
-              return 'secondary';
-          case \backend\modules\issuetracker\models\IssueTracker::STATUS_NEED_MORE_DETAILS:
-              return 'warning';
-          case \backend\modules\issuetracker\models\IssueTracker::STATUS_IN_PROGRESS:
-              return 'primary';
-          case \backend\modules\issuetracker\models\IssueTracker::STATUS_READY_FOR_TESTING:
-              return 'success';
-          case \backend\modules\issuetracker\models\IssueTracker::STATUS_FIXED_COMPLETED:
-              return 'dark';
-          default:
-              return 'default';
-      }
-  }
+  private function getBadgeClass($status)
+    {
+        $statusOptions = IssueTracker::getStatusOptions();
+        switch ($status) {
+            case array_search('New', $statusOptions):
+                return 'success';
+            case array_search('Hold-Future Fix', $statusOptions):
+                return 'secondary';
+            case array_search('Need More Details', $statusOptions):
+                return 'warning';
+            case array_search('In Progress', $statusOptions):
+                return 'primary';
+            case array_search('Ready for Testing', $statusOptions):
+                return 'success';
+            case array_search('Fixed or Completed', $statusOptions):
+                return 'dark';
+            default:
+                return 'default';
+        }
+    }
 
   public function asPrioritylabel($priority = null) {
     $priorityOptions = \backend\modules\issuetracker\models\IssueTracker::getPriorityOptions();
