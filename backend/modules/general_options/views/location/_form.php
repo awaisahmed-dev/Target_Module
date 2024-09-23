@@ -111,6 +111,16 @@ use yii\widgets\Pjax;
                         <?php echo $form->field($model, 'polycom_ip_address')->textInput(['maxlength' => true]) ?>
                     </div>
                 </div>
+
+                
+                <?php if($model->isNewRecord or !$model->mauser):?>
+                <a href="/user-management/user/create?role=provider" style="float: right; margin: 0 5px;" >
+                <strong> <i class="fa fa-plus"></i>Add User</strong> </a>
+                <?php endif;?>
+                <?= $model->mauser? Html::a("<i class='fa fa-pencil'></i><strong>Update User</strong>", 
+                yii\helpers\Url::to(['/user-management/user-profile/update?user_id='.$model->ma_user_id]), 
+                    ['id'=>'update_parent_link', 'class'=>"hide", "targer"=>"_blank", 'style'=>'float: right;']  ): "";?>
+                    
                 <?php echo $form->field($model, 'ma_user')->label( "MA User Name") // For Create new display user autocomplete
                 ->widget(AutoComplete::classname(),[
                 'clientOptions' => [
@@ -138,7 +148,7 @@ use yii\widgets\Pjax;
                 ,
             'select' => new JsExpression("function( event, ui ) {
                 console.log('>>'+ui.item.class)
-                $('#client-ma_user_id').val(ui.item.id);//#user_id is the id of hiddenInput.
+                $('#location-ma_user_id').val(ui.item.id);//#user_id is the id of hiddenInput.
                 
                 
                 $('#hash-button').click(); //$('form')[1].submit();
@@ -151,6 +161,7 @@ use yii\widgets\Pjax;
                 ] ,
                 ]);
             ?>
+
                 <?php if($model->isNewRecord or !$model->clientuser):?>
                 <a href="/user-management/user/create?role=provider" style="float: right; margin: 0 5px;" >
                 <strong> <i class="fa fa-plus"></i>Add User</strong> </a>
@@ -158,7 +169,6 @@ use yii\widgets\Pjax;
                 <?= $model->clientuser? Html::a("<i class='fa fa-pencil'></i><strong>Update User</strong>", 
                 yii\helpers\Url::to(['/user-management/user-profile/update?user_id='.$model->client_user_id]), 
                     ['id'=>'update_parent_link', 'class'=>"hide", "targer"=>"_blank", 'style'=>'float: right;']  ): "";?>
-                    
                 <?php echo $form->field($model, 'client_user')->label( "Clinic Group User Name") // For Create new display user autocomplete
                 ->widget(AutoComplete::classname(),[
                 'clientOptions' => [
@@ -186,7 +196,7 @@ use yii\widgets\Pjax;
                 ,
             'select' => new JsExpression("function( event, ui ) {
                 console.log('>>'+ui.item.class)
-                $('#client-client_user_id').val(ui.item.id);//#user_id is the id of hiddenInput.
+                $('#location-client_user_id').val(ui.item.id);//#user_id is the id of hiddenInput.
                 
                 
                 $('#hash-button').click(); //$('form')[1].submit();

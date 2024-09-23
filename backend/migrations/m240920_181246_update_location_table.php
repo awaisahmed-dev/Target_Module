@@ -34,7 +34,7 @@ class m240920_181246_update_location_table extends Migration
         $this->addColumn('{{%location}}', 'ma_user_id', $this->integer());
         $this->addColumn('{{%location}}', 'client_user_id', $this->integer());
 
-        // Add additional fields to location table
+        
         $this->addColumn('{{%location}}', 'fax', $this->string());
         $this->addColumn('{{%location}}', 'per_pt', $this->string());
     }

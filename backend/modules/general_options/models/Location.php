@@ -59,7 +59,7 @@ use backend\modules\UserManagement\models\iUser as User;
  */
 class Location extends \yii\db\ActiveRecord
 {
-    public $ma_user; public $client_user;
+    //public $ma_user; public $client_user;
     const STATUS_INACTIVE = 0;
     const STATUS_ACTIVE = 1;
     /**
@@ -77,7 +77,7 @@ class Location extends \yii\db\ActiveRecord
     {
         return [
             [['name'], 'required'],
-            [['organization_id', 'client_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['organization_id', 'client_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at','ma_user_id','client_user_id'], 'integer'],
             [['details'], 'string'],
             [['name'], 'string', 'max' => 255],
             [['organization_id'], 'exist', 'skipOnError' => true, 'targetClass' => Organization::className(), 'targetAttribute' => ['organization_id' => 'id']],
@@ -85,6 +85,8 @@ class Location extends \yii\db\ActiveRecord
             [['name', 'phone', 'website','fax', 'city', 'postal_code', 'state', 'county', 'type', 'dmh_level', 'clinic_license', 'dea_status', 'schedule_II_IV', 'emr', 'emr_staff_id', 'camera_ext', 'polycom_ip_address'], 'string', 'max' => 255],
             [['organization_id'], 'exist', 'skipOnError' => true, 'targetClass' => Organization::className(), 'targetAttribute' => ['organization_id' => 'id']],
             //[['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['user_id' => 'id']],
+            [['ma_user_id'], 'exist', 'targetClass' => User::class, 'targetAttribute' => ['ma_user_id' => 'id']],
+            [['ma_user_id'],'safe']
         ];
         
         
@@ -199,6 +201,7 @@ class Location extends \yii\db\ActiveRecord
     public function beforeSave($insert) {
         
         if (parent::beforeSave($insert)) {
+        
             
             if(!isset($this->organization_id) && $insert)
               $this->organization_id = Yii::$app->user->organization->id;
