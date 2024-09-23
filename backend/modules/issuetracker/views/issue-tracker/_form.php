@@ -97,7 +97,7 @@ use backend\modules\issuetracker\models\IssueTracker;
     IssueTracker::getStatusOptions(), 
     [
         'prompt' => 'Select Status',
-        'value' => $model->status ?? IssueTracker::STATUS_NEW // Default to 'New' if status is not set
+        //'value' => $model->status ?? IssueTracker::STATUS_NEW // Default to 'New' if status is not set
     ]
 ) ?>
 <?= $form->field($model, 'priority')->dropDownList(

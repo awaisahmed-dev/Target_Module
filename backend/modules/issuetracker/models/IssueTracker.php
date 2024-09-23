@@ -93,7 +93,7 @@ public static function getPriorityOptions()
         [['subject', 'type', 'status', 'priority', 'related_to'], 'string', 'max' => 255],
         [['logged_by', 'assigned_to'], 'string', 'max' => 255],
         ['status', 'in', 'range' => array_keys(self::getStatusOptions())],
-        ['status', 'default', 'value' => self::STATUS_NEW],
+        //['status', 'default', 'value' => self::STATUS_NEW],
     ];
 
 
