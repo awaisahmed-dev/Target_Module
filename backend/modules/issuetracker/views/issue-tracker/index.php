@@ -41,19 +41,22 @@ $this->params['breadcrumbs'][] = $this->title;
                     'id',
                     'logged_by',
                     'subject',
+                    'details:ntext',
+                    'related_to',
                     'type',
                     'priority:prioritylabel',
+                    'status:issuestatuslabel',
                     'related_to',
                     'date_created:date',
                     'date_requested_by:date',
-                    
-                    'status:issuestatuslabel',
-                    //Yii::$app->user->role === 'admin' ? 'assigned_to' : null,
-
-                    // 'resolution:ntext',
-                    // 'testing_steps:ntext',
+                    'assigned_to',
+                    'resolution:ntext',
+                    'testing_steps:ntext',
                     'created_by:userlabel',
+                    //'updated_by:userlabel',
                     'created_at:date',
+                    
+                    
                     
                     ['class' => \common\widgets\ActionColumn::class],
                 ],
