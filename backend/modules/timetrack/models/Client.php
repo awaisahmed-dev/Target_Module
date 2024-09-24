@@ -1,6 +1,9 @@
 <?php
 
 namespace backend\modules\timetrack\models;
+use yii\behaviors\BlameableBehavior;
+use yii\behaviors\SluggableBehavior;
+use yii\behaviors\TimestampBehavior;
 
 use Yii;
 use backend\modules\UserManagement\models\iUser as User;
@@ -66,14 +69,22 @@ class Client extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['organization_id'], 'required'],
-            [['organization_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at', 'user_id', 'ma_user_id', 'client_user_id'], 'integer'],
+            //[['organization_id'], 'required'],
+            [['organization_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at', 'ma_user_id', 'client_user_id'], 'integer'],
             [['details', 'address'], 'string'],
-            [['per_hour_charge', 'monthly_charge', 'fix_charge'], 'number'],
-            [['title', 'phone', 'website', 'city', 'postal_code', 'state', 'county', 'type', 'dmh_level', 'clinic_license', 'dea_status', 'schedule_II_IV', 'emr', 'emr_staff_id', 'camera_ext', 'polycom_ip_address'], 'string', 'max' => 255],
+            [['per_hour_charge', 'monthly_charge', 'fix_charge','per_pt'], 'number'],
+            [['title', 'phone', 'website', 'city', 'fax','postal_code', 'state', 'county', 'type', 'dmh_level', 'clinic_license', 'dea_status', 'schedule_II_IV', 'emr', 'emr_staff_id', 'camera_ext', 'polycom_ip_address'], 'string', 'max' => 255],
             [['organization_id'], 'exist', 'skipOnError' => true, 'targetClass' => Organization::className(), 'targetAttribute' => ['organization_id' => 'id']],
-            [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['user_id' => 'id']],
+            //[['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['user_id' => 'id']],
         ];
+    }
+
+    public function behaviors()
+    {
+        return [
+            TimestampBehavior::class,
+            BlameableBehavior::class,
+        ];    
     }
 
     /**
@@ -107,7 +118,7 @@ class Client extends \yii\db\ActiveRecord
             'polycom_ip_address' => 'Polycom IP Address',
             'ma_user_id' => 'Ma User ID',
             'client_user_id' => 'Client User ID',
-            'user_id' => 'User ID',
+            //'user_id' => 'User ID',
             'status' => 'Status',
             'created_by' => 'Created By',
             'updated_by' => 'Updated By',
@@ -125,6 +136,8 @@ class Client extends \yii\db\ActiveRecord
     {
         return $this->hasMany(Contract::className(), ['client_id' => 'id']);
     }
+
+    
 
     /**
      * Gets query for [[Invoices]].
@@ -202,5 +215,17 @@ class Client extends \yii\db\ActiveRecord
     public static function find()
     {
         return new \backend\modules\timetrack\models\query\ClientQuery(get_called_class());
+    }
+
+    public function beforeSave($insert) {
+        
+        if (parent::beforeSave($insert)) {
+            
+            if(!isset($this->organization_id) && $insert)
+              $this->organization_id = Yii::$app->user->organization->id;
+
+        }
+
+        return parent::beforeSave($insert);
     }
 }

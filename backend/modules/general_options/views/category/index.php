@@ -19,7 +19,7 @@ $this->params['breadcrumbs'][] = $this->title;
         </div>
 
         <div class="card-body p-0">
-            <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
+            <?php //echo $this->render('_search', ['model' => $searchModel]); ?>
     
             <?php echo GridView::widget([
                 'layout' => "{items}\n{pager}",
@@ -37,8 +37,23 @@ $this->params['breadcrumbs'][] = $this->title;
                     'id',
                     // 'organization_id',
                     'name',
-                    'details:ntext',
-                    'status:statuslabel',
+                    [
+                        'attribute' => 'details',
+                        'format' => 'ntext',
+                        'contentOptions' => ['style' => 'white-space: normal; word-break: break-word;'],
+                    ],
+                    [
+                        'attribute' => 'status',
+                        'value' => function ($model) {
+                            return Yii::$app->formatter->asStatuslabel($model->status);
+                        },
+                        'label' => 'Status',
+                        'filter' => [
+                            1 => 'Active',
+                            0 => 'Inactive'
+                        ],
+                        'format' => 'raw', 
+                    ],
                     'created_by:userlabel',
                     // 'updated_by',
                     'created_at:date',

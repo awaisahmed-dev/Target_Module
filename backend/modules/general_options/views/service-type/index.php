@@ -38,7 +38,18 @@ $this->params['breadcrumbs'][] = $this->title;
                     // 'organization_id',
                     'name',
                     // 'details:ntext',
-                    'status:statuslabel',
+                    [
+                        'attribute' => 'status',
+                        'value' => function ($model) {
+                            return Yii::$app->formatter->asStatuslabel($model->status);
+                        },
+                        'label' => 'Status',
+                        'filter' => [
+                            1 => 'Active',
+                            0 => 'Inactive'
+                        ],
+                        'format' => 'raw', 
+                    ],
                     'created_by:userlabel',
                     // 'updated_by',
                     'created_at:date',
