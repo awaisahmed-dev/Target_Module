@@ -24,7 +24,7 @@ use yii\web\JsExpression;
                 ->dropDownList(\yii\helpers\ArrayHelper::map(
                     $contracts , 'id',  'title'  ),
                      ['prompt' => 'Select Contract']) ?>
-                <b>Clinic/Client: </b> <?php echo $contracts[0]->client->title?>, <b>Provider: </b><?php echo $model->provider->title;?>, <b>Provider Fee:</b> $<?php echo $model->provider_fee;?>USD          
+                <b>Clinic Group: </b> <?php echo $contracts[0]->client->title?>, <b>Provider: </b><?php echo $model->provider->title;?>, <b>Provider Fee:</b> $<?php echo $model->provider_fee;?>USD          
                 <?php echo $form->field($model, 'start_time')->widget(
                     DateTimePicker::class,
                     [

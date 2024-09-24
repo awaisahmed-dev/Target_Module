@@ -69,8 +69,8 @@ use backend\modules\issuetracker\models\IssueTracker;
 
             ], 'options'=>['class'=>"form-control", 
                  'placeholder' => 'Please Enter User Name or Email to search',
-                
                 'value' =>( $model->isNewRecord or !$model->logged_by) ? "" :$model->logged_by->username ." (" .$model->logged_by->email .")"
+
                 ] ,
                 ]);
             

@@ -82,6 +82,8 @@ trait PaymentCalculation
 
     public function lockTimeEntries()
     {
-        TimeEntry::updateAll(['is_locked' => 1], ['contract_id' => $this->thisContract->id]);
+        $lastMonth = ( date('m', strtotime('-1 month') ) );
+        $monthYear = ( date('Y', strtotime('-1 month') ) );
+        TimeEntry::updateAll(['is_locked' => 1], ['contract_id' => $this->thisContract->id ,'Month(start_time)' => $lastMonth, 'Year(start_time)' => $monthYear]);
     }
 }

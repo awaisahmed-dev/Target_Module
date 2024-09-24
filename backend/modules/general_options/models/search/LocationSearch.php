@@ -18,7 +18,7 @@ class LocationSearch extends Location
     public function rules()
     {
         return [
-            [['id', 'organization_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['id', 'organization_id', 'status', 'updated_by',  'updated_at'], 'integer'],
             [['name', 'details'], 'safe'],
         ];
     }

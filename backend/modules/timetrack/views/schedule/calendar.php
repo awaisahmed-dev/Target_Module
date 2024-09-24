@@ -20,8 +20,24 @@ $this->params['breadcrumbs'][] = $this->title;
         </div>
 
         <div class="card-body p-0 ">
-            <?php  echo $this->render('_search', ['model' => $searchModel, 'clients' => $clients, 'providers' => $providers, 'weekdays'=>$weekdays]); ?>
 
+        
+            <?php  echo $this->render('_search', ['model' => $searchModel, 'clients' => $clients, 'providers' => $providers, 'weekdays'=>$weekdays]); ?>
+            <!-- Legend  -->
+            
+                <div class="legend text-center">
+                    <h5>Schedule Legend</h5>
+                    <div class="row d-flex justify-content-center ml-1 mr-1">
+                        <div class="col-md-2 bg-blue">Today</div>
+                        <div class="col-md-2 bg-yellow">Past Not Submitted</div>
+                        <div class="col-md-2 bg-green">Submitted</div>
+                        <div class="col-md-2" style="background-color: SteelBlue">Future</div>
+                        <div class="col-md-2" style="background-color: lightpink">Inactive</div>
+                        <div class="col-md-2 bg-gray">Time off</div>
+                    </div>
+                    
+                </div>
+            
             <div id='calendar'></div>
     
             <?php echo GridView::widget([
@@ -65,13 +81,6 @@ $this->params['breadcrumbs'][] = $this->title;
 
 </div>
 <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js'></script>
-<style>
-
-#calendar {
-  max-width: 1100px;
-  margin: 40px auto;
-}
-</style>
 <script> 
 
 document.addEventListener('DOMContentLoaded', function() {
@@ -146,4 +155,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
   calendar.render();
 });
+
+
 </script>

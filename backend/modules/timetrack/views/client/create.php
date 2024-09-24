@@ -2,10 +2,10 @@
 
 /**
  * @var yii\web\View $this
- * @var backend\modules\timetrack\models\Client $model
+ * @var backend\modules\timetrack\models\Clinic Group $model
  */
 
-$this->title = 'Create Clinic/Client';
+$this->title = 'Create Clinic Group';
 $this->params['breadcrumbs'][] = ['label' => 'Clients', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
