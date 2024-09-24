@@ -59,24 +59,18 @@ $this->params['breadcrumbs'][] = $this->title;
                     ],
                     [
                         'attribute' => 'priority',
-                        'value' => function ($model) {
-                            return Yii::$app->formatter->asPrioritylabel($model->priority);
-                        },
+                        'format'=>'prioritylabel',
                         'label' => 'Priority',
                         'filter' => IssueTracker::getPriorityOptions(),
                     
-                    'format'=>'raw',
-                ],
+                    
+                    ],
                     [
                         'attribute' => 'status',
-                        'value' => function ($model) {
-                            return Yii::$app->formatter->asIssueStatuslabel($model->status);
-                        },
+                        'format'=>'issuestatuslabel',
                         'label' => 'Status',
                         'filter' => IssueTracker::getStatusOptions(),
-                    
-                    'format'=>'raw',
-                ],
+                    ],
                 
                     'related_to',
                     'date_created:date',

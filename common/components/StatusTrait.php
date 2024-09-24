@@ -9,12 +9,12 @@ trait StatusTrait
     {
         
         return [
-            'New' => 'New',
-            'Hold-Future Fix' => 'Hold-Future Fix',
-            'Need More Details' => 'Need More Details',
-            'In Progress' => 'In Progress',
-            'Ready for Testing' => 'Ready for Testing',
-            'Fixed or Completed' => 'Fixed or Completed',
+            01 => 'New',
+            02 => 'Hold-Future Fix',
+            03 => 'Need More Details',
+            04 => 'In Progress',
+            05 => 'Ready for Testing',
+            06 => 'Fixed or Completed',
         ];
     }
 }

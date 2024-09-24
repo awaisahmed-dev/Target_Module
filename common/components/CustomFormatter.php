@@ -165,25 +165,25 @@ class CustomFormatter extends \yii\i18n\Formatter{
   }
   
   private function getBadgeClass($status)
-    {
-        $statusOptions = IssueTracker::getStatusOptions();
-        switch ($status) {
-            case array_search('New', $statusOptions):
-                return 'success';
-            case array_search('Hold-Future Fix', $statusOptions):
-                return 'secondary';
-            case array_search('Need More Details', $statusOptions):
-                return 'warning';
-            case array_search('In Progress', $statusOptions):
-                return 'primary';
-            case array_search('Ready for Testing', $statusOptions):
-                return 'success';
-            case array_search('Fixed or Completed', $statusOptions):
-                return 'dark';
-            default:
-                return 'default';
-        }
-    }
+  {
+      switch ($status) {
+          case 1: 
+              return 'success';
+          case 2: 
+              return 'secondary';
+          case 3: 
+              return 'warning';
+          case 4: 
+              return 'primary';
+          case 5: 
+              return 'success';
+          case 6: 
+              return 'dark';
+          default:
+              return 'default';
+      }
+  }
+  
 
   public function asPrioritylabel($priority = null) {
     $priorityOptions = \backend\modules\issuetracker\models\IssueTracker::getPriorityOptions();

@@ -76,82 +76,72 @@ use backend\modules\issuetracker\models\IssueTracker;
             
             endif;
             ?>
-            
+            <?php echo $form->field($model, 'subject')->textInput(['maxlength' => true]) ?>
 
                 
+            <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
 
-                <!-- Subject field  -->
-                <?php echo $form->field($model, 'subject')->textInput(['maxlength' => true]) ?>
-
-                <!-- Details text area  -->
-                <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
-
-                <!-- Dropdown for type (Issue/Question/Enhancement) -->
-                <?php echo $form->field($model, 'type')->dropDownList([
+                
+            <?php echo $form->field($model, 'type')->dropDownList([
                     'Issue' => 'Issue', 
                     'Question' => 'Question', 
                     'Enhancement' => 'Enhancement'
                 ], ['prompt' => 'Select Type']) ?>
 
-<?= $form->field($model, 'status')->dropDownList(
-    IssueTracker::getStatusOptions(), 
-    [
-        'prompt' => 'Select Status',
-        //'value' => $model->status ?? IssueTracker::STATUS_NEW // Default to 'New' if status is not set
-    ]
-) ?>
-<?= $form->field($model, 'priority')->dropDownList(
-    IssueTracker::getPriorityOptions(), 
-    [
-        'prompt' => 'Select Priority',
+            <?= $form->field($model, 'status')->dropDownList(
+                IssueTracker::getStatusOptions(), 
+                [
+                   'prompt' => 'Select Status',
+                   'value' => $model->status ?? 1 
+                ]
+               ) ?>
+
+            <?= $form->field($model, 'priority')->dropDownList(
+            IssueTracker::getPriorityOptions(), 
+            [
+               'prompt' => 'Select Priority',
         
-    ]
-) ?>
+            ]
+            ) ?>
 
                 <!-- Related To auto-populate (assumed $relatedTo is passed from the controller) -->
                 <?php echo $form->field($model, 'related_to')->textInput() ?>
 
 
              <!-- Date Created field with date picker and current date auto-populated -->
-<?php echo $form->field($model, 'date_created')->widget(
-    \kartik\datetime\DateTimePicker::class,
-    [
-        'pluginOptions' => [
+            <?php echo $form->field($model, 'date_created')->widget(
+             \kartik\datetime\DateTimePicker::class,
+           [
+            'pluginOptions' => [
             'format' => 'yyyy-mm-dd', // Correct date format
             'autoclose' => true,
             'minView' => 2, // Disables hours and minutes selection
             'todayBtn' => true, // Show the today button
             'todayHighlight' => true, // Highlight today's date
-        ],
-        'options' => [
+            ],
+            'options' => [
             'value' => $model->isNewRecord ? date('Y-m-d') : $model->date_created, // Default to current date if new record
-        ],
-    ]
-) ?>
+            ],
+            ]
+            ) ?>
 
                 <!-- Date Requested By with date picker -->
-<?php echo $form->field($model, 'date_requested_by')->widget(
-    \kartik\datetime\DateTimePicker::class,
-    [
-        'pluginOptions' => [
-            'format' => 'yyyy-mm-dd', // Correct date format
-            'autoclose' => true,
-            'minView' => 2, // Disables selection of hours and minutes, focusing on date only
-            'todayBtn' => true,
-        ],
-    ]
-)->hint(" Set for one time or non repeating schedule") ?>
+            <?php echo $form->field($model, 'date_requested_by')->widget(
+            \kartik\datetime\DateTimePicker::class,
+            [
+              'pluginOptions' => [
+              'format' => 'yyyy-mm-dd', // Correct date format
+               'autoclose' => true,
+               'minView' => 2, // Disables selection of hours and minutes, focusing on date only
+               'todayBtn' => true,
+            ],
+            ]
+            )->hint(" Set for one time or non repeating schedule") ?>
 
-
-
-
-
-<?php if (Yii::$app->user->role== 'trackAdmin'): ?>
-    <?php echo $form->field($model, 'assigned_to')->textInput(['value' => $model->assigned_to ?? '', 'readonly' => false]) ?>
-<?php endif; ?>
-
-
-                <!-- Resolution and Testing Steps text areas remain the same -->
+           <?php if (Yii::$app->user->role== 'trackAdmin'): ?>
+           <?php echo $form->field($model, 'assigned_to')->textInput(['value' => $model->assigned_to ?? '', 'readonly' => false]) ?>
+           <?php endif; ?>
+               <!-- Resolution and Testing Steps text areas remain the same -->
                 <?php echo $form->field($model, 'resolution')->textarea(['rows' => 6]) ?>
                 <?php echo $form->field($model, 'testing_steps')->textarea(['rows' => 6]) ?>
                 
