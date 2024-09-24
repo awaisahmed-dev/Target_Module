@@ -19,7 +19,7 @@ class IssueTrackerSearch extends IssueTracker
     {
         return [
             [['id', 'logged_by', 'assigned_to'], 'integer'],
-            [['subject', 'details', 'type', 'status', 'priority', 'related_to', 'date_created', 'date_requested_by', 'resolution', 'testing_steps'], 'safe'],
+            [['subject', 'details', 'type', 'status', 'priority', 'related_to', 'date_created', 'date_requested_by', 'resolution', 'testing_steps','created_at'], 'safe'],
         ];
     }
 
@@ -62,6 +62,10 @@ class IssueTrackerSearch extends IssueTracker
             'date_requested_by' => $this->date_requested_by,
             'assigned_to' => $this->assigned_to,
         ]);
+
+        // if ($this->created_at !== null) {
+        //     $query->andFilterWhere(['between', 'created_at', $this->created_at, $this->created_at + 3600 * 24]);
+        // }
 
         $query->andFilterWhere(['like', 'subject', $this->subject])
             ->andFilterWhere(['like', 'details', $this->details])

@@ -7,6 +7,7 @@
  */
 
 namespace common\components;
+use backend\modules\issuetracker\models\IssueTracker;
 
 /**
  * Description of Statuslabel
@@ -163,24 +164,26 @@ class CustomFormatter extends \yii\i18n\Formatter{
       return $status;
   }
   
-  private function getBadgeClass($status) {
+  private function getBadgeClass($status)
+  {
       switch ($status) {
-          case \backend\modules\issuetracker\models\IssueTracker::STATUS_NEW:
-            return 'success';
-          case \backend\modules\issuetracker\models\IssueTracker::STATUS_HOLD:
-              return 'secondary';
-          case \backend\modules\issuetracker\models\IssueTracker::STATUS_NEED_MORE_DETAILS:
-              return 'warning';
-          case \backend\modules\issuetracker\models\IssueTracker::STATUS_IN_PROGRESS:
-              return 'primary';
-          case \backend\modules\issuetracker\models\IssueTracker::STATUS_READY_FOR_TESTING:
+          case 1: 
               return 'success';
-          case \backend\modules\issuetracker\models\IssueTracker::STATUS_FIXED_COMPLETED:
+          case 2: 
+              return 'secondary';
+          case 3: 
+              return 'warning';
+          case 4: 
+              return 'primary';
+          case 5: 
+              return 'success';
+          case 6: 
               return 'dark';
           default:
               return 'default';
       }
   }
+  
 
   public function asPrioritylabel($priority = null) {
     $priorityOptions = \backend\modules\issuetracker\models\IssueTracker::getPriorityOptions();

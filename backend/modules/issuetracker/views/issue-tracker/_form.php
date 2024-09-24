@@ -26,7 +26,15 @@ use backend\modules\issuetracker\models\IssueTracker;
                 <?php echo $form->errorSummary($model); ?>
                 <?php if (Yii::$app->user->role== 'trackAdmin'): ?>
                 <!-- Autocomplete user logged by  -->
-                <?php echo $form->field($model, 'logged_by')->label( "Logged by") // For Create new display user autocomplete
+                <?php if($model->isNewRecord or !$model->logged_by):?>
+                <a href="/user-management/user/create?role=provider" style="float: right; margin: 0 5px;" >
+                <strong> <i class="fa fa-plus"></i>Add User</strong> </a>
+                <?php endif;?>
+                <?= $model->logged_by? Html::a("<i class='fa fa-pencil'></i><strong>Update User</strong>", 
+                yii\helpers\Url::to(['/user-management/user-profile/update?user_id='.$model->logged_by]), 
+                    ['id'=>'update_parent_link', 'class'=>"hide", "targer"=>"_blank", 'style'=>'float: right;']  ): "";?>
+                    
+                <?php echo $form->field($model, 'logged_by')->label( " Reported By") // For Create new display user autocomplete
                 ->widget(AutoComplete::classname(),[
                 'clientOptions' => [
                 'autoFill'=>true,
@@ -53,7 +61,7 @@ use backend\modules\issuetracker\models\IssueTracker;
                 ,
             'select' => new JsExpression("function( event, ui ) {
                 console.log('>>'+ui.item.class)
-                $('#client-ma_user_id').val(ui.item.id);//#user_id is the id of hiddenInput.
+                $('#issue-logged_by').val(ui.item.id);//#user_id is the id of hiddenInput.
                 
                 
                 $('#hash-button').click(); //$('form')[1].submit();
@@ -61,88 +69,79 @@ use backend\modules\issuetracker\models\IssueTracker;
 
             ], 'options'=>['class'=>"form-control", 
                  'placeholder' => 'Please Enter User Name or Email to search',
-                
-                'value'=>''
+                'value' =>( $model->isNewRecord or !$model->logged_by) ? "" :$model->logged_by->username ." (" .$model->logged_by->email .")"
+
                 ] ,
                 ]);
-
+            
             endif;
             ?>
+            <?php echo $form->field($model, 'subject')->textInput(['maxlength' => true]) ?>
 
                 
+            <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
 
-                <!-- Subject field  -->
-                <?php echo $form->field($model, 'subject')->textInput(['maxlength' => true]) ?>
-
-                <!-- Details text area  -->
-                <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
-
-                <!-- Dropdown for type (Issue/Question/Enhancement) -->
-                <?php echo $form->field($model, 'type')->dropDownList([
+                
+            <?php echo $form->field($model, 'type')->dropDownList([
                     'Issue' => 'Issue', 
                     'Question' => 'Question', 
                     'Enhancement' => 'Enhancement'
                 ], ['prompt' => 'Select Type']) ?>
 
-<?= $form->field($model, 'status')->dropDownList(
-    IssueTracker::getStatusOptions(), 
-    [
-        'prompt' => 'Select Status',
-        'value' => $model->status ?? IssueTracker::STATUS_NEW // Default to 'New' if status is not set
-    ]
-) ?>
-<?= $form->field($model, 'priority')->dropDownList(
-    IssueTracker::getPriorityOptions(), 
-    [
-        'prompt' => 'Select Priority',
+            <?= $form->field($model, 'status')->dropDownList(
+                IssueTracker::getStatusOptions(), 
+                [
+                   'prompt' => 'Select Status',
+                   'value' => $model->status ?? 1 
+                ]
+               ) ?>
+
+            <?= $form->field($model, 'priority')->dropDownList(
+            IssueTracker::getPriorityOptions(), 
+            [
+               'prompt' => 'Select Priority',
         
-    ]
-) ?>
+            ]
+            ) ?>
 
                 <!-- Related To auto-populate (assumed $relatedTo is passed from the controller) -->
                 <?php echo $form->field($model, 'related_to')->textInput() ?>
 
 
              <!-- Date Created field with date picker and current date auto-populated -->
-<?php echo $form->field($model, 'date_created')->widget(
-    \kartik\datetime\DateTimePicker::class,
-    [
-        'pluginOptions' => [
+            <?php echo $form->field($model, 'date_created')->widget(
+             \kartik\datetime\DateTimePicker::class,
+           [
+            'pluginOptions' => [
             'format' => 'yyyy-mm-dd', // Correct date format
             'autoclose' => true,
             'minView' => 2, // Disables hours and minutes selection
             'todayBtn' => true, // Show the today button
             'todayHighlight' => true, // Highlight today's date
-        ],
-        'options' => [
+            ],
+            'options' => [
             'value' => $model->isNewRecord ? date('Y-m-d') : $model->date_created, // Default to current date if new record
-        ],
-    ]
-) ?>
+            ],
+            ]
+            ) ?>
 
                 <!-- Date Requested By with date picker -->
-<?php echo $form->field($model, 'date_requested_by')->widget(
-    \kartik\datetime\DateTimePicker::class,
-    [
-        'pluginOptions' => [
-            'format' => 'yyyy-mm-dd', // Correct date format
-            'autoclose' => true,
-            'minView' => 2, // Disables selection of hours and minutes, focusing on date only
-            'todayBtn' => true,
-        ],
-    ]
-)->hint(" Set for one time or non repeating schedule") ?>
+            <?php echo $form->field($model, 'date_requested_by')->widget(
+            \kartik\datetime\DateTimePicker::class,
+            [
+              'pluginOptions' => [
+              'format' => 'yyyy-mm-dd', // Correct date format
+               'autoclose' => true,
+               'minView' => 2, // Disables selection of hours and minutes, focusing on date only
+               'todayBtn' => true,
+            ],
+            ]
+            )->hint(" Set for one time or non repeating schedule") ?>
 
-
-
-
-
-<?php if (Yii::$app->user->role== 'trackAdmin'): ?>
-    <?php echo $form->field($model, 'assigned_to')->textInput(['value' => $model->assigned_to ?? '', 'readonly' => false]) ?>
-<?php endif; ?>
-
-
-                <!-- Resolution and Testing Steps text areas remain the same -->
+           <?php if (Yii::$app->user->role== 'trackAdmin'): ?>
+           <?php echo $form->field($model, 'assigned_to')->textInput(['value' => $model->assigned_to ?? '', 'readonly' => false]) ?>
+           <?php endif; ?>
+               <!-- Resolution and Testing Steps text areas remain the same -->
                 <?php echo $form->field($model, 'resolution')->textarea(['rows' => 6]) ?>
                 <?php echo $form->field($model, 'testing_steps')->textarea(['rows' => 6]) ?>
                 
