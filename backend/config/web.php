@@ -61,10 +61,15 @@ $config = [
         'issuetracker' => [
             'class' => 'backend\modules\issuetracker\Module',
         ],
+
+    
 //        'rbac' => [
-//            'class' => backend\modules\rbac\Module::class,
+//           'class' => backend\modules\rbac\Module::class,
 //            'defaultRoute' => 'rbac-auth-item/index',
 //        ],
+        'expense-log' => [
+            'class' => 'backend\modules\expense\Module',
+        ],
         'user-management' => [
 		'class' => 'webvimark\modules\UserManagement\UserManagementModule',
 

@@ -1,0 +1,156 @@
+<?php
+
+namespace backend\modules\expense\models;
+use trntv\filekit\behaviors\UploadBehavior;
+use yii\behaviors\TimestampBehavior;
+use yii\behaviors\BlameableBehavior;
+use backend\modules\timetrack\models\Client;
+
+use Yii;
+
+/**
+ * This is the model class for table "expense".
+ *
+ * @property int $id
+ * @property string $expense_report_by_user
+ * @property string $subject
+ * @property string|null $details_description
+ * @property string $type
+ * @property string $client
+ * @property int|null $status
+ * @property string $date
+ * @property float|null $total_amount
+ * @property string|null $upload_receipt
+ * @property int|null $created_by
+ * @property int|null $updated_by
+ * @property int|null $created_at
+ * @property int|null $updated_at
+ * @property string $TYPES
+ */
+class Expense extends \yii\db\ActiveRecord
+{
+
+    public const STATUS_DRAFT = 1;
+    public const STATUS_SUBMITTED = 2;
+    public const STATUS_PAID = 3;
+
+    public const TYPES = [0 => 'Client billable', 1 => 'Internal Billable'];
+
+    public $uploadAttr;
+
+    // public static function getTypeOptions()
+    // {
+    //     return [
+    //         self::TYPE_CLIENT_BILLABLE => 'Client Billable',
+    //         self::TYPE_INTERNAL_BILLABLE => 'Internal Billable',
+    //     ];
+    // }
+    
+    public const STATUSES = [
+        self::STATUS_DRAFT => 'Draft',
+        self::STATUS_SUBMITTED => 'Submitted',
+        self::STATUS_PAID => 'Paid',
+    ];
+
+    
+    public static function getStatusOptions()
+    {
+        return self::STATUSES;
+    }
+    /**
+     * {@inheritdoc}
+     */
+    public static function tableName()
+    {
+        return 'expense';
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function rules()
+    {
+        return [
+            [[ 'subject', 'type', 'date'], 'required'],
+            [['client_id'], 'required', 
+            //'when' => function($model) {return $model->type == 0;},'skipOnEmpty' => true, 'enableClientValidation' => false
+            ],
+            
+            [['details_description'], 'string'],
+            [['client_id','status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['date', 'uploadAttr'], 'safe'],
+            [['total_amount'], 'number'],
+            [['expense_report_by_user', 'subject', 'type', 'upload_receipt', 'upload_receipt_base_url'], 'string', 'max' => 255],
+        ];
+    }
+    public function behaviors()
+    {
+        return [
+            TimestampBehavior::class,
+            BlameableBehavior::class,
+            [
+                'class' => UploadBehavior::class,
+                'attribute' => 'uploadAttr',
+                'pathAttribute' => 'upload_receipt',
+                'baseUrlAttribute' => 'upload_receipt_base_url',
+            ],
+        ];    
+    }
+    /**
+     * {@inheritdoc}
+     */
+    public function attributeLabels()
+    {
+        return [
+            'id' => 'ID',
+            'expense_report_by_user' => 'By Provider / User',
+            'subject' => 'Subject',
+            'details_description' => 'Details Description',
+            'type' => 'Type',
+            'client_id' => 'Client',
+            'status' => 'Status',
+            'date' => 'Date',
+            'total_amount' => 'Total Amount',
+            'uploadAttr' =>  'Upload Receipt',
+            'upload_receipt' =>  'Upload Receipt',
+            'created_by' => 'Created By',
+            'updated_by' => 'Updated By',
+            'created_at' => 'Created At',
+            'updated_at' => 'Updated At',
+        ];
+    }
+
+    /**
+     * {@inheritdoc}
+     * @return ExpenseQuery the active query used by this AR class.
+     */
+    public static function find()
+    {
+        return new ExpenseQuery(get_called_class());
+    }
+
+    public function getClient()
+    {
+        return $this->hasOne(Client::className(), ['id' => 'client_id']);
+    }
+
+
+    public function getLoggedBy()
+    {
+        return $this->hasOne(User::class, ['id' => 'created_by']);
+    }
+
+    public function beforeSave($insert) {
+        
+        if (parent::beforeSave($insert)) {
+            
+            // if(!isset($this->organization_id) && $insert)
+            //   $this->organization_id = Yii::$app->user->organization->id;
+            if(!isset($this->expense_report_by_user) && $insert)
+              $this->expense_report_by_user = Yii::$app->user->id;
+
+        }
+
+        return parent::beforeSave($insert);
+    }
+}

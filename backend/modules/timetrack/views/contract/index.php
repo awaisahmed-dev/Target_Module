@@ -6,6 +6,7 @@ use yii\helpers\Url;
 use backend\modules\timetrack\models\Client;
 use backend\modules\timetrack\models\Provider;
 use yii\helpers\ArrayHelper;
+
 /**
  * @var yii\web\View $this
  * @var backend\modules\timetrack\models\search\ContractSearch $searchModel

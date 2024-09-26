@@ -45,6 +45,8 @@ use backend\modules\UserManagement\models\iUser as User;
  * @property Contract[] $contracts
  * @property Invoice[] $invoices
  * @property Location[] $locations
+ * @property Expense[] $expenses
+ * 
  * @property Organization $organization
  * @property Schedule[] $schedules
  * @property TimeEntry[] $timeEntries
@@ -157,6 +159,11 @@ class Client extends \yii\db\ActiveRecord
     public function getLocations()
     {
         return $this->hasMany(Location::className(), ['client_id' => 'id']);
+    }
+
+    public function getExpenses()
+    {
+        return $this->hasMany(Expense::className(), ['client_id' => 'id']);
     }
 
     /**
