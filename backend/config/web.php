@@ -68,7 +68,7 @@ $config = [
 //            'defaultRoute' => 'rbac-auth-item/index',
 //        ],
         'expense-log' => [
-            'class' => 'backend\modules\expense\Module',
+            'class' => 'backend\modules\Expense\Module',
         ],
         'user-management' => [
 		'class' => 'webvimark\modules\UserManagement\UserManagementModule',

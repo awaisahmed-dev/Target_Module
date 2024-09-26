@@ -5,7 +5,7 @@ use yii\bootstrap4\ActiveForm;
 
 /**
  * @var yii\web\View $this
- * @var backend\modules\expense\models\expense $model
+ * @var backend\modules\Expense\models\Expense $model
  * @var yii\bootstrap4\ActiveForm $form
  */
 ?>

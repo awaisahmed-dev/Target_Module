@@ -1,10 +1,10 @@
 <?php
 
-namespace backend\modules\expense\controllers;
+namespace backend\modules\Expense\controllers;
 
 use Yii;
-use backend\modules\expense\models\expense;
-use backend\modules\expense\models\search\expenseSearch;
+use backend\modules\Expense\models\Expense;
+use backend\modules\Expense\models\search\ExpenseSearch;
 use backend\modules\timetrack\models\Client;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
@@ -36,7 +36,7 @@ class ExpenseController extends Controller
      */
     public function actionIndex()
     {
-        $searchModel = new expenseSearch();
+        $searchModel = new ExpenseSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
         return $this->render('index', [
@@ -64,7 +64,7 @@ class ExpenseController extends Controller
      */
     public function actionCreate()
     {
-        $model = new expense();
+        $model = new Expense();
 
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
             return $this->redirect(['view', 'id' => $model->id]);
@@ -117,7 +117,7 @@ class ExpenseController extends Controller
      */
     protected function findModel($id)
     {
-        if (($model = expense::findOne($id)) !== null) {
+        if (($model = Expense::findOne($id)) !== null) {
             return $model;
         }
         throw new NotFoundHttpException('The requested page does not exist.');
