@@ -5,7 +5,7 @@ namespace backend\modules\expense\models\search;
 use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use backend\modules\expense\models\expense;
+use backend\modules\expense\models\Expense;
 
 /**
  * expenseSearch represents the model behind the search form about `backend\modules\expense\models\expense`.
