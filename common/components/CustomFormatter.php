@@ -210,7 +210,7 @@ private function getPriorityBadgeClass($priority) {
 
 public function asExpenseStatusLabel($status = null)
     {
-        $statusOptions = \backend\modules\Expense\models\Expense::getStatusOptions();
+        $statusOptions = \backend\modules\expense\models\Expense::getStatusOptions();
         if (isset($statusOptions[$status])) {
             return "<span class='badge badge-" . $this->getExpenseStatusBadgeClass($status) . "'>" . $statusOptions[$status] . "</span>";
         }
@@ -220,11 +220,11 @@ public function asExpenseStatusLabel($status = null)
     private function getExpenseStatusBadgeClass($status)
     {
         switch ($status) {
-            case \backend\modules\Expense\models\Expense::STATUS_DRAFT:
+            case \backend\modules\expense\models\Expense::STATUS_DRAFT:
                 return 'secondary'; // Badge class for draft status
-            case \backend\modules\Expense\models\Expense::STATUS_SUBMITTED:
+            case \backend\modules\expense\models\Expense::STATUS_SUBMITTED:
                 return 'primary';   // Badge class for submitted status
-            case \backend\modules\Expense\models\Expense::STATUS_PAID:
+            case \backend\modules\expense\models\Expense::STATUS_PAID:
                 return 'success';   // Badge class for paid status
             default:
                 return 'default';    // Default class for unknown status

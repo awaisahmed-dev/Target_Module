@@ -1,10 +1,10 @@
 <?php
 
-namespace backend\modules\Expense\controllers;
+namespace backend\modules\expense\controllers;
 
 use Yii;
-use backend\modules\Expense\models\Expense;
-use backend\modules\Expense\models\search\ExpenseSearch;
+use backend\modules\expense\models\Expense;
+use backend\modules\expense\models\search\ExpenseSearch;
 use backend\modules\timetrack\models\Client;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;

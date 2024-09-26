@@ -9,10 +9,10 @@ use common\grid\EnumColumn;
 use common\models\ArticleCategory;
 use yii\grid\GridView;
 use rmrevin\yii\fontawesome\FAS;
-use backend\modules\Expense\models\Expense;
+use backend\modules\expense\models\Expense;
 /**
  * @var yii\web\View $this
- * @var backend\modules\Expense\models\Expense $model
+ * @var backend\modules\expense\models\Expense $model
  * @var yii\bootstrap4\ActiveForm $form
  */
 ?>
