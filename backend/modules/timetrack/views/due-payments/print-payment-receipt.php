@@ -105,8 +105,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     <p>Invoice Month: <?php echo date('F', strtotime($model->date));?></p>
                     <p>Invoice Year: <?php echo date('Y', strtotime($model->date));?></p>
                     <p>Invoice date: <?php echo Yii::$app->formatter->asDate($model->date);?></p>
-                    <p>Client: <?php echo $model->contract->client->title;?></p>
-                    <p><h3>Per Hour Fee: <?php echo Yii::$app->formatter->asCurrency($model->contract->provider_fee);?> </h3> </p>
+                    
                     <table class="voucher">
                         <tr>
                             
@@ -117,12 +116,12 @@ $this->params['breadcrumbs'][] = $this->title;
                             <td>Hours</td>
                             <td>Total</td>
                         </tr>           
-                    <?php foreach($model->contract->getNewTimeEntries(1)->all() as $entry):?>
+                    <?php foreach($model->provider->getNewTimeEntries(1)->all() as $entry):?>
                         <tr>
                             
                             <td><?php echo Yii::$app->formatter->asTimelabel($entry->start_time);?></td>
                             <td><?php echo Yii::$app->formatter->asTimelabel($entry->end_time);?></td>
-                            <td><?php echo $entry->hours;?></td>
+                            <td><?php echo $entry->contract->hours;?></td>
                             <td><?php echo $entry->location->name;?></td>
                             
                             <td><?php echo $entry->hours;?></td>

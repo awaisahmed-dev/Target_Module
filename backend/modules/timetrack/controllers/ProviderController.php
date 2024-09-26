@@ -105,7 +105,7 @@ class ProviderController extends Controller
             $profileModel->load(Yii::$app->request->post());
            
               if($profileModel->save()){
-                $model->title = $profileModel->firstname. " ". $profileModel->lastname;
+                //$model->title = $profileModel->firstname. " ". $profileModel->lastname;
                 $model->save();
                 return $this->redirect(['view', 'id' => $model->id]);
             }

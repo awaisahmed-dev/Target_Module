@@ -13,7 +13,9 @@ trait PaymentCalculation
      *  
      * */
     
-     public $thisContract; 
+    public $thisContract; 
+    public $thisProvider; 
+    public $thisClient; 
     public function processContracts(){
 
         $contractsData = Contract::find()->active()->all();
@@ -28,12 +30,57 @@ trait PaymentCalculation
           }
         
     } 
+    public function process($provider= null, $client = null){
+
+        $this->processProviders($provider);
+        $this->processClients($client);
+        $this->lockTimeEntries();
+    }    
+    public function processProviders($provider){
+        // Add condition and individual provider process call here.
+        
+        $providersData = Provider::find()->active()->all();
+
+         foreach($providersData as $provider){
+        
+            $this->thisProvider = $provider;
+            
+            if(count($this->thisProvider->newTimeEntries )>0){
+                $this->thisProvider = $provider;
+                $this->processProvider($provider);}
+          }
+        
+    } 
+    public function processClients($client){
+        // Add condition and individual provider process call here.
+
+        $clientsData = Client::find()->active()->all();
+
+         foreach($clientsData as $client){
+        
+            $this->thisClient = $client;
+            
+            if(count($this->thisClient->newTimeEntries )>0){
+                $this->thisClient = $client;
+                $this->processClient($client);}
+          }
+        
+    } 
 
     public function processContract($contract)
     {      
         $this->genareteDuePayments($contract);
         $this->generateInvoices($contract);
-        $this->lockTimeEntries($contract);
+        // $this->lockTimeEntries($contract);
+    }
+
+    public function processProvider($provider)
+    {      
+        $this->genareteDuePayments($provider);
+    }
+    public function processClient($client)
+    {      
+        $this->generateInvoices($client);
     }
 
     public function doHourlyDifferenceCalculation()
@@ -45,13 +92,14 @@ trait PaymentCalculation
     public function getContractAmount(){
         
     }
-    /** This will generate due payment calculation for all Time Entries of any provider */
-    public function genareteDuePayments()
+
+    /** This will generate due payment calculation for all Time Entries of any contract */
+    public function genareteContractDuePayments() //Replaced as this generates contract payments, required is provider payments
     {
         $duePayments = new DuePayments();
         $duePayments->organization_id = $this->thisContract->organization_id;
         $duePayments->contract_id = $this->thisContract->id;
-        $duePayments->provider_id = $this->thisContract->provider_id;
+        
         $duePayments->title = 'Due Payment created for '.$this->thisContract->title. ", Time Entries: ". $this->thisContract->getNewTimeEntries()->count();
         
         $duePayments->date = date('Y-m-d');
@@ -63,8 +111,25 @@ trait PaymentCalculation
         // return $this->thisContract->getDuePaymentsAmount();
 
     }
-    /** This will generate invoice calculation for all Time Entries of any client */
-    public function generateInvoices()
+
+    /** This will generate due payment calculation for all Time Entries of any provider */
+    public function genareteDuePayments()
+    {
+        $duePayments = new DuePayments();
+        $duePayments->organization_id = $this->thisProvider->organization_id;
+        
+        $duePayments->provider_id = $this->thisProvider->id;
+        $duePayments->title = 'Due Payment created for '.$this->thisProvider->title. ", Time Entries: ". $this->thisProvider->getNewTimeEntries()->count();
+        
+        $duePayments->date = date('Y-m-d');
+        $duePayments->total_amount = $this->thisProvider->getDuePaymentsAmount();
+        $duePayments->payment_status = 1;
+        $duePayments->status = 1;
+        $duePayments->save();
+    }
+    
+    /** This will generate invoice calculation for all Time Entries of any contract */
+    public function generateContractInvoices()
     {
 
         $invoice = new Invoice();
@@ -79,11 +144,33 @@ trait PaymentCalculation
         $invoice->save();
         // return $this->thisContract->getInvoiceAmount();
     }
+    /** This will generate invoice calculation for all Time Entries of any client */
+    public function generateInvoices()
+    {
 
-    public function lockTimeEntries()
+        $invoice = new Invoice();
+        $invoice->organization_id = $this->thisClient->organization_id;
+        
+        $invoice->client_id = $this->thisClient->id;
+        $invoice->title = 'Invoice created for '.$this->thisClient->title. ", Time Entries: ". $this->thisClient->getNewTimeEntries()->count();;
+        $invoice->date = date('Y-m-d');
+        $invoice->total_amount = $this->thisClient->getInvoiceAmount();
+        $invoice->payment_status = 1;
+        $invoice->status = 1;
+        $invoice->save();
+        // return $this->thisContract->getInvoiceAmount();
+    }
+
+    public function lockContractTimeEntries()
     {
         $lastMonth = ( date('m', strtotime('-1 month') ) );
         $monthYear = ( date('Y', strtotime('-1 month') ) );
         TimeEntry::updateAll(['is_locked' => 1], ['contract_id' => $this->thisContract->id ,'Month(start_time)' => $lastMonth, 'Year(start_time)' => $monthYear]);
+    }
+    public function lockTimeEntries()
+    {
+        $lastMonth = ( date('m', strtotime('-1 month') ) );
+        $monthYear = ( date('Y', strtotime('-1 month') ) );
+        TimeEntry::updateAll(['is_locked' => 1], ['Month(start_time)' => $lastMonth, 'Year(start_time)' => $monthYear]);
     }
 }
