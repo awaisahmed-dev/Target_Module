@@ -39,11 +39,12 @@ $this->params['breadcrumbs'][] = $this->title;
                 'filterModel' => $searchModel,
                 'columns' => [
                     ['class' => 'yii\grid\SerialColumn'],
+                    ['class' => \common\widgets\ActionColumn::class],
 
                     'id',
-                    'logged_by',
+                    // 'logged_by',
                     'subject',
-                    'details:ntext',
+                    
                     'related_to',
                     [
                         'attribute' => 'type',
@@ -72,12 +73,12 @@ $this->params['breadcrumbs'][] = $this->title;
                         'filter' => IssueTracker::getStatusOptions(),
                     ],
                 
-                    'related_to',
-                    'date_created:date',
-                    'date_requested_by:date',
+                    
+                    // 'date_created:date',
+                    // 'date_requested_by:date',
                     'assigned_to',
-                    'resolution:ntext',
-                    'testing_steps:ntext',
+                    // 'resolution:ntext',
+                    // 'testing_steps:ntext',
                     'created_by:userlabel',
                     //'updated_by:userlabel',
                     [
@@ -95,10 +96,10 @@ $this->params['breadcrumbs'][] = $this->title;
                             ]
                         ]),
                     ],
+                    'details:limittext',
                     
                     
-                    
-                    ['class' => \common\widgets\ActionColumn::class],
+                   
                 ],
             ]); ?>
     
