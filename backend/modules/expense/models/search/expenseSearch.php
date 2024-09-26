@@ -1,14 +1,14 @@
 <?php
 
-namespace backend\modules\Expense\models\search;
+namespace backend\modules\expense\models\search;
 
 use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use backend\modules\Expense\models\Expense;
+use backend\modules\expense\models\Expense;
 
 /**
- * ExpenseSearch represents the model behind the search form about `backend\modules\Expense\models\Expense`.
+ * ExpenseSearch represents the model behind the search form about `backend\modules\expense\models\Expense`.
  */
 class ExpenseSearch extends Expense
 {
