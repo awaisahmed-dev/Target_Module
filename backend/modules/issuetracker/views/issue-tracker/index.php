@@ -2,6 +2,8 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
+use kartik\date\DatePicker;
+use backend\modules\issuetracker\models\IssueTracker;
 
 /**
  * @var yii\web\View $this
@@ -37,25 +39,67 @@ $this->params['breadcrumbs'][] = $this->title;
                 'filterModel' => $searchModel,
                 'columns' => [
                     ['class' => 'yii\grid\SerialColumn'],
+                    ['class' => \common\widgets\ActionColumn::class],
 
                     'id',
-                    'logged_by',
+                    // 'logged_by',
                     'subject',
-                    'type',
-                    'priority:prioritylabel',
-                    'related_to',
-                    'date_created:date',
-                    'date_requested_by:date',
                     
-                    'status:issuestatuslabel',
-                    //Yii::$app->user->role === 'admin' ? 'assigned_to' : null,
+                    'related_to',
+                    [
+                        'attribute' => 'type',
+                        'value'=>function($model){ return $model->type;},
+                        'label' => 'Type',
+                        'filter' => [
+                            'Issue' => 'Issue',
+                            'Question' => 'Question',
+                            'Enhancement' => 'Enhancement',
 
+                        ],
+                        
+                    ],
+                    [
+                        'attribute' => 'priority',
+                        'format'=>'prioritylabel',
+                        'label' => 'Priority',
+                        'filter' => IssueTracker::getPriorityOptions(),
+                    
+                    
+                    ],
+                    [
+                        'attribute' => 'status',
+                        'format'=>'issuestatuslabel',
+                        'label' => 'Status',
+                        'filter' => IssueTracker::getStatusOptions(),
+                    ],
+                
+                    
+                    // 'date_created:date',
+                    // 'date_requested_by:date',
+                    'assigned_to',
                     // 'resolution:ntext',
                     // 'testing_steps:ntext',
                     'created_by:userlabel',
-                    'created_at:date',
+                    //'updated_by:userlabel',
+                    [
+                        'attribute' => 'created_at',
+                        'format' => 'datetime',
+                        'filter' => DatePicker::widget([
+                            'model' => $searchModel,
+                            'attribute' => 'created_at',
+                            'type' => DatePicker::TYPE_COMPONENT_APPEND,
+                            'pluginOptions' => [
+                                'format' => 'dd-mm-yyyy',
+                                'showMeridian' => true,
+                                'todayBtn' => true,
+                                'endDate' => '0d',
+                            ]
+                        ]),
+                    ],
+                    'details:limittext',
                     
-                    ['class' => \common\widgets\ActionColumn::class],
+                    
+                   
                 ],
             ]); ?>
     

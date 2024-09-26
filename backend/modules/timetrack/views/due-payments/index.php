@@ -1,4 +1,5 @@
 <?php
+use yii\helpers\Url;
 
 use yii\helpers\Html;
 use yii\grid\GridView;
@@ -52,7 +53,24 @@ $this->params['breadcrumbs'][] = $this->title;
                     // 'updated_at',
                     // 'contract_id',
                     
-                    ['class' => \common\widgets\ActionColumn::class],
+                    ['class' => \common\widgets\ActionColumn::class,
+                    'headerOptions' => ['style' => 'width:10%'],   
+                    'visibleButtons' => [
+                        
+                         'update' =>  (Yii::$app->user->isSuperadmin || Yii::$app->user->role =='trackAdmin' || Yii::$app->user->role =='general-manager') ,
+                         
+                         'delete' =>  (Yii::$app->user->isSuperadmin || Yii::$app->user->role =='school-admin') 
+                        ],   
+                   'template' => '{view}&nbsp;&nbsp;{update}&nbsp;&nbsp;{print}  ',  
+                   'buttons'=>[                
+                       'print' => function ($a, $data)  {
+                               $url = Url::to(['/time-track/due-payments/view?id='.$data->id.'&print=1']);
+                               
+                           return Html::a('<span class="fas fa-print"></span> Print', $url, [
+                                     'target'=>'_blank',  'title' => Yii::t('app', 'Print') , 'class'=>'btn btn-success btn-xs  text-white', 'data-pjax' => 0
+                           ]);
+                       },],
+                    ]
                 ],
             ]); ?>
     

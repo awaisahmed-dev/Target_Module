@@ -2,6 +2,8 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
+use backend\modules\timetrack\models\Provider;
+use backend\modules\timetrack\models\Client;
 use backend\modules\timetrack\models\Contract;
 use yii\helpers\ArrayHelper;
 
@@ -40,11 +42,12 @@ $this->params['breadcrumbs'][] = $this->title;
 
                     'id',
                     // 'organization_id',
-                    ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }, 'visible'=> Yii::$app->user->role != "provider"],
-                    ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'visible'=> Yii::$app->user->role != "client"],
+                    ['attribute' => 'contract_id', 'value' => function($model) { return $model->contract->title; }, 'filter' => ArrayHelper::map(Contract::find()->getContractsList()->all(), 'id', 'title'),],
+                    ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; },'filter' => ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'), 'visible'=> Yii::$app->user->role != "provider"],
+                    ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'filter' => ArrayHelper::map(Client::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'), 'visible'=> Yii::$app->user->role != "client"],
                     'title',
                     // 'details:ntext',
-                    ['attribute' => 'contract_id', 'value' => function($model) { return $model->contract->title; }, 'filter' => ArrayHelper::map(Contract::find()->getContractsList()->all(), 'id', 'title'),],
+                    
                     ['attribute'=> 'provider_fee', 'visible'=> Yii::$app->user->role != "client"],
                     ['attribute' =>'client_charge',  'visible'=> Yii::$app->user->role != "provider"],
                     ['attribute' =>'duration', 'visible'=> Yii::$app->request->get('TimeEntrySearch')['contract_id'] == null || Contract::findOne(Yii::$app->request->get('TimeEntrySearch')['contract_id'])->type ==0],

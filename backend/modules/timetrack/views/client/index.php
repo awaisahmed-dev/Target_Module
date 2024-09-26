@@ -35,20 +35,23 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['class' => 'yii\grid\SerialColumn'],
 
                     'id',
-                    // 'organization_id',
                     'title',
-                    // 'details:ntext',
-                    'per_hour_charge',
-                    // 'monthly_charge',
-                    // 'fix_charge',
-                    
+                    'per_hour_charge:currency',
+                    'monthly_charge:currency',
+                    'fix_charge:currency',
+                    'per_pt:currency',
                     'phone',
-                    // 'website',
-                    // 'address:ntext',
+                    'fax',
                     'city',
                     'postal_code',
-                    'state',
-                    // 'county',
+                    'county',
+                    'status:statuslabel',
+                    // 'website',
+                    // 'address:ntext',
+                    
+                    
+                    //'state',
+                    
                     // 'type',
                     // 'dmh_level',
                     // 'clinic_license',
@@ -60,7 +63,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     // 'polycom_ip_address',
                     // 'ma_user_id',
                     // 'client_user_id',
-                     'status:statuslabel',
+                     
                     'created_by:userlabel',
                     // 'updated_by',
                     'created_at:date',

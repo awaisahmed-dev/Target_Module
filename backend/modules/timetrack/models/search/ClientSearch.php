@@ -18,7 +18,7 @@ class ClientSearch extends Client
     public function rules()
     {
         return [
-            [['id', 'organization_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at', 'user_id', 'ma_user_id', 'client_user_id'], 'integer'],
+            [['id', 'organization_id', 'status', 'updated_by',  'updated_at', 'user_id', 'ma_user_id', 'client_user_id'], 'integer'],
             [['title', 'details', 'phone', 'website', 'address', 'city', 'postal_code', 'state', 'county', 'type', 'dmh_level', 'clinic_license', 'dea_status', 'schedule_II_IV', 'emr', 'emr_staff_id', 'camera_ext', 'polycom_ip_address'], 'safe'],
             [['per_hour_charge', 'monthly_charge', 'fix_charge'], 'number'],
         ];
