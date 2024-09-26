@@ -1,6 +1,6 @@
 <?php
 
-namespace backend\modules\expense\models;
+namespace backend\modules\Expense\models;
 use trntv\filekit\behaviors\UploadBehavior;
 use yii\behaviors\TimestampBehavior;
 use yii\behaviors\BlameableBehavior;

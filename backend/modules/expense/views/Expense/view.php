@@ -5,7 +5,7 @@ use yii\widgets\DetailView;
 
 /**
  * @var yii\web\View $this
- * @var backend\modules\expense\models\expense $model
+ * @var backend\modules\Expense\models\Expense $model
  */
 
 $this->title = $model->id;
@@ -35,7 +35,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     [
                         'attribute' => 'type',
                         'value' => function($model) {
-                            return backend\modules\expense\models\Expense::TYPES[$model->type] ?? 'Unknown';
+                            return backend\modules\Expense\models\Expense::TYPES[$model->type] ?? 'Unknown';
                         },
                     ],
                     'client.title',

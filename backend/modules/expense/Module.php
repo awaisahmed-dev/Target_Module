@@ -1,6 +1,6 @@
 <?php
 
-namespace backend\modules\expense;
+namespace backend\modules\Expense;
 
 /**
  * expense module definition class
@@ -10,7 +10,7 @@ class Module extends \yii\base\Module
     /**
      * {@inheritdoc}
      */
-    public $controllerNamespace = 'backend\modules\expense\controllers';
+    public $controllerNamespace = 'backend\modules\Expense\controllers';
 
     /**
      * {@inheritdoc}

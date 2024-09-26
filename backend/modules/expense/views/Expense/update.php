@@ -2,7 +2,7 @@
 
 /**
  * @var yii\web\View $this
- * @var backend\modules\expense\models\expense $model
+ * @var backend\modules\Expense\models\Expense $model
  */
 
 $this->title = Yii::t('backend', 'Update {modelClass}: ', [

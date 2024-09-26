@@ -2,14 +2,14 @@
 
 use yii\helpers\Html;
 use yii\grid\GridView;
-use backend\modules\expense\models\Expense; 
+use backend\modules\Expense\models\Expense; 
 use backend\modules\timetrack\models\Client;
 use backend\modules\timetrack\models\Provider;
 use yii\helpers\ArrayHelper;
 
 /**
  * @var yii\web\View $this
- * @var backend\modules\expense\models\search\expenseSearch $searchModel
+ * @var backend\modules\Expense\models\search\ExpenseSearch $searchModel
  * @var yii\data\ActiveDataProvider $dataProvider
  */
 

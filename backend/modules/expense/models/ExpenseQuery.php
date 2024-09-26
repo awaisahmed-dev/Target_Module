@@ -1,6 +1,6 @@
 <?php
 
-namespace backend\modules\expense\models;
+namespace backend\modules\Expense\models;
 
 /**
  * This is the ActiveQuery class for [[Expense]].

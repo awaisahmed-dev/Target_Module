@@ -1,6 +1,6 @@
 <?php
 
-namespace backend\modules\expense\controllers;
+namespace backend\modules\Expense\controllers;
 
 use yii\web\Controller;
 
