@@ -10,7 +10,7 @@ use backend\modules\expense\models\expense;
 /**
  * expenseSearch represents the model behind the search form about `backend\modules\expense\models\expense`.
  */
-class expenseSearch extends expense
+class ExpenseSearch extends Expense
 {
     /**
      * @inheritdoc
