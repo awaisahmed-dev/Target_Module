@@ -9,10 +9,10 @@ namespace backend\modules\timetrack\models\query;
  */
 class ClientQuery extends \yii\db\ActiveQuery
 {
-    /*public function active()
+    public function active()
     {
         return $this->andWhere('[[status]]=1');
-    }*/
+    }
 
     /**
      * {@inheritdoc}

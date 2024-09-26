@@ -142,6 +142,14 @@ class TimeEntry extends \yii\db\ActiveRecord
         return $this->hasOne(Provider::className(), ['id' => 'provider_id']);
     }
 
+    public function getRelevantSchedule(){
+        // Find relevant schedule where contract. locatoin, day of week and start time matches.
+
+        return Schedule::find()->where(['contract_id'=>$this->contract_id, //'location_id'=>$this->location_id,
+        'day_of_week' => date('N', strtotime ($this->start_time)), 'TIME(start_time)' => $this->start_time
+        ])->one();
+    }
+
     public function getDurationHours() { return round((strtotime($this->end_time) - strtotime($this->start_time))/60,2) ; }
 
     /**

@@ -85,7 +85,7 @@ $this->params['breadcrumbs'][] = $this->title;
                        <b> Day </b>
                     </div>
                     <?php if($schedules[0]['schedule']->contract->type == 0):?> 
-                            <div class="col-md-2"><b> Hours / Duration </b>  </div>
+                            <div class="col-md-2"><b> Hours (Duration) (Consumed/Scheduled)</b>  </div>
                     <?php endif;?>
                     <?php if($schedules[0]['schedule']->contract->type == 1): ?>
                             <div class="col-md-1">
@@ -112,8 +112,15 @@ $this->params['breadcrumbs'][] = $this->title;
 						$modelsEntries[$key]->client_charge = $modelSchedule["schedule"]->contract->client_charges;
 						$modelsEntries[$key]->status = 1;
 						$modelsEntries[$key]->start_time = $modelSchedule['start'];
-                        $schedule_start = $modelSchedule['start']; $schedule_end = $modelSchedule['end'];
+						$modelsEntries[$key]->end_time = $modelSchedule['end'];
+                        $schedule_start = $modelSchedule['start']; 
+                        $schedule_end = $modelSchedule['end'];
 						$modelsEntries[$key]->duration = $modelsEntries[$key]->getDifferenceHours($schedule_start, $schedule_end)[0];
+                        if($modelSchedule["is_exists"] == 1){
+                            
+                            $modelsEntries[$key]->duration = $modelSchedule['duration'];//$modelsEntries[$key]->getDifferenceHours($schedule_start, $schedule_end)[0];
+                            $modelsEntries[$key]->reason_for_change = $modelSchedule['reason_for_change'];
+                        }
                         $modelsEntries[$key]->status = 1;
                         
                         
@@ -142,7 +149,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         </div> 
                         
                         <div class="col-md-2">      
-                            <?php echo date("m-d-Y, H:i", strtotime($modelsEntries[$key]->start_time)) ?>
+                            <?php echo date("m-d-Y, H:i", strtotime($modelsEntries[$key]->start_time));// ."-". date("m-d-Y, H:i", strtotime($modelsEntries[$key]->end_time)) ?>
                             <?php if($modelSchedule["is_exists"] == 1):?> <i class="fa fa-check text-success"></i>
                                 <?php else: ?> <i class="fa fa-exclamation text-warning"></i>
                                 <?php endif; ?>
@@ -151,14 +158,14 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <?php echo $modelSchedule['schedule']->weekday;?>
                             </div> 
                             <?php if($modelSchedule['schedule']->contract->type == 0): ?>
-                                <div class="col-md-2">Scheduled:  <?php echo $modelsEntries[$key]->duration?> Hours</div>
+                                <div class="col-md-2">  <?php echo $modelsEntries[$key]->duration?> / <?php echo $modelsEntries[$key]->getRelevantSchedule()->hours?> Hours</div>
                             <?php endif;?>
                             <?php if($modelSchedule['schedule']->contract->type == 1):  ?>
                                 <div class="col-md-1"> -- </div>
                                 <div class="col-md-1"> -- </div>
                             <?php endif;?>
                             <div class="col-md-2">
-                                --
+                            <?php echo $modelsEntries[$key]->reasons[$modelsEntries[$key]->reason_for_change]?>
                             </div>
                     </div>
                <?php else: ?> 
@@ -193,7 +200,7 @@ $this->params['breadcrumbs'][] = $this->title;
             <?php endforeach;?>    
             </div>
             <div class="card-footer">
-                <?php echo Html::submitButton($model->isNewRecord ? 'Filter' : 'Update', ['class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+                <?php echo Html::submitButton($model->isNewRecord ? 'Submit' : 'Update', ['class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
             </div>
         </div>
     <?php ActiveForm::end(); ?>

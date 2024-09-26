@@ -167,6 +167,12 @@ class Schedule extends \yii\db\ActiveRecord
     }
 
     /**
+     * Return the difference in hours between start and end time of this time entry
+     *  */ 
+    public function getHours() { $hours = round((strtotime($this->end_time) - strtotime($this->start_time))/60/60,2);return  $hours > 0? $hours: "N/A"; }
+
+
+    /**
      * {@inheritdoc}
      * @return \backend\modules\timetrack\models\query\ScheduleQuery the active query used by this AR class.
      */
