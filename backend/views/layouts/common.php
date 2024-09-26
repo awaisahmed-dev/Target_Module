@@ -341,6 +341,13 @@ $logEntries[] = [
                                     'visible' => Yii::$app->user->can('manage-timeoff'),
                                 ],
                                 [
+                                    'label' => Yii::t('backend', 'Expenses'),
+                                    'url' => ['/expense-log/expense/index'],
+                                    'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
+                                    'active' => Yii::$app->controller->id === 'expense',
+                                    // 'visible' => Yii::$app->user->can('viewInvoice'),
+                                ],
+                                [
                                     'label' => Yii::t('backend', 'Invoices'),
                                     'url' => ['/time-track/invoice/index'],
                                     'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),

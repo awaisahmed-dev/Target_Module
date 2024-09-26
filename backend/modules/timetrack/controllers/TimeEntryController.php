@@ -5,11 +5,14 @@ namespace backend\modules\timetrack\controllers;
 use Yii;
 use backend\modules\timetrack\models\MultipleScheduleTrait;
 use backend\modules\timetrack\models\TimeEntry;
+use backend\modules\timetrack\models\PaymentCalculation;    
 use backend\modules\timetrack\models\Schedule;
 use backend\modules\timetrack\models\Provider;
+use backend\modules\timetrack\models\Client;
 use backend\modules\timetrack\models\Contract;
 use backend\modules\timetrack\models\search\TimeEntrySearch;
 use backend\models\Model;
+use phpDocumentor\Reflection\Types\Null_;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
@@ -19,7 +22,7 @@ use yii\filters\VerbFilter;
  */
 class TimeEntryController extends Controller
 {
-    use MultipleScheduleTrait;
+    use MultipleScheduleTrait; use PaymentCalculation;
     public $freeAccessActions = ['create-multiple', 'report'];
     public $thisSchedules;
 
@@ -40,10 +43,17 @@ class TimeEntryController extends Controller
      * Lists all TimeEntry models.
      * @return mixed
      */
-    public function actionIndex()
+    public function actionIndex($process = NULL)
     {
         $searchModel = new TimeEntrySearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
+        if($process and $process= 1){ 
+            Yii::$app->session->setFlash('success', 'Contracts Payments Processed successfully.');
+
+            $this->process();
+
+        }
 
         return $this->render('index', [
             'searchModel' => $searchModel,
@@ -181,7 +191,7 @@ class TimeEntryController extends Controller
         }
         return $this->render('update', [
             'model' => $model,
-            'contracts' => Contract::find()->getProviderContracts()->all()
+            'contracts' => Contract::find()->getContractsList()->all()
         ]);
     }
 

@@ -45,6 +45,8 @@ use backend\modules\UserManagement\models\iUser as User;
  * @property Contract[] $contracts
  * @property Invoice[] $invoices
  * @property Location[] $locations
+ * @property Expense[] $expenses
+ * 
  * @property Organization $organization
  * @property Schedule[] $schedules
  * @property TimeEntry[] $timeEntries
@@ -159,6 +161,11 @@ class Client extends \yii\db\ActiveRecord
         return $this->hasMany(Location::className(), ['client_id' => 'id']);
     }
 
+    public function getExpenses()
+    {
+        return $this->hasMany(Expense::className(), ['client_id' => 'id']);
+    }
+
     /**
      * Gets query for [[Organization]].
      *
@@ -188,6 +195,35 @@ class Client extends \yii\db\ActiveRecord
     {
         return $this->hasMany(TimeEntry::className(), ['client_id' => 'id']);
     }
+
+    public function getNewTimeEntries($isLocked = NULL)
+    {   $lastMonth = ( date('m', strtotime('-1 month') ) );
+        $monthYear = ( date('Y', strtotime('-1 month') ) );
+        return $this->hasMany(TimeEntry::className(), ['client_id' => 'id'])->where(['status' => 1, 'is_locked'=>$isLocked])
+        ->andWhere(['Month(start_time)' => $lastMonth, 'Year(start_time)' => $monthYear])
+        ;
+    }
+
+    public function getActiveHours()
+    {
+        // return $this->timeEntries->sum('(UNIX_TIMESTAMP(end_time)-UNIX_TIMESTAMP(start_time))/3600')->where(['status' => 1, 'is_locked'=>0]);
+        return TimeEntry::find()
+        ->where(['client_id' => $this->id])
+        ->andWhere(['status' => 1, 'is_locked'=>NULL])
+        ->sum('(UNIX_TIMESTAMP(end_time)-UNIX_TIMESTAMP(start_time))/3600')
+        ;
+    }
+
+    public function getInvoiceAmount()
+    {
+        // return $this->activeHours*$this->client_charges;
+        return TimeEntry::find()
+        ->where(['client_id' => $this->id])
+        ->andWhere(['status' => 1, 'is_locked'=>NULL])
+        ->sum('((UNIX_TIMESTAMP(end_time)-UNIX_TIMESTAMP(start_time))/3600)*client_charge')
+        ;
+    }
+
 
     /**
      * Gets query for [[User]].

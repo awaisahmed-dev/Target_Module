@@ -144,6 +144,35 @@ class Provider extends \yii\db\ActiveRecord
         return $this->hasMany(TimeEntry::className(), ['provider_id' => 'id']);
     }
 
+    public function getNewTimeEntries($isLocked = NULL)
+    {   $lastMonth = ( date('m', strtotime('-1 month') ) );
+        $monthYear = ( date('Y', strtotime('-1 month') ) );
+        return $this->hasMany(TimeEntry::className(), ['provider_id' => 'id'])->where(['status' => 1, 'is_locked'=>$isLocked])
+        ->andWhere(['Month(start_time)' => $lastMonth, 'Year(start_time)' => $monthYear])
+        ;
+    }
+
+    public function getActiveHours()
+    {
+        // return $this->timeEntries->sum('(UNIX_TIMESTAMP(end_time)-UNIX_TIMESTAMP(start_time))/3600')->where(['status' => 1, 'is_locked'=>0]);
+        return TimeEntry::find()
+        ->where(['provider_id' => $this->id])
+        ->andWhere(['status' => 1, 'is_locked'=>NULL])
+        ->sum('(UNIX_TIMESTAMP(end_time)-UNIX_TIMESTAMP(start_time))/3600')
+        ;
+    }
+
+    public function getDuePaymentsAmount()
+    {
+        //return $this->activeHours*$this->provider_fee;
+        return TimeEntry::find()
+        ->where(['provider_id' => $this->id])
+        ->andWhere(['status' => 1, 'is_locked'=>NULL])
+        ->sum('((UNIX_TIMESTAMP(end_time)-UNIX_TIMESTAMP(start_time))/3600)*provider_fee')
+        ;
+
+    }
+
     public function beforeSave($insert) {
         
         if (parent::beforeSave($insert)) {

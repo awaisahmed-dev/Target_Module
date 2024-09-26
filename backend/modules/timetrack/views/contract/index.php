@@ -6,6 +6,7 @@ use yii\helpers\Url;
 use backend\modules\timetrack\models\Client;
 use backend\modules\timetrack\models\Provider;
 use yii\helpers\ArrayHelper;
+
 /**
  * @var yii\web\View $this
  * @var backend\modules\timetrack\models\search\ContractSearch $searchModel
@@ -19,7 +20,7 @@ $this->params['breadcrumbs'][] = $this->title;
     <div class="card">
         <div class="card-header">
             <?php echo Html::a('Create Contract', ['create'], ['class' => 'btn btn-success']) ?>
-            <?php echo Html::a('Process Payments', ['index?process=1'], ['class' => 'btn btn-primary float-right']) ?>
+            <?php //echo Html::a('Process Payments', ['index?process=1'], ['class' => 'btn btn-primary float-right']) ?>
         </div>
 
         <div class="card-body p-0">
