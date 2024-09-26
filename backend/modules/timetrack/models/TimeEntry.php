@@ -144,8 +144,8 @@ class TimeEntry extends \yii\db\ActiveRecord
 
     public function getRelevantSchedule(){
         // Find relevant schedule where contract. locatoin, day of week and start time matches.
-        
-        return Schedule::find()->where(['contract_id'=>$this->contract_id, 'location_id'=>$this->location_id,
+
+        return Schedule::find()->where(['contract_id'=>$this->contract_id, //'location_id'=>$this->location_id,
         'day_of_week' => date('N', strtotime ($this->start_time)), 'TIME(start_time)' => $this->start_time
         ])->one();
     }
