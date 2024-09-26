@@ -15,8 +15,6 @@ use yii\filters\VerbFilter;
  */
 class ExpenseController extends Controller
 {
-    public $freeAccess = true;
-
     /** @inheritdoc */
     public function behaviors()
     {
