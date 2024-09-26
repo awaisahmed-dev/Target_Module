@@ -64,7 +64,7 @@ class Contract extends \yii\db\ActiveRecord
     {
         return [
             [[ 'client_id', 'provider_id', 'type'], 'required'],
-            [['organization_id', 'service_id',  'client_id', 'location_id', 'provider_id', 'type', 'currency', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['organization_id', 'service_id',  'client_id', 'provider_id', 'type', 'currency', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['details'], 'string'],
             [['provider_fee', 'additional_fee', 'client_charges', 'threshold', 'per_occurence_initial_fee'], 'number'],
             [['start_date', 'end_date'], 'safe'],
@@ -129,13 +129,6 @@ class Contract extends \yii\db\ActiveRecord
     {
         return $this->hasOne(Client::className(), ['id' => 'client_id']);
     }
-    /**
-     * Gets query for [[Location]].
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    
-
     /**
      * Gets query for [[Organization]].
      *
