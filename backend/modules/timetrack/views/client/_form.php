@@ -21,86 +21,96 @@ use yii\widgets\Pjax;
 
                 <?php //echo $form->field($model, 'organization_id')->textInput() ?>
                 <?php echo $form->field($model, 'title')->textInput(['maxlength' => true]) ?>
+                <div class="row">
+                    <div class="col-md-3">
+                        <?php echo $form->field($model, 'per_hour_charge')->textInput() ?>
+                    </div>
+                    <div class="col-md-3">
+                        <?php echo $form->field($model, 'monthly_charge')->textInput() ?>
+                    </div>
+                    <div class="col-md-3">
+                        <?php echo $form->field($model, 'fix_charge')->textInput() ?>
+                    </div>
+
+                    <div class="col-md-3">
+                        <?php echo $form->field($model, 'per_pt')->textInput(['maxlength' => true]) ?>
+                    </div>
+                </div>
                 
                 <div class="row">
-                    <div class="col-md-4">
-                <?php echo $form->field($model, 'per_hour_charge')->textInput() ?>
+                    <div class="col-md-6">
+                        <?php echo $form->field($model, 'phone')->textInput(['maxlength' => true]) ?>
                     </div>
-                    <div class="col-md-4">
-                <?php echo $form->field($model, 'monthly_charge')->textInput() ?>
+                    <div class="col-md-6">
+                        <?php echo $form->field($model, 'fax')->textInput(['maxlength' => true]) ?>
                     </div>
-                    <div class="col-md-4">
-                <?php echo $form->field($model, 'fix_charge')->textInput() ?>
-                    </div>
+                    
                 </div>
+
                 <div class="row">
                     <div class="col-md-6">
-                <?php echo $form->field($model, 'phone')->textInput(['maxlength' => true]) ?>
+                        <?php echo $form->field($model, 'website')->textInput(['maxlength' => true]) ?>
                     </div>
                     <div class="col-md-6">
-                <?php echo $form->field($model, 'website')->textInput(['maxlength' => true]) ?>
-                    </div>
-                </div>
-                <?php echo $form->field($model, 'address')->textarea(['rows' => 2]) ?>
-                <div class="row">
-                    <div class="col-md-6">
-                <?php echo $form->field($model, 'city')->textInput(['maxlength' => true]) ?>
-                    </div>
-                    <div class="col-md-6">
-                <?php echo $form->field($model, 'postal_code')->textInput(['maxlength' => true]) ?>
+                        <?php echo $form->field($model, 'address')->textarea(['rows' => 2]) ?>
                     </div>
                 </div>
+                
                 <div class="row">
                     <div class="col-md-6">
-                <?php echo $form->field($model, 'state')->textInput(['maxlength' => true]) ?>
+                        <?php echo $form->field($model, 'city')->textInput(['maxlength' => true]) ?>
                     </div>
                     <div class="col-md-6">
-                <?php echo $form->field($model, 'county')->textInput(['maxlength' => true]) ?>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-6">
-                <?php echo $form->field($model, 'type')->textInput(['maxlength' => true]) ?>
-                    </div>  
-                    <div class="col-md-6">
-                <?php echo $form->field($model, 'dmh_level')->textInput(['maxlength' => true]) ?>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-6">
-                <?php echo $form->field($model, 'clinic_license')->textInput(['maxlength' => true]) ?>
-                    </div>
-                    <div class="col-md-6">
-                <?php echo $form->field($model, 'dea_status')->textInput(['maxlength' => true]) ?>
-                    </div>
-                </div>
-                <?php echo $form->field($model, 'schedule_II_IV')->textInput(['maxlength' => true]) ?>
-                <div class="row">
-                    <div class="col-md-6">
-                <?php echo $form->field($model, 'emr')->textInput(['maxlength' => true]) ?>
-                    </div>
-                    <div class="col-md-6">
-                <?php echo $form->field($model, 'emr_staff_id')->textInput(['maxlength' => true]) ?>
+                        <?php echo $form->field($model, 'postal_code')->textInput(['maxlength' => true]) ?>
                     </div>
                 </div>
 
                 <div class="row">
                     <div class="col-md-6">
-                <?php echo $form->field($model, 'camera_ext')->textInput(['maxlength' => true]) ?>
+                        <?php echo $form->field($model, 'state')->textInput(['maxlength' => true]) ?>
                     </div>
                     <div class="col-md-6">
-                <?php echo $form->field($model, 'polycom_ip_address')->textInput(['maxlength' => true]) ?>
+                        <?php echo $form->field($model, 'county')->textInput(['maxlength' => true]) ?>
                     </div>
                 </div>
                 
-                <?php if($model->isNewRecord or !$model->mauser):?>
-                <a href="/user-management/user/create?role=provider" style="float: right; margin: 0 5px;" >
-                <strong> <i class="fa fa-plus"></i>Add User</strong> </a>
-                <?php endif;?>
-                <?= $model->mauser? Html::a("<i class='fa fa-pencil'></i><strong>Update User</strong>", 
-                yii\helpers\Url::to(['/user-management/user-profile/update?user_id='.$model->ma_user_id]), 
-                    ['id'=>'update_parent_link', 'class'=>"hide", "targer"=>"_blank", 'style'=>'float: right;']  ): "";?>
-                    
+                <div class="row">
+                    <div class="col-md-6">
+                        <?php echo $form->field($model, 'type')->textInput(['maxlength' => true]) ?>
+                    </div>
+                    <div class="col-md-6">
+                        <?php echo $form->field($model, 'dmh_level')->textInput(['maxlength' => true]) ?>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <?php echo $form->field($model, 'clinic_license')->textInput(['maxlength' => true]) ?>
+                    </div>
+                    <div class="col-md-6">
+                        <?php echo $form->field($model, 'dea_status')->textInput(['maxlength' => true]) ?>
+                    </div>
+                </div>
+
+                <?php echo $form->field($model, 'schedule_II_IV')->textInput(['maxlength' => true]) ?>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <?php echo $form->field($model, 'emr')->textInput(['maxlength' => true]) ?>
+                    </div>
+                    <div class="col-md-6">
+                        <?php echo $form->field($model, 'emr_staff_id')->textInput(['maxlength' => true]) ?>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <?php echo $form->field($model, 'camera_ext')->textInput(['maxlength' => true]) ?>
+                    </div>
+                    <div class="col-md-6">
+                        <?php echo $form->field($model, 'polycom_ip_address')->textInput(['maxlength' => true]) ?>
+                    </div>
+                </div>
                 <?php echo $form->field($model, 'ma_user')->label( "MA User Name") // For Create new display user autocomplete
                 ->widget(AutoComplete::classname(),[
                 'clientOptions' => [
@@ -188,13 +198,10 @@ use yii\widgets\Pjax;
                 ] ,
                 ]);
             ?>
-    
                 <?php echo $form->field($model, 'ma_user_id')->hiddenInput()->label(false); ?>
                 <?php echo $form->field($model, 'client_user_id')->hiddenInput()->label(false); ?>
-                <?php //echo $form->field($model, 'user_id')->textInput() ?>
                 <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
-                <?php echo $form->field($model, 'status')->textInput()->dropdownList(['1' => 'Active', '0' => 'Inactive']) ?>
-                
+                <?php echo $form->field($model, 'status')->dropdownList(['1' => 'Active', '0' => 'Inactive']) ?>
             </div>
             <div class="card-footer">
                 <?php echo Html::submitButton($model->isNewRecord ? 'Create' : 'Update', ['class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>

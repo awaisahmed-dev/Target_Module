@@ -64,7 +64,7 @@ class Contract extends \yii\db\ActiveRecord
     {
         return [
             [[ 'client_id', 'provider_id', 'type'], 'required'],
-            [['organization_id', 'service_id',  'client_id', 'provider_id', 'type', 'currency', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['organization_id', 'service_id',  'client_id', 'location_id', 'provider_id', 'type', 'currency', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['details'], 'string'],
             [['provider_fee', 'additional_fee', 'client_charges', 'threshold', 'per_occurence_initial_fee'], 'number'],
             [['start_date', 'end_date'], 'safe'],
@@ -129,6 +129,12 @@ class Contract extends \yii\db\ActiveRecord
     {
         return $this->hasOne(Client::className(), ['id' => 'client_id']);
     }
+    /**
+     * Gets query for [[Location]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    
 
     /**
      * Gets query for [[Organization]].
@@ -170,9 +176,12 @@ class Contract extends \yii\db\ActiveRecord
     {
         return $this->hasMany(TimeEntry::className(), ['contract_id' => 'id']);
     }
-    public function getNewTimeEntries()
-    {
-        return $this->hasMany(TimeEntry::className(), ['contract_id' => 'id'])->where(['status' => 1, 'is_locked'=>NULL]);
+    public function getNewTimeEntries($isLocked = NULL)
+    {   $lastMonth = ( date('m', strtotime('-1 month') ) );
+        $monthYear = ( date('Y', strtotime('-1 month') ) );
+        return $this->hasMany(TimeEntry::className(), ['contract_id' => 'id'])->where(['status' => 1, 'is_locked'=>$isLocked])
+        ->andWhere(['Month(start_time)' => $lastMonth, 'Year(start_time)' => $monthYear])
+        ;
     }
 
     public function getActiveHours()
