@@ -206,5 +206,8 @@ private function getPriorityBadgeClass($priority) {
     }
 }
 
+public function asLimittext($text) {
+    return substr($text, 0, 75);
+}
   
 }
