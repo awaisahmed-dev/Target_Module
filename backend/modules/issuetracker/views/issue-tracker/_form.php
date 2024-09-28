@@ -44,8 +44,10 @@ use backend\modules\issuetracker\models\IssueTracker;
                 </div>
             </div>
             <!-- Add bootstrap4 collapse here -->
+            <?php if ($model->isNewRecord): ?>
             <a class="btn btn-primary float-right mb-2" data-toggle="collapse" href="#collapseIssueDetails" role="button" aria-expanded="false" aria-controls="collapseIssueDetails">Add details</a>
-            <div class="collapse" id="collapseIssueDetails">
+            <?php endif;?>
+            <div class="<?php echo $model->isNewRecord ? 'collapse' : 'collapsed' ?>" id="collapseIssueDetails">
  
             
 
