@@ -45,6 +45,7 @@ class LocationSearch extends Location
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'sort'=>['defaultOrder'=>['id'=>SORT_DESC,],]
         ]);
 
         if (!($this->load($params) && $this->validate())) {

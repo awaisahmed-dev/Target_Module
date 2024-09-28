@@ -49,6 +49,7 @@ class ArticleSearch extends Article
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'sort'=>['defaultOrder'=>['id'=>SORT_DESC,],]
         ]);
 
         if (!($this->load($params) && $this->validate())) {

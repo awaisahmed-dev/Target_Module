@@ -68,6 +68,7 @@ class <?php echo $searchModelClass ?> extends <?php echo isset($modelAlias) ? $m
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'sort'=>['defaultOrder'=>['id'=>SORT_DESC,],]
         ]);
 
         if (!($this->load($params) && $this->validate())) {

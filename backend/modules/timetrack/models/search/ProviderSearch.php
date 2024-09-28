@@ -46,6 +46,7 @@ class ProviderSearch extends Provider
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'sort'=>['defaultOrder'=>['id'=>SORT_DESC,],]
         ]);
 
         if (!($this->load($params) && $this->validate())) {
