@@ -15,6 +15,7 @@ trait StatusTrait
             04 => 'In Progress',
             05 => 'Ready for Testing',
             06 => 'Fixed or Completed',
+            07 => 'Not Required/Out Of Scope',
         ];
     }
     public static function getIssueTypeOptions(): array
