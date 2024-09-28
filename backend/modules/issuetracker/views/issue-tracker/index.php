@@ -52,9 +52,9 @@ $this->params['breadcrumbs'][] = $this->title;
                         'label' => 'Type',
                         'format' => 'issuetypelabel',
                         'filter' => [
-                            'Issue' => 'Issue',
-                            'Question' => 'Question',
-                            'Enhancement' => 'Enhancement',
+                            0 => 'Issue',
+                            1 => 'Question',
+                            2 => 'Enhancement',
 
                         ],
                         
