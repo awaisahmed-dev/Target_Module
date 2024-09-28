@@ -141,7 +141,7 @@ use backend\modules\issuetracker\models\IssueTracker;
             
             endif;
             ?>
-            <?php echo $form->field($model, 'logged_by')->textInput(['maxlength' => true]) ?>
+            <?php echo $form->field($model, 'logged_by')->hiddenInput(['maxlength' => true])->label(false) ?>
                 
             </div>
             </div>
