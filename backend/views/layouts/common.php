@@ -135,7 +135,7 @@ $logEntries[] = [
                             </ul>
             </li>
             <li  class="  hidden-sm hidden-xs">
-                <a href="/issuetracker/issue-tracker/create" class=" nav-link" >
+                <a href="/issuetracker/issue-tracker/create" class=" nav-link" target="_blank" >
                     <i class="fa fa-plus fa-4 nav-icon"> <strong> Support </strong></i>
                 </a>
             </li>    
