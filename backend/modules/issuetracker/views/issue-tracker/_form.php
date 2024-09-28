@@ -24,91 +24,34 @@ use backend\modules\issuetracker\models\IssueTracker;
         <div class="card">
             <div class="card-body">
                 <?php echo $form->errorSummary($model); ?>
-                <?php if (Yii::$app->user->role== 'trackAdmin'): ?>
-                <!-- Autocomplete user logged by  -->
-                <?php if($model->isNewRecord or !$model->logged_by):?>
-                <a href="/user-management/user/create?role=provider" style="float: right; margin: 0 5px;" >
-                <strong> <i class="fa fa-plus"></i>Add User</strong> </a>
-                <?php endif;?>
-                <?= $model->logged_by? Html::a("<i class='fa fa-pencil'></i><strong>Update User</strong>", 
-                yii\helpers\Url::to(['/user-management/user-profile/update?user_id='.$model->logged_by]), 
-                    ['id'=>'update_parent_link', 'class'=>"hide", "targer"=>"_blank", 'style'=>'float: right;']  ): "";?>
-                    
-                <?php echo $form->field($model, 'logged_by')->label( " Reported By") // For Create new display user autocomplete
-                ->widget(AutoComplete::classname(),[
-                'clientOptions' => [
-                'autoFill'=>true,
-                'source' => ['USA', 'RUS', 'pakistan'],
-                'minLength' => 3,
-                'source' =>  !Yii::$app->user->isSuperadmin?
-                    backend\modules\UserManagement\models\iUser::find()
-                    
-                    ->where('user.organization_id=:organization' , ["organization"=>Yii::$app->user->organization->id ])
-                    ->select(['username as value', 'concat(username, " (" ,user.email, ")") as  label',
-                        'user.id as id',
-                        ])
-                    ->asArray()
-                    ->all()
-                    :
-                    backend\modules\UserManagement\models\iUser::find()
-                    
-                    ->where('user.organization_id=:organization' , ["organization"=>Yii::$app->user->organization->id ])
-                    ->select(['concat(username,  " (" ,user.email, ")") as value ', 'concat(username, " (" ,user.email, ")") as  label',
-                        'user.id as id',
-                        ])
-                    ->asArray()
-                    ->all()
-                ,
-            'select' => new JsExpression("function( event, ui ) {
-                console.log('>>'+ui.item.class)
-                $('#issue-logged_by').val(ui.item.id);//#user_id is the id of hiddenInput.
                 
-                
-                $('#hash-button').click(); //$('form')[1].submit();
-             }")
-
-            ], 'options'=>['class'=>"form-control", 
-                 'placeholder' => 'Please Enter User Name or Email to search',
-                'value' =>( $model->isNewRecord or !$model->logged_by) ? "" :$model->logged_by->username ." (" .$model->logged_by->email .")"
-
-                ] ,
-                ]);
-            
-            endif;
-            ?>
             <?php echo $form->field($model, 'subject')->textInput(['maxlength' => true]) ?>
 
+            <!-- Related To auto-populate (assumed $relatedTo is passed from the controller) -->
+            <?php echo $form->field($model, 'related_to')->textInput() ?>
                 
-            <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
-
-                
+            <?php echo $form->field($model, 'details')->textarea(['rows' => 3]) ?>
+            <div class= "row">
+                <div class="col-md-6">
             <?php echo $form->field($model, 'type')->dropDownList([
-                    'Issue' => 'Issue', 
-                    'Question' => 'Question', 
-                    'Enhancement' => 'Enhancement'
-                ], ['prompt' => 'Select Type']) ?>
+                    0 => 'Issue', 
+                    1 => 'Question', 
+                    2 => 'Enhancement'
+                ], ['prompt' => 'Select Type','value' => $model->type ?? 0 ]) ?>
+                </div>
+                <div class="col-md-6">
+            <?= $form->field($model, 'priority')->dropDownList(IssueTracker::getPriorityOptions(), ['prompt' => 'Select Priority','value' => $model->priority ?? 2 ]) ?>
+                </div>
+            </div>
+            <!-- Add bootstrap4 collapse here -->
+            <a class="btn btn-primary float-right mb-2" data-toggle="collapse" href="#collapseIssueDetails" role="button" aria-expanded="false" aria-controls="collapseIssueDetails">Add details</a>
+            <div class="collapse" id="collapseIssueDetails">
+ 
+            
 
-            <?= $form->field($model, 'status')->dropDownList(
-                IssueTracker::getStatusOptions(), 
-                [
-                   'prompt' => 'Select Status',
-                   'value' => $model->status ?? 1 
-                ]
-               ) ?>
+            <?= $form->field($model, 'status')->dropDownList(IssueTracker::getStatusOptions(), ['prompt' => 'Select Status','value' => $model->status ?? 1 ]) ?>
 
-            <?= $form->field($model, 'priority')->dropDownList(
-            IssueTracker::getPriorityOptions(), 
-            [
-               'prompt' => 'Select Priority',
-        
-            ]
-            ) ?>
-
-                <!-- Related To auto-populate (assumed $relatedTo is passed from the controller) -->
-                <?php echo $form->field($model, 'related_to')->textInput() ?>
-
-
-             <!-- Date Created field with date picker and current date auto-populated -->
+            <!-- Date Created field with date picker and current date auto-populated -->
             <?php echo $form->field($model, 'date_created')->widget(
              \kartik\datetime\DateTimePicker::class,
            [
@@ -144,7 +87,63 @@ use backend\modules\issuetracker\models\IssueTracker;
                <!-- Resolution and Testing Steps text areas remain the same -->
                 <?php echo $form->field($model, 'resolution')->textarea(['rows' => 6]) ?>
                 <?php echo $form->field($model, 'testing_steps')->textarea(['rows' => 6]) ?>
+
+                <?php if (Yii::$app->user->role== 'trackAdmin'): ?>
+                <!-- Autocomplete user logged by  -->
+                <?php if($model->isNewRecord or !$model->logged_by):?>
+                <a href="/user-management/user/create?role=provider" style="float: right; margin: 0 5px;" >
+                <strong> <i class="fa fa-plus"></i>Add User</strong> </a>
+                <?php endif;?>
+                <?= $model->logged_by? Html::a("<i class='fa fa-pencil'></i><strong>Update User</strong>", 
+                yii\helpers\Url::to(['/user-management/user-profile/update?user_id='.$model->logged_by]), 
+                    ['id'=>'update_parent_link', 'class'=>"hide", "target"=>"_blank", 'style'=>'float: right;']  ): "";?>
+                    
+                <?php echo $form->field($model, 'logged_by_label')->label( " Reported By") // For Create new display user autocomplete
+                ->widget(AutoComplete::classname(),[
+                'clientOptions' => [
+                'autoFill'=>true,
+                'source' => ['USA', 'RUS', 'pakistan'],
+                'minLength' => 3,
+                'source' =>  !Yii::$app->user->isSuperadmin?
+                    backend\modules\UserManagement\models\iUser::find()
+                    
+                    ->where('user.organization_id=:organization' , ["organization"=>Yii::$app->user->organization->id ])
+                    ->select(['username as value', 'concat(username, " (" ,user.email, ")") as  label',
+                        'user.id as id',
+                        ])
+                    ->asArray()
+                    ->all()
+                    :
+                    backend\modules\UserManagement\models\iUser::find()
+                    
+                    ->where('user.organization_id=:organization' , ["organization"=>Yii::$app->user->organization->id ])
+                    ->select(['concat(username,  " (" ,user.email, ")") as value ', 'concat(username, " (" ,user.email, ")") as  label',
+                        'user.id as id',
+                        ])
+                    ->asArray()
+                    ->all()
+                ,
+            'select' => new JsExpression("function( event, ui ) {
+                console.log('>>'+ui.item.class)
+                $('#issuetracker-logged_by').val(ui.item.id);//#user_id is the id of hiddenInput.
                 
+                
+                $('#hash-button').click(); //$('form')[1].submit();
+             }")
+
+            ], 'options'=>['class'=>"form-control", 
+                'placeholder' => 'Please Enter User Name or Email to search',
+                'value' =>( $model->isNewRecord) ? Yii::$app->user->username 
+                : $model->loggedBy->username ." (" .$model->loggedBy->email .")"
+
+                ] ,
+                ]);
+            
+            endif;
+            ?>
+            <?php echo $form->field($model, 'logged_by')->textInput(['maxlength' => true]) ?>
+                
+            </div>
             </div>
             <div class="card-footer">
                 <!-- Create or Update button -->

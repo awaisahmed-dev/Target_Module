@@ -17,4 +17,14 @@ trait StatusTrait
             06 => 'Fixed or Completed',
         ];
     }
+    public static function getIssueTypeOptions(): array
+    {
+        
+        return [
+            0 => 'Issue',
+            1 => 'Question',
+            2 => 'Enhancement',
+            
+        ];
+    }
 }

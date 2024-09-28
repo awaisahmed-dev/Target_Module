@@ -26,5 +26,24 @@ return [
     'days_of_week'=>['Monday'=>'Monday', 'Tuesday'=>'Tuesday', 'Wednesday'=>'Wednesday',
         'Thursday'=>'Thursday', 'Friday'=>'Friday','Saturday'=>'Saturday' ,'Sunday'=>'Sunday' ],
         
-    
+    'shortcut_options' =>[
+        ['title'=>'Schedules', 'url'=>'/time-track/schedule', 'index'=>'', 'icon'=>'clock'],
+        ['title'=>'Time Entries', 'url'=>'/time-track/time-off', 'index'=>'', 'icon'=>'list'],
+        ['title'=>'Expense', 'url'=>'/expense-log/expense/index', 'index'=>'', 'icon'=>'dollar'],
+		['title'=>'Payments', 'url'=>'/time-track/due-payments/index', 'index'=>'', 'icon'=>'bank'],
+		['title'=>'Contracts', 'url'=>'/time-track/contract/index', 'index'=>'', 'icon'=>'stream'],
+		
+    ],
+    'shortcut_add_options' =>[
+        ['title'=>'Time Entries', 'url'=>'/time-track/time-entry/create', 'index'=>''],
+        ['title'=>'Expense', 'url'=>'/expense-log/expense/create', 'index'=>'' , 'icon'=>'money'],
+		['title'=>'Time Off', 'url'=>'/time-track/time-off/create', 'index'=>'' , 'icon'=>'money'],
+    ],
+    'shortcut_add_options_admin' =>[
+        ['title'=>'Schedules', 'url'=>'/time-track/contract/index?selectcontract=1', 'index'=>'', 'icon'=>'clock'],
+        ['title'=>'Expense', 'url'=>'/expense-log/expense/create', 'index'=>'' , 'icon'=>'money'],
+		['title'=>'Time Off', 'url'=>'/time-track/time-off/create', 'index'=>'' , 'icon'=>'money'],
+        ['title'=>'Contract', 'url'=>'/time-track/contract/create', 'index'=>''],
+		
+    ],
 ];

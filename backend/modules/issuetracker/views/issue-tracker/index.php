@@ -50,6 +50,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         'attribute' => 'type',
                         'value'=>function($model){ return $model->type;},
                         'label' => 'Type',
+                        'format' => 'issuetypelabel',
                         'filter' => [
                             'Issue' => 'Issue',
                             'Question' => 'Question',

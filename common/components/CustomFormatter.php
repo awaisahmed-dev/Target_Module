@@ -167,6 +167,8 @@ class CustomFormatter extends \yii\i18n\Formatter{
   private function getBadgeClass($status)
   {
       switch ($status) {
+          case 0: 
+              return 'primary';
           case 1: 
               return 'success';
           case 2: 
@@ -191,6 +193,13 @@ class CustomFormatter extends \yii\i18n\Formatter{
         return "<span class='badge badge-" . $this->getPriorityBadgeClass($priority) . "'>" . $priorityOptions[$priority] . "</span>";
     }
     return $priority;
+}
+  public function asIssuetypelabel($type = null) {
+    $typeOptions = \backend\modules\issuetracker\models\IssueTracker::getIssueTypeOptions();
+    if (isset($typeOptions[$type])) {
+        return "<span class='badge badge-" . $this->getBadgeClass($type) . "'>" . $typeOptions[$type] . "</span>";
+    }
+    return $type;
 }
 
 private function getPriorityBadgeClass($priority) {

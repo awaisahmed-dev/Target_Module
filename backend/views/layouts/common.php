@@ -83,6 +83,63 @@ $logEntries[] = [
                 ],
             ]
         ]); ?>
+
+        <ul class="nav navbar-nav">
+                                
+            <li id="dropdown" class="dropdown notifications-menu hidden-sm hidden-xs">
+                <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown">
+                    <i class="fa fa-plus fa-4 nav-icon"> <strong> New </strong></i>
+                </a>
+                <ul class="dropdown-menu">
+                                
+                                <li class="">
+                                    <!-- inner menu: contains the actual data -->
+                                    <ul class="menu list-group">
+                                        <?php $addOptions = Yii::$app->user->role =='trackAdmin'?
+                                            Yii::$app->params['shortcut_add_options_admin']: Yii::$app->params['shortcut_add_options'];?>
+                                        <?php foreach($addOptions as $addShortCut): ?>
+                                            <li class="list-group-item">
+                                                <a href="<?php echo Yii::$app->urlManager->createUrl([$addShortCut['url']]) ?>" class="dropdown-item">
+                                                    <i class="fa fa-plus "></i>
+                                                    <?php echo $addShortCut['title'] ?>
+                                                </a>
+                                                
+                                            </li>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                </li>
+								
+                            </ul>
+            </li>
+            <li id="dropdown" class="dropdown notifications-menu hidden-sm hidden-xs">
+                <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown">
+                    <i class="fa fa-plus fa-4 nav-icon"> <strong> Quick </strong></i>
+                </a>
+                <ul class="dropdown-menu">
+                                
+                                <li class="">
+                                    <!-- inner menu: contains the actual data -->
+                                    <ul class="menu list-group">
+                                        <?php foreach(Yii::$app->params['shortcut_options'] as $addShortCut): ?>
+                                            <li class="list-group-item">
+                                                <a href="<?php echo Yii::$app->urlManager->createUrl([$addShortCut['url']]) ?>" class="dropdown-item">
+                                                    <i class="fa fa-<?php echo $addShortCut['icon'] ?> "></i>
+                                                    <?php echo $addShortCut['title'] ?>
+                                                </a>
+                                                
+                                            </li>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                </li>
+								
+                            </ul>
+            </li>
+            <li  class="  hidden-sm hidden-xs">
+                <a href="/issuetracker/issue-tracker/create" class=" nav-link" >
+                    <i class="fa fa-plus fa-4 nav-icon"> <strong> Support </strong></i>
+                </a>
+            </li>    
+        </ul>    
         <!-- /left navbar links -->
 
         <!-- right navbar links -->

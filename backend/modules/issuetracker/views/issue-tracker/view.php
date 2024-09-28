@@ -33,7 +33,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'subject',
                     'details:ntext',
                     'related_to',
-                    'type',
+                    'type:issuetypelabel',
                     'priority:prioritylabel',
                     'status:issuestatuslabel',
                     'date_created:date',

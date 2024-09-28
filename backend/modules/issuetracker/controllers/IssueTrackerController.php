@@ -64,6 +64,13 @@ class IssueTrackerController extends Controller
     {
         $model = new IssueTracker();
         $relatedTo = Yii::$app->request->get('related_to', '');
+        $ref = explode("/", explode("?", Yii::$app->request->referrer)[0] );
+        foreach($ref as $key => $value) {
+           if($key > 2) $relatedTo .=$value. " ";
+        } 
+        $model->related_to = $relatedTo;
+        $model->logged_by = Yii::$app->user->id;
+        $model->testing_steps =  explode("?", Yii::$app->request->referrer)[1];
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
             return $this->redirect(['view', 'id' => $model->id]);
         }

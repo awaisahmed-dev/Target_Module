@@ -31,29 +31,8 @@ use common\components\StatusTrait;
 class IssueTracker extends \yii\db\ActiveRecord
 {
 use StatusTrait;
-
-    // const STATUS_NEW = 'New';
-    // const STATUS_HOLD = 'Hold-Future Fix';
-    // const STATUS_NEED_MORE_DETAILS = 'Need More Details';
-    // const STATUS_IN_PROGRESS = 'In Progress';
-    // const STATUS_READY_FOR_TESTING = 'Ready for Testing';
-    // const STATUS_FIXED_COMPLETED = 'Fixed or Completed';
-
-    /**
-     * Get list of status options
-     * @return array
-     */
-    // public static function getStatusOptions()
-    // {
-    //     return [
-    //         self::STATUS_NEW => 'New',
-    //         self::STATUS_HOLD => 'Hold-Future Fix',
-    //         self::STATUS_NEED_MORE_DETAILS => 'Need More Details',
-    //         self::STATUS_IN_PROGRESS => 'In Progress',
-    //         self::STATUS_READY_FOR_TESTING => 'Ready for Testing',
-    //         self::STATUS_FIXED_COMPLETED => 'Fixed or Completed',
-    //     ];
-    // }
+public $logged_by_label;
+    
 
 public const PRIORITY_HIGH = 'high';
 public const PRIORITY_MEDIUM = 'medium';
@@ -151,7 +130,7 @@ public static function getPriorityOptions()
 
     public function getLoggedBy()
     {
-        return $this->hasOne(User::class, ['id' => 'created_by']);
+        return $this->hasOne(User::class, ['id' => 'logged_by']);
     }
 
     public function beforeSave($insert) {
