@@ -25,16 +25,21 @@ use backend\modules\issuetracker\models\IssueTracker;
             <div class="card-body">
                 <?php echo $form->errorSummary($model); ?>
                 <p>
-  <a class="btn btn-primary float-right mb-2" data-toggle="collapse" href="#collapseIssueHelp" role="button" aria-expanded="false" aria-controls="collapseIssueHelp">
-    ? Help
-  </a>
-  
-</p>
-<div class="collapse" id="collapseIssueHelp">
-  <div class="card card-body">
-    Issue Tracker Help will load here.
-  </div>
-</div>
+                <a class="btn btn-primary float-right mb-2" data-toggle="collapse" href="#collapseIssueHelp" role="button" aria-expanded="false" aria-controls="collapseIssueHelp">
+                    ? Help
+                </a>
+                
+                </p>
+                <div class="collapse" id="collapseIssueHelp">
+                <div class="card card-body">
+                    Issue Tracker Help will load here.
+                </div>
+                </div>
+                <?php if($model->status == 6):?>
+                <div class="alert alert-danger">
+                This Ticket is Resolved do you really want to make changes
+                </div>
+                <?php endif;?>
             <?php echo $form->field($model, 'subject')->textInput(['maxlength' => true]) ?>
 
             <!-- Related To auto-populate (assumed $relatedTo is passed from the controller) -->
