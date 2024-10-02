@@ -109,7 +109,7 @@ class Location extends \yii\db\ActiveRecord
         return [
             'id' => 'ID',
             'organization_id' => 'Organization ID',
-            'name' => 'Title',
+            'name' => 'Site/Location',
             'details' => 'Details',
             'per_hour_charge' => 'Per Hour Charge',
             'monthly_charge' => 'Monthly Charge',
