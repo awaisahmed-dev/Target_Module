@@ -6,6 +6,7 @@ use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
 use backend\modules\issuetracker\models\IssueTracker;
+use common\components\DateRangeFilterTrait;
 
 /**
  * IssueTrackerSearch represents the model behind the search form about `backend\modules\issuetracker\models\IssueTracker`.
@@ -15,6 +16,10 @@ class IssueTrackerSearch extends IssueTracker
     /**
      * @inheritdoc
      */
+
+    use DateRangeFilterTrait;
+
+    public $created_at; 
     public function rules()
     {
         return [
@@ -56,19 +61,15 @@ class IssueTrackerSearch extends IssueTracker
             'id' => $this->id,
             'logged_by' => $this->logged_by,
             'date_created' => $this->date_created,
-            'created_at' =>$this->created_at,
-            'created_by' =>$this->created_by,
+            
             'updated_at' =>$this->updated_at,
             'updated_by' =>$this->updated_by,
             'date_requested_by' => $this->date_requested_by,
             'assigned_to' => $this->assigned_to,
         ]);
+        $this->applyDateRangeFilter($query, 'created_at', $this->created_at);
 
-        // if ($this->created_at !== null) {
-        //     $query->andFilterWhere(['between', 'created_at', $this->created_at, $this->created_at + 3600 * 24]);
-        // }
-
-        $query->andFilterWhere(['like', 'subject', $this->subject])
+       $query->andFilterWhere(['like', 'subject', $this->subject])
             ->andFilterWhere(['like', 'details', $this->details])
             ->andFilterWhere(['like', 'type', $this->type])
             ->andFilterWhere(['like', 'status', $this->status])

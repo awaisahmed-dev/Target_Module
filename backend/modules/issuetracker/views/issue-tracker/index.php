@@ -3,6 +3,7 @@
 use yii\helpers\Html;
 use yii\grid\GridView;
 use kartik\date\DatePicker;
+use common\widgets\DateRangePicker;
 use backend\modules\issuetracker\models\IssueTracker;
 
 /**
@@ -84,17 +85,11 @@ $this->params['breadcrumbs'][] = $this->title;
                     //'updated_by:userlabel',
                     [
                         'attribute' => 'created_at',
+                        
                         'format' => 'datetime',
-                        'filter' => DatePicker::widget([
+                        'filter' => \common\widgets\DateRangePicker::widget([
                             'model' => $searchModel,
                             'attribute' => 'created_at',
-                            'type' => DatePicker::TYPE_COMPONENT_APPEND,
-                            'pluginOptions' => [
-                                'format' => 'dd-mm-yyyy',
-                                'showMeridian' => true,
-                                'todayBtn' => true,
-                                'endDate' => '0d',
-                            ]
                         ]),
                     ],
                     'details:limittext',
