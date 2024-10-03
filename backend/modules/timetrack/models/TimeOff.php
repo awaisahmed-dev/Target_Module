@@ -69,7 +69,7 @@ class TimeOff extends \yii\db\ActiveRecord
         return [
             'id' => 'ID',
             'organization_id' => 'Organization ID',
-            'provider_id' => 'Provider ID',
+            'provider_id' => 'Provider',
             'details' => 'Details',
             'start_date' => 'Start Date',
             'end_date' => 'End Date',
