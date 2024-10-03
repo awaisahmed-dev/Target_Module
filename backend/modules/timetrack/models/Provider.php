@@ -81,7 +81,12 @@ class Provider extends \yii\db\ActiveRecord
             'user_id' => 'User Name',
             'title' => 'Provider Label',
             'details' => 'Details',
-            'per_hour_fee' => 'Per Hour Fee',
+            'per_hour_fee' => 'Per-Hr',
+            'per_occurence_initial_fee'=>'Initial Visit',
+            'per_occurence_follow_up_fee'=>'Follow-up Visit',
+            'np_supervision_fee'=>'NP Supervision/Mo',
+            'per_day_fee'=>'Per-Day',
+
             'status' => 'Status',
             'created_by' => 'Created By',
             'updated_by' => 'Updated By',
