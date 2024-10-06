@@ -14,6 +14,7 @@ class m241006_074024_add_start_time_to_schedule_table extends Migration
     {
         $this->addColumn('{{%schedule}}', 'start_date', $this->date());
         $this->addColumn('{{%schedule}}', 'end_date', $this->date());
+        $this->addColumn('{{%schedule}}', 'follow_contract_dates', $this->date());
     }
 
     /**
@@ -23,6 +24,7 @@ class m241006_074024_add_start_time_to_schedule_table extends Migration
     {
         $this->dropColumn('{{%schedule}}', 'start_date');
         $this->dropColumn('{{%schedule}}', 'end_date');
+        $this->dropColumn('{{%schedule}}', 'follow_contract_dates');
     }
 
     /*
