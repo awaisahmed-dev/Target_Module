@@ -64,6 +64,7 @@ trait MultipleScheduleTrait{
                             ->andWhere( [ 'provider_id' => $model->provider_id ] )->one();
                     $event['color'] = "SeaGreen";
                     $event['is_exists'] = 1;
+                    $event['in_person'] = $timeEntry->in_person;
                     $event['duration'] = $timeEntry->duration; $event['reason_for_change'] = $timeEntry->reason_for_change;
                     $event['borderColor'] = "LimeGreen";
                     $event['url'] = "/time-track/time-entry/update?id=".$timeEntry->id;

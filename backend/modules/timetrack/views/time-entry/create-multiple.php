@@ -98,6 +98,9 @@ $this->params['breadcrumbs'][] = $this->title;
                     <div class="col-md-2">
                         <b> Reason for change </b>
                     </div>
+                    <div class="col-md-2">
+                        <b> In Person </b>
+                    </div>
                 </div>   
                 <?php foreach($schedules as $key=> $modelSchedule): ?>
                      <?php 
@@ -120,6 +123,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             
                             $modelsEntries[$key]->duration = $modelSchedule['duration'];//$modelsEntries[$key]->getDifferenceHours($schedule_start, $schedule_end)[0];
                             $modelsEntries[$key]->reason_for_change = $modelSchedule['reason_for_change'];
+                            $modelsEntries[$key]->in_person = $modelSchedule['in_person'];
                         }
                         $modelsEntries[$key]->status = 1;
                         
@@ -167,6 +171,10 @@ $this->params['breadcrumbs'][] = $this->title;
                             <div class="col-md-2">
                             <?php echo $modelsEntries[$key]->reasons[$modelsEntries[$key]->reason_for_change]?>
                             </div>
+                            <div class="col-md-2">
+                            <?php if($modelSchedule["is_exists"] == 1): echo ($modelsEntries[$key]->in_person == 1)? "<i class='fa fa-check text-success'></i>" : "<i class='fa fa-exclamation'></i>";
+                                  else: echo $form->field($modelsEntries[$key], "[{$key}]in_person")->checkbox(); endif ?>
+                            </div>
                     </div>
                <?php else: ?> 
                 <div class="row <?php if($modelSchedule["is_exists"] == 1):?> bg-light <?php endif;?>" >
@@ -195,6 +203,11 @@ $this->params['breadcrumbs'][] = $this->title;
                             <div class="col-md-2">
                                 <?php echo $form->field($modelsEntries[$key], "[{$key}]reason_for_change")->dropDownList($modelsEntries[$key]->reasons, ['prompt' => 'Select Reason'])->label(false) ?>
                             </div>
+                            <div class="col-md-2">
+                            <?php if($modelSchedule["is_exists"] == 1): echo ($modelsEntries[$key]->in_person == 1)? "<i class='fa fa-check text-success'></i>" : "<i class='fa fa-exclamation'></i>";
+                                  else: echo $form->field($modelsEntries[$key], "[{$key}]in_person")->checkbox(); endif ?>
+                            </div>
+                            
                     </div>    
                <?php endif;?>
             <?php endforeach;?>    

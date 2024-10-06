@@ -81,12 +81,15 @@ use yii\web\JsExpression;
                 <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
                 <?php echo $form->field($model, 'remarks')->textarea(['rows' => 3]) ?>
                 <?php echo $form->field($model, 'feedback')->textarea(['rows' => 3]) ?>
-                <?php echo $form->field($model, 'is_approved')->checkbox() ?>
+                <?php echo $form->field($model, 'in_person')->checkbox() ?>
+                <?php if(Yii::$app->user->role != 'provider')
+                    echo $form->field($model, 'is_approved')->checkbox() ?>
                 
                 <?php echo $form->field($model, 'provider_fee')->hiddenInput()->label(false) ?>
                 <?php echo $form->field($model, 'client_charge')->hiddenInput()->label(false) ?>
                 <?php //echo $form->field($model, 'count')->textInput() ?>
                 <?php //echo $form->field($model, 'is_locked')->textInput() ?>
+                <?php echo $form->field($model, 'type')->dropdownList(['1' => 'Type A', '0' => 'Type B']) ?>
                 <?php echo $form->field($model, 'status')->dropdownList(['1' => 'Active', '0' => 'Inactive']) ?>
                 
             </div>
