@@ -55,8 +55,8 @@ class Schedule extends \yii\db\ActiveRecord
     {
         return [
             [[ 'provider_id', 'client_id', 'contract_id', 'day_of_week'], 'required'],
-            [['service_id', 'location_id', 'organization_id', 'provider_id', 'client_id', 'contract_id', 'max_hours_allowed', 'schedule_type', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
-            [['date', 'expiry_date', 'day_of_week'], 'safe'],
+            [['service_id', 'location_id', 'organization_id', 'provider_id', 'client_id', 'contract_id', 'max_hours_allowed', 'schedule_type', 'follow_contract_dates', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['date', 'expiry_date', 'day_of_week', 'start_date', 'end_date'], 'safe'],
             [['details', 'instructions'], 'string'],
             [['title'], 'string', 'max' => 255],
             [['start_time', 'end_time'], 'string', 'max' => 255, 'min' => 5, 'tooShort'=>'Time Should be like HH:MM. (Two digits for Hours)', 'message' => 'Time Should be like HH:MM. (Two digits for Hours)'],
