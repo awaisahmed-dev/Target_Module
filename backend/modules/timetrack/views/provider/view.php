@@ -58,8 +58,9 @@ $this->params['breadcrumbs'][] = $this->title;
                     'per_occurence_follow_up_fee:currency',
                     'np_supervision_fee:currency',
                     'student_supervision_wk:currency',
-                    'in_person',
                     'per_day_fee:currency',
+                    'in_person',
+                    
                     'status:statuslabel',
                     'created_by:userlabel',
                     'updated_by:userlabel',
