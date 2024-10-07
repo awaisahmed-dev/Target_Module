@@ -56,8 +56,8 @@ class Provider extends \yii\db\ActiveRecord
             [['status'], 'required'],
             [['organization_id', 'user_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['details'], 'string'],
-            [['per_hour_fee', 'per_occurence_initial_fee', 'per_occurence_follow_up_fee', 'np_supervision_fee', 'per_day_fee'], 'number'],
-            [['title'], 'string', 'max' => 255],
+            [['per_hour_fee', 'per_occurence_initial_fee', 'per_occurence_follow_up_fee', 'np_supervision_fee', 'per_day_fee','student_supervision_wk'], 'number'],
+            [['title','in_person'], 'string', 'max' => 255],
             [['organization_id'], 'exist', 'skipOnError' => true, 'targetClass' => Organization::className(), 'targetAttribute' => ['organization_id' => 'id']],
             [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['user_id' => 'id']],
         ];
@@ -86,7 +86,8 @@ class Provider extends \yii\db\ActiveRecord
             'per_occurence_follow_up_fee'=>'Follow-up Visit',
             'np_supervision_fee'=>'NP Supervision/Mo',
             'per_day_fee'=>'Per-Day',
-
+            'in_person' =>'In Person',
+            'student_supervision_wk'=>'Student Supervision/Wk',
             'status' => 'Status',
             'created_by' => 'Created By',
             'updated_by' => 'Updated By',

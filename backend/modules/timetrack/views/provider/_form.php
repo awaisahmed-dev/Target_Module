@@ -59,6 +59,9 @@ use yii\widgets\Pjax;
 
 
                 <?php echo $form->field($model, 'per_day_fee')->textInput() ?>
+                <?php echo $form->field($model, 'student_supervision_wk')->textInput() ?>
+                <?php echo $form->field($model, 'in_person')->textInput() ?>
+                
 
                 <?php echo $form->field($model, 'status')->dropdownList(['1' => 'Active', '0' => 'Inactive']) ?>
                 
