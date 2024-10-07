@@ -32,11 +32,32 @@ use yii\widgets\Pjax;
                 <?php echo $form->field($model, 'user_id')->hiddenInput()->label(false); //for update display title to update ?>
                 <?php //if(!$model->isNewRecord)  echo $form->field($model, 'title')->textInput(['maxlength' => true]) ?>
                 <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
+                <div class="card">
+                <div class="card-header">
+                <h3 class="card-title">
+                <i class=" fa-dollar-sign"></i>
+                <strong>Provider Fee</strong>
+                </h3>
+               </div>
+<div class="card-body">
+    <div class="row">
+        <div class="col-md-3">
                 <?php echo $form->field($model, 'per_hour_fee')->textInput() ?>
-
+            </div>
+            <div class="col-md-3">
                 <?php echo $form->field($model, 'per_occurence_initial_fee')->textInput() ?>
+            </div>
+            <div class="col-md-3">
                 <?php echo $form->field($model, 'per_occurence_follow_up_fee')->textInput() ?>
+            </div>
+            <div class="col-md-3">
                 <?php echo $form->field($model, 'np_supervision_fee')->textInput() ?>
+            </div>
+        </div>
+    </div>
+</div>
+
+
                 <?php echo $form->field($model, 'per_day_fee')->textInput() ?>
 
                 <?php echo $form->field($model, 'status')->dropdownList(['1' => 'Active', '0' => 'Inactive']) ?>
