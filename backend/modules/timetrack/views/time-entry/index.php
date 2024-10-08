@@ -49,8 +49,8 @@ $this->params['breadcrumbs'][] = $this->title;
                     'title',
                     // 'details:ntext',
                     
-                    ['attribute'=> 'provider_fee', 'visible'=> Yii::$app->user->role != "client"],
-                    ['attribute' =>'client_charge',  'visible'=> Yii::$app->user->role != "provider"],
+                    // ['attribute'=> 'provider_fee', 'visible'=> Yii::$app->user->role != "client"],
+                    // ['attribute' =>'client_charge',  'visible'=> Yii::$app->user->role != "provider"],
                     ['attribute' =>'duration', 'visible'=> Yii::$app->request->get('TimeEntrySearch')['contract_id'] == null || Contract::findOne(Yii::$app->request->get('TimeEntrySearch')['contract_id'])->type ==0],
                     ['attribute' =>'count', 'visible'=> Yii::$app->request->get('TimeEntrySearch')['contract_id'] == null || Contract::findOne(Yii::$app->request->get('TimeEntrySearch')['contract_id'])->type ==1],
                     'total_fee:currency',

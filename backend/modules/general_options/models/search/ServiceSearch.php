@@ -18,7 +18,7 @@ class ServiceSearch extends Service
     public function rules()
     {
         return [
-            [['id', 'organization_id', 'category_id', 'type_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['id', 'organization_id', 'category_id', 'type_id', 'status', 'updated_by', 'updated_at'], 'integer'],
             [['name', 'details'], 'safe'],
             [['basic_fee'], 'number'],
         ];
