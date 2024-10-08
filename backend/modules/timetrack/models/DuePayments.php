@@ -116,6 +116,15 @@ class DuePayments extends \yii\db\ActiveRecord
     {
         return $this->hasOne(Provider::className(), ['id' => 'provider_id']);
     }
+    /**
+     * Gets query for [[TimeEntry]].
+     *
+     * @return \yii\db\ActiveQuery|\backend\modules\timetrack\models\query\ProviderQuery
+     */
+    public function getTimeEntries()
+    {
+        return $this->hasMany(TimeEntry::className(), ['is_locked' => 'id']);
+    }
 
     /**
      * {@inheritdoc}

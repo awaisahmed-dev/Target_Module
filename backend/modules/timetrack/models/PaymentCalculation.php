@@ -15,7 +15,7 @@ trait PaymentCalculation
     
     public $thisContract; 
     public $thisProvider; 
-    public $thisClient; 
+    public $thisClient; public $paymentRecord;
     public function processContracts(){
 
         $contractsData = Contract::find()->active()->all();
@@ -34,7 +34,7 @@ trait PaymentCalculation
 
         $this->processProviders($provider);
         $this->processClients($client);
-        $this->lockTimeEntries();
+       
     }    
     public function processProviders($provider){
         // Add condition and individual provider process call here.
@@ -77,6 +77,7 @@ trait PaymentCalculation
     public function processProvider($provider)
     {      
         $this->genareteDuePayments($provider);
+        $this->lockTimeEntries();
     }
     public function processClient($client)
     {      
@@ -126,6 +127,7 @@ trait PaymentCalculation
         $duePayments->payment_status = 1;
         $duePayments->status = 1;
         $duePayments->save();
+        $this->paymentRecord =  $duePayments;
     }
     
     /** This will generate invoice calculation for all Time Entries of any contract */
@@ -171,6 +173,6 @@ trait PaymentCalculation
     {
         $lastMonth = ( date('m', strtotime('-1 month') ) );
         $monthYear = ( date('Y', strtotime('-1 month') ) );
-        TimeEntry::updateAll(['is_locked' => 1], ['Month(start_time)' => $lastMonth, 'Year(start_time)' => $monthYear]);
+        TimeEntry::updateAll(['is_locked' => $this->paymentRecord->id], ['Month(start_time)' => $lastMonth, 'Year(start_time)' => $monthYear, 'provider_id' => $this->thisProvider->id]);
     }
 }

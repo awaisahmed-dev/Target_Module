@@ -117,15 +117,15 @@ $this->params['breadcrumbs'][] = $this->title;
                             <td>Reason</td>
                             <td>Total</td>
                         </tr>           
-                    <?php foreach($model->provider->getNewTimeEntries(1)->all() as $entry):?>
+                    <?php foreach($model->timeEntries as $entry):?>
                         <tr>
                             
                             <td><?php echo Yii::$app->formatter->asTimelabel($entry->start_time);?></td>
                             <td><?php echo Yii::$app->formatter->asTimelabel($entry->end_time);?></td>
-                            <td><?php echo $entry->relevantSchedule->hours;?></td>
+                            <td><?php echo $entry->schedule->hours;?></td>
                             <td><?php echo $entry->location->name;?></td>
                             
-                            <td><?php echo $entry->hours;?></td>
+                            <td><?php echo $entry->hours;?><?php if($entry->in_person) echo " (In Person)";?></td>
                             <td><?php echo $entry->reasons[$entry->reason_for_change];?></td>
                             <td><?php echo Yii::$app->formatter->asCurrency($entry->total_fee);?></td>
                         </tr>
