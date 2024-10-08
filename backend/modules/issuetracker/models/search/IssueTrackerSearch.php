@@ -74,11 +74,12 @@ class IssueTrackerSearch extends IssueTracker
             'updated_at' =>$this->updated_at,
             'updated_by' =>$this->updated_by,
             'date_requested_by' => $this->date_requested_by,
-            'assigned_to' => $this->assigned_to,
+            // 'assigned_to' => $this->assigned_to,
         ]);
         $this->applyDateRangeFilter($query, 'created_at', $this->created_at);
 
        $query->andFilterWhere(['like', 'subject', $this->subject])
+            ->andFilterWhere(['like', 'assigned_to', $this->assigned_to])
             ->andFilterWhere(['like', 'details', $this->details])
             ->andFilterWhere(['like', 'type', $this->type])
             ->andFilterWhere(['like', 'status', $this->status])
