@@ -106,6 +106,7 @@ $this->params['breadcrumbs'][] = $this->title;
                      <?php 
                         $modelsEntries[$key] = new backend\modules\timetrack\models\TimeEntry();
                         
+						$modelsEntries[$key]->schedule_id = $modelSchedule["schedule"]->id;
 						$modelsEntries[$key]->provider_id = $modelSchedule["schedule"]->provider_id;
 						$modelsEntries[$key]->client_id = $modelSchedule["schedule"]->client_id;
 						$modelsEntries[$key]->contract_id = $modelSchedule["schedule"]->contract_id;
@@ -129,6 +130,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         
                         
                      ?>
+                    <?php echo $form->field($modelsEntries[$key], "[{$key}]schedule_id")->hiddenInput()->label(false)?>
                     <?php echo $form->field($modelsEntries[$key], "[{$key}]provider_id")->hiddenInput()->label(false)?>
                     
                     <?php echo $form->field($modelsEntries[$key], "[{$key}]client_id")->hiddenInput()->label(false)?>
@@ -162,7 +164,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <?php echo $modelSchedule['schedule']->weekday;?>
                             </div> 
                             <?php if($modelSchedule['schedule']->contract->type == 0): ?>
-                                <div class="col-md-2">  <?php echo $modelsEntries[$key]->duration?> / <?php echo $modelsEntries[$key]->getRelevantSchedule()->hours?> Hours</div>
+                                <div class="col-md-2">  <?php echo $modelsEntries[$key]->duration?> / <?php echo $modelsEntries[$key]->getSchedule()->hours?> Hours</div>
                             <?php endif;?>
                             <?php if($modelSchedule['schedule']->contract->type == 1):  ?>
                                 <div class="col-md-1"> -- </div>
@@ -194,7 +196,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             </div> 
                             <?php if($modelSchedule['schedule']->contract->type == 0): ?>
                                 <div class="col-md-2">
-                                <?php echo $form->field($modelsEntries[$key], "[{$key}]duration")->textInput(['maxlength' => true])->label(false)->hint('Scheduled: '.$modelsEntries[$key]->duration.' Hours') ?></div>
+                                <?php echo $form->field($modelsEntries[$key], "[{$key}]duration")->textInput(['maxlength' => true, 'class'=>'form-control is-valid durationclass'])->label(false)->hint('Scheduled: '.$modelsEntries[$key]->duration.' Hours') ?></div>
                             <?php endif;?>
                             <?php if($modelSchedule['schedule']->contract->type == 1):  ?>
                                 <div class="col-md-1"> <?php echo  $form->field($modelsEntries[$key], "[{$key}]initial_count")->textInput(['maxlength' => true])->label(false)?></div>

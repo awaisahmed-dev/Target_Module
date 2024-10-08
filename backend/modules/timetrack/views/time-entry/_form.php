@@ -24,7 +24,9 @@ use yii\web\JsExpression;
                 ->dropDownList(\yii\helpers\ArrayHelper::map(
                     $contracts , 'id',  'title'  ),
                      ['prompt' => 'Select Contract']) ?>
-                <b>Clinic Group: </b> <?php echo $contracts[0]->client->title?>, <b>Provider: </b><?php echo $model->provider->title;?>, <b>Provider Fee:</b> $<?php echo $model->provider_fee;?>USD          
+                     <?php if($model->isNewRecord and $model->schedule_id): ?>
+                        <b>Clinic Group: </b> <?php echo $contracts[0]->client->title?>, <b>Provider: </b><?php echo $model->provider->title;?>, <b>Provider Fee:</b> $<?php echo $model->provider_fee;?>USD          
+                    <?php endif ?>
                 <?php echo $form->field($model, 'start_time')->widget(
                     DateTimePicker::class,
                     [
@@ -50,6 +52,7 @@ use yii\web\JsExpression;
                     <input type="number" id="time-entry-minutes" name="time-entry-minutes" step="15" max="60" min="00" value="00">
                     <button class="btn btn-primary btn-md increase duration-calculator">+</button>
                 </div>    
+                <?php echo $form->field($model, 'schedule_id')->textInput(['maxlength' => true]) ?>
                 <?php echo $form->field($model, 'duration')->textInput(['maxlength' => true]) ?>
 
                 <?php echo $form->field($model, 'end_time')->widget(
