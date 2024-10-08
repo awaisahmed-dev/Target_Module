@@ -91,8 +91,9 @@ class Contract extends \yii\db\ActiveRecord
         return [
             'id' => 'ID',
             'organization_id' => 'Organization ID',
-            'client_id' => 'Client/Clinic ID',
-            'provider_id' => 'Provider ID',
+            'client_id' => 'Client/Clinic',
+            'service_id'=> 'Service',
+            'provider_id' => 'Provider',
             'title' => 'Title',
             'details' => 'Details',
             'type' => 'Type',

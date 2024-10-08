@@ -5,6 +5,7 @@ use yii\grid\GridView;
 use yii\helpers\Url;
 use backend\modules\timetrack\models\Client;
 use backend\modules\timetrack\models\Provider;
+use backend\modules\general_options\models\Service;
 use yii\helpers\ArrayHelper;
 
 /**
@@ -13,7 +14,7 @@ use yii\helpers\ArrayHelper;
  * @var yii\data\ActiveDataProvider $dataProvider
  */
 
-$this->title = 'Contracts';
+$this->title = 'Assigned Contracts';
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="contract-index">
@@ -47,19 +48,22 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }, 'visible'=> Yii::$app->user->role != "provider"
                     ,'filter' => ArrayHelper::map(Provider::find()->all(), 'id', 'title'),],
                     'title',
+                    ['attribute' => 'service_id', 'value' => function($model) { return $model->service->name; }
+                    ,'filter' => ArrayHelper::map(Service::find()->all(), 'id', 'name'),],
                     // 'details:ntext',
                     ['attribute' => 'type', 'value' => function($model) { return $model->types[$model->type]; }],
                     // 'type',
                     
-                    ['attribute' => 'provider_fee', 'visible'=> Yii::$app->user->role != "client"],
-                    [ 'attribute' =>'client_charges', 'visible'=> Yii::$app->user->role != "provider"],
+                    // ['attribute' => 'provider_fee', 'visible'=> Yii::$app->user->role != "client"],
+                    // [ 'attribute' =>'client_charges', 'visible'=> Yii::$app->user->role != "provider"],
                     // 'additional_fee_label',
                     // 'additional_fee',
                     
                     // 'currency',
+                    'status:statuslabel',
                     'start_date:date',
                     'end_date:date',
-                    'status:statuslabel',
+                   
                     // 'created_by',
                     // 'updated_by',
                     'created_at:date',
