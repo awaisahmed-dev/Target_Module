@@ -14,6 +14,7 @@ trait StatusTrait
             03 => 'Need More Details',
             04 => 'In Progress',
             105 => 'Developer Q/A',
+            106 => 'Failed Q/A',
             05 => 'Ready for Testing',
             06 => 'Fixed or Completed',
             07 => 'Not Required/Out Of Scope',
