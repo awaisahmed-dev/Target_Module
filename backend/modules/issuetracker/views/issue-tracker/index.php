@@ -82,6 +82,16 @@ $this->params['breadcrumbs'][] = $this->title;
                     // 'resolution:ntext',
                     // 'testing_steps:ntext',
                     [
+                        'attribute' => 'updated_by',
+                        
+                        'label' => 'Updated By',
+                        'format'=>'userlabel',
+                        'filter' => \yii\helpers\Html::activeDropDownList($searchModel, 'updated_by', $searchModel->getUserList(), [
+                            'prompt' => 'Select User',
+                            'class' => 'form-control',
+                        ]),
+                    ],
+                    [
                         'attribute' => 'created_by',
                         
                         'label' => 'Created By',
@@ -92,6 +102,15 @@ $this->params['breadcrumbs'][] = $this->title;
                         ]),
                     ],
                     //'updated_by:userlabel',
+                    [
+                        'attribute' => 'updated_at',
+                        
+                        'format' => 'datetime',
+                        'filter' => \common\widgets\DateRangePicker::widget([
+                            'model' => $searchModel,
+                            'attribute' => 'updated_at',
+                        ]),
+                    ],
                     [
                         'attribute' => 'created_at',
                         

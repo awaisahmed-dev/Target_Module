@@ -25,8 +25,8 @@ class IssueTrackerSearch extends IssueTracker
     public function rules()
     {
         return [
-            [['id', 'logged_by', 'assigned_to','created_by'], 'integer'],
-            [['subject', 'details', 'type', 'status', 'priority', 'related_to', 'date_created', 'date_requested_by', 'resolution', 'testing_steps','created_at'], 'safe'],
+            [['id', 'logged_by','created_by'], 'integer'],
+            [[ 'assigned_to', 'subject', 'details', 'type', 'status', 'priority', 'related_to', 'date_created', 'date_requested_by', 'resolution', 'testing_steps','created_at'], 'safe'],
         ];
     }
 
