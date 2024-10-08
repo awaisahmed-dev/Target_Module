@@ -62,6 +62,38 @@ use yii\web\JsExpression;
 
                 <?php echo $form->field($model, 'location_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                 $locations,                'id',                'name'            ), ['prompt' => 'Select Location']) ?>
+
+                <?php echo $form->field($model, 'follow_contract_dates')->checkbox()->hint("Set this to follow contract dates instead of setting schedule start/end dates") ?>
+
+                <?php echo $form->field($model, 'start_date')->widget(
+                    DateTimePicker::class,
+                    [
+                        // 'type' => DateTimePicker::TYPE_INLINE,
+                        'pluginOptions' => [
+                            'format' => 'yyyy-mm-dd',
+                            // 'showMeridian' => true,
+                            'autoclose' => true,
+                            'minView'=> 2,
+
+                            'todayBtn' => true,
+                        ]
+                    ]
+                )->hint(" Leave blank if followed contract dates") ?>
+
+                <?php echo $form->field($model, 'end_date')->widget(
+                    DateTimePicker::class,
+                    [
+                        // 'type' => DateTimePicker::TYPE_INLINE,
+                        'pluginOptions' => [
+                            'format' => 'yyyy-mm-dd',
+                            // 'showMeridian' => true,
+                            'autoclose' => true,
+                            'minView'=> 2,
+
+                            'todayBtn' => true,
+                        ]
+                    ]
+                )->hint(" Leave blank if followed contract dates") ?>
                 <?php echo $form->field($model, 'status')->dropdownList(['1' => 'Active', '0' => 'Inactive']) ?>
                 
                 
