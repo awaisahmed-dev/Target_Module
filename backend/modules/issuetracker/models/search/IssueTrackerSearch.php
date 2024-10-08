@@ -69,6 +69,7 @@ class IssueTrackerSearch extends IssueTracker
         $query->andFilterWhere([
             'id' => $this->id,
             'logged_by' => $this->logged_by,
+            'status' => $this->status,
             'date_created' => $this->date_created,
             
             'updated_at' =>$this->updated_at,
@@ -82,7 +83,7 @@ class IssueTrackerSearch extends IssueTracker
             ->andFilterWhere(['like', 'assigned_to', $this->assigned_to])
             ->andFilterWhere(['like', 'details', $this->details])
             ->andFilterWhere(['like', 'type', $this->type])
-            ->andFilterWhere(['like', 'status', $this->status])
+            // ->andFilterWhere(['like', 'status', $this->status])
             ->andFilterWhere(['like', 'priority', $this->priority])
             ->andFilterWhere(['like', 'related_to', $this->related_to])
             ->andFilterWhere(['like', 'resolution', $this->resolution])
