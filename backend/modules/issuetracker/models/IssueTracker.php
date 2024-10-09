@@ -31,7 +31,7 @@ use common\components\StatusTrait;
 class IssueTracker extends \yii\db\ActiveRecord
 {
 use StatusTrait;
-public $logged_by_label;
+public $logged_by_label; public $display_details;
     
 
 public const PRIORITY_HIGH = 'high';

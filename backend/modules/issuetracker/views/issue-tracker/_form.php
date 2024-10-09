@@ -45,7 +45,20 @@ use backend\modules\issuetracker\models\IssueTracker;
             <!-- Related To auto-populate (assumed $relatedTo is passed from the controller) -->
             <?php echo $form->field($model, 'related_to')->textInput() ?>
                 
-            <?php echo $form->field($model, 'details')->textarea(['rows' => 3]) ?>
+            <?php echo $form->field($model, 'details')->widget(
+                \yii\imperavi\Widget::class,
+                [
+                    'plugins' => ['fullscreen', 'fontcolor', 'video'],
+                    'options' => [
+                        'minHeight' => 400,
+                        'maxHeight' => 400,
+                        'buttonSource' => true,
+                        'convertDivs' => false,
+                        'removeEmptyTags' => true,
+                        'imageUpload' => Yii::$app->urlManager->createUrl(['/file/storage/upload-imperavi']),
+                    ],
+                ]
+            ) ?>
             <div class= "row">
                 <div class="col-md-6">
             <?php echo $form->field($model, 'type')->dropDownList([
