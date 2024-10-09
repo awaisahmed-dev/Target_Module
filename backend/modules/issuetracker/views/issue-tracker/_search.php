@@ -25,7 +25,12 @@ use yii\bootstrap4\ActiveForm;
     <?php //echo $form->field($model, 'logged_by') ?>
     <?php echo $form->field($model, 'subject') ?>
     <?php echo $form->field($model, 'details') ?>
-    <?php echo $form->field($model, 'type') ?>
+    <?php echo $form->field($model, 'type')->dropdownList([
+                            0 => 'Issue',
+                            1 => 'Question',
+                            2 => 'Enhancement',
+
+                        ],) ?>
     <?php  echo $form->field($model, 'status') ?>
     <?php  echo $form->field($model, 'priority') ?>
     <?php  echo $form->field($model, 'related_to') ?>
