@@ -24,14 +24,14 @@ $this->params['breadcrumbs'][] = $this->title;
                 ],
             ]) ?>
         </div>
-        <div class="card-body">
+        <div class="card-body ">
             <?php echo DetailView::widget([
                 'model' => $model,
                 'attributes' => [
                     'id',
                     'logged_by',
                     'subject',
-                    'details:ntext',
+                    'details:html',
                     'related_to',
                     'type:issuetypelabel',
                     'priority:prioritylabel',
