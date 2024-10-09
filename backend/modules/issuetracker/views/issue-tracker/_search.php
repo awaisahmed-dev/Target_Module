@@ -26,6 +26,7 @@ use yii\bootstrap4\ActiveForm;
     <?php echo $form->field($model, 'subject') ?>
     <?php echo $form->field($model, 'details') ?>
     <?php echo $form->field($model, 'type')->dropdownList([
+                            '' => 'Type',
                             0 => 'Issue',
                             1 => 'Question',
                             2 => 'Enhancement',
