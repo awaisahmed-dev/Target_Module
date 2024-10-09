@@ -25,12 +25,12 @@ $this->params['breadcrumbs'][] = $this->title;
             ?>
             <a  class="btn btn-primary float-right"  data-toggle="collapse" href="#collapseIssueSearch" role="button" aria-expanded="false" aria-controls="collapseIssueSearch">Advance Search</a> 
         </div>
-
+        <?php yii\widgets\Pjax::begin([
+                            'id'=>'issue-tracker-grid-pjax',
+                    ]) ?>
         <div class="card-body p-0">
             <?php  echo $this->render('_search', ['model' => $searchModel]); ?>
-            <?php yii\widgets\Pjax::begin([
-                    'id'=>'issue-tracker-grid-pjax',
-            ]) ?>
+            
             <?php echo GridView::widget([
                 'layout' => "{items}\n{pager}",
                 'options' => [
@@ -136,10 +136,11 @@ $this->params['breadcrumbs'][] = $this->title;
                 ],
             ]); ?>
 
-        <?php yii\widgets\Pjax::end() ?>
+        
         </div>
         <div class="card-footer">
             <?php echo getDataProviderSummary($dataProvider) ?>
         </div>
+        <?php yii\widgets\Pjax::end() ?>
     </div>
 </div>
