@@ -25,8 +25,10 @@ class IssueTrackerSearch extends IssueTracker
     public function rules()
     {
         return [
-            [['id', 'logged_by','created_by'], 'integer'],
-            [[ 'assigned_to', 'subject', 'details', 'type', 'status', 'priority', 'related_to', 'date_created', 'date_requested_by', 'resolution', 'testing_steps','created_at'], 'safe'],
+            [['id', 'logged_by','created_by' ,'updated_by'], 'integer'],
+            [[ 'created_at', 'updated_at'], 'filter', 'filter' => 'strtotime', 'skipOnEmpty' => true],
+            [['created_at', 'updated_at'], 'default', 'value' => null],
+            [[ 'assigned_to', 'subject', 'details', 'type', 'status', 'priority', 'related_to', 'date_created', 'date_requested_by', 'resolution', 'testing_steps'], 'safe'],
         ];
     }
 
@@ -71,13 +73,18 @@ class IssueTrackerSearch extends IssueTracker
             'logged_by' => $this->logged_by,
             'status' => $this->status,
             'date_created' => $this->date_created,
-            
-            'updated_at' =>$this->updated_at,
-            'updated_by' =>$this->updated_by,
             'date_requested_by' => $this->date_requested_by,
             // 'assigned_to' => $this->assigned_to,
         ]);
-        $this->applyDateRangeFilter($query, 'created_at', $this->created_at);
+        // $this->applyDateRangeFilter($query, 'created_at', $this->created_at);
+
+        if ($this->created_at !== null) {
+            $query->andFilterWhere(['between', 'created_at', $this->created_at, $this->created_at + 3600 * 24]);
+        }
+
+        if ($this->updated_at !== null) {
+            $query->andFilterWhere(['between', 'updated_at', $this->updated_at, $this->updated_at + 3600 * 24]);
+        }
 
        $query->andFilterWhere(['like', 'subject', $this->subject])
             ->andFilterWhere(['like', 'assigned_to', $this->assigned_to])
@@ -88,7 +95,9 @@ class IssueTrackerSearch extends IssueTracker
             ->andFilterWhere(['like', 'related_to', $this->related_to])
             ->andFilterWhere(['like', 'resolution', $this->resolution])
             ->andFilterWhere(['like', 'testing_steps', $this->testing_steps])
-            ->andFilterWhere(['created_by' => $this->created_by]);
+            ->andFilterWhere(['created_by' => $this->created_by])
+            ->andFilterWhere(['updated_by' => $this->updated_by])
+        ;
 
 
         return $dataProvider;
