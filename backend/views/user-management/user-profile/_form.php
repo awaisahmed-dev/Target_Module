@@ -28,12 +28,12 @@ use yii\web\JsExpression;
     <?= $form->field($model, 'surname')->textInput(['maxlength' => true])->label('Title') ?>    
                </div>
                 <div class="col-md-6">      
-    <?= $form->field($model, 'full_name')->textInput(['maxlength' => true]) ?>    
+    <?= $form->field($model, 'full_name')->textInput(['maxlength' => true,'readonly' => true]) ?>    
                 </div>
    </div>
     <div class="row">
         <div class="col-md-6">
-   <?= $form->field($model, 'work_at')->textInput(['maxlength' => true])->label("Company name/DBA") ?>    
+   <?= $form->field($model, 'work_at')->textInput(['maxlength' => true])->label("DBA") ?>    
    </div>
                 <div class="col-md-6"> 
     <?= $form->field($model, 'address')->textarea(['rows' => 3])
@@ -74,10 +74,14 @@ use yii\web\JsExpression;
    
 
     <div class="row">
-                    <div class="col-md-6">
+                    <div class="col-md-4">
         <?= $form->field($model, 'cell_number')->textInput(['maxlength' => true])->label("Phone")?>
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-md-4">
+    <?= $form->field($model, 'fax')->textInput(['maxlength' => true])->label('Fax') ?>
+        </div>
+        
+                    <div class="col-md-4">
         <?= $form->field($model, 'phone')->textInput(['maxlength' => true])->label('Business Phone') ?>
                     </div>
     </div>
@@ -290,3 +294,23 @@ use yii\web\JsExpression;
     <?php ActiveForm::end(); ?>
 
 </div>
+<?php
+$script = <<< JS
+    $(document).ready(function() {
+        $('#firstname, #lastname, #title').on('input', function() {
+            var firstName = $('#firstname').val();
+            var lastName = $('#lastname').val();
+            var title = $('#surname').val();
+            
+            var fullName = firstName + ' ' + lastName;
+            if (surname) {
+                fullName += ', ' + surname;
+            }
+            
+            $('#full_name').val(fullName);
+        });
+    });
+JS;
+$this->registerJs($script);
+?>
+

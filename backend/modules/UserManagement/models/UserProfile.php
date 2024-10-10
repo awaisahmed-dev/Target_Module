@@ -126,8 +126,17 @@ class UserProfile extends ActiveRecord
     public function getFullName()
     {
         if ($this->firstname || $this->lastname) {
-            return implode(' ', [$this->firstname, $this->lastname]);
+            // Check if title is available and add it to the full name
+            $fullName = implode(' ', array_filter([$this->firstname, $this->lastname]));
+    
+            if ($this->surname) {
+                // Append the title after the full name
+                return $fullName . ', ' . $this->surname;
+            }
+    
+            return $fullName;
         }
+    
         return null;
     }
 
@@ -151,4 +160,14 @@ class UserProfile extends ActiveRecord
         return
                 $this->getCompany();
     }
+
+    public function beforeSave($insert)
+{
+    if (parent::beforeSave($insert)) {
+       $this->full_name = $this->getFullName();
+        return true;
+    }
+    return false;
+}
+
 }
