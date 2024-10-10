@@ -97,7 +97,7 @@ class Client extends \yii\db\ActiveRecord
         return [
             'id' => 'ID',
             'organization_id' => 'Organization ID',
-            'title' => 'Title',
+            'title' => 'Name',
             'details' => 'Details',
             'per_hour_charge' => 'Per Hour Charge',
             'monthly_charge' => 'Monthly Charge',
