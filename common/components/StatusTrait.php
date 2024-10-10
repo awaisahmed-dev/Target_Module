@@ -9,6 +9,7 @@ trait StatusTrait
     {
         
         return [
+            '' =>  'Select Status', 
             01 => 'New',
             02 => 'Hold-Future Fix',
             03 => 'Need More Details',
@@ -24,6 +25,7 @@ trait StatusTrait
     {
         
         return [
+            '' =>  'Select Type', 
             0 => 'Issue',
             1 => 'Question',
             2 => 'Enhancement',

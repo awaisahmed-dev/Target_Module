@@ -23,7 +23,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 'modelClass' => 'Issue Tracker',
             ]), ['create', 'related_to' => $relatedToValue], ['class' => 'btn btn-success']); 
             ?>
-            <a  class="btn btn-primary float-right"  data-toggle="collapse" href="#collapseIssueSearch" role="button" aria-expanded="false" aria-controls="collapseIssueSearch">Advance Search</a> 
+            <a  class="btn btn-primary float-right"  data-toggle="collapse" href="#collapseIssueSearch" role="button" aria-expanded="false" aria-controls="collapseIssueSearch">Search</a> 
         </div>
         <?php yii\widgets\Pjax::begin([
                             'id'=>'issue-tracker-grid-pjax',
@@ -50,19 +50,20 @@ $this->params['breadcrumbs'][] = $this->title;
                     'subject',
                     
                     'related_to',
-                    // [
-                    //     'attribute' => 'type',
-                    //     'value'=>function($model){ return $model->type;},
-                    //     'label' => 'Type',
-                    //     'format' => 'issuetypelabel',
-                    //     'filter' => [
-                    //         0 => 'Issue',
-                    //         1 => 'Question',
-                    //         2 => 'Enhancement',
+                    [
+                        'attribute' => 'type',
+                        // 'value'=>function($model){ return $model->type;},
+                        'label' => 'Type',
+                        'format' => 'issuetypelabel',
+                        'filter' => [
+                            0 => 'Issue',
+                            1 => 'Question',
+                            2 => 'Enhancement',
 
-                    //     ],
+                        ],
+                        'visible' =>( $_GET['IssueTrackerSearch']['display_details'] == 1),
                         
-                    // ],
+                    ],
                     [
                         'attribute' => 'priority',
                         'format'=>'prioritylabel',
