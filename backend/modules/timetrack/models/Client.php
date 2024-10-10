@@ -102,6 +102,7 @@ class Client extends \yii\db\ActiveRecord
             'per_hour_charge' => 'Per-Hr',
             'monthly_charge' => 'Monthly',
             'fix_charge' => 'Fixed',
+            'per_pt' => 'Per-PT',
             'phone' => 'Phone',
             'website' => 'Website',
             'address' => 'Address',

@@ -21,23 +21,65 @@ use yii\widgets\Pjax;
 
                 <?php //echo $form->field($model, 'organization_id')->textInput() ?>
                 <?php echo $form->field($model, 'title')->textInput(['maxlength' => true]) ?>
-                <div class="row">
-                    <div class="col-md-3">
-                        <?php echo $form->field($model, 'per_hour_charge')->textInput() ?>
-                    </div>
-                    <div class="col-md-3">
-                        <?php echo $form->field($model, 'monthly_charge')->textInput() ?>
-                    </div>
-                    <div class="col-md-3">
-                        <?php echo $form->field($model, 'fix_charge')->textInput() ?>
-                    </div>
+                <div class="card">
+                <div class="card-header">
+                <h3 class="card-title">
+                <i class=" fa-dollar-sign"></i>
+                <strong>Charges/Rates</strong>
+                </h3>
+               </div>
+              <div class="card-body">
+              <div class="row">
+              <div class="col-md-3">
+                <?php echo $form->field($model, 'per_hour_charge')->textInput() ?>
+            </div>
+            <div class="col-md-3">
+                <?php echo $form->field($model, 'monthly_charge')->textInput() ?>
+            </div>
+            <div class="col-md-3">
+                <?php echo $form->field($model, 'fix_charge')->textInput() ?>
+            </div>
+            <div class="col-md-3">
+                <?php echo $form->field($model, 'per_pt')->textInput() ?>
+            </div>
+        </div>
+    </div>
+</div>
+    <div class="row">
+    <div class="col-md-6">
+        <?php echo $form->field($model, 'address')->textarea(['rows' => 2]) ?>
+    </div>
+    <div class="col-md-6">
+        <?php echo $form->field($model, 'city')->textInput(['maxlength' => true]) ?>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6">
+        <?php echo $form->field($model, 'postal_code')->textInput(['maxlength' => true]) ?>
+    </div>
+    <div class="col-md-6">
+        <?php echo $form->field($model, 'county')->textInput(['maxlength' => true]) ?>
+    </div>
+</div>
 
-                    <div class="col-md-3">
-                        <?php echo $form->field($model, 'per_pt')->textInput(['maxlength' => true]) ?>
-                    </div>
-                </div>
-                
-                <div class="row">
+<div class="row">
+    <div class="col-md-6">
+        <?php echo $form->field($model, 'state')->textInput(['maxlength' => true]) ?>
+    </div>
+    <div class="col-md-6">
+        <?php echo $form->field($model, 'website')->textInput(['maxlength' => true]) ?>
+    </div>
+</div>
+
+<div class="card">
+                <div class="card-header">
+                <h3 class="card-title">
+                <i class=" fa-dollar-sign"></i>
+                <strong>Details</strong>
+                </h3>
+               </div>
+              <div class="card-body">
+              <div class="row">
                     <div class="col-md-6">
                         <?php echo $form->field($model, 'phone')->textInput(['maxlength' => true]) ?>
                     </div>
@@ -47,32 +89,7 @@ use yii\widgets\Pjax;
                     
                 </div>
 
-                <div class="row">
-                    <div class="col-md-6">
-                        <?php echo $form->field($model, 'website')->textInput(['maxlength' => true]) ?>
-                    </div>
-                    <div class="col-md-6">
-                        <?php echo $form->field($model, 'address')->textarea(['rows' => 2]) ?>
-                    </div>
-                </div>
                 
-                <div class="row">
-                    <div class="col-md-6">
-                        <?php echo $form->field($model, 'city')->textInput(['maxlength' => true]) ?>
-                    </div>
-                    <div class="col-md-6">
-                        <?php echo $form->field($model, 'postal_code')->textInput(['maxlength' => true]) ?>
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-md-6">
-                        <?php echo $form->field($model, 'state')->textInput(['maxlength' => true]) ?>
-                    </div>
-                    <div class="col-md-6">
-                        <?php echo $form->field($model, 'county')->textInput(['maxlength' => true]) ?>
-                    </div>
-                </div>
                 
                 <div class="row">
                     <div class="col-md-6">
@@ -201,7 +218,11 @@ use yii\widgets\Pjax;
                 <?php echo $form->field($model, 'ma_user_id')->hiddenInput()->label(false); ?>
                 <?php echo $form->field($model, 'client_user_id')->hiddenInput()->label(false); ?>
                 <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
+                </div>
+    </div>
+
                 <?php echo $form->field($model, 'status')->dropdownList(['1' => 'Active', '0' => 'Inactive']) ?>
+            </div>
             </div>
             <div class="card-footer">
                 <?php echo Html::submitButton($model->isNewRecord ? 'Create' : 'Update', ['class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
