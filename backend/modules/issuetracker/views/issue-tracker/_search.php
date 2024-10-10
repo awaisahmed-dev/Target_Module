@@ -13,8 +13,8 @@ use backend\modules\issuetracker\models\IssueTracker;
 
 <div class="issue-tracker-search">
     
-  <div id="collapseIssueSearch" class="collapse collapse show">
-    <div class="container">
+  <div id="collapseIssueSearch" class="collapse collapse show card card-body">
+    
 
     <?php $form = ActiveForm::begin([
         'action' => ['index'],
@@ -75,5 +75,5 @@ use backend\modules\issuetracker\models\IssueTracker;
 
     </div>
 
-</div>
+
 </div>
