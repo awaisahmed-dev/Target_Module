@@ -46,4 +46,7 @@ return [
         ['title'=>'Contract', 'url'=>'/time-track/contract/create', 'index'=>''],
 		
     ],
+
+    'time-entry-types'=>[0=>'EMR Training', 1=>'Mandatory Training',2=>'IT help', 3=> 'JV220a',
+     105=> 'Adjustments', 106=>'QIC Meeting', 107=>'Supervision Meeting', 108=>'Onboarding', 109=>'Qrtly Chart Reviews']
 ];
