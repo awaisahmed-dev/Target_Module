@@ -93,7 +93,7 @@ class ScheduleController extends Controller
         if( Yii::$app->request->get('contract_id')){
             $contract = Contract::findOne(Yii::$app->request->get('contract_id'));
             $model->contract_id =  Yii::$app->request->get('contract_id');
-            $model->title = "For: ".$contract->client->title;
+            $model->title = "For: ".$contract->title;
             $model->service_id = $contract->service_id ;
             $model->client_id = $contract->client_id ;
             $model->provider_id = $contract->provider_id ;
@@ -103,6 +103,7 @@ class ScheduleController extends Controller
 
         // if ($model->load(Yii::$app->request->post()) && $model->save()) {
         if ($model->load(Yii::$app->request->post()) ) {
+            $model->title .= "-". $model->location->name;
 
             foreach($model->day_of_week as $day){
                 $schedule = new Schedule();
