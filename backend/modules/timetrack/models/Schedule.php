@@ -54,7 +54,7 @@ class Schedule extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [[ 'provider_id', 'client_id', 'contract_id','start_time', 'end_time', 'day_of_week'], 'required'],
+            [[ 'provider_id', 'client_id', 'contract_id','start_time', 'end_time', 'day_of_week', 'location_id'], 'required'],
             [['start_date', 'end_date'], 'required', 'when' => function ($model) { return $model->follow_contract_dates != 1;}, 
              'whenClient' => "function (attribute, value) {
                 return !$('#schedule-follow_contract_dates').is(':checked');
