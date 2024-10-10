@@ -25,19 +25,26 @@ use yii\web\JsExpression;
                     $services,                'id',                'name'            ), ['prompt' => 'Select Service']) ?>
 
                     <?php echo $form->field($model, 'client_id')->dropDownList(\yii\helpers\ArrayHelper::map(
-                    $clients,                'id',                'title'            ), ['prompt' => 'Select Clinic Group']) ?>
+                    $clients,                'id',                'title'            ), ['prompt' => 'Select Clinic/Client']) ?>
                     
                     <?php echo $form->field($model, 'provider_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                     $providers,                'id',                'title'            ), ['prompt' => 'Select Provider']) ?>
                     <?php echo $form->field($model, 'contract_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                     $contracts,                'id',                'title'            ), ['prompt' => 'Select Contract']) ?>
+
+                    <?php echo $form->field($model, 'title')->textInput(['maxlength' => true])?>
                 </div>
                 <p><strong>Service:</strong> <?= $model->service? $model->service->name : 'N/A' ?></p>
-                <p><strong>Clinic Group Group:</strong> <?= $model->client? $model->client->title : 'N/A' ?></p>
+                <p><strong>Clinic/Client:</strong> <?= $model->client? $model->client->title : 'N/A' ?></p>
                 <p><strong>Provider:</strong> <?= $model->provider? $model->provider->title : 'N/A' ?></p>
                 <p><strong>Contract:</strong> <?= $model->contract? $model->contract->title : 'N/A' ?></p>
-                <?php echo $form->field($model, 'title')->textInput(['maxlength' => true])->label("Schedule Title") ?>
+                <p><strong>Title:</strong> <?= $model->title ?></p>
+                
                 <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
+
+                <?php echo $form->field($model, 'location_id')->dropDownList(\yii\helpers\ArrayHelper::map(
+                $locations,                'id',                'name'            ), ['prompt' => 'Select Location']) ?>
+
                 <?php if($model->isNewRecord):
                         echo $form->field($model, 'day_of_week')->inline()->checkBoxList($weekdays, ['prompt' => 'Select Date']) ;
                      else: 
@@ -59,9 +66,6 @@ use yii\web\JsExpression;
                 )->hint(" Set for one time or non repeating schedule") ?>
                 <?php echo $form->field($model, 'start_time')->textInput()->hint("Enter Time in 24 hours like 12:12 or 18:00") ?>
                 <?php echo $form->field($model, 'end_time')->textInput()->hint("Enter Time in 24 hours like 12:12 or 18:00") ?>
-
-                <?php echo $form->field($model, 'location_id')->dropDownList(\yii\helpers\ArrayHelper::map(
-                $locations,                'id',                'name'            ), ['prompt' => 'Select Location']) ?>
 
                 <?php echo $form->field($model, 'follow_contract_dates')->checkbox()->hint("Set this to follow contract dates instead of setting schedule start/end dates") ?>
 

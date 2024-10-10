@@ -7,6 +7,7 @@ use yii\behaviors\TimestampBehavior;
 
 use Yii;
 use backend\modules\UserManagement\models\iUser as User;
+use backend\modules\general_options\models\Location;
 /**
  * This is the model class for table "client".
  *
