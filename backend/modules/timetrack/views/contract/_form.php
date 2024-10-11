@@ -92,7 +92,7 @@ function updateTitle() {
         var clientName = clientSelect.options[clientSelect.selectedIndex].text;
         var providerName = providerSelect.options[providerSelect.selectedIndex].text;
         
-        // Extract abbreviated client name (assuming it's the first word)
+        
         var abbreviatedClientName = clientName.split(' ').map(word => word.charAt(0).toUpperCase()).join('');
         
         titleInput.value = "For " + providerName + " with " + abbreviatedClientName;
