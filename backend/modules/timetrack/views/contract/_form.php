@@ -102,11 +102,7 @@ function updateTitle() {
 document.getElementById('client-dropdown').addEventListener('change', updateTitle);
 document.getElementById('provider-dropdown').addEventListener('change', updateTitle);
 
-// Add a help text below the title input
-var titleHelpText = document.createElement('small');
-titleHelpText.className = 'form-text text-muted';
-titleHelpText.textContent = 'For Provider Full Name, Provider Title - With Abbreviated Clinic/Client Name';
-document.getElementById('title-input').parentNode.appendChild(titleHelpText);
+
 JS;
 
 $this->registerJs($script);
