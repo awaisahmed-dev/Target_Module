@@ -22,11 +22,11 @@ use yii\web\JsExpression;
                 $services,                'id',                'name'            ), ['prompt' => 'Select Service']) ?>
 
                 <?php echo $form->field($model, 'client_id')->dropDownList(\yii\helpers\ArrayHelper::map(
-                $clients,                'id',                'title'            ), ['prompt' => 'Select Clinic Group']) ?>
+                $clients,                'id',                'title'            ), ['prompt' => 'Select Clinic Group', 'id' => 'client-dropdown']) ?>
                 
                 <?php echo $form->field($model, 'provider_id')->dropDownList(\yii\helpers\ArrayHelper::map(
-                $providers,                'id',                'title'            ), ['prompt' => 'Select Provider']) ?>
-                <?php echo $form->field($model, 'title')->textInput(['maxlength' => true]) ?>
+                $providers,                'id',                'title'            ), ['prompt' => 'Select Provider','id' => 'provider-dropdown']) ?>
+                <?php echo $form->field($model, 'title')->textInput(['maxlength' => true,'id' => 'title-input']) ?>
                 <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
                 <?php echo $form->field($model, 'type')->inline(true)->radioList($types) ?>
                 <?php echo $form->field($model, 'provider_fee')->textInput() ?>
@@ -81,3 +81,33 @@ use yii\web\JsExpression;
         </div>
     <?php ActiveForm::end(); ?>
 </div>
+<?php
+$script = <<< JS
+function updateTitle() {
+    var clientSelect = document.getElementById('client-dropdown');
+    var providerSelect = document.getElementById('provider-dropdown');
+    var titleInput = document.getElementById('title-input');
+
+    if (clientSelect.selectedIndex > 0 && providerSelect.selectedIndex > 0) {
+        var clientName = clientSelect.options[clientSelect.selectedIndex].text;
+        var providerName = providerSelect.options[providerSelect.selectedIndex].text;
+        
+        // Extract abbreviated client name (assuming it's the first word)
+        var abbreviatedClientName = clientName.split(' ').map(word => word.charAt(0).toUpperCase()).join('');
+        
+        titleInput.value = "For " + providerName + " with " + abbreviatedClientName;
+    }
+}
+
+document.getElementById('client-dropdown').addEventListener('change', updateTitle);
+document.getElementById('provider-dropdown').addEventListener('change', updateTitle);
+
+// Add a help text below the title input
+var titleHelpText = document.createElement('small');
+titleHelpText.className = 'form-text text-muted';
+titleHelpText.textContent = 'For Provider Full Name, Provider Title - With Abbreviated Clinic/Client Name';
+document.getElementById('title-input').parentNode.appendChild(titleHelpText);
+JS;
+
+$this->registerJs($script);
+?>
