@@ -81,29 +81,3 @@ use yii\web\JsExpression;
         </div>
     <?php ActiveForm::end(); ?>
 </div>
-<?php
-$script = <<< JS
-function updateTitle() {
-    var clientSelect = document.getElementById('client-dropdown');
-    var providerSelect = document.getElementById('provider-dropdown');
-    var titleInput = document.getElementById('title-input');
-
-    if (clientSelect.selectedIndex > 0 && providerSelect.selectedIndex > 0) {
-        var clientName = clientSelect.options[clientSelect.selectedIndex].text;
-        var providerName = providerSelect.options[providerSelect.selectedIndex].text;
-        
-        
-        var abbreviatedClientName = clientName.split(' ').map(word => word.charAt(0).toUpperCase()).join('');
-        
-        titleInput.value = "For " + providerName + " with " + abbreviatedClientName;
-    }
-}
-
-document.getElementById('client-dropdown').addEventListener('change', updateTitle);
-document.getElementById('provider-dropdown').addEventListener('change', updateTitle);
-
-
-JS;
-
-$this->registerJs($script);
-?>
