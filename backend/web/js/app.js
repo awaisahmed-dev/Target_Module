@@ -157,3 +157,22 @@ function addHoursToDate(dateStr, sHours, sMins) {
        return `${sdate.getFullYear()}-${sMonth}-${sdate.getDate()}T${sdate.getHours()}:${sMinutes }`;
 
 }
+$(document).ready(function() {
+  
+  function getFullName() {
+      var firstName = $('#firstname').val();
+      var lastName = $('#lastname').val();
+      var surname = $('#surname').val();
+      
+      var fullName = firstName + ' ' + lastName;
+      if (surname) {
+          fullName += ', ' + surname;
+      }
+      return fullName;
+  }
+$('#firstname, #lastname, #surname').on('input', function() {
+      var fullName = getFullName();
+      $('#full_name').val(fullName);  
+  });
+});
+

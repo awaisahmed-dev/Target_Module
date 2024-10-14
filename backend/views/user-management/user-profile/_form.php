@@ -17,18 +17,18 @@ use yii\web\JsExpression;
     <?php $form = ActiveForm::begin(); ?>
     <div class="row">
         <div class="col-md-6">
-    <?= $form->field($model, 'firstname')->textInput(['maxlength' => true]) ?>    
+    <?= $form->field($model, 'firstname')->textInput(['maxlength' => true,'id' => 'firstname']) ?>    
                 </div>
                 <div class="col-md-6">    
-    <?= $form->field($model, 'lastname')->textInput(['maxlength' => true]) ?>    
+    <?= $form->field($model, 'lastname')->textInput(['maxlength' => true,'id' => 'lastname']) ?>    
                 </div>
    </div>
    <div class="row">
                 <div class="col-md-6">
-    <?= $form->field($model, 'surname')->textInput(['maxlength' => true])->label('Title') ?>    
+    <?= $form->field($model, 'surname')->textInput(['maxlength' => true,'id' => 'surname'])->label('Title') ?>    
                </div>
                 <div class="col-md-6">      
-    <?= $form->field($model, 'full_name')->textInput(['maxlength' => true,'readonly' => true]) ?>    
+    <?= $form->field($model, 'full_name')->textInput(['maxlength' => true,'readonly' => true,'id' => 'full_name']) ?>    
                 </div>
    </div>
     <div class="row">
@@ -294,23 +294,5 @@ use yii\web\JsExpression;
     <?php ActiveForm::end(); ?>
 
 </div>
-<?php
-$script = <<< JS
-    $(document).ready(function() {
-        $('#firstname, #lastname, #title').on('input', function() {
-            var firstName = $('#firstname').val();
-            var lastName = $('#lastname').val();
-            var title = $('#surname').val();
-            
-            var fullName = firstName + ' ' + lastName;
-            if (surname) {
-                fullName += ', ' + surname;
-            }
-            
-            $('#full_name').val(fullName);
-        });
-    });
-JS;
-$this->registerJs($script);
-?>
+
 
