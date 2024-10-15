@@ -2,46 +2,95 @@
 
 namespace api\modules\v1\controllers;
 
-use api\modules\v1\resources\Client;
+use api\modules\v1\resources\Client; // Ensure this points to your Client resource
 use yii\data\ActiveDataProvider;
 use yii\rest\ActiveController;
 use yii\rest\IndexAction;
 use yii\rest\ViewAction;
+use yii\rest\OptionsAction;
 use yii\web\HttpException;
 
+/**
+ * ClientController handles the CRUD operations for Client resources.
+ */
 class ClientController extends ActiveController
 {
+    /**
+     * @var string
+     */
     public $modelClass = 'api\modules\v1\resources\Client';
 
+    /**
+     * Define actions for the controller.
+     *
+     * @return array
+     */
     public function actions()
     {
         return [
             'index' => [
                 'class' => IndexAction::class,
                 'modelClass' => $this->modelClass,
-                'prepareDataProvider' => [$this, 'prepareDataProvider']
+                'prepareDataProvider' => [$this, 'prepareDataProvider'],
             ],
             'view' => [
                 'class' => ViewAction::class,
                 'modelClass' => $this->modelClass,
-                'findModel' => [$this, 'findModel']
-            ]
+                'findModel' => [$this, 'findModel'],
+            ],
+            'options' => [
+                'class' => OptionsAction::class,
+            ],
         ];
     }
 
+    /**
+     * Prepare data provider for index action.
+     *
+     * @return ActiveDataProvider
+     */
     public function prepareDataProvider()
     {
         return new ActiveDataProvider([
-            'query' => Client::find()
+            'query' => Client::find(), // Adjust query as needed
         ]);
     }
 
+    /**
+     * Find a model by its ID.
+     *
+     * @param int $id
+     * @return Client|null
+     * @throws HttpException if the model cannot be found
+     */
     public function findModel($id)
     {
         $model = Client::findOne($id);
-        if (!$model) {
-            throw new HttpException(404, 'Client not found.');
+        if ($model === null) {
+            throw new HttpException(404, 'The requested client does not exist.');
         }
         return $model;
+    }
+
+    /**
+     * Handle CORS and other pre-processing before actions.
+     *
+     * @param \yii\base\Action $action
+     * @return bool
+     */
+    public function beforeAction($action)
+    {
+        // Allow CORS for specific origin
+        header("Access-Control-Allow-Origin: http://backend_timetrack.local"); 
+        header("Access-Control-Allow-Credentials: true");
+        header("Access-Control-Allow-Methods: GET, POST, OPTIONS"); 
+        header("Access-Control-Allow-Headers: Content-Type, Authorization"); 
+       
+        if (\Yii::$app->request->isOptions) {
+            \Yii::$app->response->statusCode = 200;
+            return false; 
+        }
+
+        return parent::beforeAction($action);
     }
 }

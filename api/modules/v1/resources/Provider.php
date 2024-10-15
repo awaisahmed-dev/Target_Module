@@ -12,8 +12,8 @@ class Provider extends \common\models\Provider implements Linkable
     {
         return [
             'id',
-            'name',
-            'specialization',
+            'title',
+            'per_occurence_initial_fee',
             // Add other relevant fields
         ];
     }

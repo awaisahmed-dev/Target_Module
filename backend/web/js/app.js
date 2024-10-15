@@ -157,28 +157,44 @@ function addHoursToDate(dateStr, sHours, sMins) {
        return `${sdate.getFullYear()}-${sMonth}-${sdate.getDate()}T${sdate.getHours()}:${sMinutes }`;
 
 }
-function loadClientData(clientId) {
-  const url = '/api/v1/client/' + clientId;
-
-  fetchData(url, 'GET', {}, function (data) {
-      // On success, update the form fields with data from the API
-      $('#per-hour-charge').val(data.per_hour_charge);
-      $('#monthly-charge').val(data.monthly_charge);
-      $('#fix-charge').val(data.fix_charge);
-      $('#per-pt-charge').val(data.per_pt);
-  }, function () {
-      alert('Error loading client data.');
+$(document).ready(function () {
+  $('#client-dropdown').on('change', function () {
+      const clientId = $(this).val();
+      if (clientId) {
+          loadClientData(clientId);
+      } else {
+          clearFeeFields();
+      }
   });
-}
 
-// Event listener for client dropdown change
-$('#client-dropdown').on('change', function () {
-  const clientId = $(this).val();
+  function loadClientData(clientId) {
+      console.log("Selected Client ID:", clientId);
+      const url = 'http://api_timetrack.local/v1/client/view?id=' + clientId;
 
-  if (clientId) {
-      loadClientData(clientId);
-  } else {
-      // Clear the fields if no client is selected
+      $.ajax({
+          url: url,
+          type: 'GET',
+          dataType: 'json',
+          xhrFields: {
+              withCredentials: true
+          },
+          success: function (data) {
+              console.log("Received data:", data);
+              $('#per-hour-charge').val(data.per_hour_charge || '');
+              $('#monthly-charge').val(data.monthly_charge || '');
+              $('#fix-charge').val(data.fix_charge || '');
+              $('#per-pt-charge').val(data.per_pt || '');
+          },
+          error: function (jqXHR, textStatus, errorThrown) {
+              console.error("Error Status:", textStatus);
+              console.error("Error Thrown:", errorThrown);
+              console.error("Response:", jqXHR.responseText);
+              alert('Error loading client data. Please check the console for details.');
+          }
+      });
+  }
+
+  function clearFeeFields() {
       $('#per-hour-charge').val('');
       $('#monthly-charge').val('');
       $('#fix-charge').val('');

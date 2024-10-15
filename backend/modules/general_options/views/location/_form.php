@@ -19,21 +19,21 @@ use yii\widgets\Pjax;
             <div class="card-body">
                 <?php echo $form->errorSummary($model); ?>
 
-                <?php echo $form->field($model, 'client_id')->dropDownList(\yii\helpers\ArrayHelper::map($clients, 'id', 'title'), ['prompt' => 'Select Clinic Group']) ?>
+                <?php echo $form->field($model, 'client_id')->dropDownList(\yii\helpers\ArrayHelper::map($clients, 'id', 'title'), ['prompt' => 'Select Clinic Group','id' => 'client-dropdown']) ?>
                 <?php echo $form->field($model, 'name')->textInput(['maxlength' => true]) ?>
                 <div class="row">
                     <div class="col-md-3">
-                        <?php echo $form->field($model, 'per_hour_charge')->textInput() ?>
+                        <?php echo $form->field($model, 'per_hour_charge')->textInput(['id' => 'per-hour-charge']) ?>
                     </div>
                     <div class="col-md-3">
-                        <?php echo $form->field($model, 'monthly_charge')->textInput() ?>
+                        <?php echo $form->field($model, 'monthly_charge')->textInput(['id' => 'monthly-charge']) ?>
                     </div>
                     <div class="col-md-3">
-                        <?php echo $form->field($model, 'fix_charge')->textInput() ?>
+                        <?php echo $form->field($model, 'fix_charge')->textInput(['id' => 'fix-charge']) ?>
                     </div>
 
                     <div class="col-md-3">
-                        <?php echo $form->field($model, 'per_pt')->textInput(['maxlength' => true]) ?>
+                        <?php echo $form->field($model, 'per_pt')->textInput(['maxlength' => true,'id' => 'per-pt-charge']) ?>
                     </div>
                 </div>
                 

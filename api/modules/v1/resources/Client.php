@@ -6,20 +6,31 @@ use yii\helpers\Url;
 use yii\web\Link;
 use yii\web\Linkable;
 
-class Client extends \common\models\Client implements Linkable
+class Client extends \backend\modules\timetrack\models\Client implements Linkable
 {
+    public static function tableName()
+    {
+        return '{{%client}}'; // Adjust this if your table name is different
+    }
     public function fields()
     {
         return [
             'id',
-            'name',
+            'title',
             'per_hour_charge',
             'monthly_charge',
             'fix_charge',
             'per_pt',
-            
-
             // Add other relevant fields
+        ];
+    }
+
+    public function extraFields()
+    {
+        return [
+            'links' => function ($model) {
+                return $model->getLinks();
+            },
         ];
     }
 
