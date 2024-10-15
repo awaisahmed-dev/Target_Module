@@ -98,7 +98,7 @@ class ScheduleController extends Controller
             $model->client_id = $contract->client_id ;
             $model->provider_id = $contract->provider_id ;
             if($contract->client->locations) $model->location_id = $contract->client->locations[0]->id; ;
-
+            $model->follow_contract_dates = 1;
             
         }
 
