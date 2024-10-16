@@ -64,7 +64,7 @@ $this->params['breadcrumbs'][] = $this->title;
 
 <div class="time-entries-form">
 
-    <?php if((Yii::$app->request->get('schedule_contract') != null or Yii::$app->user->role=='provider') and count($schedules) > 0): ?>
+    <?php if((Yii::$app->request->get('schedule_contract') != null or Yii::$app->user->role=='provider')and $schedules and count($schedules) > 0): ?>
     <?php $form = ActiveForm::begin(); ?>
     <div class="card">
         <div class="card-header">

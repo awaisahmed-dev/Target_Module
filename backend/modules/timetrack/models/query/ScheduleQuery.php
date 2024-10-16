@@ -17,7 +17,8 @@ class ScheduleQuery extends \yii\db\ActiveQuery
     {   if(!$start) return $this->active();
         return $this
         ->joinWith('contract')
-        ->where(["between", 'schedule.start_date', $start, $end])
+        ->where(["<=", 'schedule.start_date', $start])
+        ->where(["<=", 'schedule.start_date', $end])
         ->andWhere([">=", 'schedule.end_date',  $start])
         ->orWhere(['and',
             ['follow_contract_dates'=> 1],
