@@ -157,6 +157,7 @@ function addHoursToDate(dateStr, sHours, sMins) {
        return `${sdate.getFullYear()}-${sMonth}-${sdate.getDate()}T${sdate.getHours()}:${sMinutes }`;
 
 }
+
 $(document).ready(function () {
   $('#client-dropdown').on('change', function () {
       const clientId = $(this).val();
@@ -201,3 +202,45 @@ $(document).ready(function () {
       $('#per-pt-charge').val('');
   }
 });
+
+
+function updateTitle() {
+  var clientSelect = document.getElementById('client-dropdown');
+  var providerSelect = document.getElementById('provider-dropdown');
+  var titleInput = document.getElementById('title-input');
+
+  if (clientSelect.selectedIndex > 0 && providerSelect.selectedIndex > 0) {
+      var clientName = clientSelect.options[clientSelect.selectedIndex].text;
+      var providerName = providerSelect.options[providerSelect.selectedIndex].text;
+
+      var abbreviatedClientName = clientName.split(' ').map(word => word.charAt(0).toUpperCase()).join('');
+
+      titleInput.value = "For " + providerName + " with " + abbreviatedClientName;
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  document.getElementById('client-dropdown').addEventListener('change', updateTitle);
+  document.getElementById('provider-dropdown').addEventListener('change', updateTitle);
+});
+
+$(document).ready(function() {
+  
+  function getFullName() {
+      var firstName = $('#firstname').val();
+      var lastName = $('#lastname').val();
+      var surname = $('#surname').val();
+      
+      var fullName = firstName + ' ' + lastName;
+      if (surname) {
+          fullName += ', ' + surname;
+      }
+      return fullName;
+  }
+$('#firstname, #lastname, #surname').on('input', function() {
+      var fullName = getFullName();
+      $('#full_name').val(fullName);  
+  });
+});
+
+

@@ -45,59 +45,74 @@ use yii\web\JsExpression;
                 <?php echo $form->field($model, 'location_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                 $locations,                'id',                'name'            ), ['prompt' => 'Select Location']) ?>
 
-                <?php if($model->isNewRecord):
-                        echo $form->field($model, 'day_of_week')->inline()->checkBoxList($weekdays, ['prompt' => 'Select Date']) ;
-                     else: 
-                        echo $form->field($model, 'day_of_week')->inline()->dropDownList($weekdays, ['prompt' => 'Select Date']); 
-                     endif ?>    
-                <?php echo $form->field($model, 'date')->widget(
-                    DateTimePicker::class,
-                    [
-                        // 'type' => DateTimePicker::TYPE_INLINE,
-                        'pluginOptions' => [
-                            'format' => 'yyyy-mm-dd',
-                            // 'showMeridian' => true,
-                            'autoclose' => true,
-                            'minView'=> 2,
+                  
+                     <a class="btn btn-primary float-right mb-2" data-toggle="collapse" href="#collapseRepeate" role="button" aria-expanded="false" aria-controls="collapseRepeate">    Or Set One time date  </a> 
+                     <div class="collapse" id="collapseRepeate">
+                        <div class="card card-body">
+                            <?php echo $form->field($model, 'date')->widget(
+                                DateTimePicker::class,
+                                [
+                                    // 'type' => DateTimePicker::TYPE_INLINE,
+                                    'pluginOptions' => [
+                                        'format' => 'yyyy-mm-dd',
+                                        // 'showMeridian' => true,
+                                        'autoclose' => true,
+                                        'minView'=> 2,
 
-                            'todayBtn' => true,
-                        ]
-                    ]
-                )->hint(" Set for one time or non repeating schedule") ?>
+                                        'todayBtn' => true,
+                                    ]
+                                ]
+                            )->hint(" Set for one time or non repeating schedule") ?>
+                    </div>
+                 </div>
+                 <?php if($model->isNewRecord):
+                        echo $form->field($model, 'day_of_week')->inline()->checkBoxList($weekdays, ['prompt' => 'Select Date']) ; // Display checkbox for multiple days selection
+                     else: 
+                        echo $form->field($model, 'day_of_week')->inline()->dropDownList($weekdays, ['prompt' => 'Select Date']); // Display dropdown for single week day
+                endif ?> 
                 <?php echo $form->field($model, 'start_time')->textInput()->hint("Enter Time in 24 hours like 12:12 or 18:00") ?>
                 <?php echo $form->field($model, 'end_time')->textInput()->hint("Enter Time in 24 hours like 12:12 or 18:00") ?>
-
+                <div class="row">
+                    <div class="col-md-6">        
                 <?php echo $form->field($model, 'follow_contract_dates')->checkbox()->hint("Set this to follow contract dates instead of setting schedule start/end dates") ?>
+                    </div>
+                    <div class="col-md-6">
+                <a class="btn btn-primary float-right mb-2" data-toggle="collapse" href="#collapseStartEnd" role="button" aria-expanded="false" aria-controls="collapseStartEnd">    Or Set Schedule Start/End Dates  </a> 
+                     </div>
+                     </div>
+                     <div class="collapse" id="collapseStartEnd">
+                        <div class="card card-body">
+                        <?php echo $form->field($model, 'start_date')->widget(
+                            DateTimePicker::class,
+                            [
+                                // 'type' => DateTimePicker::TYPE_INLINE,
+                                'pluginOptions' => [
+                                    'format' => 'yyyy-mm-dd',
+                                    // 'showMeridian' => true,
+                                    'autoclose' => true,
+                                    'minView'=> 2,
 
-                <?php echo $form->field($model, 'start_date')->widget(
-                    DateTimePicker::class,
-                    [
-                        // 'type' => DateTimePicker::TYPE_INLINE,
-                        'pluginOptions' => [
-                            'format' => 'yyyy-mm-dd',
-                            // 'showMeridian' => true,
-                            'autoclose' => true,
-                            'minView'=> 2,
+                                    'todayBtn' => true,
+                                ]
+                            ]
+                        )->hint(" Leave blank if followed contract dates") ?>
 
-                            'todayBtn' => true,
-                        ]
-                    ]
-                )->hint(" Leave blank if followed contract dates") ?>
+                        <?php echo $form->field($model, 'end_date')->widget(
+                            DateTimePicker::class,
+                            [
+                                // 'type' => DateTimePicker::TYPE_INLINE,
+                                'pluginOptions' => [
+                                    'format' => 'yyyy-mm-dd',
+                                    // 'showMeridian' => true,
+                                    'autoclose' => true,
+                                    'minView'=> 2,
 
-                <?php echo $form->field($model, 'end_date')->widget(
-                    DateTimePicker::class,
-                    [
-                        // 'type' => DateTimePicker::TYPE_INLINE,
-                        'pluginOptions' => [
-                            'format' => 'yyyy-mm-dd',
-                            // 'showMeridian' => true,
-                            'autoclose' => true,
-                            'minView'=> 2,
-
-                            'todayBtn' => true,
-                        ]
-                    ]
-                )->hint(" Leave blank if followed contract dates") ?>
+                                    'todayBtn' => true,
+                                ]
+                            ]
+                        )->hint(" Leave blank if followed contract dates") ?>
+                        </div>
+                     </div>    
                 <?php echo $form->field($model, 'status')->dropdownList(['1' => 'Active', '0' => 'Inactive']) ?>
                 
                 

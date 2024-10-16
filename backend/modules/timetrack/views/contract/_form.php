@@ -22,11 +22,11 @@ use yii\web\JsExpression;
                 $services,                'id',                'name'            ), ['prompt' => 'Select Service']) ?>
 
                 <?php echo $form->field($model, 'client_id')->dropDownList(\yii\helpers\ArrayHelper::map(
-                $clients,                'id',                'title'            ), ['prompt' => 'Select Clinic Group']) ?>
+                $clients,                'id',                'title'            ), ['prompt' => 'Select Clinic Group', 'id' => 'client-dropdown']) ?>
                 
                 <?php echo $form->field($model, 'provider_id')->dropDownList(\yii\helpers\ArrayHelper::map(
-                $providers,                'id',                'title'            ), ['prompt' => 'Select Provider']) ?>
-                <?php echo $form->field($model, 'title')->textInput(['maxlength' => true]) ?>
+                $providers,                'id',                'title'            ), ['prompt' => 'Select Provider','id' => 'provider-dropdown']) ?>
+                <?php echo $form->field($model, 'title')->textInput(['maxlength' => true,'id' => 'title-input']) ?>
                 <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
                 <?php echo $form->field($model, 'type')->inline(true)->radioList($types) ?>
                 <?php echo $form->field($model, 'provider_fee')->textInput() ?>

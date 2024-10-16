@@ -212,10 +212,15 @@ use yii\widgets\Pjax;
                 <?php echo $form->field($model, 'client_user_id')->hiddenInput()->label(false); ?>
                 <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
                 <?php echo $form->field($model, 'status')->dropdownList(['1' => 'Active', '0' => 'Inactive']) ?>
+          
+            
             </div>
+
+
             <div class="card-footer">
                 <?php echo Html::submitButton($model->isNewRecord ? 'Create' : 'Update', ['class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
             </div>
         </div>
+
     <?php ActiveForm::end(); ?>
 </div>
