@@ -27,18 +27,36 @@ trait MultipleScheduleTrait{
         //for loop through startdate and enddate to get all the days in between
         for($start = new \DateTime($startDay); $start < new \DateTime($endDay); $start->modify('+1 day')){
            
-              $this->loadTodayEvents( $start->format('Y-m-d')); 
+              $this->loadTodayEvents( $start->format('Y-m-d'), $endDay); 
              
             
         }
     }
 
-    function loadTodayEvents( $eventsDate){
+    function loadTodayEvents( $eventsDate, $endDate){
        $dayOfWeek = date('w', strtotime($eventsDate)); 
-       
+       $start = $eventsDate; $end = $endDate;
        $event = [];
        if(Yii::$app->request->get('schedule_contract') <= 0  && Yii::$app->user->role != 'provider') return;
-        $schedules = Schedule::find()->where(['status' => Schedule::STATUS_ACTIVE])
+        $schedules = Schedule::find()
+        ->joinWith('contract')
+        ->where(["<=", 'schedule.start_date', $start])
+        ->where(["<=", 'schedule.start_date', $end])
+        ->andWhere([">=", 'schedule.end_date',  $start])
+        
+        ->orWhere(['and',
+            ['follow_contract_dates'=> 1],
+            ['<', 'contract.start_date', $start],
+            ['>', 'contract.end_date', $end],
+             
+        ])
+        ->orWhere(['and',
+            ['follow_contract_dates'=> 1],
+            ['<', 'contract.start_date', $start],
+            [ 'contract.end_date'=>null],
+             
+        ])
+        ->andWhere(['schedule.status' => Schedule::STATUS_ACTIVE])
         ->andFilterWhere(['contract_id' => Yii::$app->request->get('schedule_contract')])
         ->andFilterWhere(['provider_id' => Yii::$app->user->provider->id])
         ->all();
