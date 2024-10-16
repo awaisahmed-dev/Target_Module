@@ -17,23 +17,23 @@ use yii\web\JsExpression;
     <?php $form = ActiveForm::begin(); ?>
     <div class="row">
         <div class="col-md-6">
-    <?= $form->field($model, 'firstname')->textInput(['maxlength' => true]) ?>    
+    <?= $form->field($model, 'firstname')->textInput(['maxlength' => true,'id' => 'firstname']) ?>    
                 </div>
                 <div class="col-md-6">    
-    <?= $form->field($model, 'lastname')->textInput(['maxlength' => true]) ?>    
+    <?= $form->field($model, 'lastname')->textInput(['maxlength' => true,'id' => 'lastname']) ?>    
                 </div>
    </div>
    <div class="row">
                 <div class="col-md-6">
-    <?= $form->field($model, 'surname')->textInput(['maxlength' => true])->label('Title') ?>    
+    <?= $form->field($model, 'surname')->textInput(['maxlength' => true,'id' => 'surname'])->label('Title') ?>    
                </div>
                 <div class="col-md-6">      
-    <?= $form->field($model, 'full_name')->textInput(['maxlength' => true]) ?>    
+    <?= $form->field($model, 'full_name')->textInput(['maxlength' => true,'readonly' => true,'id' => 'full_name']) ?>    
                 </div>
    </div>
     <div class="row">
         <div class="col-md-6">
-   <?= $form->field($model, 'work_at')->textInput(['maxlength' => true])->label("Company name/DBA") ?>    
+   <?= $form->field($model, 'work_at')->textInput(['maxlength' => true])->label("DBA") ?>    
    </div>
                 <div class="col-md-6"> 
     <?= $form->field($model, 'address')->textarea(['rows' => 3])
@@ -74,10 +74,14 @@ use yii\web\JsExpression;
    
 
     <div class="row">
-                    <div class="col-md-6">
+                    <div class="col-md-4">
         <?= $form->field($model, 'cell_number')->textInput(['maxlength' => true])->label("Phone")?>
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-md-4">
+    <?= $form->field($model, 'fax')->textInput(['maxlength' => true])->label('Fax') ?>
+        </div>
+        
+                    <div class="col-md-4">
         <?= $form->field($model, 'phone')->textInput(['maxlength' => true])->label('Business Phone') ?>
                     </div>
     </div>
@@ -290,3 +294,5 @@ use yii\web\JsExpression;
     <?php ActiveForm::end(); ?>
 
 </div>
+
+
