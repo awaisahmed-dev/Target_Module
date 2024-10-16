@@ -158,6 +158,52 @@ function addHoursToDate(dateStr, sHours, sMins) {
 
 }
 
+$(document).ready(function () {
+  $('#client-dropdown').on('change', function () {
+      const clientId = $(this).val();
+      if (clientId) {
+          loadClientData(clientId);
+      } else {
+          clearFeeFields();
+      }
+  });
+
+  function loadClientData(clientId) {
+      console.log("Selected Client ID:", clientId);
+      const url = 'http://api_timetrack.local/v1/client/view?id=' + clientId;
+
+      $.ajax({
+          url: url,
+          type: 'GET',
+          dataType: 'json',
+          xhrFields: {
+              withCredentials: true
+          },
+          success: function (data) {
+              console.log("Received data:", data);
+              $('#per-hour-charge').val(data.per_hour_charge || '');
+              $('#monthly-charge').val(data.monthly_charge || '');
+              $('#fix-charge').val(data.fix_charge || '');
+              $('#per-pt-charge').val(data.per_pt || '');
+          },
+          error: function (jqXHR, textStatus, errorThrown) {
+              console.error("Error Status:", textStatus);
+              console.error("Error Thrown:", errorThrown);
+              console.error("Response:", jqXHR.responseText);
+              alert('Error loading client data. Please check the console for details.');
+          }
+      });
+  }
+
+  function clearFeeFields() {
+      $('#per-hour-charge').val('');
+      $('#monthly-charge').val('');
+      $('#fix-charge').val('');
+      $('#per-pt-charge').val('');
+  }
+});
+
+
 function updateTitle() {
   var clientSelect = document.getElementById('client-dropdown');
   var providerSelect = document.getElementById('provider-dropdown');
@@ -196,4 +242,5 @@ $('#firstname, #lastname, #surname').on('input', function() {
       $('#full_name').val(fullName);  
   });
 });
+
 
