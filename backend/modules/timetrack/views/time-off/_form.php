@@ -48,7 +48,9 @@ use yii\web\JsExpression;
                         ]
                     ]
                 ) ?>
-                <?php echo $form->field($model, 'shift')->textInput(['maxlength' => true]) ?>
+                <?php echo $form->field($model, 'start_time')->textInput()->hint("Enter Time in 24 hours like 12:12 or 18:00") ?>
+                <?php echo $form->field($model, 'end_time')->textInput()->hint("Enter Time in 24 hours like 12:12 or 18:00") ?>
+                
                 <?php if(Yii::$app->user->role != "provide"): ?>
                     
                     <?php echo $form->field($model, 'isApproved')->checkbox()->label("Approved") ?>
