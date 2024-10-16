@@ -13,6 +13,27 @@ class ScheduleQuery extends \yii\db\ActiveQuery
     {
         return $this->andWhere('[[status]]=1');
     }
+    public function calendarList($start, $end)
+    {   if(!$start) return $this->active();
+        return $this
+        ->joinWith('contract')
+        ->where(["between", 'schedule.start_date', $start, $end])
+        ->andWhere([">=", 'schedule.end_date',  $start])
+        ->orWhere(['and',
+            ['follow_contract_dates'=> 1],
+            ['<', 'contract.start_date', $start],
+            ['>', 'contract.end_date', $end],
+             
+        ])
+        ->orWhere(['and',
+            ['follow_contract_dates'=> 1],
+            ['<', 'contract.start_date', $start],
+            [ 'contract.end_date'=>null],
+             
+        ])
+        // ->createCommand()->getRawSQl();
+        ;
+    }
 
     /**
      * {@inheritdoc}
@@ -37,8 +58,8 @@ class ScheduleQuery extends \yii\db\ActiveQuery
         return $this->andWhere(['provider_id'=> Yii::$app->user->provider->id]);
     }
     
-    public function getSchedulesList()
+    public function getSchedulesList($start=null, $end=null)
     {
-        return Yii::$app->user->role == 'provider'?  $this->getProviderSchedules()->active() : $this->all();
+        return Yii::$app->user->role == 'provider'?  $this->getProviderSchedules()->active() : $this->calendarList($start, $end);
     }
 }
