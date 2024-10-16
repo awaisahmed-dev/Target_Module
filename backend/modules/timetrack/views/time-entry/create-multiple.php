@@ -164,7 +164,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <?php echo $modelSchedule['schedule']->weekday;?>
                             </div> 
                             <?php if($modelSchedule['schedule']->contract->type == 0): ?>
-                                <div class="col-md-2">  <?php echo $modelsEntries[$key]->duration?> / <?php echo $modelsEntries[$key]->getSchedule()->hours?> Hours</div>
+                                <div class="col-md-2">  <?php echo $modelsEntries[$key]->duration?> / <?php echo $modelSchedule['schedule']->hours?> Hours</div>
                             <?php endif;?>
                             <?php if($modelSchedule['schedule']->contract->type == 1):  ?>
                                 <div class="col-md-1"> -- </div>
