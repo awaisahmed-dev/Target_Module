@@ -51,7 +51,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     
                     // ['attribute'=> 'provider_fee', 'visible'=> Yii::$app->user->role != "client"],
                     // ['attribute' =>'client_charge',  'visible'=> Yii::$app->user->role != "provider"],
-                    ['attribute' =>'duration', 'visible'=> Yii::$app->request->get('TimeEntrySearch')['contract_id'] == null || Contract::findOne(Yii::$app->request->get('TimeEntrySearch')['contract_id'])->type ==0],
+                    ['attribute' =>'duration', 'format'=>'html', 'value'=> function($model) {  $inPerson = $model->in_person? ' <i class="fa-fw fas fa-user text-success" title="in person"></i>': ""; return $model->duration. $inPerson ; }, 'visible'=> Yii::$app->request->get('TimeEntrySearch')['contract_id'] == null || Contract::findOne(Yii::$app->request->get('TimeEntrySearch')['contract_id'])->type ==0],
                     ['attribute' =>'count', 'visible'=> Yii::$app->request->get('TimeEntrySearch')['contract_id'] == null || Contract::findOne(Yii::$app->request->get('TimeEntrySearch')['contract_id'])->type ==1],
                     'total_fee:currency',
                     'start_time:timelabel',
