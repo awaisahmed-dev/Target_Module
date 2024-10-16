@@ -27,7 +27,7 @@ return [
         'Thursday'=>'Thursday', 'Friday'=>'Friday','Saturday'=>'Saturday' ,'Sunday'=>'Sunday' ],
         
     'shortcut_options' =>[
-        ['title'=>'Schedules', 'url'=>'/time-track/schedule', 'index'=>'', 'icon'=>'clock'],
+        ['title'=>'Schedules', 'url'=>'/time-track/schedule/index?calendar=1', 'index'=>'', 'icon'=>'clock'],
         ['title'=>'Time Entries', 'url'=>'/time-track/time-entry', 'index'=>'', 'icon'=>'list'],
         ['title'=>'Expense', 'url'=>'/expense-log/expense/index', 'index'=>'', 'icon'=>'dollar'],
 		['title'=>'Payments', 'url'=>'/time-track/due-payments/index', 'index'=>'', 'icon'=>'bank'],
@@ -40,10 +40,13 @@ return [
 		['title'=>'Time Off', 'url'=>'/time-track/time-off/create', 'index'=>'' , 'icon'=>'money'],
     ],
     'shortcut_add_options_admin' =>[
-        ['title'=>'Schedules', 'url'=>'/time-track/schedule/create', 'index'=>'', 'icon'=>'clock'],
+        ['title'=>'Schedules', 'url'=>'/time-track/contract/index?selectcontract=1', 'index'=>'', 'icon'=>'clock'],
         ['title'=>'Expense', 'url'=>'/expense-log/expense/create', 'index'=>'' , 'icon'=>'money'],
 		['title'=>'Time Off', 'url'=>'/time-track/time-off/create', 'index'=>'' , 'icon'=>'money'],
         ['title'=>'Contract', 'url'=>'/time-track/contract/create', 'index'=>''],
 		
     ],
+
+    'time-entry-types'=>[0=>'EMR Training', 1=>'Mandatory Training',2=>'IT help', 3=> 'JV220a',
+     105=> 'Adjustments', 106=>'QIC Meeting', 107=>'Supervision Meeting', 108=>'Onboarding', 109=>'Qrtly Chart Reviews']
 ];

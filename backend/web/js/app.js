@@ -177,3 +177,23 @@ document.addEventListener('DOMContentLoaded', function () {
   document.getElementById('client-dropdown').addEventListener('change', updateTitle);
   document.getElementById('provider-dropdown').addEventListener('change', updateTitle);
 });
+
+$(document).ready(function() {
+  
+  function getFullName() {
+      var firstName = $('#firstname').val();
+      var lastName = $('#lastname').val();
+      var surname = $('#surname').val();
+      
+      var fullName = firstName + ' ' + lastName;
+      if (surname) {
+          fullName += ', ' + surname;
+      }
+      return fullName;
+  }
+$('#firstname, #lastname, #surname').on('input', function() {
+      var fullName = getFullName();
+      $('#full_name').val(fullName);  
+  });
+});
+

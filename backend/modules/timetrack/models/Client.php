@@ -7,6 +7,7 @@ use yii\behaviors\TimestampBehavior;
 
 use Yii;
 use backend\modules\UserManagement\models\iUser as User;
+use backend\modules\general_options\models\Location;
 /**
  * This is the model class for table "client".
  *
@@ -97,11 +98,12 @@ class Client extends \yii\db\ActiveRecord
         return [
             'id' => 'ID',
             'organization_id' => 'Organization ID',
-            'title' => 'Title',
+            'title' => 'Name',
             'details' => 'Details',
-            'per_hour_charge' => 'Per Hour Charge',
-            'monthly_charge' => 'Monthly Charge',
-            'fix_charge' => 'Fix Charge',
+            'per_hour_charge' => 'Per-Hr',
+            'monthly_charge' => 'Monthly',
+            'fix_charge' => 'Fixed',
+            'per_pt' => 'Per-PT',
             'phone' => 'Phone',
             'website' => 'Website',
             'address' => 'Address',

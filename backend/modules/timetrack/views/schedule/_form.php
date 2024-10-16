@@ -25,43 +25,94 @@ use yii\web\JsExpression;
                     $services,                'id',                'name'            ), ['prompt' => 'Select Service']) ?>
 
                     <?php echo $form->field($model, 'client_id')->dropDownList(\yii\helpers\ArrayHelper::map(
-                    $clients,                'id',                'title'            ), ['prompt' => 'Select Clinic Group']) ?>
+                    $clients,                'id',                'title'            ), ['prompt' => 'Select Clinic/Client']) ?>
                     
                     <?php echo $form->field($model, 'provider_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                     $providers,                'id',                'title'            ), ['prompt' => 'Select Provider']) ?>
                     <?php echo $form->field($model, 'contract_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                     $contracts,                'id',                'title'            ), ['prompt' => 'Select Contract']) ?>
+
+                    <?php echo $form->field($model, 'title')->textInput(['maxlength' => true])?>
                 </div>
                 <p><strong>Service:</strong> <?= $model->service? $model->service->name : 'N/A' ?></p>
-                <p><strong>Clinic Group Group:</strong> <?= $model->client? $model->client->title : 'N/A' ?></p>
+                <p><strong>Clinic/Client:</strong> <?= $model->client? $model->client->title : 'N/A' ?></p>
                 <p><strong>Provider:</strong> <?= $model->provider? $model->provider->title : 'N/A' ?></p>
                 <p><strong>Contract:</strong> <?= $model->contract? $model->contract->title : 'N/A' ?></p>
-                <?php echo $form->field($model, 'title')->textInput(['maxlength' => true])->label("Schedule Title") ?>
+                <p><strong>Title:</strong> <?= $model->title ?></p>
+                
                 <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
-                <?php if($model->isNewRecord):
-                        echo $form->field($model, 'day_of_week')->inline()->checkBoxList($weekdays, ['prompt' => 'Select Date']) ;
-                     else: 
-                        echo $form->field($model, 'day_of_week')->inline()->dropDownList($weekdays, ['prompt' => 'Select Date']); 
-                     endif ?>    
-                <?php echo $form->field($model, 'date')->widget(
-                    DateTimePicker::class,
-                    [
-                        // 'type' => DateTimePicker::TYPE_INLINE,
-                        'pluginOptions' => [
-                            'format' => 'yyyy-mm-dd',
-                            // 'showMeridian' => true,
-                            'autoclose' => true,
-                            'minView'=> 2,
-
-                            'todayBtn' => true,
-                        ]
-                    ]
-                )->hint(" Set for one time or non repeating schedule") ?>
-                <?php echo $form->field($model, 'start_time')->textInput()->hint("Enter Time in 24 hours like 12:12 or 18:00") ?>
-                <?php echo $form->field($model, 'end_time')->textInput()->hint("Enter Time in 24 hours like 12:12 or 18:00") ?>
 
                 <?php echo $form->field($model, 'location_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                 $locations,                'id',                'name'            ), ['prompt' => 'Select Location']) ?>
+
+                  
+                     <a class="btn btn-primary float-right mb-2" data-toggle="collapse" href="#collapseRepeate" role="button" aria-expanded="false" aria-controls="collapseRepeate">    Or Set One time date  </a> 
+                     <div class="collapse" id="collapseRepeate">
+                        <div class="card card-body">
+                            <?php echo $form->field($model, 'date')->widget(
+                                DateTimePicker::class,
+                                [
+                                    // 'type' => DateTimePicker::TYPE_INLINE,
+                                    'pluginOptions' => [
+                                        'format' => 'yyyy-mm-dd',
+                                        // 'showMeridian' => true,
+                                        'autoclose' => true,
+                                        'minView'=> 2,
+
+                                        'todayBtn' => true,
+                                    ]
+                                ]
+                            )->hint(" Set for one time or non repeating schedule") ?>
+                    </div>
+                 </div>
+                 <?php if($model->isNewRecord):
+                        echo $form->field($model, 'day_of_week')->inline()->checkBoxList($weekdays, ['prompt' => 'Select Date']) ; // Display checkbox for multiple days selection
+                     else: 
+                        echo $form->field($model, 'day_of_week')->inline()->dropDownList($weekdays, ['prompt' => 'Select Date']); // Display dropdown for single week day
+                endif ?> 
+                <?php echo $form->field($model, 'start_time')->textInput()->hint("Enter Time in 24 hours like 12:12 or 18:00") ?>
+                <?php echo $form->field($model, 'end_time')->textInput()->hint("Enter Time in 24 hours like 12:12 or 18:00") ?>
+                <div class="row">
+                    <div class="col-md-6">        
+                <?php echo $form->field($model, 'follow_contract_dates')->checkbox()->hint("Set this to follow contract dates instead of setting schedule start/end dates") ?>
+                    </div>
+                    <div class="col-md-6">
+                <a class="btn btn-primary float-right mb-2" data-toggle="collapse" href="#collapseStartEnd" role="button" aria-expanded="false" aria-controls="collapseStartEnd">    Or Set Schedule Start/End Dates  </a> 
+                     </div>
+                     </div>
+                     <div class="collapse" id="collapseStartEnd">
+                        <div class="card card-body">
+                        <?php echo $form->field($model, 'start_date')->widget(
+                            DateTimePicker::class,
+                            [
+                                // 'type' => DateTimePicker::TYPE_INLINE,
+                                'pluginOptions' => [
+                                    'format' => 'yyyy-mm-dd',
+                                    // 'showMeridian' => true,
+                                    'autoclose' => true,
+                                    'minView'=> 2,
+
+                                    'todayBtn' => true,
+                                ]
+                            ]
+                        )->hint(" Leave blank if followed contract dates") ?>
+
+                        <?php echo $form->field($model, 'end_date')->widget(
+                            DateTimePicker::class,
+                            [
+                                // 'type' => DateTimePicker::TYPE_INLINE,
+                                'pluginOptions' => [
+                                    'format' => 'yyyy-mm-dd',
+                                    // 'showMeridian' => true,
+                                    'autoclose' => true,
+                                    'minView'=> 2,
+
+                                    'todayBtn' => true,
+                                ]
+                            ]
+                        )->hint(" Leave blank if followed contract dates") ?>
+                        </div>
+                     </div>    
                 <?php echo $form->field($model, 'status')->dropdownList(['1' => 'Active', '0' => 'Inactive']) ?>
                 
                 

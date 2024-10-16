@@ -4,6 +4,7 @@ namespace backend\modules\general_options\models\search;
 
 use Yii;
 use yii\base\Model;
+
 use yii\data\ActiveDataProvider;
 use backend\modules\general_options\models\Location;
 
@@ -18,7 +19,7 @@ class LocationSearch extends Location
     public function rules()
     {
         return [
-            [['id', 'organization_id', 'status', 'updated_by',  'updated_at'], 'integer'],
+            [['id', 'organization_id', 'status','updated_by',  'updated_at'], 'integer'],
             [['name', 'details'], 'safe'],
         ];
     }
@@ -46,6 +47,7 @@ class LocationSearch extends Location
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort'=>['defaultOrder'=>['id'=>SORT_DESC,],]
+
         ]);
 
         if (!($this->load($params) && $this->validate())) {
@@ -56,15 +58,13 @@ class LocationSearch extends Location
             'id' => $this->id,
             'organization_id' => $this->organization_id,
             'status' => $this->status,
-            'created_by' => $this->created_by,
             'updated_by' => $this->updated_by,
-            'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ]);
 
         $query->andFilterWhere(['like', 'name', $this->name])
             ->andFilterWhere(['like', 'details', $this->details]);
-
+        $query = Location::find()->orderBy('created_at DESC');
         return $dataProvider;
     }
 }

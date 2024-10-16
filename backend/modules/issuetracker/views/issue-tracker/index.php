@@ -3,6 +3,7 @@
 use yii\helpers\Html;
 use yii\grid\GridView;
 use kartik\date\DatePicker;
+use common\widgets\DateRangePicker;
 use backend\modules\issuetracker\models\IssueTracker;
 
 /**
@@ -22,11 +23,14 @@ $this->params['breadcrumbs'][] = $this->title;
                 'modelClass' => 'Issue Tracker',
             ]), ['create', 'related_to' => $relatedToValue], ['class' => 'btn btn-success']); 
             ?>
+            <a  class="btn btn-primary float-right"  data-toggle="collapse" href="#collapseIssueSearch" role="button" aria-expanded="false" aria-controls="collapseIssueSearch">Search</a> 
         </div>
-
+        <?php yii\widgets\Pjax::begin([
+                            'id'=>'issue-tracker-grid-pjax',
+                    ]) ?>
         <div class="card-body p-0">
-            <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
-    
+            <?php  echo $this->render('_search', ['model' => $searchModel]); ?>
+            
             <?php echo GridView::widget([
                 'layout' => "{items}\n{pager}",
                 'options' => [
@@ -48,7 +52,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'related_to',
                     [
                         'attribute' => 'type',
-                        'value'=>function($model){ return $model->type;},
+                        // 'value'=>function($model){ return $model->type;},
                         'label' => 'Type',
                         'format' => 'issuetypelabel',
                         'filter' => [
@@ -57,6 +61,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             2 => 'Enhancement',
 
                         ],
+                        'visible' =>( $_GET['IssueTrackerSearch']['display_details'] == 1),
                         
                     ],
                     [
@@ -80,33 +85,63 @@ $this->params['breadcrumbs'][] = $this->title;
                     'assigned_to',
                     // 'resolution:ntext',
                     // 'testing_steps:ntext',
-                    'created_by:userlabel',
-                    //'updated_by:userlabel',
                     [
-                        'attribute' => 'created_at',
-                        'format' => 'datetime',
-                        'filter' => DatePicker::widget([
-                            'model' => $searchModel,
-                            'attribute' => 'created_at',
-                            'type' => DatePicker::TYPE_COMPONENT_APPEND,
-                            'pluginOptions' => [
-                                'format' => 'dd-mm-yyyy',
-                                'showMeridian' => true,
-                                'todayBtn' => true,
-                                'endDate' => '0d',
-                            ]
+                        'attribute' => 'updated_by',
+                        
+                        'label' => 'Updated By',
+                        'format'=>'userlabel',
+                        'filter' => \yii\helpers\Html::activeDropDownList($searchModel, 'updated_by', $searchModel->getUserList(), [
+                            'prompt' => 'Select User',
+                            'class' => 'form-control',
                         ]),
                     ],
-                    'details:limittext',
+                    [
+                        'attribute' => 'created_by',
+                        
+                        'label' => 'Created By',
+                        'format'=>'userlabel',
+                        'filter' => \yii\helpers\Html::activeDropDownList($searchModel, 'created_by', $searchModel->getUserList(), [
+                            'prompt' => 'Select User',
+                            'class' => 'form-control',
+                        ]),
+                    ],
+                    //'updated_by:userlabel',
+                    [
+                        'attribute' => 'updated_at',
+                        
+                        'format' => 'datetime',
+                        'filter' => \common\widgets\DateRangePicker::widget([
+                            'model' => $searchModel,
+                            'attribute' => 'updated_at',
+                        ]),
+                    ],
+                    [
+                        'attribute' => 'created_at',
+                        
+                        'format' => 'datetime',
+                        'filter' => \common\widgets\DateRangePicker::widget([
+                            'model' => $searchModel,
+                            'attribute' => 'created_at',
+                        ]),
+                    ],
+                    // 'details:limittext',
+                    ['attribute' => 'details',
+                     'format' => 'limittext',
+                     'visible' =>( $_GET['IssueTrackerSearch']['display_details'] == 1),
+
+                    ]
+
                     
                     
                    
                 ],
             ]); ?>
-    
+
+        
         </div>
         <div class="card-footer">
             <?php echo getDataProviderSummary($dataProvider) ?>
         </div>
+        <?php yii\widgets\Pjax::end() ?>
     </div>
 </div>

@@ -24,14 +24,14 @@ $this->params['breadcrumbs'][] = $this->title;
                 ],
             ]) ?>
         </div>
-        <div class="card-body">
+        <div class="card-body ">
             <?php echo DetailView::widget([
                 'model' => $model,
                 'attributes' => [
                     'id',
                     'logged_by',
                     'subject',
-                    'details:ntext',
+                    'details:html',
                     'related_to',
                     'type:issuetypelabel',
                     'priority:prioritylabel',
@@ -42,9 +42,9 @@ $this->params['breadcrumbs'][] = $this->title;
                     'resolution:ntext',
                     'testing_steps:ntext',
                     'created_by:userlabel',
-                    //'updated_by:userlabel',
                     'created_at:date',
-                    //'updated_at:date',
+                    'updated_by:userlabel',
+                    'updated_at:date',
                     //Yii::$app->user->can('admin') ? 'assigned_to' : null,
                 ],
             ]) ?>

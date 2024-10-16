@@ -52,7 +52,7 @@ class TimeEntry extends \yii\db\ActiveRecord
     {
         return [
             [['provider_id', 'client_id'], 'required'],
-            [['organization_id', 'provider_id', 'client_id', 'contract_id', 'service_id', 'location_id', 'reason_for_change', 'is_private', 'is_approved', 'approved_by', 'count', 'initial_count', 'is_locked', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['organization_id', 'provider_id', 'client_id', 'contract_id', 'service_id', 'schedule_id', 'location_id', 'reason_for_change', 'is_private', 'is_approved', 'approved_by', 'count', 'initial_count', 'is_locked', 'in_person', 'type', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['details', 'remarks', 'feedback'], 'string'],
             [['provider_fee', 'client_charge', 'duration', 'per_hour_rate', 'addon_sum', 'total_fee', 'rate',], 'number'],
             [['start_time', 'end_time', 'approval_date'], 'safe'],
@@ -79,17 +79,19 @@ class TimeEntry extends \yii\db\ActiveRecord
         return [
             'id' => 'ID',
             'organization_id' => 'Organization ID',
-            'provider_id' => 'Provider ID',
-            'client_id' => 'Clinic Group/Clinic ID',
+            'provider_id' => 'Provider',
+            'client_id' => 'Clinic/Client',
             'title' => 'Title',
             'details' => 'Details',
-            'contract_id' => 'Contract ID',
+            'contract_id' => 'Contract',
             'provider_fee' => 'Provider Fee',
             'client_charge' => 'Client Charge',
             'start_time' => 'Start Time',
             'end_time' => 'End Time',
             'count' => 'Pts. Count',
             'is_locked' => 'Is Locked',
+            'in_person' => 'In Person',
+            'type' => 'Type',
             'status' => 'Status',
             'created_by' => 'Created By',
             'updated_by' => 'Updated By',
@@ -142,6 +144,9 @@ class TimeEntry extends \yii\db\ActiveRecord
         return $this->hasOne(Provider::className(), ['id' => 'provider_id']);
     }
 
+    public function getSchedule(){
+        return $this->hasOne(Schedule::className(), ['id' => 'schedule_id']);
+    }
     public function getRelevantSchedule(){
         // Find relevant schedule where contract. locatoin, day of week and start time matches.
 

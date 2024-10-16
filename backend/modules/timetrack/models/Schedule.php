@@ -54,9 +54,13 @@ class Schedule extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [[ 'provider_id', 'client_id', 'contract_id', 'day_of_week'], 'required'],
-            [['service_id', 'location_id', 'organization_id', 'provider_id', 'client_id', 'contract_id', 'max_hours_allowed', 'schedule_type', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
-            [['date', 'expiry_date', 'day_of_week'], 'safe'],
+            [[ 'provider_id', 'client_id', 'contract_id','start_time', 'end_time', 'day_of_week', 'location_id'], 'required'],
+            [['start_date', 'end_date'], 'required', 'when' => function ($model) { return $model->follow_contract_dates != 1;}, 
+             'whenClient' => "function (attribute, value) {
+                return !$('#schedule-follow_contract_dates').is(':checked');
+            }" ],
+            [['service_id', 'location_id', 'organization_id', 'provider_id', 'client_id', 'contract_id', 'max_hours_allowed', 'schedule_type', 'follow_contract_dates', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['date', 'expiry_date', 'day_of_week', 'start_date', 'end_date'], 'safe'],
             [['details', 'instructions'], 'string'],
             [['title'], 'string', 'max' => 255],
             [['start_time', 'end_time'], 'string', 'max' => 255, 'min' => 5, 'tooShort'=>'Time Should be like HH:MM. (Two digits for Hours)', 'message' => 'Time Should be like HH:MM. (Two digits for Hours)'],
@@ -85,7 +89,7 @@ class Schedule extends \yii\db\ActiveRecord
             'organization_id' => 'Organization',
             'service_id' => 'Service',
             'provider_id' => 'Provider',
-            'client_id' => 'Clinic Group/Clinic',
+            'client_id' => 'Clinic/Client',
             'contract_id' => 'Contract',
             'location_id' => 'Location',
             'title' => 'Title',

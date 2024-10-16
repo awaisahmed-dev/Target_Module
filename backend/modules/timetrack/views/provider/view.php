@@ -2,6 +2,7 @@
 
 use yii\helpers\Html;
 use yii\widgets\DetailView;
+use yii\bootstrap4\Tabs;
 
 /**
  * @var yii\web\View $this
@@ -34,7 +35,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     foreach($model->credentials as $credential):
                     ?>
                 <?php echo Html::a( $credential->state ."/". $credential->medical_license, 
-                ['credentials/update', 'id' => $credential->id], ['class' => 'dropdown-item']) ?>
+                ['credentials/view', 'id' => $credential->id], ['class' => 'dropdown-item']) ?>
                     
                 <?php endforeach; endif;?>    
                 <div class="dropdown-divider"></div>
@@ -57,7 +58,10 @@ $this->params['breadcrumbs'][] = $this->title;
                     'per_occurence_initial_fee:currency',
                     'per_occurence_follow_up_fee:currency',
                     'np_supervision_fee:currency',
+                    'student_supervision_wk:currency',
                     'per_day_fee:currency',
+                    'in_person',
+                    
                     'status:statuslabel',
                     'created_by:userlabel',
                     'updated_by:userlabel',
@@ -68,30 +72,45 @@ $this->params['breadcrumbs'][] = $this->title;
             ]) ?>
         </div>
         <?php if($model->credentials):?>
-        <div class="card-body">
+            <div class="card-body">
             <h2>Credentails</h2>
-            <?php echo DetailView::widget([
-                'model' => $model->credentials[0],
-                'attributes' => [
-                    // 'id',
-                    // 'organization_id',
-                    ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }],
-                    'state',
-                    'medical_license',
-                    'medical_license_expiration_date:date',
-                    'medical_license_issuance_date:Date',
-                    'dea_number',
-                    'dea_expiration_date:date',
-                    'malpractice_insurance',
-                    'malpractice_expiration_date:date',
-                    'credentialing',
-                    'pave_username',
-                    'pave_password',
-                    'status:statuslabel',
-                    
-                ],
-            ]) ?>
-        </div>
-        <?php endif;?>
-    </div>
+            <?php $tabItems= []; ?>
+            <?php foreach($model->credentials as $index=> $credential):
+                
+               $tabItems[$index] = [
+                    'label' => $credential->state ."/". $credential->medical_license,
+                    'content' =>  DetailView::widget([
+                        'model' => $credential,
+                        'attributes' => [
+                            // 'id',
+                            // 'organization_id',
+                            ['attribute' => 'state', 'value' => function($model) use ($credential) { return $model->state.Html::a( "<i class='fas fa-pencil'></i> Update Credentail", 
+                                ['credentials/update', 'id' => $credential->id], ['class' => 'btn btn-primary float-right ml-2'])  ; }, 'format' => 'raw'],
+                            ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }],
+                            'medical_license',
+                            'medical_license_expiration_date:date',
+                            'medical_license_issuance_date:Date',
+                            'dea_number',
+                            'dea_expiration_date:date',
+                            'malpractice_insurance',
+                            'malpractice_expiration_date:date',
+                            'credentialing',
+                            'pave_username',
+                            'pave_password',
+                            'status:statuslabel',
+                            
+                        ],
+                    ]),
+                    'options' => ['id' => "cred-".$credential->id],
+                    // 'active' => true
+                ];
+
+                endforeach;
+            ?>
+            <?php echo Html::a( "<i class='fas fa-plus'></i> Credentials", 
+        ['credentials/create', 'provider_id' => $model->id], ['class' => 'btn btn-success float-right ml-2']) ; ?>
+        <?php    echo Tabs::widget(['items' => $tabItems])  ?>
+            </div>
+
+            <?php endif;?>
 </div>

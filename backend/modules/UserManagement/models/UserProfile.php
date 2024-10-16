@@ -123,14 +123,7 @@ class UserProfile extends ActiveRecord
     /**
      * @return null|string
      */
-    public function getFullName()
-    {
-        if ($this->firstname || $this->lastname) {
-            return implode(' ', [$this->firstname, $this->lastname]);
-        }
-        return null;
-    }
-
+    
     /**
      * @param null $default
      * @return bool|null|string
@@ -151,4 +144,6 @@ class UserProfile extends ActiveRecord
         return
                 $this->getCompany();
     }
+
+    
 }

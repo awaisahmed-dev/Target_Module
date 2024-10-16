@@ -9,10 +9,13 @@ trait StatusTrait
     {
         
         return [
+            '' =>  'Select Status', 
             01 => 'New',
             02 => 'Hold-Future Fix',
             03 => 'Need More Details',
             04 => 'In Progress',
+            105 => 'Developer QA',
+            106 => 'Failed QA',
             05 => 'Ready for Testing',
             06 => 'Fixed or Completed',
             07 => 'Not Required/Out Of Scope',
@@ -22,6 +25,7 @@ trait StatusTrait
     {
         
         return [
+            '' =>  'Select Type', 
             0 => 'Issue',
             1 => 'Question',
             2 => 'Enhancement',

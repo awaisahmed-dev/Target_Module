@@ -36,22 +36,21 @@ $this->params['breadcrumbs'][] = $this->title;
 
                     'id',
                     'title',
-                    'per_hour_charge:currency',
-                    'monthly_charge:currency',
-                    'fix_charge:currency',
-                    'per_pt:currency',
                     'phone',
                     'fax',
                     'city',
                     'postal_code',
                     'county',
                     'status:statuslabel',
+                    'created_by:userlabel',
+                    'created_at:date',
+                    // 'per_hour_charge:currency',
+                    // 'monthly_charge:currency',
+                    // 'fix_charge:currency',
+                    // 'per_pt:currency',
                     // 'website',
                     // 'address:ntext',
-                    
-                    
                     //'state',
-                    
                     // 'type',
                     // 'dmh_level',
                     // 'clinic_license',
@@ -64,9 +63,9 @@ $this->params['breadcrumbs'][] = $this->title;
                     // 'ma_user_id',
                     // 'client_user_id',
                      
-                    'created_by:userlabel',
+                    
                     // 'updated_by',
-                    'created_at:date',
+                    
                     // 'updated_at',
                     // 'user_id',
                     
