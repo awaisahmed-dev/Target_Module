@@ -52,18 +52,23 @@ class ScheduleController extends Controller
         
         $view = ($calendar == 1 )? 'calendar' : 'index';
         if($calendar == 1 && $events == 1){ 
-           print  $dataProvider->query
-            // ->join('contract', 'contract.id = schedule.contract_id')
+             $dataProvider->query
             ->joinWith('contract')
-            ->where([">=", 'schedule.start_date',  Yii::$app->request->get('start')])
-            ->where(["<=", 'schedule.start_date',  Yii::$app->request->get('end')])
+            ->where(["between", 'schedule.start_date',  Yii::$app->request->get('start'), Yii::$app->request->get('end')])
             ->andWhere([">=", 'schedule.end_date',  Yii::$app->request->get('start')])
-            // ->orWhere([ 'follow_contract_dates'=>  1 ])->andWhere(['>', 'contract.start_date', Yii::$app->request->get('start')])
-            // ->andFilterWhere(['or',
-            //     ['follow_contract_dates'=> 1],
-            //     ['>', 'contract.start_date', Yii::$app->request->get('start')]
-            // ])
-            ->getRawSQl;
+            ->orWhere(['and',
+                ['follow_contract_dates'=> 1],
+                ['<', 'contract.start_date', Yii::$app->request->get('start')],
+                ['>', 'contract.end_date', Yii::$app->request->get('end')],
+                 
+            ])
+            ->orWhere(['and',
+                ['follow_contract_dates'=> 1],
+                ['<', 'contract.start_date', Yii::$app->request->get('start')],
+                [ 'contract.end_date'=>null],
+                 
+            ])
+            // ->createCommand()->getRawSQl();
             ;
             // return $this->asJson($array);
             Yii::$app->response->format = Response::FORMAT_JSON;
