@@ -86,7 +86,7 @@ class Provider extends \yii\db\ActiveRecord
             'per_occurence_follow_up_fee'=>'Follow-up Visit',
             'np_supervision_fee'=>'NP Supervision/Mo',
             'per_day_fee'=>'Per-Day',
-            'in_person' =>'In Person',
+            'in_person' =>'In-Person',
             'student_supervision_wk'=>'Student Supervision/Wk',
             'status' => 'Status',
             'created_by' => 'Created By',
