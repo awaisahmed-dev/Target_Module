@@ -24,7 +24,7 @@ use yii\widgets\Pjax;
                 <div class="card">
                 <div class="card-header">
                 <h3 class="card-title">
-                <i class=" fa-dollar-sign"></i>
+                <i></i>
                 <strong>Charges/Rates</strong>
                 </h3>
                </div>
