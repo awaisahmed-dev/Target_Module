@@ -38,6 +38,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'id',
                     // 'organization_id',
                     'title',
+                    ['attribute'=> 'user.profile.work_at', 'label'=>'DBA'],
                     // 'details:ntext',
                     'per_hour_fee:currency',
                     'per_occurence_initial_fee:currency',
