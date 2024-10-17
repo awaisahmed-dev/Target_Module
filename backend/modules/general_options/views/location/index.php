@@ -39,7 +39,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'id',
                     // 'organization_id',
                     ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'visible'=> Yii::$app->user->role != "client",
-                    'filter' => ArrayHelper::map(Client::find()->all(), 'id', 'title'),
+                    'filter' => ArrayHelper::map(Client::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'),
                     ],
                     
                     // 'organization_id',
