@@ -18,7 +18,7 @@ class ContractSearch extends Contract
     public function rules()
     {
         return [
-            [['id', 'organization_id', 'client_id', 'provider_id', 'type', 'currency', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['id', 'organization_id', 'service_id', 'client_id', 'provider_id', 'type', 'currency', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['title', 'details', 'additional_fee_label', 'start_date', 'end_date'], 'safe'],
             [['provider_fee', 'additional_fee', 'client_charges'], 'number'],
         ];
@@ -56,6 +56,7 @@ class ContractSearch extends Contract
         $query->andFilterWhere([
             'id' => $this->id,
             'organization_id' => $this->organization_id,
+            'service_id' => $this->service_id,
             'client_id' => $this->client_id,
             'provider_id' => $this->provider_id,
             'type' => $this->type,

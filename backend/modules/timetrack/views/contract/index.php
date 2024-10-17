@@ -42,14 +42,15 @@ $this->params['breadcrumbs'][] = $this->title;
 
                     'id',
                     // 'organization_id',
+                    ['attribute' => 'service_id', 'value' => function($model) { return $model->service->name; }
+                    ,'filter' => ArrayHelper::map(Service::find()->all(), 'id', 'name'),],
                     ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'visible'=> Yii::$app->user->role != "client",
                     'filter' => ArrayHelper::map(Client::find()->all(), 'id', 'title'),
                     ],
                     ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }, 'visible'=> Yii::$app->user->role != "provider"
                     ,'filter' => ArrayHelper::map(Provider::find()->all(), 'id', 'title'),],
                     'title',
-                    ['attribute' => 'service_id', 'value' => function($model) { return $model->service->name; }
-                    ,'filter' => ArrayHelper::map(Service::find()->all(), 'id', 'name'),],
+                    
                     // 'details:ntext',
                     ['attribute' => 'type', 'value' => function($model) { return $model->types[$model->type]; }],
                     // 'type',
