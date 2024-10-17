@@ -5,7 +5,7 @@
  * @var backend\modules\timetrack\models\Client $model
  */
 
-$this->title = 'Update Clinic Group: ' . ' ' . $model->title;
+$this->title = 'Update Clinic Group/Client: ' . ' ' . $model->title;
 $this->params['breadcrumbs'][] = ['label' => 'Clients', 'url' => ['index']];
 $this->params['breadcrumbs'][] = ['label' => $model->title, 'url' => ['view', 'id' => $model->id]];
 $this->params['breadcrumbs'][] = 'Update';

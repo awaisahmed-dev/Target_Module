@@ -5,7 +5,7 @@
  * @var backend\modules\timetrack\models\Clinic Group $model
  */
 
-$this->title = 'Create Clinic Group';
+$this->title = 'Create Clinic Group/Client';
 $this->params['breadcrumbs'][] = ['label' => 'Clients', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
