@@ -26,7 +26,7 @@ use yii\web\JsExpression;
                 
                 <?php echo $form->field($model, 'provider_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                 $providers,                'id',                'title'            ), ['prompt' => 'Select Provider','id' => 'provider-dropdown']) ?>
-                <?php echo $form->field($model, 'title')->textInput(['maxlength' => true,'id' => 'title-input']) ?>
+                <?php echo $form->field($model, 'title')->textInput(['maxlength' => true,'id' => 'title-input'])->hint('For Provider Full Name, Provider Title - With Abbreviated Clinic/Client Group Name') ?>
                 <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
                 <?php echo $form->field($model, 'type')->inline(true)->radioList($types) ?>
                 <?php echo $form->field($model, 'provider_fee')->textInput() ?>
