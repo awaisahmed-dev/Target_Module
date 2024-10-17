@@ -72,7 +72,7 @@ class Service extends \yii\db\ActiveRecord
             'organization_id' => 'Organization ID',
             'name' => 'Name',
             'category_id' => 'Category',
-            'type_id' => 'Type',
+            'type_id' => 'Service Type',
             'details' => 'Details',
             'basic_fee' => 'Basic Fee',
             'status' => 'Status',

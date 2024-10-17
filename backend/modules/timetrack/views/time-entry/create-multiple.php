@@ -85,7 +85,7 @@ $this->params['breadcrumbs'][] = $this->title;
                        <b> Day </b>
                     </div>
                     <?php if($schedules[0]['schedule']->contract->type == 0):?> 
-                            <div class="col-md-2"><b> Hours (Duration) (Consumed/Scheduled)</b>  </div>
+                            <div class="col-md-2"><b> Hours (Duration) (Billed/Scheduled)</b>  </div>
                     <?php endif;?>
                     <?php if($schedules[0]['schedule']->contract->type == 1): ?>
                             <div class="col-md-1">
@@ -215,7 +215,7 @@ $this->params['breadcrumbs'][] = $this->title;
             <?php endforeach;?>    
             </div>
             <div class="card-footer">
-                <?php echo Html::submitButton($model->isNewRecord ? 'Submit' : 'Update', ['class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+                <?php echo Html::submitButton($model->isNewRecord ? 'Submit Time Entries' : 'Update', ['class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
             </div>
         </div>
     <?php ActiveForm::end(); ?>
