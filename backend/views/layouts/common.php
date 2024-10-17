@@ -326,7 +326,7 @@ $logEntries[] = [
                                     'visible' => Yii::$app->user->can('general_permission'),
                                 ],
                                 [
-                                    'label' => Yii::t('backend', 'Clinics/Clients'),
+                                    'label' => Yii::t('backend', 'Clinic Group/Client'),
                                     'url' => ['/time-track/client/index'],
                                     'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
                                     'active' => Yii::$app->controller->id === 'client',
