@@ -9,13 +9,13 @@ use yii\grid\GridView;
  * @var yii\data\ActiveDataProvider $dataProvider
  */
 
-$this->title = 'Clinic Group/Client';
+$this->title = 'Clinic Group/Clients';
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="client-index">
     <div class="card">
         <div class="card-header">
-            <?php echo Html::a('Create Clinic Group/Client', ['create'], ['class' => 'btn btn-success']) ?>
+            <?php echo Html::a('Create Clinic Group/Clients', ['create'], ['class' => 'btn btn-success']) ?>
         </div>
 
         <div class="card-body p-0">

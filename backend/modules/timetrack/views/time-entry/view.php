@@ -32,7 +32,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 'attributes' => [
                     'id',
                     // 'organization_id',
-                    ["attribute" => "client.title", "label" => "Clinic Group/Client"],
+                    ["attribute" => "client.title", "label" => "Clinic Group/Clients"],
                     ["attribute" => "provider.title", "label" => "Provider"],
                     'title',
                     'details:ntext',
