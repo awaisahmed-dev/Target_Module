@@ -11,27 +11,28 @@ class ScheduleQuery extends \yii\db\ActiveQuery
 {
     public function active()
     {
-        return $this->andWhere('[[status]]=1');
+        return $this->andWhere('[[schedule.status]]=1');
     }
     public function calendarList($start, $end)
     {   if(!$start) return $this->active();
         return $this
         ->joinWith('contract')
-        ->where(["<=", 'schedule.start_date', $start])
-        ->where(["<=", 'schedule.start_date', $end])
-        ->andWhere([">=", 'schedule.end_date',  $start])
-        ->orWhere(['and',
-            ['follow_contract_dates'=> 1],
-            ['<', 'contract.start_date', $start],
-            ['>', 'contract.end_date', $end],
+        // ->andWhere(["<=", 'schedule.start_date', $start])
+        // ->andWhere(["<=", 'schedule.start_date', $end])
+        // ->andWhere([">=", 'schedule.end_date',  $start])
+        ->andWhere(['or',
+           [ 'and', ['follow_contract_dates'=> 1], ['<', 'contract.start_date', $start],['>', 'contract.end_date', $end]],
+           [ 'and', ['follow_contract_dates'=> 1], ['<', 'contract.start_date', $start],[ 'contract.end_date'=>null]],
+           ['and', ["<=", 'schedule.start_date', $start], ["<=", 'schedule.start_date', $end], [">=", 'schedule.end_date',  $start]]
              
         ])
-        ->orWhere(['and',
-            ['follow_contract_dates'=> 1],
-            ['<', 'contract.start_date', $start],
-            [ 'contract.end_date'=>null],
+        
+        // ->orWhere(['and',
+        //     ['follow_contract_dates'=> 1],
+        //     ['<', 'contract.start_date', $start],
+        //     [ 'contract.end_date'=>null],
              
-        ])
+        // ])
         // ->createCommand()->getRawSQl();
         ;
     }
