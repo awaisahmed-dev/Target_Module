@@ -215,7 +215,7 @@ $this->params['breadcrumbs'][] = $this->title;
             <?php endforeach;?>    
             </div>
             <div class="card-footer">
-                <?php echo Html::submitButton($model->isNewRecord ? 'Submit' : 'Update', ['class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
+                <?php echo Html::submitButton($model->isNewRecord ? 'Submit Time Entries' : 'Update', ['class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
             </div>
         </div>
     <?php ActiveForm::end(); ?>
