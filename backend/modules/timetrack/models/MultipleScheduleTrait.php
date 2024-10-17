@@ -21,7 +21,7 @@ trait MultipleScheduleTrait{
         }
         if($month && $year){
             $startDay = $year.'-'.$month.'-01';
-            $endDay = $year.'-'.$month.'-31';
+            $endDay = $year.'-'.$month.'-'.cal_days_in_month(CAL_GREGORIAN,$month,$year);
         }
         $thisSchedules = [];
         //for loop through startdate and enddate to get all the days in between
