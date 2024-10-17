@@ -47,6 +47,8 @@ $this->params['breadcrumbs'][] = $this->title;
                     'student_supervision_wk:currency',
                     'per_day_fee:currency',
                     'in_person',
+                    ['attribute'=> 'user.profile.cell_number', 'label'=>'Phone'],
+                    ['attribute'=> 'user.profile.fax', 'label'=>'Fax'],
                     'status:statuslabel',
                     // 'created_by',
                     // 'updated_by',
