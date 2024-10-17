@@ -136,7 +136,7 @@ class Location extends \yii\db\ActiveRecord
             'client_user_id' => 'Client User ID',
             'user_id' => 'User ID',
             'status' => 'Status',
-            'client_id'=>'Clinic/Client',
+            'client_id'=>'Clinic Group/Client',
             'created_by' => 'Created By',
             'updated_by' => 'Updated By',
             'created_at' => 'Created At',
