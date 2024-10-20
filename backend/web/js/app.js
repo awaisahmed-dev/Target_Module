@@ -242,5 +242,66 @@ $('#firstname, #lastname, #surname').on('input', function() {
       $('#full_name').val(fullName);  
   });
 });
+$(document).ready(function () {
+  $('#provider-dropdown').on('change', function () {
+      const providerId = $(this).val();
+      if (providerId) {
+          loadProviderDetails(providerId);
+          $('.provider-details').show();
+      } else {
+        $('.provider-details').hide();
+      }
+  });
 
+  function loadProviderDetails(providerId) {
+      const url = 'http://api_timetrack.local/v1/provider/view?id=' + providerId;
+      $.ajax({
+          url: url,
+          type: 'GET',
+          dataType: 'json',
+          success: function (data) {
+              
+              $('#per-hr').text(data.per_hour_fee || 'N/A');
+              $('#initial-visit').text(data.per_occurence_initial_fee || 'N/A');
+              $('#follow-up').text(data.per_occurence_follow_up__fee || 'N/A');
+              $('#np-supervision').text(data.np_supervision_fee || 'N/A');
+              $('#student-supervision').text(data.student_supervision_wk || 'N/A');
+              $('#per-day').text(data.per_day_fee || 'N/A');
+              $('#in-person').text(data.in_person || 'N/A');
+          },
+          error: function () {
+              alert('Error loading provider details.');
+          }
+      });
+  }
+});
 
+$(document).ready(function() {
+  $('#client-dropdown').change(function() {
+      var clientId = $(this).val();
+      if (clientId) {
+          // Make AJAX call to fetch client details
+          $.ajax({
+              url: 'http://api_timetrack.local/v1/client/view?id=' + clientId,
+              type: 'GET',
+              dataType: 'json',
+              success: function(data) {
+                 
+                  $('#per-hour-charge').text(data.per_hour_charge || 'N/A');
+                  $('#monthly-charge').text(data.monthly_charge || 'N/A');
+                  $('#fix-charge').text(data.fix_charge || 'N/A');
+                  $('#per-pt-charge').text(data.per_pt || 'N/A');
+                 
+                  $('.client-details').show();
+              },
+              error: function() {
+                  alert('Error loading client details.');
+                  $('.client-details').hide(); 
+              }
+          });
+      } else {
+          // Hide client details if no client is selected
+          $('.client-details').hide();
+      }
+  });
+});
