@@ -228,8 +228,8 @@ $(document).ready(function () {
             success: function (data) {
                 const encryptedData = encryptData(JSON.stringify(data)); // Encrypt provider data
                 localStorage.setItem('encryptedProviders', encryptedData);
-                providerData = data; // Store in memory instead of localStorage
-                storeProviders(); // Store decoded providers for further usage
+                providerData = data; 
+                storeProviders(); 
             },
             error: function () {
                 alert('Error loading provider data.');
@@ -239,12 +239,12 @@ $(document).ready(function () {
 
     // Encrypt provider data
     function encryptData(data) {
-        return btoa(data); // Simple Base64 encoding
+        return btoa(data); 
     }
 
     // Decrypt provider data
     function decryptData(encryptedData) {
-        return atob(encryptedData); // Simple Base64 decoding
+        return atob(encryptedData); 
     }
 
     // Store the decoded providers in memory
@@ -303,7 +303,7 @@ $(document).ready(function () {
             success: function (data) {
                 const encryptedData = encryptData(JSON.stringify(data)); // Encrypt client data
                 localStorage.setItem('encryptedClients', encryptedData);
-                clientData = data; // Store in memory instead of localStorage
+                clientData = data; 
             },
             error: function () {
                 alert('Error loading client data.');
@@ -313,12 +313,12 @@ $(document).ready(function () {
 
     // Encrypt client data
     function encryptData(data) {
-        return btoa(data); // Simple Base64 encoding
+        return btoa(data); 
     }
 
     // Decrypt client data
     function decryptData(encryptedData) {
-        return atob(encryptedData); // Simple Base64 decoding
+        return atob(encryptedData); 
     }
 
     // Store the decoded clients in memory
