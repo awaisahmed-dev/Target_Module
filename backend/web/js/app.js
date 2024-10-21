@@ -158,52 +158,6 @@ function addHoursToDate(dateStr, sHours, sMins) {
 
 }
 
-$(document).ready(function () {
-  $('#client-dropdown').on('change', function () {
-      const clientId = $(this).val();
-      if (clientId) {
-          loadClientData(clientId);
-      } else {
-          clearFeeFields();
-      }
-  });
-
-  function loadClientData(clientId) {
-      console.log("Selected Client ID:", clientId);
-      const url = 'http://api_timetrack.local/v1/client/view?id=' + clientId;
-
-      $.ajax({
-          url: url,
-          type: 'GET',
-          dataType: 'json',
-          xhrFields: {
-              withCredentials: true
-          },
-          success: function (data) {
-              console.log("Received data:", data);
-              $('#per-hour-charge').val(data.per_hour_charge || '');
-              $('#monthly-charge').val(data.monthly_charge || '');
-              $('#fix-charge').val(data.fix_charge || '');
-              $('#per-pt-charge').val(data.per_pt || '');
-          },
-          error: function (jqXHR, textStatus, errorThrown) {
-              console.error("Error Status:", textStatus);
-              console.error("Error Thrown:", errorThrown);
-              console.error("Response:", jqXHR.responseText);
-              alert('Error loading client data. Please check the console for details.');
-          }
-      });
-  }
-
-  function clearFeeFields() {
-      $('#per-hour-charge').val('');
-      $('#monthly-charge').val('');
-      $('#fix-charge').val('');
-      $('#per-pt-charge').val('');
-  }
-});
-
-
 function updateTitle() {
   var clientSelect = document.getElementById('client-dropdown');
   var providerSelect = document.getElementById('provider-dropdown');
@@ -242,66 +196,146 @@ $('#firstname, #lastname, #surname').on('input', function() {
       $('#full_name').val(fullName);  
   });
 });
-$(document).ready(function () {
-  $('#provider-dropdown').on('change', function () {
-      const providerId = $(this).val();
-      if (providerId) {
-          loadProviderDetails(providerId);
-          $('.provider-details').show();
-      } else {
-        $('.provider-details').hide();
-      }
-  });
 
-  function loadProviderDetails(providerId) {
-      const url = 'http://api_timetrack.local/v1/provider/view?id=' + providerId;
-      $.ajax({
-          url: url,
-          type: 'GET',
-          dataType: 'json',
-          success: function (data) {
-              
-              $('#per-hr').text(data.per_hour_fee || 'N/A');
-              $('#initial-visit').text(data.per_occurence_initial_fee || 'N/A');
-              $('#follow-up').text(data.per_occurence_follow_up__fee || 'N/A');
-              $('#np-supervision').text(data.np_supervision_fee || 'N/A');
-              $('#student-supervision').text(data.student_supervision_wk || 'N/A');
-              $('#per-day').text(data.per_day_fee || 'N/A');
-              $('#in-person').text(data.in_person || 'N/A');
-          },
-          error: function () {
-              alert('Error loading provider details.');
-          }
-      });
-  }
+
+$(document).ready(function () {
+    let providerData; // Variable to hold provider data in memory
+
+    // Load provider data if it doesn't exist in localStorage
+    if (!localStorage.getItem('encryptedProviders')) {
+        loadAllProviders();
+    } else {
+        storeProviders(); // Ensure providers are decoded when page loads
+    }
+
+    $('#provider-dropdown').on('change', function () {
+        const providerId = $(this).val();
+        if (providerId) {
+            populateProviderDetails(providerId);
+            $('.provider-details').show();
+        } else {
+            $('.provider-details').hide();
+        }
+    });
+
+    // Function to load all providers and store them in encrypted format
+    function loadAllProviders() {
+        const url = 'http://api_timetrack.local/v1/provider'; // Fetch all providers
+        $.ajax({
+            url: url,
+            type: 'GET',
+            dataType: 'json',
+            success: function (data) {
+                const encryptedData = encryptData(JSON.stringify(data)); // Encrypt provider data
+                localStorage.setItem('encryptedProviders', encryptedData);
+                providerData = data; // Store in memory instead of localStorage
+                storeProviders(); // Store decoded providers for further usage
+            },
+            error: function () {
+                alert('Error loading provider data.');
+            }
+        });
+    }
+
+    // Encrypt provider data
+    function encryptData(data) {
+        return btoa(data); // Simple Base64 encoding
+    }
+
+    // Decrypt provider data
+    function decryptData(encryptedData) {
+        return atob(encryptedData); // Simple Base64 decoding
+    }
+
+    // Store the decoded providers in memory
+    function storeProviders() {
+        const encryptedData = localStorage.getItem('encryptedProviders');
+        const decryptedData = decryptData(encryptedData);
+        providerData = JSON.parse(decryptedData); 
+    }
+
+    // Function to populate provider details based on the selected provider
+    function populateProviderDetails(providerId) {
+        const provider = providerData.find(p => p.id == providerId);
+
+        if (provider) {
+            $('#per-hr').text(provider.per_hour_fee || 'N/A');
+            $('#initial-visit').text(provider.per_occurence_initial_fee || 'N/A');
+            $('#follow-up').text(provider.per_occurence_follow_up_fee || 'N/A');
+            $('#np-supervision').text(provider.np_supervision_fee || 'N/A');
+            $('#student-supervision').text(provider.student_supervision_wk || 'N/A');
+            $('#per-day').text(provider.per_day_fee || 'N/A');
+            $('#in-person').text(provider.in_person || 'N/A');
+        }
+    }
 });
 
-$(document).ready(function() {
-  $('#client-dropdown').change(function() {
-      var clientId = $(this).val();
-      if (clientId) {
-          // Make AJAX call to fetch client details
-          $.ajax({
-              url: 'http://api_timetrack.local/v1/client/view?id=' + clientId,
-              type: 'GET',
-              dataType: 'json',
-              success: function(data) {
-                 
-                  $('#per-hour-charge').text(data.per_hour_charge || 'N/A');
-                  $('#monthly-charge').text(data.monthly_charge || 'N/A');
-                  $('#fix-charge').text(data.fix_charge || 'N/A');
-                  $('#per-pt-charge').text(data.per_pt || 'N/A');
-                 
-                  $('.client-details').show();
-              },
-              error: function() {
-                  alert('Error loading client details.');
-                  $('.client-details').hide(); 
-              }
-          });
-      } else {
-          // Hide client details if no client is selected
-          $('.client-details').hide();
-      }
-  });
+
+
+$(document).ready(function () {
+    let clientData; // Variable to hold client data in memory
+
+    // Load client data if it doesn't exist in localStorage
+    if (!localStorage.getItem('encryptedClients')) {
+        loadAllClients();
+    } else {
+        storeClients(); // Ensure clients are decoded when the page loads
+    }
+
+    // Event listener for client dropdown
+    $('#client-dropdown').on('change', function () {
+        const clientId = $(this).val();
+        if (clientId) {
+            populateClientDetails(clientId);
+            $('.client-details').show();
+        } else {
+            $('.client-details').hide();
+        }
+    });
+
+    // Function to load all clients and store them in encrypted format
+    function loadAllClients() {
+        const url = 'http://api_timetrack.local/v1/client'; // Fetch all clients
+        $.ajax({
+            url: url,
+            type: 'GET',
+            dataType: 'json',
+            success: function (data) {
+                const encryptedData = encryptData(JSON.stringify(data)); // Encrypt client data
+                localStorage.setItem('encryptedClients', encryptedData);
+                clientData = data; // Store in memory instead of localStorage
+            },
+            error: function () {
+                alert('Error loading client data.');
+            }
+        });
+    }
+
+    // Encrypt client data
+    function encryptData(data) {
+        return btoa(data); // Simple Base64 encoding
+    }
+
+    // Decrypt client data
+    function decryptData(encryptedData) {
+        return atob(encryptedData); // Simple Base64 decoding
+    }
+
+    // Store the decoded clients in memory
+    function storeClients() {
+        const encryptedData = localStorage.getItem('encryptedClients');
+        const decryptedData = decryptData(encryptedData);
+        clientData = JSON.parse(decryptedData);
+    }
+
+    // Function to populate client details based on the selected client
+    function populateClientDetails(clientId) {
+        const client = clientData.find(c => c.id == clientId);
+        if (client) {
+            $('#per-hour-charge').text(client.per_hour_charge || 'N/A');
+            $('#monthly-charge').text(client.monthly_charge || 'N/A');
+            $('#fix-charge').text(client.fix_charge || 'N/A');
+            $('#per-pt-charge').text(client.per_pt || 'N/A');
+        }
+    }
 });
