@@ -40,20 +40,20 @@ use yii\web\JsExpression;
     <p><strong>In-Person:</strong> <span id="in-person">N/A</span></p>
 </div>
 
-                <!-- <?php echo $form->field($model, 'provider_fee')->textInput(['id' => 'provider-fee']) ?>
+                <?php echo $form->field($model, 'provider_fee')->hiddenInput(['id' => 'provider-fee'])->label(false) ?>
 
                 
 
-                <?php echo $form->field($model, 'per_occurence_initial_fee')->textInput() ?>
+                <?php echo $form->field($model, 'per_occurence_initial_fee')->hiddenInput()->label(false) ?>
                 
                 <div class="row">
                     <div class="col-md-6">
-                <?php echo $form->field($model, 'additional_fee_label')->textInput(['maxlength' => true]) ?>
+                <?php echo $form->field($model, 'additional_fee_label')->hiddenInput(['maxlength' => true])->label(false) ?>
                     </div>
                     <div class="col-md-6">
-                <?php echo $form->field($model, 'additional_fee')->textInput() ?>
+                <?php echo $form->field($model, 'additional_fee')->hiddenInput()->label(false) ?>
                     </div>
-                </div> -->
+                </div>
 
                 <!-- New fields to display client charges -->
                 <div class="client-details" style="display: none;">
@@ -63,7 +63,7 @@ use yii\web\JsExpression;
                     <p><strong>Per PT:</strong> <span id="per-pt-charge">N/A</span></p>
                 </div>
                 <?php echo $form->field($model, 'client_charges')->hiddenInput(['id' => 'client-charges'])->label(false) ?>
-                <?php echo $form->field($model, 'currency')->inline(true)->radioList($currencies) ?>
+                <?php echo $form->field($model, 'currency')->hiddenInput()->label(false)?>
                 <?php echo $form->field($model, 'start_date')->widget(
                     DateTimePicker::class,
                     [
