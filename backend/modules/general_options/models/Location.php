@@ -113,7 +113,7 @@ class Location extends \yii\db\ActiveRecord
             'details' => 'Details',
             'per_hour_charge' => 'Per-Hr',
             'monthly_charge' => 'Monthly',
-            'fix_charge' => 'Fixed',
+            'fix_charge' => 'Per-Day',
             'per_pt' => 'Per-Pt',
             'phone' => 'Phone',
             'fax' => 'Fax',

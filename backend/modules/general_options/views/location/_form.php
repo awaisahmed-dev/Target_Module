@@ -34,14 +34,16 @@ use yii\widgets\Pjax;
                 <?php echo $form->field($model, 'per_hour_charge')->textInput(['id' => 'per-hour-charge']) ?>
             </div>
             <div class="col-md-3">
-                <?php echo $form->field($model, 'monthly_charge')->textInput(['id' => 'monthly-charge']) ?>
+                <?php echo $form->field($model, 'per_pt')->textInput(['id' => 'per-pt-charge']) ?>
             </div>
             <div class="col-md-3">
                 <?php echo $form->field($model, 'fix_charge')->textInput(['id' => 'fix-charge']) ?>
             </div>
             <div class="col-md-3">
-                <?php echo $form->field($model, 'per_pt')->textInput(['id' => 'per-pt-charge']) ?>
+                <?php echo $form->field($model, 'monthly_charge')->textInput(['id' => 'monthly-charge']) ?>
             </div>
+           
+            
         </div>
     </div>
 </div>
