@@ -6,6 +6,8 @@ use yii\jui\AutoComplete;
 use yii\web\JsExpression;
 use yii\widgets\Pjax;
 
+
+
 /**
  * @var yii\web\View $this
  * @var backend\modules\timetrack\models\Client $model
@@ -64,7 +66,14 @@ use yii\widgets\Pjax;
 
 <div class="row">
     <div class="col-md-6">
-        <?php echo $form->field($model, 'state')->textInput(['maxlength' => true]) ?>
+    <?php echo $form->field($model, 'state_id')->dropDownList(
+            $model->getStates(), 
+            [
+                'prompt' => 'Select State', 
+                'id' => 'state-dropdown'
+            ]
+        ); ?>
+
     </div>
     <div class="col-md-6">
         <?php echo $form->field($model, 'website')->textInput(['maxlength' => true]) ?>
