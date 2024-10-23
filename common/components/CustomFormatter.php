@@ -241,7 +241,7 @@ public function asExpenseStatusLabel($status = null)
     }
 
 public function asLimittext($text) {
-    return substr($text, 0, 75);
+    return substr(strip_tags($text), 0, 200);
 }
 
   

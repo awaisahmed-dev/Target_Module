@@ -61,7 +61,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             2 => 'Enhancement',
 
                         ],
-                        'visible' =>( $_GET['IssueTrackerSearch']['display_details'] == 1),
+                        'visible' =>( Yii::$app->request->get('IssueTrackerSearch')['display_details'] == 1),
                         
                     ],
                     [
@@ -127,7 +127,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     // 'details:limittext',
                     ['attribute' => 'details',
                      'format' => 'limittext',
-                     'visible' =>( $_GET['IssueTrackerSearch']['display_details'] == 1),
+                     'visible' =>( Yii::$app->request->get('IssueTrackerSearch')['display_details'] == 1),
 
                     ]
 
