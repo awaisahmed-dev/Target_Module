@@ -8,6 +8,7 @@ use yii\behaviors\SluggableBehavior;
 use yii\behaviors\TimestampBehavior;
 use backend\modules\UserManagement\models\iUser as User;
 use backend\modules\timetrack\models\query\ProviderQuery;
+use app\models\State;
 /**
  * This is the model class for table "provider".
  *
@@ -54,7 +55,7 @@ class Provider extends \yii\db\ActiveRecord
     {
         return [
             [['status'], 'required'],
-            [['organization_id', 'user_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['organization_id', 'user_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at','state_id'], 'integer'],
             [['details'], 'string'],
             [['per_hour_fee', 'per_occurence_initial_fee', 'per_occurence_follow_up_fee', 'np_supervision_fee', 'per_day_fee','student_supervision_wk'], 'number'],
             [['title','in_person'], 'string', 'max' => 255],
@@ -93,6 +94,7 @@ class Provider extends \yii\db\ActiveRecord
             'updated_by' => 'Updated By',
             'created_at' => 'Created At',
             'updated_at' => 'Updated At',
+            'state_id' => 'State',
         ];
     }
 
@@ -105,6 +107,11 @@ class Provider extends \yii\db\ActiveRecord
     {
         return $this->hasMany(Contract::className(), ['provider_id' => 'id']);
     }
+
+    public function getStates()
+{
+    return State::getStateList(); // Call the method you defined in the State model
+}
     /**
      * Gets query for [[Credentials]].
      *
