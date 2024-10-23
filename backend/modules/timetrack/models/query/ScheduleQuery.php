@@ -17,23 +17,12 @@ class ScheduleQuery extends \yii\db\ActiveQuery
     {   if(!$start) return $this->active();
         return $this
         ->joinWith('contract')
-        // ->andWhere(["<=", 'schedule.start_date', $start])
-        // ->andWhere(["<=", 'schedule.start_date', $end])
-        // ->andWhere([">=", 'schedule.end_date',  $start])
         ->andWhere(['or',
            [ 'and', ['follow_contract_dates'=> 1], ['<', 'contract.start_date', $start],['>', 'contract.end_date', $end]],
            [ 'and', ['follow_contract_dates'=> 1], ['<', 'contract.start_date', $start],[ 'contract.end_date'=>null]],
            ['and', ["<=", 'schedule.start_date', $start], ["<=", 'schedule.start_date', $end], [">=", 'schedule.end_date',  $start]]
              
         ])
-        
-        // ->orWhere(['and',
-        //     ['follow_contract_dates'=> 1],
-        //     ['<', 'contract.start_date', $start],
-        //     [ 'contract.end_date'=>null],
-             
-        // ])
-        // ->createCommand()->getRawSQl();
         ;
     }
 
