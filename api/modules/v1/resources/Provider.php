@@ -20,6 +20,7 @@ class Provider extends \backend\modules\timetrack\models\Provider implements Lin
             'student_supervision_wk',
             'per_day_fee',
             'in_person',
+           'updated_at' ,
 
             
         ];
