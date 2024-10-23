@@ -201,11 +201,11 @@ $('#firstname, #lastname, #surname').on('input', function() {
 $(document).ready(function () {
     let providerData; // Variable to hold provider data in memory
 
-    // Load provider data if it doesn't exist in localStorage
-    if (!localStorage.getItem('encryptedProviders')) {
+    // Check if localStorage has provider data or if it needs to be refreshed
+    if (!localStorage.getItem('encryptedProviders') || isDataOutdated()) {
         loadAllProviders();
     } else {
-        storeProviders(); // Ensure providers are decoded when page loads
+        storeProviders(); 
     }
 
     $('#provider-dropdown').on('change', function () {
@@ -226,15 +226,53 @@ $(document).ready(function () {
             type: 'GET',
             dataType: 'json',
             success: function (data) {
+                const latestUpdatedAt = getLatestUpdatedAt(data); // Extract latest updated_at
                 const encryptedData = encryptData(JSON.stringify(data)); // Encrypt provider data
-                localStorage.setItem('encryptedProviders', encryptedData);
-                providerData = data; 
+
+                localStorage.setItem('encryptedProviders', encryptedData); // Store encrypted providers
+                localStorage.setItem('providersUpdatedAt', latestUpdatedAt); // Store latest updated_at
+
+                providerData = data; // Set provider data in memory
                 storeProviders(); 
             },
             error: function () {
                 alert('Error loading provider data.');
             }
         });
+    }
+
+    // Function to check if data in localStorage is outdated
+    function isDataOutdated() {
+        const storedUpdatedAt = localStorage.getItem('providersUpdatedAt'); // Get the timestamp from localStorage
+
+        if (!storedUpdatedAt) {
+            return true; // If there's no timestamp, consider the data outdated
+        }
+
+        let latestUpdatedAt;
+        const url = 'http://api_timetrack.local/v1/provider'; // Fetch the latest provider data to compare
+
+        $.ajax({
+            url: url,
+            type: 'GET',
+            dataType: 'json',
+            async: false, // Synchronously get the updated_at value
+            success: function (data) {
+                latestUpdatedAt = getLatestUpdatedAt(data); // Extract the latest updated_at timestamp from the server
+            },
+            error: function () {
+                alert('Error checking data update.');
+            }
+        });
+
+        // Compare the server's updated_at value with the one stored in localStorage
+        return parseInt(latestUpdatedAt) > parseInt(storedUpdatedAt); // Return true if server's data is newer
+    }
+
+    // Helper function to extract the latest updated_at timestamp from providers
+    function getLatestUpdatedAt(data) {
+       
+        return Math.max(...data.map(provider => parseInt(provider.updated_at))); // Get the latest timestamp
     }
 
     // Encrypt provider data
@@ -251,7 +289,7 @@ $(document).ready(function () {
     function storeProviders() {
         const encryptedData = localStorage.getItem('encryptedProviders');
         const decryptedData = decryptData(encryptedData);
-        providerData = JSON.parse(decryptedData); 
+        providerData = JSON.parse(decryptedData); // Parse and store provider data in memory
     }
 
     // Function to populate provider details based on the selected provider
@@ -275,11 +313,11 @@ $(document).ready(function () {
 $(document).ready(function () {
     let clientData; // Variable to hold client data in memory
 
-    // Load client data if it doesn't exist in localStorage
-    if (!localStorage.getItem('encryptedClients')) {
+    // Load client data if it doesn't exist in localStorage or if it is outdated
+    if (!localStorage.getItem('encryptedClients') || isClientDataOutdated()) {
         loadAllClients();
     } else {
-        storeClients(); // Ensure clients are decoded when the page loads
+        storeClients(); 
     }
 
     // Event listener for client dropdown
@@ -301,14 +339,53 @@ $(document).ready(function () {
             type: 'GET',
             dataType: 'json',
             success: function (data) {
+                const latestUpdatedAt = getLatestUpdatedAt(data); // Extract latest updated_at
                 const encryptedData = encryptData(JSON.stringify(data)); // Encrypt client data
-                localStorage.setItem('encryptedClients', encryptedData);
+                
+                localStorage.setItem('encryptedClients', encryptedData); // Store encrypted clients
+                localStorage.setItem('clientsUpdatedAt', latestUpdatedAt); // Store latest updated_at
+
                 clientData = data; 
             },
             error: function () {
                 alert('Error loading client data.');
             }
         });
+    }
+
+    // Function to check if data in localStorage is outdated
+    function isClientDataOutdated() {
+        const storedUpdatedAt = localStorage.getItem('clientsUpdatedAt'); // Get the timestamp from localStorage
+
+        if (!storedUpdatedAt) {
+            return true; // If there's no timestamp, consider the data outdated
+        }
+
+        let latestUpdatedAt;
+        const url = 'http://api_timetrack.local/v1/client'; // Fetch the latest client data to compare
+
+        $.ajax({
+            url: url,
+            type: 'GET',
+            dataType: 'json',
+            async: false, // Synchronously get the updated_at value
+            success: function (data) {
+                latestUpdatedAt = getLatestUpdatedAt(data); // Extract the latest updated_at timestamp from the server
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                console.error("Error fetching latest client data:", textStatus, errorThrown); // Log detailed error info
+                alert('Error checking data update. Please check the console for more details.'); // Alert the user
+            }
+        });
+
+        // Compare the server's updated_at value with the one stored in localStorage
+        return parseInt(latestUpdatedAt) > parseInt(storedUpdatedAt); // Return true if server's data is newer
+    }
+
+    // Helper function to extract the latest updated_at timestamp from clients
+    function getLatestUpdatedAt(data) {
+        
+        return Math.max(...data.map(client => parseInt(client.updated_at))); // Get the latest timestamp
     }
 
     // Encrypt client data
