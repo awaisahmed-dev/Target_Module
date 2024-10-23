@@ -85,6 +85,18 @@ use yii\web\JsExpression;
         <?= $form->field($model, 'phone')->textInput(['maxlength' => true])->label('Business Phone') ?>
                     </div>
     </div>
+    <div class="row">
+                    <div class="col-md-6">
+                    <?php echo $form->field($model, 'state_id')->dropDownList(
+            $model->getStates(), 
+            [
+                'prompt' => 'Select State', 
+                'id' => 'state-dropdown'
+            ]
+        ); ?>
+        </div>
+    </div>
+
         <div class="row">
                     <div class="col-md-6">
         <?= $form->field($model, 'emergency_contact')->textarea(['rows' => 1]) ?>

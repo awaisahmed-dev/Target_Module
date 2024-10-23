@@ -21,7 +21,13 @@ use yii\web\JsExpression;
                 <?php echo $form->field($model, 'provider_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                 $providers,                'id',                'title'            ), ['prompt' => 'Select Provider']) ?>
 
-                <?php echo $form->field($model, 'state')->textInput(['maxlength' => true]) ?>
+<?php echo $form->field($model, 'state')->dropDownList(
+            $model->getStates(), 
+            [
+                'prompt' => 'Select State', 
+                'id' => 'state-dropdown'
+            ]
+        ); ?>
                 <?php echo $form->field($model, 'medical_license')->textInput(['maxlength' => true]) ?>
                 <div class="row" >
                     <div class="col-md-6">

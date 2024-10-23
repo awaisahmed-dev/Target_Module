@@ -8,6 +8,7 @@ use backend\modules\timetrack\models\Client;
 use yii\behaviors\BlameableBehavior;
 use yii\behaviors\SluggableBehavior;
 use yii\behaviors\TimestampBehavior;
+use app\models\State;
 
 use backend\modules\UserManagement\models\iUser as User;
 /**
@@ -77,6 +78,7 @@ class Location extends \yii\db\ActiveRecord
     {
         return [
             [['name'], 'required'],
+            [['state_id'], 'integer'],
             [['organization_id', 'client_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at','ma_user_id','client_user_id'], 'integer'],
             [['details'], 'string'],
             [['name'], 'string', 'max' => 255],
@@ -141,6 +143,7 @@ class Location extends \yii\db\ActiveRecord
             'updated_by' => 'Updated By',
             'created_at' => 'Created At',
             'updated_at' => 'Updated At',
+             'state_id'=>"State"
         ];
     }
 
@@ -192,6 +195,11 @@ class Location extends \yii\db\ActiveRecord
     public function getClientuser()
     {
         return $this->hasOne(User::className(), ['id' => 'client_user_id']);
+    }
+
+    public function getStates()
+    {
+        return State::getStateList(); 
     }
 
     public static function find()
