@@ -65,7 +65,7 @@ public static function getStateList()
     $stateList = [];
     
     foreach ($states as $state) {
-        $stateList[$state->id] = "{$state->state_name} - {$state->state_abbreviation}";
+        $stateList[$state->id] = "{$state->state_abbreviation} - {$state->state_name} ";
     }
 
     return $stateList;
