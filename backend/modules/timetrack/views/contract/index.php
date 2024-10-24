@@ -53,10 +53,19 @@ $this->params['breadcrumbs'][] = $this->title;
                     'title',
                     
                     // 'details:ntext',
-                    ['attribute' => 'type', 'value' => function($model) { return Contract::TYPES[$model->type]; },
-                     'filter' =>  Contract::TYPES, 
+
+                    [
+                        'attribute' => 'type',
+                        'value' => function($model) {
+                            return $model->types[$model->type];
+                        },
+                        'label' => 'Type',
+                        'filter' => \backend\modules\timetrack\models\Contract::TYPES, 
+                        
                     ],
-                    // 'type',
+                    
+                   
+
                     
                     // ['attribute' => 'provider_fee', 'visible'=> Yii::$app->user->role != "client"],
                     // [ 'attribute' =>'client_charges', 'visible'=> Yii::$app->user->role != "provider"],
