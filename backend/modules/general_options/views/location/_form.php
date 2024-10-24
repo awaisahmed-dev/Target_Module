@@ -21,22 +21,32 @@ use yii\widgets\Pjax;
 
                 <?php echo $form->field($model, 'client_id')->dropDownList(\yii\helpers\ArrayHelper::map($clients, 'id', 'title'), ['prompt' => 'Select Clinic Group','id' => 'client-dropdown']) ?>
                 <?php echo $form->field($model, 'name')->textInput(['maxlength' => true]) ?>
-                <div class="row">
-                    <div class="col-md-3">
-                        <?php echo $form->field($model, 'per_hour_charge')->textInput(['id' => 'per-hour-charge']) ?>
-                    </div>
-                    <div class="col-md-3">
-                        <?php echo $form->field($model, 'monthly_charge')->textInput(['id' => 'monthly-charge']) ?>
-                    </div>
-                    <div class="col-md-3">
-                        <?php echo $form->field($model, 'fix_charge')->textInput(['id' => 'fix-charge']) ?>
-                    </div>
-
-                    <div class="col-md-3">
-                        <?php echo $form->field($model, 'per_pt')->textInput(['maxlength' => true,'id' => 'per-pt-charge']) ?>
-                    </div>
-                </div>
-                
+                <div class="card">
+                <div class="card-header">
+                <h3 class="card-title">
+                <i></i>
+                <strong>Charges/Rates</strong>
+                </h3>
+               </div>
+              <div class="card-body">
+              <div class="row">
+              <div class="col-md-3">
+                <?php echo $form->field($model, 'per_hour_charge')->textInput(['id' => 'per-hour-charge']) ?>
+            </div>
+            <div class="col-md-3">
+                <?php echo $form->field($model, 'per_pt')->textInput(['id' => 'per-pt-charge']) ?>
+            </div>
+            <div class="col-md-3">
+                <?php echo $form->field($model, 'fix_charge')->textInput(['id' => 'fix-charge']) ?>
+            </div>
+            <div class="col-md-3">
+                <?php echo $form->field($model, 'monthly_charge')->textInput(['id' => 'monthly-charge']) ?>
+            </div>
+           
+            
+        </div>
+    </div>
+</div>
                 <div class="row">
                     <div class="col-md-6">
                         <?php echo $form->field($model, 'phone')->textInput(['maxlength' => true]) ?>

@@ -35,7 +35,7 @@ use yii\web\JsExpression;
                     <?php echo $form->field($model, 'title')->textInput(['maxlength' => true])?>
                 </div>
                 <p><strong>Service:</strong> <?= $model->service? $model->service->name : 'N/A' ?></p>
-                <p><strong>Clinic Group/Client:</strong> <?= $model->client? $model->client->title : 'N/A' ?></p>
+                <p><strong>Clinic Group/Clients:</strong> <?= $model->client? $model->client->title : 'N/A' ?></p>
                 <p><strong>Provider:</strong> <?= $model->provider? $model->provider->title : 'N/A' ?></p>
                 <p><strong>Contract:</strong> <?= $model->contract? $model->contract->title : 'N/A' ?></p>
                 <p><strong>Title:</strong> <?= $model->title ?></p>
