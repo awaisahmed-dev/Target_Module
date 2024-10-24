@@ -48,8 +48,41 @@ use yii\web\JsExpression;
                         ]
                     ]
                 ) ?>
-                <?php echo $form->field($model, 'start_time')->textInput()->hint("Enter Time in 24 hours like 12:12 or 18:00") ?>
-                <?php echo $form->field($model, 'end_time')->textInput()->hint("Enter Time in 24 hours like 12:12 or 18:00") ?>
+               <?php echo $form->field($model, 'start_time')->widget(
+                    DateTimePicker::class,
+                    [
+                        // 'type' => DateTimePicker::TYPE_INLINE,
+                        'pluginOptions' => [
+                            'dateFormat'=> 'dd/mm/yy',
+                            'timeFormat'=> 'hh:mm:ss',
+                            'showMeridian' => true,
+                            'autoclose' => true,
+                            'stepHour'=> 2,
+                            'stepMinute'=> 10,
+
+                            // 'minView'=> 2,
+
+                            'todayBtn' => true,
+                        ]
+                    ]
+                ) ?>
+
+                <?php echo $form->field($model, 'end_time')->widget(
+                    DateTimePicker::class,
+                    [
+                        // 'type' => DateTimePicker::TYPE_INLINE,
+                        'pluginOptions' => [
+                            'dateFormat'=> 'dd/mm/yy',
+                            'timeFormat'=> 'hh:mm:ss',
+                            // 'showMeridian' => true,
+                            'autoclose' => true,
+                            // 'minView'=> 2,
+                            'stepMinute'=> 15,
+                            'todayBtn' => true,
+                        ]
+                    ]
+                ) ?>
+               
                 
                 <?php if(Yii::$app->user->role != "provide"): ?>
                     
