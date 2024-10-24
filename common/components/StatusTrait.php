@@ -21,6 +21,15 @@ trait StatusTrait
             07 => 'Not Required/Out Of Scope',
         ];
     }
+    public static function getContractStatusOptions(): array
+    {
+        
+        return [ 
+            0 => 'Inactive',
+            1 => 'Active',
+           
+        ];
+    }
     public static function getIssueTypeOptions(): array
     {
         

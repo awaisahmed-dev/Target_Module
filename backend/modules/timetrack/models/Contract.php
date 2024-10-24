@@ -8,6 +8,7 @@ use Yii;
 use yii\behaviors\BlameableBehavior;
 use yii\behaviors\SluggableBehavior;
 use yii\behaviors\TimestampBehavior;
+use common\components\StatusTrait;
 /**
  * This is the model class for table "contract".
  *
@@ -36,9 +37,9 @@ use yii\behaviors\TimestampBehavior;
  * @property Provider $provider
  */
 class Contract extends \yii\db\ActiveRecord
+
 {
-    const STATUS_INACTIVE = 0;
-    const STATUS_ACTIVE = 1;
+    use StatusTrait;
     const TYPES = [0 => 'Hourly', 1 => 'Per Patient', 3 => 'Fixed'];
     const CURRENCIES = [ 0 => 'USD', 1 => 'INR'];
     /**
@@ -72,6 +73,8 @@ class Contract extends \yii\db\ActiveRecord
             [['client_id'], 'exist', 'skipOnError' => true, 'targetClass' => Client::className(), 'targetAttribute' => ['client_id' => 'id']],
             [['organization_id'], 'exist', 'skipOnError' => true, 'targetClass' => Organization::className(), 'targetAttribute' => ['organization_id' => 'id']],
             [['provider_id'], 'exist', 'skipOnError' => true, 'targetClass' => Provider::className(), 'targetAttribute' => ['provider_id' => 'id']],
+            [['status'], 'in', 'range' => array_keys(self::getContractStatusOptions())]
+
         ];
     }
 
@@ -120,6 +123,11 @@ class Contract extends \yii\db\ActiveRecord
     public function getService()
     {
         return $this->hasOne(Service::className(), ['id' => 'service_id']);
+    }
+
+    public function getStatusLabel()
+    {
+        return self::getContractStatusOptions()[$this->status] ?? 'Unknown';
     }
     /**
      * Gets query for [[Client]].
