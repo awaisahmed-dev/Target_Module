@@ -68,7 +68,8 @@ $this->params['breadcrumbs'][] = $this->title;
     <?php $form = ActiveForm::begin(); ?>
     <div class="card">
         <div class="card-header">
-                <b>Clinic Group: </b> <?php echo $schedules[0]['schedule']->contract->client->title?>, <b>Provider: </b><?php echo $schedules[0]['schedule']->provider->title;?>, <b>Provider Fee:</b> $<?php echo $schedules[0]['schedule']->contract->provider_fee?>USD
+                <b>Clinic Group: </b> <?php echo $schedules[0]['schedule']->contract->client->title?>, <b>Provider: </b><?php echo $schedules[0]['schedule']->provider->title;?>
+                <!-- <b>Provider Fee:</b> $<?php echo $schedules[0]['schedule']->contract->provider_fee?>USD -->
         </div>
             <div class="card-body">
                 <?php echo $form->errorSummary($model); ?>
