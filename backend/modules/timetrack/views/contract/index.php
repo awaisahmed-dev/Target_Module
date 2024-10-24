@@ -4,6 +4,7 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use yii\helpers\Url;
 use backend\modules\timetrack\models\Client;
+use backend\modules\timetrack\models\Contract;
 use backend\modules\timetrack\models\Provider;
 use backend\modules\general_options\models\Service;
 use yii\helpers\ArrayHelper;
@@ -52,7 +53,9 @@ $this->params['breadcrumbs'][] = $this->title;
                     'title',
                     
                     // 'details:ntext',
-                    ['attribute' => 'type', 'value' => function($model) { return $model->types[$model->type]; }],
+                    ['attribute' => 'type', 'value' => function($model) { return Contract::TYPES[$model->type]; },
+                     'filter' =>  Contract::TYPES, 
+                    ],
                     // 'type',
                     
                     // ['attribute' => 'provider_fee', 'visible'=> Yii::$app->user->role != "client"],
