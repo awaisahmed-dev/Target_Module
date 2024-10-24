@@ -75,14 +75,15 @@ use yii\web\JsExpression;
 
     <div class="row">
                     <div class="col-md-4">
-        <?= $form->field($model, 'cell_number')->textInput(['maxlength' => true])->label("Phone")?>
+        <?= $form->field($model, 'phone')->textInput(['maxlength' => true])->label("Phone")?>
                     </div>
                     <div class="col-md-4">
-    <?= $form->field($model, 'fax')->textInput(['maxlength' => true])->label('Fax') ?>
-        </div>
+                    <?= $form->field($model, 'cell_number')->textInput(['maxlength' => true])?>
+   
+                   </div>
         
                     <div class="col-md-4">
-        <?= $form->field($model, 'phone')->textInput(['maxlength' => true])->label('Business Phone') ?>
+                    <?= $form->field($model, 'fax')->textInput(['maxlength' => true])->label('Fax') ?>
                     </div>
     </div>
         <div class="row">

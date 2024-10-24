@@ -52,6 +52,7 @@ $this->params['breadcrumbs'][] = $this->title;
             'user.email',
             'phone',
             'cell_number',
+            'fax',
             'work_at',
             'date_of_birth:date',
             'address:ntext',
