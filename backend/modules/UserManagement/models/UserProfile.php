@@ -71,7 +71,7 @@ class UserProfile extends ActiveRecord
             [[ 'firstname', 'middlename', 'lastname', 'surname', 'father_name', 'mother_name', 'email_alternate',
                 'date_of_birth', 'CNIC', 'nationality', 'passport_number', 'domicile',  'qualification', 'profession',
                 'job_title', 'join_date', 'last_date', 'is_working', 'disablity', 'medical_concern', 
-                'social_activity', 'languages', 'phone', 'visit_abroad', 'work_at',
+                'social_activity', 'languages', 'phone','fax', 'visit_abroad', 'work_at',
                 'npi_number', 'dmv_state', 'dl_expiration', 'cv_uploaded', 'cv_date', 'npdb_reviewed', 'npdb_date', 'cme_60_day',
                 'cahq_number', 'cahq_username', 'cahq_password', 'pecos_login', 'pecos_password', 
             ], 'string', 'max' => 15],
@@ -109,6 +109,7 @@ class UserProfile extends ActiveRecord
             'cahq_password' => "CAHQ Password",
             'pecos_login' => "PECOS Login",
             'pecos_password' => "PECOS Password",
+            'cell_number' => "Cell Number",
         ];
     }
 
