@@ -9,6 +9,7 @@ use backend\modules\timetrack\models\Provider;
 use backend\modules\general_options\models\Service;
 use yii\helpers\ArrayHelper;
 
+
 /**
  * @var yii\web\View $this
  * @var backend\modules\timetrack\models\search\ContractSearch $searchModel
@@ -73,7 +74,13 @@ $this->params['breadcrumbs'][] = $this->title;
                     // 'additional_fee',
                     
                     // 'currency',
-                    'status:statuslabel',
+                    [
+                        'attribute' => 'status',
+                        'format'=>'statuslabel',
+                        'label' => 'Status',
+                        'filter' => Contract::getContractStatusOptions(),
+                    ],
+                
                     'start_date:date',
                     'end_date:date',
                    
