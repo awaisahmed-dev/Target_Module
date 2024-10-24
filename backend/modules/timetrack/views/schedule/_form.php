@@ -80,7 +80,7 @@ use yii\web\JsExpression;
                 <a class="btn btn-primary float-right mb-2" data-toggle="collapse" href="#collapseStartEnd" role="button" aria-expanded="false" aria-controls="collapseStartEnd">    Or Set Schedule Start/End Dates  </a> 
                      </div>
                      </div>
-                     <div class="collapse" id="collapseStartEnd">
+                     <div class="<?php if($model->follow_contract_dates ==1) echo "collapse"?>" id="collapseStartEnd">
                         <div class="card card-body">
                         <?php echo $form->field($model, 'start_date')->widget(
                             DateTimePicker::class,
