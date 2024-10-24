@@ -207,6 +207,10 @@ class Contract extends \yii\db\ActiveRecord
             if(!isset($this->organization_id) && $insert)
               $this->organization_id = Yii::$app->user->organization->id;
 
+            if((!isset($this->end_date) or !$this->end_date) && ($this->start_date!=""))  // Set end date if left blank on create contract
+              $this->end_date = date('Y-m-d', strtotime($this->start_date.' + 1 year'));
+
+
         }
 
         return parent::beforeSave($insert);

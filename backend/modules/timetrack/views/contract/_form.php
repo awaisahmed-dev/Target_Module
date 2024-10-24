@@ -69,7 +69,7 @@ use yii\web\JsExpression;
                             'todayBtn' => true,
                         ]
                     ]
-                ) ?>
+                ) ->hint(" Leave blank to set for one year.") ?>
 
                 <?php echo $form->field($model, 'threshold')->textInput(['maxlength' => true]) ?>
                 <?php echo $form->field($model, 'status')->dropdownList(['1' => 'Active', '0' => 'Inactive']) ?>
