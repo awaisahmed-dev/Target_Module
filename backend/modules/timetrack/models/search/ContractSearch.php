@@ -12,6 +12,9 @@ use backend\modules\timetrack\models\Contract;
  */
 class ContractSearch extends Contract
 {
+    public $start_date;
+public $end_date;
+
     /**
      * @inheritdoc
      */
@@ -21,6 +24,7 @@ class ContractSearch extends Contract
             [['id', 'organization_id', 'service_id', 'client_id', 'provider_id', 'type', 'currency', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['title', 'details', 'additional_fee_label', 'start_date', 'end_date'], 'safe'],
             [['provider_fee', 'additional_fee', 'client_charges'], 'number'],
+            [['start_date', 'end_date'], 'safe'],
         ];
     }
 
@@ -51,6 +55,12 @@ class ContractSearch extends Contract
 
         if (!($this->load($params) && $this->validate())) {
             return $dataProvider;
+        }
+        if ($this->start_date) {
+            $query->andFilterWhere(['>=', 'start_date', strtotime($this->start_date)]);
+        }
+        if ($this->end_date) {
+            $query->andFilterWhere(['>=', 'end_date', strtotime($this->end_date)]);
         }
 
         $query->andFilterWhere([

@@ -8,6 +8,8 @@ use backend\modules\timetrack\models\Provider;
 use backend\modules\general_options\models\Service;
 use yii\helpers\ArrayHelper;
 use backend\modules\timetrack\models\Contract;
+use kartik\date\DatePicker;
+
 
 /**
  * @var yii\web\View $this
@@ -78,8 +80,32 @@ $this->params['breadcrumbs'][] = $this->title;
                         'filter' => Contract::getContractStatusOptions(),
                     ],
                 
-                    'start_date:date',
-                    'end_date:date',
+                    [
+                        'attribute' => 'start_date',
+                        'format' => 'date',
+                        'filter' => DatePicker::widget([
+                            'model' => $searchModel,
+                            'attribute' => 'start_date',
+                            'options' => ['placeholder' => 'Start Date'],
+                            'pluginOptions' => [
+                                'autoclose' => true,
+                                'format' => 'yyyy-mm-dd',
+                            ],
+                        ]),
+                    ],
+                    [
+                        'attribute' => 'end_date',
+                        'format' => 'date',
+                        'filter' => DatePicker::widget([
+                            'model' => $searchModel,
+                            'attribute' => 'end_date',
+                            'options' => ['placeholder' => 'End Date'],
+                            'pluginOptions' => [
+                                'autoclose' => true,
+                                'format' => 'yyyy-mm-dd',
+                            ],
+                        ]),
+                    ],
                    
                     // 'created_by',
                     // 'updated_by',
