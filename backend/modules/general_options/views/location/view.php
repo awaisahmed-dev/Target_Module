@@ -43,7 +43,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'address:ntext',
                     'city',
                     'postal_code',
-                    'state',
+                    'state_id',
                     'county',
                     'type',
                     'dmh_level',
