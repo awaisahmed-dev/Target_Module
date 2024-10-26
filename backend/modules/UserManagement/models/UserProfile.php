@@ -113,6 +113,7 @@ class UserProfile extends ActiveRecord
             'cahq_password' => "CAHQ Password",
             'pecos_login' => "PECOS Login",
             'pecos_password' => "PECOS Password",
+            'state_id'=> "State",
         ];
     }
 
