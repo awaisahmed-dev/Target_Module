@@ -3,6 +3,7 @@
 use yii\helpers\Html;
 use yii\widgets\DetailView;
 use yii\bootstrap4\Tabs;
+use app\models\State;
 
 /**
  * @var yii\web\View $this
@@ -78,14 +79,26 @@ $this->params['breadcrumbs'][] = $this->title;
             <?php foreach($model->credentials as $index=> $credential):
                 
                $tabItems[$index] = [
-                    'label' => $credential->state ."/". $credential->medical_license,
+                  'label' => (isset(State::getStateList()[$credential->state]) ? State::getStateList()[$credential->state] : 'Unknown State') . "/" . $credential->medical_license,
+
                     'content' =>  DetailView::widget([
                         'model' => $credential,
                         'attributes' => [
                             // 'id',
                             // 'organization_id',
-                            ['attribute' => 'state', 'value' => function($model) use ($credential) { return $model->state.Html::a( "<i class='fas fa-pencil'></i> Update Credentail", 
-                                ['credentials/update', 'id' => $credential->id], ['class' => 'btn btn-primary float-right ml-2'])  ; }, 'format' => 'raw'],
+                            ['attribute' => 'state', 
+    'value' => function($model) use ($credential) { 
+        // Get the list of states
+        $stateList = State::getStateList(); 
+        // Return the state name based on the state_id
+        return isset($stateList[$model->state]) ? 
+            $stateList[$model->state] . Html::a("<i class='fas fa-pencil'></i> Update Credential", 
+            ['credentials/update', 'id' => $credential->id], ['class' => 'btn btn-primary float-right ml-2']) 
+            : 'Unknown State'; 
+    }, 
+    'format' => 'raw'
+],
+
                             ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }],
                             'medical_license',
                             'medical_license_expiration_date:date',

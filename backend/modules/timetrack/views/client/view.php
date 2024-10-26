@@ -43,7 +43,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'county',
                     'website:url',
                     'address:ntext',
-                    'state',
+                    'state_id',
                     'type',
                     'dmh_level',
                     'clinic_license',

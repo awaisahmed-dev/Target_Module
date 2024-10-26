@@ -80,21 +80,7 @@ use yii\widgets\Pjax;
         </div>
     </div>
 </div>
-
-
-<<<<<<< HEAD
-
-               
-=======
-                <?php echo $form->field($model, 'per_day_fee')->textInput() ?>
-                <?php echo $form->field($model, 'student_supervision_wk')->textInput() ?>
-                <?php echo $form->field($model, 'in_person')->textInput() ?>
-
->>>>>>> z_ticket69
-                
-                
-
-                <?php echo $form->field($model, 'status')->dropdownList(['1' => 'Active', '0' => 'Inactive']) ?>
+<?php echo $form->field($model, 'status')->dropdownList(['1' => 'Active', '0' => 'Inactive']) ?>
                 
             
             <div class="card-footer">
