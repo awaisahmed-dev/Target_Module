@@ -4,7 +4,7 @@ namespace backend\modules\timetrack\models;
 use yii\behaviors\BlameableBehavior;
 use yii\behaviors\SluggableBehavior;
 use yii\behaviors\TimestampBehavior;
-
+use app\models\State;
 use Yii;
 
 /**
@@ -79,6 +79,7 @@ class Credentials extends \yii\db\ActiveRecord
             'credentialing' => 'Credentialing',
             'pave_username' => 'PAVE Username',
             'pave_password' => 'PAVE Password',
+            'provider_id' =>'Provider'
         ];
     }
 
@@ -101,6 +102,10 @@ class Credentials extends \yii\db\ActiveRecord
     {
         return $this->hasOne(Provider::className(), ['id' => 'provider_id']);
     }
+    public function getStates()
+{
+    return State::getStateList(); 
+}
 
     /**
      * {@inheritdoc}

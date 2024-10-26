@@ -6,6 +6,8 @@ use trntv\filekit\behaviors\UploadBehavior;
 use backend\modules\UserManagement\models\iUser as User ;
 use Yii;
 use yii\db\ActiveRecord;
+use app\models\State;
+
 
 /**
  * This is the model class for table "user_profile".
@@ -64,6 +66,8 @@ class UserProfile extends ActiveRecord
     {
         return [
             [['user_id'], 'required'],
+            [['state_id'], 'integer'],
+            
             [['firstname', 'lastname'], 'required', 'on' => 'create_provider'],
             [['user_id', 'gender', ], 'integer'],
             [['gender'], 'in', 'range' => [NULL, self::GENDER_FEMALE, self::GENDER_MALE]],
@@ -109,7 +113,6 @@ class UserProfile extends ActiveRecord
             'cahq_password' => "CAHQ Password",
             'pecos_login' => "PECOS Login",
             'pecos_password' => "PECOS Password",
-            'cell_number' => "Cell Number",
         ];
     }
 
@@ -145,6 +148,11 @@ class UserProfile extends ActiveRecord
         return
                 $this->getCompany();
     }
+
+    public function getStates()
+{
+    return State::getStateList(); 
+}
 
     
 }

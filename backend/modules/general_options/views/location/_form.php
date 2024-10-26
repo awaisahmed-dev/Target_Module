@@ -54,6 +54,7 @@ use yii\widgets\Pjax;
                     <div class="col-md-6">
                         <?php echo $form->field($model, 'fax')->textInput(['maxlength' => true]) ?>
                     </div>
+
                     
                 </div>
 
@@ -68,8 +69,18 @@ use yii\widgets\Pjax;
                 
                 <div class="row">
                     <div class="col-md-6">
+                    <?php echo $form->field($model, 'state_id')->dropDownList(
+            $model->getStates(), 
+            [
+                'prompt' => 'Select State', 
+                'id' => 'state-dropdown'
+            ]
+        ); ?>
+        </div>
+                    <div class="col-md-6">
                         <?php echo $form->field($model, 'city')->textInput(['maxlength' => true]) ?>
                     </div>
+
                     <div class="col-md-6">
                         <?php echo $form->field($model, 'postal_code')->textInput(['maxlength' => true]) ?>
                     </div>

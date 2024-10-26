@@ -25,6 +25,18 @@ use yii\widgets\Pjax;
                 <?php endif;?>
                 <?php echo $form->field($profileModel, 'cell_number')->textInput() ?>
                 <?php echo $form->field($profileModel, 'address')->textarea(['rows' => 3]) ?>
+                <div class="row">
+    <div class="col-md-6">
+    <?php echo $form->field($model, 'state_id')->dropDownList(
+            $model->getStates(), 
+            [
+                'prompt' => 'Select State', 
+                'id' => 'state-dropdown'
+            ]
+        ); ?>
+
+    </div>
+    </div>
                 
                 <?php //echo $form->field($model, 'organization_id')->textInput() ?>
                 <?php if(!$model->isNewRecord) echo $form->field($model, 'title')->textInput() ?>
@@ -70,8 +82,15 @@ use yii\widgets\Pjax;
 </div>
 
 
+<<<<<<< HEAD
 
                
+=======
+                <?php echo $form->field($model, 'per_day_fee')->textInput() ?>
+                <?php echo $form->field($model, 'student_supervision_wk')->textInput() ?>
+                <?php echo $form->field($model, 'in_person')->textInput() ?>
+
+>>>>>>> z_ticket69
                 
                 
 
