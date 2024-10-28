@@ -200,6 +200,9 @@ $('#firstname, #lastname, #surname').on('input', function() {
 
 $(document).ready(function () {
     let providerData; // Variable to hold provider data in memory
+    const apiUrl = (window.location.hostname.includes('local') || window.location.hostname === 'localhost') 
+                   ? 'http://api_timetrack.local/v1/provider' 
+                   : 'https://apitt.pmpimed.com/v1/provider'; // Set API URL based on environment
 
     // Check if localStorage has provider data or if it needs to be refreshed
     if (!localStorage.getItem('encryptedProviders') || isDataOutdated()) {
@@ -220,9 +223,8 @@ $(document).ready(function () {
 
     // Function to load all providers and store them in encrypted format
     function loadAllProviders() {
-        const url = 'http://api_timetrack.local/v1/provider'; // Fetch all providers
         $.ajax({
-            url: url,
+            url: apiUrl, // Use the defined API URL
             type: 'GET',
             dataType: 'json',
             success: function (data) {
@@ -250,15 +252,14 @@ $(document).ready(function () {
         }
 
         let latestUpdatedAt;
-        const url = 'http://api_timetrack.local/v1/provider'; // Fetch the latest provider data to compare
-
+        
         $.ajax({
-            url: url,
+            url: apiUrl, // Uses the defined API URL
             type: 'GET',
             dataType: 'json',
-            async: false, // Synchronously get the updated_at value
+            async: false,
             success: function (data) {
-                latestUpdatedAt = getLatestUpdatedAt(data); // Extract the latest updated_at timestamp from the server
+                latestUpdatedAt = getLatestUpdatedAt(data); 
             },
             error: function () {
                 alert('Error checking data update.');
@@ -271,7 +272,6 @@ $(document).ready(function () {
 
     // Helper function to extract the latest updated_at timestamp from providers
     function getLatestUpdatedAt(data) {
-       
         return Math.max(...data.map(provider => parseInt(provider.updated_at))); // Get the latest timestamp
     }
 
