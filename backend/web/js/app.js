@@ -178,124 +178,108 @@ document.addEventListener('DOMContentLoaded', function () {
   document.getElementById('provider-dropdown').addEventListener('change', updateTitle);
 });
 
-$(document).ready(function() {
-  
-  function getFullName() {
-      var firstName = $('#firstname').val();
-      var lastName = $('#lastname').val();
-      var surname = $('#surname').val();
-      
-      var fullName = firstName + ' ' + lastName;
-      if (surname) {
-          fullName += ', ' + surname;
-      }
-      return fullName;
-  }
-$('#firstname, #lastname, #surname').on('input', function() {
-      var fullName = getFullName();
-      $('#full_name').val(fullName);  
-  });
-});
-
-
 $(document).ready(function () {
-    let providerData; // Variable to hold provider data in memory
-    const apiUrl = (window.location.hostname.includes('local') || window.location.hostname === 'localhost') 
-                   ? 'http://api_timetrack.local/v1/provider' 
-                   : 'https://apitt.pmpimed.com/v1/provider'; // Set API URL based on environment
+    let providerData;
+    
+    const apiUrl = (window.location.hostname.includes('local') || window.location.hostname === 'localhost')
+        ? 'http://api_timetrack.local/v1/provider'
+        : 'https://apitt.pmpimed.com/v1/provider';
 
-    // Check if localStorage has provider data or if it needs to be refreshed
-    if (!localStorage.getItem('encryptedProviders') || isDataOutdated()) {
-        loadAllProviders();
-    } else {
-        storeProviders(); 
+    if ($('#provider-dropdown').length > 0) {
+        initializeProviderSync();
+        
+        // Watch for changes in the updated_at input field
+        $('#test').on('change', function() {
+            const newUpdatedAt = $(this).val() || '0';
+            const storedUpdatedAt = localStorage.getItem('providersUpdatedAt') || '0';
+            
+            if (parseInt(newUpdatedAt) > parseInt(storedUpdatedAt)) {
+                console.log('Provider data update detected, refreshing...');
+                loadAllProviders(newUpdatedAt);
+            }
+        });
+    }
+
+    function initializeProviderSync() {
+        const currentUpdatedAt = $('#test').val() || '0';
+        const storedUpdatedAt = localStorage.getItem('providersUpdatedAt') || '0';
+
+        console.log('Provider currentUpdatedAt:', currentUpdatedAt);
+        console.log('Provider storedUpdatedAt:', storedUpdatedAt);
+
+        if (parseInt(currentUpdatedAt) > parseInt(storedUpdatedAt)) {
+            console.log('Loading fresh provider data from API...');
+            loadAllProviders(currentUpdatedAt);
+        } else {
+            console.log('Loading provider data from localStorage...');
+            storeProviders();
+        }
     }
 
     $('#provider-dropdown').on('change', function () {
         const providerId = $(this).val();
         if (providerId) {
-            populateProviderDetails(providerId);
+            // Always verify data is current before populating
+            const currentUpdatedAt = $('#test').val() || '0';
+            const storedUpdatedAt = localStorage.getItem('providersUpdatedAt') || '0';
+            
+            if (parseInt(currentUpdatedAt) > parseInt(storedUpdatedAt)) {
+                loadAllProviders(currentUpdatedAt);
+            } else {
+                populateProviderDetails(providerId);
+            }
             $('.provider-details').show();
         } else {
             $('.provider-details').hide();
         }
     });
 
-    // Function to load all providers and store them in encrypted format
-    function loadAllProviders() {
+    function loadAllProviders(currentUpdatedAt) {
         $.ajax({
-            url: apiUrl, // Use the defined API URL
+            url: apiUrl,
             type: 'GET',
             dataType: 'json',
             success: function (data) {
-                const latestUpdatedAt = getLatestUpdatedAt(data); // Extract latest updated_at
-                const encryptedData = encryptData(JSON.stringify(data)); // Encrypt provider data
-
-                localStorage.setItem('encryptedProviders', encryptedData); // Store encrypted providers
-                localStorage.setItem('providersUpdatedAt', latestUpdatedAt); // Store latest updated_at
-
-                providerData = data; // Set provider data in memory
-                storeProviders(); 
+                if (data && Array.isArray(data)) {
+                    const encryptedData = encryptData(JSON.stringify(data));
+                    localStorage.setItem('encryptedProviders', encryptedData);
+                    localStorage.setItem('providersUpdatedAt', currentUpdatedAt);
+                    providerData = data;
+                    
+                    // Refresh the current selection if exists
+                    const selectedProviderId = $('#provider-dropdown').val();
+                    if (selectedProviderId) {
+                        populateProviderDetails(selectedProviderId);
+                    }
+                }
             },
-            error: function () {
-                alert('Error loading provider data.');
+            error: function (xhr, status, error) {
+                console.error('Error loading provider data:', error);
             }
         });
     }
 
-    // Function to check if data in localStorage is outdated
-    function isDataOutdated() {
-        const storedUpdatedAt = localStorage.getItem('providersUpdatedAt'); // Get the timestamp from localStorage
-
-        if (!storedUpdatedAt) {
-            return true; // If there's no timestamp, consider the data outdated
-        }
-
-        let latestUpdatedAt;
-        
-        $.ajax({
-            url: apiUrl, // Uses the defined API URL
-            type: 'GET',
-            dataType: 'json',
-            async: false,
-            success: function (data) {
-                latestUpdatedAt = getLatestUpdatedAt(data); 
-            },
-            error: function () {
-                alert('Error checking data update.');
-            }
-        });
-
-        // Compare the server's updated_at value with the one stored in localStorage
-        return parseInt(latestUpdatedAt) > parseInt(storedUpdatedAt); // Return true if server's data is newer
-    }
-
-    // Helper function to extract the latest updated_at timestamp from providers
-    function getLatestUpdatedAt(data) {
-        return Math.max(...data.map(provider => parseInt(provider.updated_at))); // Get the latest timestamp
-    }
-
-    // Encrypt provider data
+    // Keep existing encrypt/decrypt functions
     function encryptData(data) {
-        return btoa(data); 
+        return btoa(data);
     }
 
-    // Decrypt provider data
     function decryptData(encryptedData) {
-        return atob(encryptedData); 
+        return atob(encryptedData);
     }
 
-    // Store the decoded providers in memory
     function storeProviders() {
         const encryptedData = localStorage.getItem('encryptedProviders');
-        const decryptedData = decryptData(encryptedData);
-        providerData = JSON.parse(decryptedData); // Parse and store provider data in memory
+        if (encryptedData) {
+            const decryptedData = decryptData(encryptedData);
+            providerData = JSON.parse(decryptedData);
+        } else {
+            providerData = [];
+        }
     }
 
-    // Function to populate provider details based on the selected provider
     function populateProviderDetails(providerId) {
         const provider = providerData.find(p => p.id == providerId);
-
         if (provider) {
             $('#per-hr').text(provider.per_hour_fee || 'N/A');
             $('#initial-visit').text(provider.per_occurence_initial_fee || 'N/A');
@@ -307,105 +291,106 @@ $(document).ready(function () {
         }
     }
 });
-
-
-
 $(document).ready(function () {
     let clientData; // Variable to hold client data in memory
+    
+    const apiUrl = (window.location.hostname.includes('local') || window.location.hostname === 'localhost')
+        ? 'http://api_timetrack.local/v1/client'
+        : 'https://apitt.pmpimed.com/v1/client';
 
-    // Load client data if it doesn't exist in localStorage or if it is outdated
-    if (!localStorage.getItem('encryptedClients') || isClientDataOutdated()) {
-        loadAllClients();
-    } else {
-        storeClients(); 
+    if ($('#client-dropdown').length > 0) {
+        initializeClientSync();
+        
+        // Watch for changes in the updated_at input field
+        $('#clientup').on('change', function() {
+            const newUpdatedAt = $(this).val() || '0';
+            const storedUpdatedAt = localStorage.getItem('clientsUpdatedAt') || '0';
+            
+            if (parseInt(newUpdatedAt) > parseInt(storedUpdatedAt)) {
+                console.log('Client data update detected, refreshing...');
+                loadAllClients(newUpdatedAt);
+            }
+        });
     }
 
-    // Event listener for client dropdown
+    function initializeClientSync() {
+        const currentUpdatedAt = $('#clientup').val() || '0';
+        const storedUpdatedAt = localStorage.getItem('clientsUpdatedAt') || '0';
+
+        console.log('Client currentUpdatedAt:', currentUpdatedAt);
+        console.log('Client storedUpdatedAt:', storedUpdatedAt);
+
+        if (parseInt(currentUpdatedAt) > parseInt(storedUpdatedAt)) {
+            console.log('Loading fresh client data from API...');
+            loadAllClients(currentUpdatedAt);
+        } else {
+            console.log('Loading client data from localStorage...');
+            storeClients();
+        }
+    }
+
     $('#client-dropdown').on('change', function () {
         const clientId = $(this).val();
         if (clientId) {
-            populateClientDetails(clientId);
+            // Always verify data is current before populating
+            const currentUpdatedAt = $('#clientup').val() || '0';
+            const storedUpdatedAt = localStorage.getItem('clientsUpdatedAt') || '0';
+            
+            if (parseInt(currentUpdatedAt) > parseInt(storedUpdatedAt)) {
+                loadAllClients(currentUpdatedAt);
+            } else {
+                populateClientDetails(clientId);
+            }
             $('.client-details').show();
         } else {
             $('.client-details').hide();
         }
     });
 
-    // Function to load all clients and store them in encrypted format
-    function loadAllClients() {
-        const url = 'http://api_timetrack.local/v1/client'; // Fetch all clients
+    function loadAllClients(currentUpdatedAt) {
         $.ajax({
-            url: url,
+            url: apiUrl,
             type: 'GET',
             dataType: 'json',
             success: function (data) {
-                const latestUpdatedAt = getLatestUpdatedAt(data); // Extract latest updated_at
-                const encryptedData = encryptData(JSON.stringify(data)); // Encrypt client data
-                
-                localStorage.setItem('encryptedClients', encryptedData); // Store encrypted clients
-                localStorage.setItem('clientsUpdatedAt', latestUpdatedAt); // Store latest updated_at
-
-                clientData = data; 
+                if (data && Array.isArray(data)) {
+                    const encryptedData = encryptData(JSON.stringify(data));
+                    localStorage.setItem('encryptedClients', encryptedData);
+                    localStorage.setItem('clientsUpdatedAt', currentUpdatedAt);
+                    clientData = data;
+                    
+                    // Refresh the current selection if exists
+                    const selectedClientId = $('#client-dropdown').val();
+                    if (selectedClientId) {
+                        populateClientDetails(selectedClientId);
+                    }
+                }
             },
-            error: function () {
-                alert('Error loading client data.');
+            error: function (xhr, status, error) {
+                console.error('Error loading client data:', error);
             }
         });
     }
 
-    // Function to check if data in localStorage is outdated
-    function isClientDataOutdated() {
-        const storedUpdatedAt = localStorage.getItem('clientsUpdatedAt'); // Get the timestamp from localStorage
-
-        if (!storedUpdatedAt) {
-            return true; // If there's no timestamp, consider the data outdated
-        }
-
-        let latestUpdatedAt;
-        const url = 'http://api_timetrack.local/v1/client'; // Fetch the latest client data to compare
-
-        $.ajax({
-            url: url,
-            type: 'GET',
-            dataType: 'json',
-            async: false, // Synchronously get the updated_at value
-            success: function (data) {
-                latestUpdatedAt = getLatestUpdatedAt(data); // Extract the latest updated_at timestamp from the server
-            },
-            error: function (jqXHR, textStatus, errorThrown) {
-                console.error("Error fetching latest client data:", textStatus, errorThrown); // Log detailed error info
-                alert('Error checking data update. Please check the console for more details.'); // Alert the user
-            }
-        });
-
-        // Compare the server's updated_at value with the one stored in localStorage
-        return parseInt(latestUpdatedAt) > parseInt(storedUpdatedAt); // Return true if server's data is newer
-    }
-
-    // Helper function to extract the latest updated_at timestamp from clients
-    function getLatestUpdatedAt(data) {
-        
-        return Math.max(...data.map(client => parseInt(client.updated_at))); // Get the latest timestamp
-    }
-
-    // Encrypt client data
+    // Keep existing encrypt/decrypt functions
     function encryptData(data) {
-        return btoa(data); 
+        return btoa(data);
     }
 
-    // Decrypt client data
     function decryptData(encryptedData) {
-        return atob(encryptedData); 
+        return atob(encryptedData);
     }
 
-    // Store the decoded clients in memory
     function storeClients() {
         const encryptedData = localStorage.getItem('encryptedClients');
-        const decryptedData = decryptData(encryptedData);
-        clientData = JSON.parse(decryptedData);
+        if (encryptedData) {
+            const decryptedData = decryptData(encryptedData);
+            clientData = JSON.parse(decryptedData);
+        } else {
+            clientData = [];
+        }
     }
 
-    // Function to populate client details based on the selected client
     function populateClientDetails(clientId) {
         const client = clientData.find(c => c.id == clientId);
         if (client) {
