@@ -4,6 +4,8 @@ use yii\helpers\Html;
 use yii\bootstrap4\ActiveForm;
 use kartik\datetime\DateTimePicker;
 use yii\web\JsExpression;
+use backend\modules\timetrack\models\Provider;
+use backend\modules\timetrack\models\Client;
 
 /**
  * @var yii\web\View $this
@@ -26,6 +28,9 @@ use yii\web\JsExpression;
                 
                 <?php echo $form->field($model, 'provider_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                 $providers,                'id',                'title'            ), ['prompt' => 'Select Provider','id' => 'provider-dropdown']) ?>
+               <input type="text" name="provider" id="test" value="<?php echo Provider::find()->orderBy(['updated_at' => SORT_DESC])->one()->updated_at?>" />
+
+                <input type= "text" name="client" id="clientup" value="<?php echo  Client::find()->orderBy(['updated_at' => SORT_DESC])->one()->updated_at?>" />
                 <?php echo $form->field($model, 'title')->textInput(['maxlength' => true,'id' => 'title-input'])->hint('For Provider Full Name, Provider Title - With Abbreviated Clinic/Client Group Name') ?>
                 <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
                 <?php echo $form->field($model, 'type')->inline(true)->radioList($types,['id' => 'contract-type']) ?>
