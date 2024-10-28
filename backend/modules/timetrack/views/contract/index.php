@@ -82,13 +82,16 @@ $this->params['breadcrumbs'][] = $this->title;
                 
                     [
                         'attribute' => 'start_date',
+                       
                         'format' => 'date',
                         'filter' => DatePicker::widget([
                             'model' => $searchModel,
                             'attribute' => 'start_date',
-                            'options' => ['placeholder' => 'Start Date'],
+                            
+                            'options' => ['placeholder' => 'Start Date','style' => 'width: 200 px'],
+                            
                             'pluginOptions' => [
-                                'autoclose' => true,
+                                
                                 'format' => 'yyyy-mm-dd',
                             ],
                         ]),
