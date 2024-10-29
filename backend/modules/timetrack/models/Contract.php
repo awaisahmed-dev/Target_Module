@@ -40,7 +40,6 @@ class Contract extends \yii\db\ActiveRecord
 
 {
 
-   
     use StatusTrait;
     const TYPES = [0 => 'Hourly', 1 => 'Per Patient', 3 => 'Fixed'];
 
