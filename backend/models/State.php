@@ -70,6 +70,10 @@ public static function getStateList()
 
     return $stateList;
 }
+public function __toString()
+    {
+        return "State ID: {$this->id}, Name: {$this->state_name}";
+    }
 
 
 

@@ -62,6 +62,13 @@ $this->params['breadcrumbs'][] = $this->title;
                     'student_supervision_wk:currency',
                     'per_day_fee:currency',
                     'in_person',
+                    [
+                        'attribute' => 'state_id',
+                        'label' => 'State',
+                        'value' => function($model) {
+                            return $model->state ? $model->state->state_name : 'Unknown State';
+                        },
+                    ],
                     
                     'status:statuslabel',
                     'created_by:userlabel',

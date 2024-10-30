@@ -201,6 +201,10 @@ class Location extends \yii\db\ActiveRecord
     {
         return State::getStateList(); 
     }
+    public function getState()
+{
+    return $this->hasOne(State::class, ['id' => 'state_id'])->from(['state' => 'states']);
+}
 
     public static function find()
     {

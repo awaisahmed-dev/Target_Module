@@ -74,7 +74,9 @@ class Client extends \yii\db\ActiveRecord
     {
         return [
             //[['organization_id'], 'required'],
-            [['organization_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at', 'ma_user_id', 'client_user_id','state_id'], 'integer'],
+            [['organization_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at', 'ma_user_id', 'client_user_id'], 'integer'],
+            [['state_id'], 'integer'],
+            [['state_id'], 'exist', 'skipOnError' => true, 'targetClass' => State::className(), 'targetAttribute' => ['state_id' => 'id']],
             [['details', 'address'], 'string'],
             [['per_hour_charge', 'monthly_charge', 'fix_charge','per_pt'], 'number'],
             [['title', 'phone', 'website', 'city', 'fax','postal_code', 'county', 'type', 'dmh_level', 'clinic_license', 'dea_status', 'schedule_II_IV', 'emr', 'emr_staff_id', 'camera_ext', 'polycom_ip_address'], 'string', 'max' => 255],
@@ -144,10 +146,13 @@ class Client extends \yii\db\ActiveRecord
 
     public function getStates()
 {
-    return State::getStateList(); // Call the method you defined in the State model
+    return State::getStateList(); 
 }
     
-
+public function getState()
+{
+    return $this->hasOne(State::class, ['id' => 'state_id'])->from(['state' => 'states']);
+}
 
     /**
      * Gets query for [[Invoices]].

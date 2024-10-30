@@ -112,6 +112,12 @@ class Provider extends \yii\db\ActiveRecord
 {
     return State::getStateList(); // Call the method you defined in the State model
 }
+// In your Provider model
+public function getState()
+{
+    return $this->hasOne(State::class, ['id' => 'state_id']);
+}
+
     /**
      * Gets query for [[Credentials]].
      *

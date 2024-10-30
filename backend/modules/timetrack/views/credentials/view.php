@@ -10,6 +10,7 @@ use yii\widgets\DetailView;
 
 $this->title = $model->id;
 $this->params['breadcrumbs'][] = ['label' => Yii::t('backend', 'Credentials'), 'url' => ['index']];
+$this->params['breadcrumbs'][] = ['label' => 'Providers', 'url' => ['/time-track/provider/index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="credentials-view">
@@ -41,6 +42,13 @@ $this->params['breadcrumbs'][] = $this->title;
                     'credentialing',
                     'pave_username',
                     'pave_password',
+                    [
+                        'attribute' => 'state_id',
+                        'label' => 'State',
+                        'value' => function($model) {
+                            return $model->state ? $model->state->state_name : 'Unknown State';
+                        },
+                    ],
                     'status:statuslabel',
                     'created_by:userlabel',
                     'updated_by:userlabel',
