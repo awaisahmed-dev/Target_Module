@@ -47,6 +47,15 @@ use yii\widgets\Pjax;
         </div>
     </div>
 </div>
+<div class="row">
+                    <div class="col-md-6">
+                        <?php echo $form->field($model, 'phone')->textInput(['maxlength' => true]) ?>
+                    </div>
+                    <div class="col-md-6">
+                        <?php echo $form->field($model, 'fax')->textInput(['maxlength' => true]) ?>
+                    </div>
+                    
+                </div>
     <div class="row">
     <div class="col-md-6">
         <?php echo $form->field($model, 'address')->textarea(['rows' => 2]) ?>
@@ -89,15 +98,7 @@ use yii\widgets\Pjax;
                 </h3>
                </div>
               <div class="card-body">
-              <div class="row">
-                    <div class="col-md-6">
-                        <?php echo $form->field($model, 'phone')->textInput(['maxlength' => true]) ?>
-                    </div>
-                    <div class="col-md-6">
-                        <?php echo $form->field($model, 'fax')->textInput(['maxlength' => true]) ?>
-                    </div>
-                    
-                </div>
+              
 
                 
                 
