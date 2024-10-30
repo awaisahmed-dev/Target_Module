@@ -33,7 +33,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'provider.title',
                     'details:ntext',
                     'start_date:date',
-                    'end_date:Date',
+                    // 'end_date:Date',
                     'shift',
                     'approved_by:userlabel',
                     'approved_at:datetime',
