@@ -92,6 +92,7 @@ class ContractController extends Controller
                 } elseif ($model->type == 2) {
                     $model->client_charges = $client->fix_charge;
                 }
+                
             }
 
             if ($provider !== null) {
