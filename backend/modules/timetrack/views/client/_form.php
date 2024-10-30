@@ -64,8 +64,8 @@ use yii\widgets\Pjax;
     </div>
 </div>
 
-<div class="row">
-    <div class="col-md-6">
+
+    
     <?php echo $form->field($model, 'state_id')->dropDownList(
             $model->getStates(), 
             [
@@ -74,11 +74,12 @@ use yii\widgets\Pjax;
             ]
         ); ?>
 
-    </div>
-    <div class="col-md-6">
+   
+    
+
+
         <?php echo $form->field($model, 'website')->textInput(['maxlength' => true]) ?>
-    </div>
-</div>
+    
 
 <div class="card">
                 <div class="card-header">
