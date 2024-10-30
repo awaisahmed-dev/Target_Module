@@ -23,6 +23,8 @@ $this->params['breadcrumbs'][] = $this->title;
                     'method' => 'post',
                 ],
             ]) ?>
+
+            <?php echo Html::a('Add Location', ['/general-options/location/create'], ['class' => 'btn btn-success float-right']) ?>
         </div>
         <div class="card-body">
             <?php echo DetailView::widget([
