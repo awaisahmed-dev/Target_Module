@@ -21,6 +21,7 @@ class Client extends \backend\modules\timetrack\models\Client implements Linkabl
             'monthly_charge',
             'fix_charge',
             'per_pt',
+            'updated_at',
             // Add other relevant fields
         ];
     }

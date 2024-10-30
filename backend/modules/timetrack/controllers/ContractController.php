@@ -78,17 +78,44 @@ class ContractController extends Controller
     public function actionCreate()
     {
         $model = new Contract();
+        if ($model->load(Yii::$app->request->post())) {
+            // Fetch the selected client after loading form data
+            $client = Client::findOne($model->client_id);
+            $provider = Provider::findOne($model->provider_id);
+            
+            // Check if the client exists and assign client charges based on type
+            if ($client !== null) {
+                if ($model->type == 0) {
+                    $model->client_charges = $client->per_hour_charge;
+                } elseif ($model->type == 1) {
+                    $model->client_charges = $client->per_pt;
+                } elseif ($model->type == 2) {
+                    $model->client_charges = $client->fix_charge;
+                }
+            }
 
-        if ($model->load(Yii::$app->request->post()) && $model->save()) {
-            return $this->redirect(['view', 'id' => $model->id]);
+            if ($provider !== null) {
+                if ($model->type == 0) {
+                    $model->provider_fee = $provider->per_hour_fee;
+                } elseif ($model->type == 1) {
+                    $model->provider_fee = $provider->per_occurence_initial_fee;
+                }
+               
+            }
+    
+           
+            if ($model->save()) {
+                return $this->redirect(['view', 'id' => $model->id]);
+            }
         }
+    
         return $this->render('create', [
             'model' => $model,
             'services' => Service::find()->where(['status' => Service::STATUS_ACTIVE])->all(),
             'clients' => Client::find()->where(['status' => Client::STATUS_ACTIVE])->all(),
             'providers' => Provider::find()->where(['status' => Provider::STATUS_ACTIVE])->all(),
-            'types' => Contract::TYPES, 'currencies' => Contract::CURRENCIES,
-            
+            'types' => Contract::TYPES,
+            'currencies' => Contract::CURRENCIES,
         ]);
     }
 
@@ -102,8 +129,34 @@ class ContractController extends Controller
     {
         $model = $this->findModel($id);
 
-        if ($model->load(Yii::$app->request->post()) && $model->save()) {
-            return $this->redirect(['view', 'id' => $model->id]);
+        if ($model->load(Yii::$app->request->post())) {
+            // Fetch the client based on the selected client_id
+            $client = Client::findOne($model->client_id);
+            $provider = Provider::findOne($model->provider_id);
+    
+            // Check if the client exists and set the client charges based on type
+            if ($client !== null) {
+                if ($model->type == 0) {
+                    $model->client_charges = $client->per_hour_charge;
+                } elseif ($model->type == 1) {
+                    $model->client_charges = $client->per_pt;
+                } elseif ($model->type == 2) {
+                    $model->client_charges = $client->fix_charge;
+                }
+            }
+            if ($provider !== null) {
+                if ($model->type == 0) {
+                    $model->provider_fee = $provider->per_hour_fee;
+                } elseif ($model->type == 1) {
+                    $model->provider_fee = $provider->per_occurence_initial_fee;
+                }
+               
+            }
+    
+           
+            if ($model->save()) {
+                return $this->redirect(['view', 'id' => $model->id]);
+            }
         }
         return $this->render('update', [
             'model' => $model,

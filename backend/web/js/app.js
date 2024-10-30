@@ -158,52 +158,6 @@ function addHoursToDate(dateStr, sHours, sMins) {
 
 }
 
-$(document).ready(function () {
-  $('#client-dropdown').on('change', function () {
-      const clientId = $(this).val();
-      if (clientId) {
-          loadClientData(clientId);
-      } else {
-          clearFeeFields();
-      }
-  });
-
-  function loadClientData(clientId) {
-      console.log("Selected Client ID:", clientId);
-      const url = 'http://api_timetrack.local/v1/client/view?id=' + clientId;
-
-      $.ajax({
-          url: url,
-          type: 'GET',
-          dataType: 'json',
-          xhrFields: {
-              withCredentials: true
-          },
-          success: function (data) {
-              console.log("Received data:", data);
-              $('#per-hour-charge').val(data.per_hour_charge || '');
-              $('#monthly-charge').val(data.monthly_charge || '');
-              $('#fix-charge').val(data.fix_charge || '');
-              $('#per-pt-charge').val(data.per_pt || '');
-          },
-          error: function (jqXHR, textStatus, errorThrown) {
-              console.error("Error Status:", textStatus);
-              console.error("Error Thrown:", errorThrown);
-              console.error("Response:", jqXHR.responseText);
-              alert('Error loading client data. Please check the console for details.');
-          }
-      });
-  }
-
-  function clearFeeFields() {
-      $('#per-hour-charge').val('');
-      $('#monthly-charge').val('');
-      $('#fix-charge').val('');
-      $('#per-pt-charge').val('');
-  }
-});
-
-
 function updateTitle() {
   var clientSelect = document.getElementById('client-dropdown');
   var providerSelect = document.getElementById('provider-dropdown');
@@ -224,23 +178,226 @@ document.addEventListener('DOMContentLoaded', function () {
   document.getElementById('provider-dropdown').addEventListener('change', updateTitle);
 });
 
-$(document).ready(function() {
-  
-  function getFullName() {
-      var firstName = $('#firstname').val();
-      var lastName = $('#lastname').val();
-      var surname = $('#surname').val();
-      
-      var fullName = firstName + ' ' + lastName;
-      if (surname) {
-          fullName += ', ' + surname;
-      }
-      return fullName;
-  }
-$('#firstname, #lastname, #surname').on('input', function() {
-      var fullName = getFullName();
-      $('#full_name').val(fullName);  
-  });
+$(document).ready(function () {
+    let providerData;
+    
+    const apiUrl = (window.location.hostname.includes('local') || window.location.hostname === 'localhost')
+        ? 'http://api_timetrack.local/v1/provider'
+        : 'https://apitt.pmpimed.com/v1/provider';
+
+    if ($('#provider-dropdown').length > 0) {
+        initializeProviderSync();
+        
+        // Watch for changes in the updated_at input field
+        $('#test').on('change', function() {
+            const newUpdatedAt = $(this).val() || '0';
+            const storedUpdatedAt = localStorage.getItem('providersUpdatedAt') || '0';
+            
+            if (parseInt(newUpdatedAt) > parseInt(storedUpdatedAt)) {
+                console.log('Provider data update detected, refreshing...');
+                loadAllProviders(newUpdatedAt);
+            }
+        });
+    }
+
+    function initializeProviderSync() {
+        const currentUpdatedAt = $('#test').val() || '0';
+        const storedUpdatedAt = localStorage.getItem('providersUpdatedAt') || '0';
+
+        console.log('Provider currentUpdatedAt:', currentUpdatedAt);
+        console.log('Provider storedUpdatedAt:', storedUpdatedAt);
+
+        if (parseInt(currentUpdatedAt) > parseInt(storedUpdatedAt)) {
+            console.log('Loading fresh provider data from API...');
+            loadAllProviders(currentUpdatedAt);
+        } else {
+            console.log('Loading provider data from localStorage...');
+            storeProviders();
+        }
+    }
+
+    $('#provider-dropdown').on('change', function () {
+        const providerId = $(this).val();
+        if (providerId) {
+            // Always verify data is current before populating
+            const currentUpdatedAt = $('#test').val() || '0';
+            const storedUpdatedAt = localStorage.getItem('providersUpdatedAt') || '0';
+            
+            if (parseInt(currentUpdatedAt) > parseInt(storedUpdatedAt)) {
+                loadAllProviders(currentUpdatedAt);
+            } else {
+                populateProviderDetails(providerId);
+            }
+            $('.provider-details').show();
+        } else {
+            $('.provider-details').hide();
+        }
+    });
+
+    function loadAllProviders(currentUpdatedAt) {
+        $.ajax({
+            url: apiUrl,
+            type: 'GET',
+            dataType: 'json',
+            success: function (data) {
+                if (data && Array.isArray(data)) {
+                    const encryptedData = encryptData(JSON.stringify(data));
+                    localStorage.setItem('encryptedProviders', encryptedData);
+                    localStorage.setItem('providersUpdatedAt', currentUpdatedAt);
+                    providerData = data;
+                    
+                    // Refresh the current selection if exists
+                    const selectedProviderId = $('#provider-dropdown').val();
+                    if (selectedProviderId) {
+                        populateProviderDetails(selectedProviderId);
+                    }
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('Error loading provider data:', error);
+            }
+        });
+    }
+
+    // Keep existing encrypt/decrypt functions
+    function encryptData(data) {
+        return btoa(data);
+    }
+
+    function decryptData(encryptedData) {
+        return atob(encryptedData);
+    }
+
+    function storeProviders() {
+        const encryptedData = localStorage.getItem('encryptedProviders');
+        if (encryptedData) {
+            const decryptedData = decryptData(encryptedData);
+            providerData = JSON.parse(decryptedData);
+        } else {
+            providerData = [];
+        }
+    }
+
+    function populateProviderDetails(providerId) {
+        const provider = providerData.find(p => p.id == providerId);
+        if (provider) {
+            $('#per-hr').text(provider.per_hour_fee || 'N/A');
+            $('#initial-visit').text(provider.per_occurence_initial_fee || 'N/A');
+            $('#follow-up').text(provider.per_occurence_follow_up_fee || 'N/A');
+            $('#np-supervision').text(provider.np_supervision_fee || 'N/A');
+            $('#student-supervision').text(provider.student_supervision_wk || 'N/A');
+            $('#per-day').text(provider.per_day_fee || 'N/A');
+            $('#in-person').text(provider.in_person || 'N/A');
+        }
+    }
 });
+$(document).ready(function () {
+    let clientData; // Variable to hold client data in memory
+    
+    const apiUrl = (window.location.hostname.includes('local') || window.location.hostname === 'localhost')
+        ? 'http://api_timetrack.local/v1/client'
+        : 'https://apitt.pmpimed.com/v1/client';
 
+    if ($('#client-dropdown').length > 0) {
+        initializeClientSync();
+        
+        // Watch for changes in the updated_at input field
+        $('#clientup').on('change', function() {
+            const newUpdatedAt = $(this).val() || '0';
+            const storedUpdatedAt = localStorage.getItem('clientsUpdatedAt') || '0';
+            
+            if (parseInt(newUpdatedAt) > parseInt(storedUpdatedAt)) {
+                console.log('Client data update detected, refreshing...');
+                loadAllClients(newUpdatedAt);
+            }
+        });
+    }
 
+    function initializeClientSync() {
+        const currentUpdatedAt = $('#clientup').val() || '0';
+        const storedUpdatedAt = localStorage.getItem('clientsUpdatedAt') || '0';
+
+        console.log('Client currentUpdatedAt:', currentUpdatedAt);
+        console.log('Client storedUpdatedAt:', storedUpdatedAt);
+
+        if (parseInt(currentUpdatedAt) > parseInt(storedUpdatedAt)) {
+            console.log('Loading fresh client data from API...');
+            loadAllClients(currentUpdatedAt);
+        } else {
+            console.log('Loading client data from localStorage...');
+            storeClients();
+        }
+    }
+
+    $('#client-dropdown').on('change', function () {
+        const clientId = $(this).val();
+        if (clientId) {
+            // Always verify data is current before populating
+            const currentUpdatedAt = $('#clientup').val() || '0';
+            const storedUpdatedAt = localStorage.getItem('clientsUpdatedAt') || '0';
+            
+            if (parseInt(currentUpdatedAt) > parseInt(storedUpdatedAt)) {
+                loadAllClients(currentUpdatedAt);
+            } else {
+                populateClientDetails(clientId);
+            }
+            $('.client-details').show();
+        } else {
+            $('.client-details').hide();
+        }
+    });
+
+    function loadAllClients(currentUpdatedAt) {
+        $.ajax({
+            url: apiUrl,
+            type: 'GET',
+            dataType: 'json',
+            success: function (data) {
+                if (data && Array.isArray(data)) {
+                    const encryptedData = encryptData(JSON.stringify(data));
+                    localStorage.setItem('encryptedClients', encryptedData);
+                    localStorage.setItem('clientsUpdatedAt', currentUpdatedAt);
+                    clientData = data;
+                    
+                    // Refresh the current selection if exists
+                    const selectedClientId = $('#client-dropdown').val();
+                    if (selectedClientId) {
+                        populateClientDetails(selectedClientId);
+                    }
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error('Error loading client data:', error);
+            }
+        });
+    }
+
+    // Keep existing encrypt/decrypt functions
+    function encryptData(data) {
+        return btoa(data);
+    }
+
+    function decryptData(encryptedData) {
+        return atob(encryptedData);
+    }
+
+    function storeClients() {
+        const encryptedData = localStorage.getItem('encryptedClients');
+        if (encryptedData) {
+            const decryptedData = decryptData(encryptedData);
+            clientData = JSON.parse(decryptedData);
+        } else {
+            clientData = [];
+        }
+    }
+
+    function populateClientDetails(clientId) {
+        const client = clientData.find(c => c.id == clientId);
+        if (client) {
+            $('#per-hour-charge').text(client.per_hour_charge || 'N/A');
+            $('#monthly-charge').text(client.monthly_charge || 'N/A');
+            $('#fix-charge').text(client.fix_charge || 'N/A');
+            $('#per-pt-charge').text(client.per_pt || 'N/A');
+        }
+    }
+});

@@ -8,6 +8,10 @@ use backend\modules\timetrack\models\Contract;
 use backend\modules\timetrack\models\Provider;
 use backend\modules\general_options\models\Service;
 use yii\helpers\ArrayHelper;
+use kartik\date\DatePicker;
+
+
+
 
 /**
  * @var yii\web\View $this
@@ -53,10 +57,19 @@ $this->params['breadcrumbs'][] = $this->title;
                     'title',
                     
                     // 'details:ntext',
-                    ['attribute' => 'type', 'value' => function($model) { return Contract::TYPES[$model->type]; },
-                     'filter' =>  Contract::TYPES, 
+
+                    [
+                        'attribute' => 'type',
+                        'value' => function($model) {
+                            return $model->types[$model->type];
+                        },
+                        'label' => 'Type',
+                        'filter' => \backend\modules\timetrack\models\Contract::TYPES, 
+                        
                     ],
-                    // 'type',
+                    
+                   
+
                     
                     // ['attribute' => 'provider_fee', 'visible'=> Yii::$app->user->role != "client"],
                     // [ 'attribute' =>'client_charges', 'visible'=> Yii::$app->user->role != "provider"],
@@ -64,9 +77,42 @@ $this->params['breadcrumbs'][] = $this->title;
                     // 'additional_fee',
                     
                     // 'currency',
-                    'status:statuslabel',
-                    'start_date:date',
-                    'end_date:date',
+                    [
+                        'attribute' => 'status',
+                        'format'=>'statuslabel',
+                        'label' => 'Status',
+                        'filter' => Contract::getContractStatusOptions(),
+                    ],
+                
+                    [
+                        'attribute' => 'start_date',
+                       
+                        'format' => 'date',
+                        'filter' => DatePicker::widget([
+                            'model' => $searchModel,
+                            'attribute' => 'start_date',
+                            
+                            'options' => ['placeholder' => 'Start Date','style' => 'width: 200 px'],
+                            
+                            'pluginOptions' => [
+                                
+                                'format' => 'yyyy-mm-dd',
+                            ],
+                        ]),
+                    ],
+                    [
+                        'attribute' => 'end_date',
+                        'format' => 'date',
+                        'filter' => DatePicker::widget([
+                            'model' => $searchModel,
+                            'attribute' => 'end_date',
+                            'options' => ['placeholder' => 'End Date'],
+                            'pluginOptions' => [
+                                'autoclose' => true,
+                                'format' => 'yyyy-mm-dd',
+                            ],
+                        ]),
+                    ],
                    
                     // 'created_by',
                     // 'updated_by',
