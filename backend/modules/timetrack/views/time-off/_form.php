@@ -35,19 +35,8 @@ use yii\web\JsExpression;
                         ]
                     ]
                 ) ?>
-                <?php echo $form->field($model, 'end_date')->widget(
-                    DateTimePicker::class,
-                    [
-                        // 'type' => DateTimePicker::TYPE_INLINE,
-                        'pluginOptions' => [
-                            'format' => 'yyyy-mm-dd',
-                            // 'showMeridian' => true,
-                            'autoclose' => true,
-                            'minView'=> 2,
-                            'todayBtn' => true,
-                        ]
-                    ]
-                ) ?>
+                <?php echo $form->field($model, 'end_date')->hiddenInput()->label(false) ?>
+
                <?php echo $form->field($model, 'start_time')->widget(
                     DateTimePicker::class,
                     [

@@ -44,7 +44,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'start_date:date',
                     'start_time:timelabel',
                     // 'start_time:date',
-                    'end_date:date',
+                    // 'end_date:date',
                     // 'end_time:date',
                    'end_time:timelabel',
                    'approved_at:date',
