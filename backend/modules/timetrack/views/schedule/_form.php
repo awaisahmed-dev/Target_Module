@@ -19,7 +19,7 @@ use yii\web\JsExpression;
 
                 <?php //echo $form->field($model, 'organization_id')->textInput() ?>
 <!-- Button to show contract -->
-                <a class="btn btn-primary float-right mb-2" data-toggle="collapse" href="#collapseContract" role="button" aria-expanded="false" aria-controls="collapseContract">Contract Details</a>
+                <a class="btn btn-primary float-right mb-2 d-none" data-toggle="collapse" href="#collapseContract" role="button" aria-expanded="false" aria-controls="collapseContract">Contract Details</a>
                 <div class="collapse" id="collapseContract">
                     <?php echo $form->field($model, 'service_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                     $services,                'id',                'name'            ), ['prompt' => 'Select Service']) ?>
