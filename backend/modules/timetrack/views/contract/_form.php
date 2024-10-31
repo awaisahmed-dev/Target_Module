@@ -97,7 +97,7 @@ use backend\modules\timetrack\models\Client;
                     ]
                 ) ->hint(" Leave blank to set for one year.") ?>
 
-                <!-- <?php echo $form->field($model, 'threshold')->hiddenInput(['maxlength' => true]) ?> -->
+                <?php echo $form->field($model, 'threshold')->hiddenInput(['maxlength' => true]) ?>
                 <?php echo $form->field($model, 'status')->dropdownList(['1' => 'Active', '0' => 'Inactive']) ?>
                 
             </div>
