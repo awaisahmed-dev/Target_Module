@@ -56,6 +56,13 @@ $this->params['breadcrumbs'][] = $this->title;
             'work_at',
             'date_of_birth:date',
             'address:ntext',
+            [
+                'attribute' => 'state_id',
+                'label' => 'State',
+                'value' => function($model) {
+                    return $model->state ? $model->state->state_name : 'Unknown State';
+                },
+            ],
             'emergency_contact:ntext',
             'email_alternate:email',
             'information:ntext',

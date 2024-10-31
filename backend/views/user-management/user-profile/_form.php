@@ -86,8 +86,8 @@ use yii\web\JsExpression;
                     <?= $form->field($model, 'fax')->textInput(['maxlength' => true])->label('Fax') ?>
                     </div>
     </div>
-    <div class="row">
-                    <div class="col-md-6">
+    
+                    
                     <?php echo $form->field($model, 'state_id')->dropDownList(
             $model->getStates(), 
             [
@@ -95,8 +95,8 @@ use yii\web\JsExpression;
                 'id' => 'state-dropdown'
             ]
         ); ?>
-        </div>
-    </div>
+        
+    
 
         <div class="row">
                     <div class="col-md-6">

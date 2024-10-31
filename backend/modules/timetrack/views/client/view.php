@@ -2,6 +2,7 @@
 
 use yii\helpers\Html;
 use yii\widgets\DetailView;
+use app\models\State;
 
 /**
  * @var yii\web\View $this
@@ -27,6 +28,9 @@ $this->params['breadcrumbs'][] = $this->title;
             <?php echo Html::a('Add Location', ['/general-options/location/create'], ['class' => 'btn btn-success float-right']) ?>
         </div>
         <div class="card-body">
+        
+
+
             <?php echo DetailView::widget([
                 'model' => $model,
                 'attributes' => [
@@ -45,7 +49,19 @@ $this->params['breadcrumbs'][] = $this->title;
                     'county',
                     'website:url',
                     'address:ntext',
-                    'state_id',
+
+                    [
+                        'attribute' => 'state_id',
+                        'label' => 'State',
+                        'value' => function($model) {
+                            // Direct database query as a fallback
+                            if ($model->state_id) {
+                                $state = State::findOne($model->state_id);
+                                return $state ? $state->state_name : 'Not Found';
+                            }
+                            return 'No State Selected';
+                        },
+                    ],
                     'type',
                     'dmh_level',
                     'clinic_license',
@@ -58,7 +74,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'ma_user_id:userlabel',
                     'client_user_id:userlabel',
                     // 'user_id',
-                    'status:statuslabel',
+                   'status:statuslabel',
                     'created_by:userlabel',
                     'updated_by:userlabel',
                     'created_at:date',

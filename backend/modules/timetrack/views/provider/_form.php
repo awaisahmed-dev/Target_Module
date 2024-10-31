@@ -25,8 +25,8 @@ use yii\widgets\Pjax;
                 <?php endif;?>
                 <?php echo $form->field($profileModel, 'cell_number')->textInput() ?>
                 <?php echo $form->field($profileModel, 'address')->textarea(['rows' => 3]) ?>
-                <div class="row">
-    <div class="col-md-6">
+                
+    
     <?php echo $form->field($model, 'state_id')->dropDownList(
             $model->getStates(), 
             [
@@ -35,7 +35,7 @@ use yii\widgets\Pjax;
             ]
         ); ?>
 
-    </div>
+    
     </div>
                 
                 <?php //echo $form->field($model, 'organization_id')->textInput() ?>

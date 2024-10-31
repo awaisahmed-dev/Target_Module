@@ -106,6 +106,10 @@ class Credentials extends \yii\db\ActiveRecord
 {
     return State::getStateList(); 
 }
+public function getState()
+{
+    return $this->hasOne(State::class, ['id' => 'state_id']);
+}
 
     /**
      * {@inheritdoc}
