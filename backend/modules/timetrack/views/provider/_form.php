@@ -15,7 +15,7 @@ use yii\widgets\Pjax;
 <div class="provider-form">
     <?php $form = ActiveForm::begin(); ?>
         <div class="card">
-            <div class="card-body">
+            <di class="card-body">
                 <?php echo $form->errorSummary($model); ?>
                 <?php echo $form->field($profileModel, 'firstname')->textInput() ?>
                 <?php echo $form->field($profileModel, 'lastname')->textInput() ?>
@@ -36,14 +36,20 @@ use yii\widgets\Pjax;
         ); ?>
 
     
-    </div>
-                
+ 
                 <?php //echo $form->field($model, 'organization_id')->textInput() ?>
                 <?php if(!$model->isNewRecord) echo $form->field($model, 'title')->textInput() ?>
     
                 <?php echo $form->field($model, 'user_id')->hiddenInput()->label(false); //for update display title to update ?>
                 <?php //if(!$model->isNewRecord)  echo $form->field($model, 'title')->textInput(['maxlength' => true]) ?>
                 <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
+                <?php echo $form->field($model, 'supervisor_id')->dropDownList(
+                    \yii\helpers\ArrayHelper::map($providers, 'id', 'title'),
+                    [
+                        'prompt' => 'Supervised By',
+                        'id' => 'provider-dropdown'
+                    ]
+                ); ?>
                 <div class="card">
     <div class="card-header">
         <h3 class="card-title">

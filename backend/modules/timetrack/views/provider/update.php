@@ -13,7 +13,8 @@ $this->params['breadcrumbs'][] = 'Update';
 <div class="provider-update">
 
     <?php echo $this->render('_form', [
-        'model' => $model, 'profileModel' => $profileModel
+        'model' => $model, 'profileModel' => $profileModel,
+        'providers' => $providers,
     ]) ?>
 
 </div>

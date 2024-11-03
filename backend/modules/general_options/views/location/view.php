@@ -48,7 +48,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         'attribute' => 'state_id',
                         'label' => 'State',
                         'value' => function($model) {
-                            // Direct database query as a fallback
+                            
                             if ($model->state_id) {
                                 $state = State::findOne($model->state_id);
                                 return $state ? $state->state_name : 'Not Found';
@@ -56,6 +56,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             return 'No State Selected';
                         },
                     ],
+                    
                     'county',
                     'type',
                     'dmh_level',

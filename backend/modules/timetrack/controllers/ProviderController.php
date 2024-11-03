@@ -84,8 +84,12 @@ class ProviderController extends Controller
             }
             
         }
+        
+    
+    
         return $this->render('create', [
-            'model' => $model, 'userModel' => $userModel, 'profileModel' => $profileModel
+            'model' => $model, 'userModel' => $userModel, 'profileModel' => $profileModel,
+            'providers' => Provider::find()->where(['status' => Provider::STATUS_ACTIVE])->all(),
         ]);
     }
 
@@ -100,7 +104,7 @@ class ProviderController extends Controller
         $model = $this->findModel($id);
         $profileModel = new UserProfile();
         $profileModel = $model->user->profile;
-
+       
         if ($model->load(Yii::$app->request->post()) ) {
             $profileModel->load(Yii::$app->request->post());
            
@@ -110,8 +114,11 @@ class ProviderController extends Controller
                 return $this->redirect(['view', 'id' => $model->id]);
             }
         }
+        
         return $this->render('update', [
-            'model' => $model, 'profileModel' => $profileModel
+            'model' => $model, 'profileModel' => $profileModel,
+            'providers' => Provider::find()->where(['status' => Provider::STATUS_ACTIVE])->all(),
+            
         ]);
     }
 

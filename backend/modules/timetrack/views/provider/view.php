@@ -55,6 +55,12 @@ $this->params['breadcrumbs'][] = $this->title;
                     'user.username',
                     'title',
                     'details:ntext',
+                    [
+                        'attribute' => 'supervisor.title',
+                        'label' => 'Supervised By',  // Custom label
+                        
+                    ],
+                    
                     'per_hour_fee:currency',
                     'per_occurence_initial_fee:currency',
                     'per_occurence_follow_up_fee:currency',
@@ -69,6 +75,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             return $model->state ? $model->state->state_name : 'Unknown State';
                         },
                     ],
+                    
                     
                     'status:statuslabel',
                     'created_by:userlabel',
