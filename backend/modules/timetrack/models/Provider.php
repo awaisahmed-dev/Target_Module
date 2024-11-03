@@ -3,6 +3,7 @@
 namespace backend\modules\timetrack\models;
 
 use Yii;
+use yii\helpers\Html; 
 use yii\behaviors\BlameableBehavior;
 use yii\behaviors\SluggableBehavior;
 use yii\behaviors\TimestampBehavior;
@@ -127,9 +128,21 @@ public function getSupervisor()
         return $this->hasOne(Provider::class, ['id' => 'supervisor_id']);
     }
 
+
     public function getSubordinates()
     {
         return $this->hasMany(Provider::class, ['supervisor_id' => 'id']);
+    }
+
+    
+    public function getSubordinateLinks()
+    {
+        if ($this->subordinates) {
+            return array_map(function($subordinate) {
+                return Html::a($subordinate->title, ['view', 'id' => $subordinate->id]);
+            }, $this->subordinates);
+        }
+        return ['No providers assigned under supervision.'];
     }
 
     /**
@@ -205,6 +218,8 @@ public function getSupervisor()
         ;
 
     }
+
+    
 
     public function beforeSave($insert) {
         

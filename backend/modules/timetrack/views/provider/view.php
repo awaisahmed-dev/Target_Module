@@ -60,7 +60,13 @@ $this->params['breadcrumbs'][] = $this->title;
                         'label' => 'Supervised By',  // Custom label
                         
                     ],
-                    
+                    [
+                        'label' => 'Subordinates',
+                        'value' => function($model) {
+                            return implode(', ', $model->getSubordinateLinks());
+                        },
+                        'format' => 'raw',
+                    ],
                     'per_hour_fee:currency',
                     'per_occurence_initial_fee:currency',
                     'per_occurence_follow_up_fee:currency',
