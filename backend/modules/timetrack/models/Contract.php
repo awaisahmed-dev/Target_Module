@@ -42,7 +42,7 @@ class Contract extends \yii\db\ActiveRecord
     const STATUS_INACTIVE = 0;
     const STATUS_ACTIVE = 1;
     use StatusTrait;
-    const TYPES = [0 => 'Hourly', 1 => 'Per Patient', 3 => 'Fixed'];
+    const TYPES = [0=>'Per Hr', 1=>'Per Pt', 2=>'Per Day', 3=>'Per Week', 4=>'Per Month'];
 
     const CURRENCIES = [ 0 => 'USD', 1 => 'INR'];
     /**
