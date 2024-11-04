@@ -100,7 +100,7 @@ class Contract extends \yii\db\ActiveRecord
             'client_id' => 'Clinic Group/Clients',
             'service_id'=> 'Service',
             'provider_id' => 'Provider',
-            'title' => 'Title',
+            'title' => 'Contract Title',
             'details' => 'Details',
             'type' => 'Type',
             'provider_fee' => 'Provider Fee',
