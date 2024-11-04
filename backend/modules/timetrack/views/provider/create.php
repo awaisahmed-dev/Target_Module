@@ -12,7 +12,8 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="provider-create">
 
     <?php echo $this->render('_form', [
-        'model' => $model, 'userModel' => $userModel, 'profileModel' => $profileModel
+        'model' => $model, 'userModel' => $userModel, 'profileModel' => $profileModel,
+        'providers' => $providers,
     ]) ?>
 
 </div>

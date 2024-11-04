@@ -3,11 +3,13 @@
 namespace backend\modules\timetrack\models;
 
 use Yii;
+use yii\helpers\Html; 
 use yii\behaviors\BlameableBehavior;
 use yii\behaviors\SluggableBehavior;
 use yii\behaviors\TimestampBehavior;
 use backend\modules\UserManagement\models\iUser as User;
 use backend\modules\timetrack\models\query\ProviderQuery;
+use backend\modules\timetrack\models\Provider;
 use app\models\State;
 /**
  * This is the model class for table "provider".
@@ -55,12 +57,14 @@ class Provider extends \yii\db\ActiveRecord
     {
         return [
             [['status'], 'required'],
-            [['organization_id', 'user_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at','state_id'], 'integer'],
+            [['organization_id', 'user_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at','state_id','supervisor_id'], 'integer'],
             [['details'], 'string'],
             [['per_hour_fee', 'per_occurence_initial_fee', 'per_occurence_follow_up_fee', 'np_supervision_fee', 'per_day_fee','student_supervision_wk'], 'number'],
             [['title','in_person'], 'string', 'max' => 255],
             [['organization_id'], 'exist', 'skipOnError' => true, 'targetClass' => Organization::className(), 'targetAttribute' => ['organization_id' => 'id']],
             [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['user_id' => 'id']],
+            [['supervisor_id'], 'exist', 'skipOnError' => true, 'targetClass' => Provider::className(), 'targetAttribute' => ['supervisor_id' => 'id']],
+        
         ];
     }
 
@@ -95,6 +99,7 @@ class Provider extends \yii\db\ActiveRecord
             'created_at' => 'Created At',
             'updated_at' => 'Updated At',
             'state_id' => 'State',
+            'supervisor_id' => 'Supervisor',
         ];
     }
 
@@ -117,6 +122,28 @@ public function getState()
 {
     return $this->hasOne(State::class, ['id' => 'state_id']);
 }
+
+public function getSupervisor()
+    {
+        return $this->hasOne(Provider::class, ['id' => 'supervisor_id']);
+    }
+
+
+    public function getSubordinates()
+    {
+        return $this->hasMany(Provider::class, ['supervisor_id' => 'id']);
+    }
+
+    
+    public function getSubordinateLinks()
+    {
+        if ($this->subordinates) {
+            return array_map(function($subordinate) {
+                return Html::a($subordinate->title, ['view', 'id' => $subordinate->id]);
+            }, $this->subordinates);
+        }
+        return ['No providers assigned under supervision.'];
+    }
 
     /**
      * Gets query for [[Credentials]].
@@ -191,6 +218,8 @@ public function getState()
         ;
 
     }
+
+    
 
     public function beforeSave($insert) {
         
