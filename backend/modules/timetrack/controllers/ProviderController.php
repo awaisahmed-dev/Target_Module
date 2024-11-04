@@ -52,8 +52,11 @@ class ProviderController extends Controller
      */
     public function actionView($id)
     {
+        $model = $this->findModel($id);
+        $profileModel = UserProfile::findOne(['user_id' => $model->user_id]);
         return $this->render('view', [
-            'model' => $this->findModel($id),
+            'model' => $model,
+            'profileModel' => $profileModel,
         ]);
     }
 
