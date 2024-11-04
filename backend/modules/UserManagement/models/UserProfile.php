@@ -69,10 +69,11 @@ class UserProfile extends ActiveRecord
             [['state_id'], 'integer'],
             
             [['firstname', 'lastname'], 'required', 'on' => 'create_provider'],
+            [['firstname', 'lastname'], 'string', 'max' => 40],
             [['user_id', 'gender', ], 'integer'],
             [['gender'], 'in', 'range' => [NULL, self::GENDER_FEMALE, self::GENDER_MALE]],
             [['full_name'], 'string', 'max' => 50 ],
-            [[ 'firstname', 'middlename', 'lastname', 'surname', 'father_name', 'mother_name', 'email_alternate',
+            [[  'middlename', 'surname', 'father_name', 'mother_name', 'email_alternate',
                 'date_of_birth', 'CNIC', 'nationality', 'passport_number', 'domicile',  'qualification', 'profession',
                 'job_title', 'join_date', 'last_date', 'is_working', 'disablity', 'medical_concern', 
                 'social_activity', 'languages', 'phone','fax', 'visit_abroad', 'work_at',
