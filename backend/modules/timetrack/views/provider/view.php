@@ -71,12 +71,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             return $model->state ? $model->state->state_name : 'Unknown State';
                         },
                     ],
-                    [
-                        'label' => 'Cell Number',
-                        'value' => function($model) {
-                            return $model->getCellNumber(); 
-                        },
-                    ],
+                    ['attribute'=> 'user.profile.cell_number', 'label'=>'Cell Number'],
                     
                     'status:statuslabel',
                     'created_by:userlabel',
