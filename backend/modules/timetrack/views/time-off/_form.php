@@ -21,7 +21,7 @@ use yii\web\JsExpression;
                 <?php echo $form->field($model, 'provider_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                 $providers,                'id',                'title'            ), ['prompt' => 'Select Provider']) ?>
                 <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
-                <?php echo $form->field($model, 'start_date')->widget(
+                <!-- <?php echo $form->field($model, 'start_date')->widget(
                     DateTimePicker::class,
                     [
                         // 'type' => DateTimePicker::TYPE_INLINE,
@@ -34,7 +34,8 @@ use yii\web\JsExpression;
                             'todayBtn' => true,
                         ]
                     ]
-                ) ?>
+                ) ?> -->
+                <?php echo $form->field($model, 'start_date')->hiddenInput()->label(false) ?>
                 <?php echo $form->field($model, 'end_date')->hiddenInput()->label(false) ?>
 
                <?php echo $form->field($model, 'start_time')->widget(
