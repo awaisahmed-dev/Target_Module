@@ -24,11 +24,9 @@ use backend\modules\issuetracker\models\IssueTracker;
     <?php //echo $form->field($model, 'id') ?>
     <?php //echo $form->field($model, 'logged_by') ?>
     <div class="row">
-        <div class="col-md-6">
-    <?php echo $form->field($model, 'subject') ?>
-        </div>
-        <div class="col-md-6">
-    <?php echo $form->field($model, 'details') ?>
+        <div class="col-md-12">
+    <?php echo $form->field($model, 'details')->label('Search') ?>
+        
         </div>
     </div>
 
@@ -54,7 +52,7 @@ use backend\modules\issuetracker\models\IssueTracker;
             <?php echo $form->field($model, 'display_details')->checkbox(); ?>
         </div>
         <div class="col-md-6">
-            <?php  echo $form->field($model, 'related_to') ?>
+            <?php // echo $form->field($model, 'related_to') ?>
         </div>
     </div>
         

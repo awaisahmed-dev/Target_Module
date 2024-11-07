@@ -28,7 +28,7 @@ class IssueTrackerSearch extends IssueTracker
             [['id', 'logged_by','created_by' ,'updated_by'], 'integer'],
             [[ 'created_at', 'updated_at'], 'filter', 'filter' => 'strtotime', 'skipOnEmpty' => true],
             [['created_at', 'updated_at'], 'default', 'value' => null],
-            [[ 'assigned_to', 'subject', 'details', 'type', 'status', 'priority', 'related_to', 'date_created', 'date_requested_by', 'resolution', 'testing_steps'], 'safe'],
+            [[ 'assigned_to', 'subject', 'details', 'type', 'status', 'priority', 'related_to', 'date_created', 'date_requested_by', 'resolution', 'testing_steps', 'display_details'], 'safe'],
         ];
     }
 
@@ -86,9 +86,16 @@ class IssueTrackerSearch extends IssueTracker
             $query->andFilterWhere(['between', 'updated_at', $this->updated_at, $this->updated_at + 3600 * 24]);
         }
 
-       $query->andFilterWhere(['like', 'subject', $this->subject])
+       $query
+            ->andFilterWhere(['like', 'subject', $this->subject])
             ->andFilterWhere(['like', 'assigned_to', $this->assigned_to])
-            ->andFilterWhere(['like', 'details', $this->details])
+            // Enabled issue search on all text fields with single input
+            ->andFilterWhere(['or', ['like', 'subject', $this->details],
+                              ['like', 'details', $this->details],
+                              ['like', 'related_to', $this->details],
+                              ['like', 'resolution', $this->details],
+                              ['like', 'testing_steps', $this->details],
+                            ])
             ->andFilterWhere(['like', 'type', $this->type])
             // ->andFilterWhere(['like', 'status', $this->status])
             ->andFilterWhere(['like', 'priority', $this->priority])
