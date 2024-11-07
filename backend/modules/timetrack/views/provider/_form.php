@@ -19,6 +19,7 @@ use yii\widgets\Pjax;
                 <?php echo $form->errorSummary($model); ?>
                 <?php echo $form->field($profileModel, 'firstname')->textInput() ?>
                 <?php echo $form->field($profileModel, 'lastname')->textInput() ?>
+                <?php echo $form->field($profileModel, 'surname')->textInput()->label('Title') ?>
                 <?php if($model->isNewRecord):?>
                 <?php echo $form->field($userModel, 'username')->textInput()->label('Username/Login') ?>
                 <?php echo $form->field($userModel, 'email')->textInput() ?>
