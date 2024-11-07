@@ -25,7 +25,8 @@ use yii\web\JsExpression;
                     $contracts , 'id',  'title'  ),
                      ['prompt' => 'Select Contract']) ?>
                      <?php if($model->isNewRecord and $model->schedule_id): ?>
-                        <b>Clinic Group: </b> <?php echo $contracts[0]->client->title?>, <b>Site/Location: </b> <?php echo $model->schedule->location->name?>, <b>Provider: </b><?php echo $model->provider->title;?>, <b>Provider Fee:</b> $<?php echo $model->provider_fee;?>USD       
+                        <b>Clinic Group: </b> <?php echo $contracts[0]->client->title?>, <b>Site/Location: </b> <?php echo $model->schedule->location->name?>, <b>Provider: </b><?php echo $model->provider->title;?> 
+                        <!-- ,<b>Provider Fee:</b> $<?php //echo $model->provider_fee;?>USD        -->
                     <?php endif ?>
                 <?php echo $form->field($model, 'start_time')->widget(
                     DateTimePicker::class,
