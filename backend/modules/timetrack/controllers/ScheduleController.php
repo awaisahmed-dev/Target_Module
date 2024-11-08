@@ -188,7 +188,15 @@ class ScheduleController extends Controller
        $evenstKey++;
        $event = [];
         foreach ($dataProvider->models as $key=> $model) { 
-            if($model->day_of_week == $dayOfWeek){ 
+            if($model->day_of_week == $dayOfWeek 
+                and (
+                    ($eventsDate >= $model->start_date && $eventsDate <= $model->end_date) 
+                or
+                    ($eventsDate >= $model->contract->start_date && $eventsDate <= $model->contract->end_date) 
+                )
+            ){
+                
+            
                 $event['title'] = $this->generateTitle($model);
                 $event['id'] = $model->id;
                 
