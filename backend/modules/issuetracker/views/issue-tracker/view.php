@@ -29,7 +29,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 'model' => $model,
                 'attributes' => [
                     'id',
-                    'logged_by',
+                    'logged_by:userlabel',
                     'subject',
                     'details:html',
                     'related_to',
