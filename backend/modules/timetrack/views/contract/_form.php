@@ -36,13 +36,42 @@ use backend\modules\timetrack\models\Client;
                 <?php echo $form->field($model, 'type')->inline(true)->radioList($types,['id' => 'contract-type']) ?>
                  <!-- Fields to display provider details -->
                  <div class="provider-details" style="display: none;">
-    <p><strong>Per-Hr:</strong> <span id="per-hr">N/A</span></p>
-    <p><strong>Initial Visit:</strong> <span id="initial-visit">N/A</span></p>
-    <p><strong>Follow-up Visit:</strong> <span id="follow-up">N/A</span></p>
-    <p><strong>NP Supervision/Mo:</strong> <span id="np-supervision">N/A</span></p>
-    <p><strong>Student Supervision/Wk:</strong> <span id="student-supervision">N/A</span></p>
-    <p><strong>Per-Day:</strong> <span id="per-day">N/A</span></p>
-    <p><strong>In-Person:</strong> <span id="in-person">N/A</span></p>
+                 <div class="card">
+    <div class="card-header">
+        <h3 class="card-title">
+            <i class="fas fa-bars"></i>
+            <strong>Provider Details</strong>
+        </h3>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-3">
+                <p><strong>Per-Hr:</strong> <span id="per-hr">N/A</span></p>
+            </div>
+            <div class="col-md-3">
+                <p><strong>Initial Visit:</strong> <span id="initial-visit">N/A</span></p>
+            </div>
+            <div class="col-md-3">
+                <p><strong>Follow-up Visit:</strong> <span id="follow-up">N/A</span></p>
+            </div>
+            <div class="col-md-3">
+                <p><strong>Per-Day:</strong> <span id="per-day">N/A</span></p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <p><strong>In-Person:</strong> <span id="in-person">N/A</span></p>
+            </div>
+            <div class="col-md-3">
+                <p><strong>NP Supervision/Mo:</strong> <span id="np-supervision">N/A</span></p>
+            </div>
+            <div class="col-md-3">
+                <p><strong>Student Supervision/Wk:</strong> <span id="student-supervision">N/A</span></p>
+            </div>
+        </div>
+    </div>
+</div>
+
 </div>
 
                 <?php echo $form->field($model, 'provider_fee')->hiddenInput(['id' => 'provider-fee'])->label(false) ?>
