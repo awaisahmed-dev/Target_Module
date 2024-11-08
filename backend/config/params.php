@@ -48,5 +48,7 @@ return [
     ],
 
     'time-entry-types'=>[0=>'EMR Training', 1=>'Mandatory Training',2=>'IT help', 3=> 'JV220a',
-     105=> 'Adjustments', 106=>'QIC Meeting', 107=>'Supervision Meeting', 108=>'Onboarding', 109=>'Qrtly Chart Reviews']
+     105=> 'Adjustments', 106=>'QIC Meeting', 107=>' Met with Supervisor', 108=>'Onboarding', 109=>'Qrtly Chart Reviews',
+     110=>'NP Supervision/Mo', 111=>'Student Supervision/Wk'
+     ]
 ];
