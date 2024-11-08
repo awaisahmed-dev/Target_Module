@@ -93,6 +93,7 @@ class IssueTrackerSearch extends IssueTracker
             ->andFilterWhere(['or', ['like', 'subject', $this->details],
                               ['like', 'details', $this->details],
                               ['like', 'related_to', $this->details],
+                              ['like', 'assigned_to', $this->details],
                               ['like', 'resolution', $this->details],
                               ['like', 'testing_steps', $this->details],
                             ])
