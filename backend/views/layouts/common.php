@@ -404,13 +404,7 @@ $logEntries[] = [
                                     'active' => Yii::$app->controller->id === 'expense',
                                     // 'visible' => Yii::$app->user->can('viewInvoice'),
                                 ],
-                                [
-                                    'label' => Yii::t('backend', 'Invoices'),
-                                    'url' => ['/time-track/invoice/index'],
-                                    'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
-                                    'active' => Yii::$app->controller->id === 'invoice',
-                                    'visible' => Yii::$app->user->can('viewInvoice'),
-                                ],
+                                
                                 
                                 [
                                     'label' => Yii::t('backend', 'Payments'),
@@ -418,6 +412,13 @@ $logEntries[] = [
                                     'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
                                     'active' => Yii::$app->controller->id === 'due-payments',
                                     'visible' => Yii::$app->user->can('viewDuePayments'),
+                                ],
+                                [
+                                    'label' => Yii::t('backend', 'Invoices'),
+                                    'url' => ['/time-track/invoice/index'],
+                                    'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
+                                    'active' => Yii::$app->controller->id === 'invoice',
+                                    'visible' => Yii::$app->user->can('viewInvoice'),
                                 ],
                             ]
                         ], 
