@@ -402,3 +402,37 @@ $(document).ready(function () {
         }
     }
 });
+$(document).ready(function () {
+    function highlightSelectedType() {
+       
+        $('#per-hr-container, #initial-visit-container').css('background-color', '');
+        $('#per-hour-charge-container, #monthly-charge-container, #fix-charge-container, #per-pt-charge-container').css('background-color', '');
+
+        // Get selected type
+        var selectedType = $('#contract-type input:checked').val();
+
+        // Apply green background style to the selected type field
+        if (selectedType == "0") { 
+            $('#per-hr-container').css('background-color', '#d4edda');
+        } else if (selectedType == "1") {
+            $('#initial-visit-container').css('background-color', '#d4edda');
+        }
+
+
+         // Highlight client details based on type
+         if (selectedType == "0") { // Per Hour Charge
+            $('#per-hour-charge-container').css('background-color', '#d1f7d1');
+        } else if (selectedType == "1") { // Per-Pt Charge
+            $('#per-pt-charge-container').css('background-color', '#d1f7d1');
+        } else if (selectedType == "2") { // Fix Charge
+            $('#fix-charge-container').css('background-color', '#d1f7d1');
+        } 
+        
+    }
+
+    
+    $('#contract-type input').on('change', highlightSelectedType);
+
+  
+    highlightSelectedType();
+});
