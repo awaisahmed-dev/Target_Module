@@ -421,11 +421,11 @@ $(document).ready(function () {
 
          // Highlight client details based on type
          if (selectedType == "0") { // Per Hour Charge
-            $('#per-hour-charge-container').css('background-color', '#d1f7d1');
+            $('#per-hour-charge-container').css('background-color', '#d4edda');
         } else if (selectedType == "1") { // Per-Pt Charge
-            $('#per-pt-charge-container').css('background-color', '#d1f7d1');
+            $('#per-pt-charge-container').css('background-color', '#d4edda');
         } else if (selectedType == "2") { // Fix Charge
-            $('#fix-charge-container').css('background-color', '#d1f7d1');
+            $('#fix-charge-container').css('background-color', '#d4edda');
         } 
         
     }
