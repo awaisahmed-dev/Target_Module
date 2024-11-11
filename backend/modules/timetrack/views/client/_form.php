@@ -26,24 +26,30 @@ use yii\widgets\Pjax;
                 <div class="card">
                 <div class="card-header">
                 <h3 class="card-title">
-                <i class=" fa-dollar-sign"></i>
+                <i class="fas fa-bars"></i>
                 <strong>Charges/Rates</strong>
                 </h3>
                </div>
               <div class="card-body">
               <div class="row">
-              <div class="col-md-3">
-                <?php echo $form->field($model, 'per_hour_charge')->textInput() ?>
+              <div class="col-md-2">
+                <?php echo $form->field($model, 'per_hour_charge')->textInput(['class' => 'form-control']) ?>
             </div>
-            <div class="col-md-3">
-                <?php echo $form->field($model, 'monthly_charge')->textInput() ?>
+            <div class="col-md-2">
+                <?php echo $form->field($model, 'per_pt')->textInput(['class' => 'form-control']) ?>
             </div>
-            <div class="col-md-3">
-                <?php echo $form->field($model, 'fix_charge')->textInput() ?>
+            <div class="col-md-2">
+                <?php echo $form->field($model, 'fix_charge')->textInput(['class' => 'form-control']) ?>
             </div>
-            <div class="col-md-3">
-                <?php echo $form->field($model, 'per_pt')->textInput() ?>
+            <div class="col-md-2">
+                <?php echo $form->field($model, 'monthly_charge')->textInput(['class' => 'form-control']) ?>
             </div>
+
+            <div class="col-md-2">
+                <?php echo $form->field($model, 'in_person')->textInput(['class' => 'form-control']) ?>
+            </div>
+            
+           
         </div>
     </div>
 </div>

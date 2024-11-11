@@ -24,23 +24,27 @@ use yii\widgets\Pjax;
                 <div class="card">
                 <div class="card-header">
                 <h3 class="card-title">
-                <i></i>
+                <i class="fas fa-bars"></i>
                 <strong>Charges/Rates</strong>
                 </h3>
                </div>
               <div class="card-body">
               <div class="row">
-              <div class="col-md-3">
+              <div class="col-md-2">
                 <?php echo $form->field($model, 'per_hour_charge')->textInput(['id' => 'per-hour-charge']) ?>
             </div>
-            <div class="col-md-3">
+            <div class="col-md-2">
                 <?php echo $form->field($model, 'per_pt')->textInput(['id' => 'per-pt-charge']) ?>
             </div>
-            <div class="col-md-3">
+            <div class="col-md-2">
                 <?php echo $form->field($model, 'fix_charge')->textInput(['id' => 'fix-charge']) ?>
             </div>
-            <div class="col-md-3">
+            <div class="col-md-2">
                 <?php echo $form->field($model, 'monthly_charge')->textInput(['id' => 'monthly-charge']) ?>
+            </div>
+
+            <div class="col-md-2">
+                <?php echo $form->field($model, 'in_person')->textInput(['id' => 'in-person']) ?>
             </div>
            
             
