@@ -1,6 +1,7 @@
 <?php
 
 use yii\helpers\Html;
+use backend\modules\UserManagement\models\UserProfile;
 use yii\widgets\DetailView;
 use yii\bootstrap4\Tabs;
 use app\models\State;
@@ -73,6 +74,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'np_supervision_fee:currency',
                     'student_supervision_wk:currency',
                     'per_day_fee:currency',
+                    
                     'in_person',
                     [
                         'attribute' => 'state_id',
@@ -81,6 +83,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             return $model->state ? $model->state->state_name : 'Unknown State';
                         },
                     ],
+                    ['attribute'=> 'user.profile.cell_number', 'label'=>'Cell Number'],
                     
                     
                     'status:statuslabel',

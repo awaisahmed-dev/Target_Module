@@ -9,7 +9,7 @@ use yii\behaviors\SluggableBehavior;
 use yii\behaviors\TimestampBehavior;
 use backend\modules\UserManagement\models\iUser as User;
 use backend\modules\timetrack\models\query\ProviderQuery;
-use backend\modules\timetrack\models\Provider;
+use backend\modules\UserManagement\models\UserProfile;
 use app\models\State;
 /**
  * This is the model class for table "provider".
@@ -207,7 +207,11 @@ public function getSupervisor()
         ->sum('(UNIX_TIMESTAMP(end_time)-UNIX_TIMESTAMP(start_time))/3600')
         ;
     }
-
+    // public function getCellNumber()
+    // {
+    //     $profile = UserProfile::findOne(['user_id' => $this->user_id]);
+    //     return $profile ? $profile->cell_number : 'Not Available';
+    // }
     public function getDuePaymentsAmount()
     {
         //return $this->activeHours*$this->provider_fee;
