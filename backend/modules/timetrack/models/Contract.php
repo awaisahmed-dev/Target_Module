@@ -43,7 +43,7 @@ class Contract extends \yii\db\ActiveRecord
     const STATUS_ACTIVE = 1;
     use StatusTrait;
     const TYPES = [0=>'Per Hr', 1=>'Per Pt', 2=>'Per Day', 3=>'Per Week', 4=>'Per Month'];
-
+    public const BILLABLE = [0 => 'Client billable', 1 => 'Internal Billable'];
     const CURRENCIES = [ 0 => 'USD', 1 => 'INR'];
     /**
      * {@inheritdoc}
@@ -67,7 +67,7 @@ class Contract extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [[ 'client_id', 'provider_id', 'type'], 'required'],
+            [[ 'client_id', 'provider_id', 'type','in_person_charge_method'], 'required'],
             [['organization_id', 'service_id',  'client_id', 'provider_id', 'type', 'currency', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['details'], 'string'],
             [['provider_fee', 'additional_fee', 'client_charges', 'threshold', 'per_occurence_initial_fee'], 'number'],

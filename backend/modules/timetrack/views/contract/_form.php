@@ -6,6 +6,7 @@ use kartik\datetime\DateTimePicker;
 use yii\web\JsExpression;
 use backend\modules\timetrack\models\Provider;
 use backend\modules\timetrack\models\Client;
+use backend\modules\timetrack\models\Contract;
 
 /**
  * @var yii\web\View $this
@@ -151,7 +152,9 @@ use backend\modules\timetrack\models\Client;
                         ]
                     ]
                 ) ->hint(" Leave blank to set for one year.") ?>
-
+              <?php 
+                echo $form->field($model, 'in_person_charge_method')->dropDownList(Contract::BILLABLE, ['prompt' => 'Select In Person Charge Method']); 
+                ?>
                 <!-- <?php echo $form->field($model, 'threshold')->hiddenInput(['maxlength' => true]) ?> -->
                 <?php echo $form->field($model, 'status')->dropdownList(['1' => 'Active', '0' => 'Inactive']) ?>
                 </div>
