@@ -10,6 +10,13 @@ use yii\rest\ViewAction;
 use yii\rest\OptionsAction;
 use yii\web\HttpException;
 
+use common\models\User;
+use frontend\modules\api\v1\resources\User as UserResource;
+use yii\filters\auth\CompositeAuth;
+use yii\filters\auth\HttpBasicAuth;
+use yii\filters\auth\HttpBearerAuth;
+use yii\filters\auth\QueryParamAuth;
+
 /**
  * ClientController handles the CRUD operations for Client resources.
  */
@@ -19,6 +26,31 @@ class ClientController extends ActiveController
      * @var string
      */
     public $modelClass = 'api\modules\v1\resources\Client';
+    public function behaviors()
+    {
+        return 
+        \yii\helpers\ArrayHelper::merge(parent::behaviors(), [
+            'authenticator' => [
+                'class' => CompositeAuth::className(),
+                'authMethods' => [
+                    [
+                        'class' => HttpBasicAuth::className(),
+                        'auth' => function ($username, $password) {
+                            $user = User::findByLogin($username);
+                            return $user->validatePassword($password)
+                                ? $user
+                                : null;
+                        }
+                    ],
+                    HttpBearerAuth::className(),
+                    QueryParamAuth::className()
+                ]
+            ],
+            'corsFilter' => [
+                'class' => \yii\filters\Cors::className(),
+            ],
+        ]);
+    }
 
     /**
      * Define actions for the controller.
@@ -81,7 +113,7 @@ class ClientController extends ActiveController
     public function beforeAction($action)
     {
         // Allow CORS for specific origin
-        header("Access-Control-Allow-Origin: http://backend_timetrack.local"); 
+        header("Access-Control-Allow-Origin: http://backend.time-tracking-app.local"); 
         header("Access-Control-Allow-Credentials: true");
         header("Access-Control-Allow-Methods: GET, POST, OPTIONS"); 
         header("Access-Control-Allow-Headers: Content-Type, Authorization"); 
