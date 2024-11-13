@@ -28,6 +28,7 @@ $config = [
             'identityClass' => common\models\User::class,
             'loginUrl' => ['/user/sign-in/login'],
             'enableAutoLogin' => true,
+            'enableSession' => false,
             'as afterLogin' => common\behaviors\LoginTimestampBehavior::class
         ]
     ]

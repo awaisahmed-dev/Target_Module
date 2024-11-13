@@ -13,7 +13,7 @@ class LoginTimestampBehavior extends Behavior
     /**
      * @var string
      */
-    public $attribute = 'logged_at';
+    // public $attribute = 'logged_at';
 
 
     /**
@@ -32,7 +32,7 @@ class LoginTimestampBehavior extends Behavior
     public function afterLogin($event)
     {
         $user = $event->identity;
-        $user->touch($this->attribute);
+        // $user->touch($this->attribute);
         $user->save(false);
     }
 }

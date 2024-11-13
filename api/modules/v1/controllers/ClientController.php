@@ -27,25 +27,25 @@ class ClientController extends ActiveController
      */
     public $modelClass = 'api\modules\v1\resources\Client';
     public function behaviors()
-    {
-        return 
-        \yii\helpers\ArrayHelper::merge(parent::behaviors(), [
-            'authenticator' => [
-                'class' => CompositeAuth::className(),
-                'authMethods' => [
-                    [
-                        'class' => HttpBasicAuth::className(),
-                        'auth' => function ($username, $password) {
-                            $user = User::findByLogin($username);
-                            return $user->validatePassword($password)
-                                ? $user
-                                : null;
-                        }
-                    ],
-                    HttpBearerAuth::className(),
-                    QueryParamAuth::className()
+    {  return \yii\helpers\ArrayHelper::merge(parent::behaviors(), [
+        'authenticator' => [
+            'class' => CompositeAuth::className(),
+            'authMethods' => [
+                [
+                    'class' => HttpBasicAuth::className(),
+                ],
+                [
+                    'class' => QueryParamAuth::className(),
+                    
+                ],
+                [
+                    'class' => HttpBearerAuth::className(),
                 ]
-            ],
+            ]
+        ],
+       
+                    // HttpBearerAuth::className(),
+                
             'corsFilter' => [
                 'class' => \yii\filters\Cors::className(),
             ],
