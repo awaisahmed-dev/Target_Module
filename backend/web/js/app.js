@@ -241,10 +241,15 @@ $(document).ready(function () {
     });
 
     function loadAllProviders(currentUpdatedAt) {
+        const encryptedAuthToken = sessionStorage.getItem('access_token');
+        const authToken = encryptedAuthToken ? atob(encryptedAuthToken) : null;
         $.ajax({
             url: apiUrl,
             type: 'GET',
             dataType: 'json',
+            headers: {
+                'Authorization': `Bearer ${authToken}`
+            },
             success: function (data) {
                 if (data && Array.isArray(data)) {
                     const encryptedData = encryptData(JSON.stringify(data));
@@ -361,10 +366,17 @@ $(document).ready(function () {
     });
 
     function loadAllClients(currentUpdatedAt) {
+        const encryptedAuthToken = sessionStorage.getItem('access_token');
+        const authToken = encryptedAuthToken ? atob(encryptedAuthToken) : null;
+    
+    
         $.ajax({
             url: apiUrl,
             type: 'GET',
             dataType: 'json',
+            headers: {
+            Authorization: `Bearer ${authToken}`, // Set Bearer token
+        },
             success: function (data) {
                 if (data && Array.isArray(data)) {
                     const encryptedData = encryptData(JSON.stringify(data));

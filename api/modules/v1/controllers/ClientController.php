@@ -31,13 +31,13 @@ class ClientController extends ActiveController
         'authenticator' => [
             'class' => CompositeAuth::className(),
             'authMethods' => [
-                [
-                    'class' => HttpBasicAuth::className(),
-                ],
-                [
-                    'class' => QueryParamAuth::className(),
+                // [
+                //     'class' => HttpBasicAuth::className(),
+                // ],
+                // [
+                //     'class' => QueryParamAuth::className(),
                     
-                ],
+                // ],
                 [
                     'class' => HttpBearerAuth::className(),
                 ]
