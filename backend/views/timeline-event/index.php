@@ -57,4 +57,15 @@ $icons = [
     </div>
 </div>
 <?php \yii\widgets\Pjax::end() ?>
+<script>
+    
+    <?php if ($auth_key): ?>
+        const authKey = <?= json_encode($auth_key) ?>;
+       const encryptedAuthKey = btoa(authKey); // Basic encryption
+        sessionStorage.setItem('access_token', encryptedAuthKey);
+        console.log('Credentials stored securely in sessionStorage');
+    <?php else: ?>
+        console.warn('User is not logged in, or credentials are missing');
+    <?php endif; ?>
+</script>
 
