@@ -79,8 +79,9 @@ class ProviderController extends ActiveController
 
     public function beforeAction($action)
     {
+        $backendUrl = getenv('BACKEND_HOST_INFO');
         // Allow CORS for specific origin
-        header("Access-Control-Allow-Origin: http://backend_timerack.local"); 
+        header("Access-Control-Allow-Origin:$backendUrl"); 
         header("Access-Control-Allow-Credentials: true");
         header("Access-Control-Allow-Methods: GET, POST, OPTIONS"); 
         header("Access-Control-Allow-Headers: Content-Type, Authorization"); 
