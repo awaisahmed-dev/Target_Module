@@ -24,7 +24,7 @@ use yii\widgets\Pjax;
                 <?php echo $form->field($userModel, 'username')->textInput()->label('Username/Login') ?>
                 <?php echo $form->field($userModel, 'email')->textInput() ?>
                 <?php endif;?>
-                <?php echo $form->field($profileModel, 'cell_number')->textInput() ?>
+                <!-- <?php echo $form->field($profileModel, 'cell_number')->textInput() ?> -->
                 <?php echo $form->field($profileModel, 'address')->textarea(['rows' => 3]) ?>
                 
     
