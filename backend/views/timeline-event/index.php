@@ -57,7 +57,7 @@ $icons = [
     </div>
 </div>
 <?php \yii\widgets\Pjax::end() ?>
-<script>
+<!-- <script>
     
     <?php if ($auth_key): ?>
         const authKey = <?= json_encode($auth_key) ?>;
@@ -67,5 +67,5 @@ $icons = [
     <?php else: ?>
         console.warn('User is not logged in, or credentials are missing');
     <?php endif; ?>
-</script>
+</script> -->
 
