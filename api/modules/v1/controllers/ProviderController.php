@@ -44,4 +44,31 @@ class ProviderController extends ActiveController
         }
         return $model;
     }
+
+    public function beforeAction($action)
+{
+    $allowedOrigins = [
+        'http://backend_timetrack.local',
+        'https://apitt.pmpimed.com'
+    ];
+
+    $origin = isset($_SERVER['HTTP_ORIGIN']) ? $_SERVER['HTTP_ORIGIN'] : '';
+
+    if (in_array($origin, $allowedOrigins)) {
+        header("Access-Control-Allow-Origin: $origin");
+        header("Access-Control-Allow-Credentials: true");
+        header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
+        header("Access-Control-Allow-Headers: Content-Type, Authorization");
+    }
+
+    if (\Yii::$app->request->isOptions) {
+        \Yii::$app->response->statusCode = 200;
+        return false;
+    }
+
+    return parent::beforeAction($action);
 }
+
+
+}
+
