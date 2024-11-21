@@ -13,6 +13,10 @@ use yii\base\BaseObject;
 class AddToTimelineCommand extends BaseObject implements SelfHandlingCommand
 {
     /**
+     * @var int
+     */
+    public $parent_id;
+    /**
      * @var string
      */
     public $category;
@@ -33,6 +37,7 @@ class AddToTimelineCommand extends BaseObject implements SelfHandlingCommand
     {
         $model = new TimelineEvent();
         $model->application = Yii::$app->id;
+        $model->parent_id = $command->parent_id;
         $model->category = $command->category;
         $model->event = $command->event;
         $model->data = json_encode($command->data, JSON_UNESCAPED_UNICODE);
