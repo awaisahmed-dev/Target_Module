@@ -103,22 +103,29 @@ use backend\modules\timetrack\models\Contract;
             </h3>
         </div>
         <div class="client-details-card-body card-body">
-            <div class="row" style="border-top: 1px solid #ddd; padding-top: 10px;">
-                <div class="col-md-3" style="border-right: 1px solid #ddd; padding: 10px;" id="per-hour-charge-container">
-                    <p><strong>Per Hour Charge:</strong> <span id="per-hour-charge">N/A</span></p>
-                </div>
-                <div class="col-md-3" style="border-right: 1px solid #ddd; padding: 10px;" id="monthly-charge-container">
-                    <p><strong>Monthly Charge:</strong> <span id="monthly-charge">N/A</span></p>
-                </div>
-                <div class="col-md-3" style="border-right: 1px solid #ddd; padding: 10px;" id="fix-charge-container">
-                    <p><strong>Fix Charge:</strong> <span id="fix-charge">N/A</span></p>
-                </div>
-                <div class="col-md-3" style="padding: 10px;" id="per-pt-charge-container">
-                    <p><strong>Per PT:</strong> <span id="per-pt-charge">N/A</span></p>
-                </div>
-            </div>
+    <div class="row" style="border-top: 1px solid #ddd; padding-top: 10px;">
+        <div class="col-md-3" style="border-right: 1px solid #ddd; padding: 10px;" id="per-hour-charge-container">
+            <p><strong>Per-Hr:</strong> <span id="per-hour-charge">N/A</span></p>
         </div>
+        <div class="col-md-3" style="border-right: 1px solid #ddd;padding: 10px;" id="per-pt-charge-container">
+            <p><strong>Per-Pt:</strong> <span id="per-pt-charge">N/A</span></p>
+        </div>
+        <div class="col-md-3" style="border-right: 1px solid #ddd; padding: 10px;" id="fix-charge-container">
+            <p><strong>Per-Day:</strong> <span id="fix-charge">N/A</span></p>
+        </div>
+        <div class="col-md-3" style="border-right: 1px solid #ddd; padding: 10px;" id="monthly-charge-container">
+            <p><strong>Per-Mo:</strong> <span id="monthly-charge">N/A</span></p>
+        </div>
+        </div>
+
+    <div class="row" style="border-top: 1px solid #ddd; padding-top: 10px;">
+        <div id="in-person-container" class="col-md-3" style="border-right: 1px solid #ddd; padding: 10px;" id="in-person-container">
+            <p><strong>In-Person:</strong> <span id="in-personc">N/A</span></p>
+        </div>
+       
     </div>
+</div>
+                </div>
 </div>
 
     

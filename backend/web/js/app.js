@@ -398,6 +398,7 @@ $(document).ready(function () {
         const encryptedData = localStorage.getItem('encryptedClients');
         if (encryptedData) {
             const decryptedData = decryptData(encryptedData);
+            console.log(JSON.parse(decryptedData));
             clientData = JSON.parse(decryptedData);
         } else {
             clientData = [];
@@ -411,7 +412,9 @@ $(document).ready(function () {
             $('#monthly-charge').text(client.monthly_charge || 'N/A');
             $('#fix-charge').text(client.fix_charge || 'N/A');
             $('#per-pt-charge').text(client.per_pt || 'N/A');
-            $('#in-person').text(client.in_person || 'N/A');
+            console.log($('#in-person')); 
+            console.log('In-Person:', client.in_person);
+            $('#in-personc').text(client.in_person || 'N/A');
         }
     }
 });
