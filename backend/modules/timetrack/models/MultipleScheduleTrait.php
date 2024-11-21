@@ -13,7 +13,7 @@ trait MultipleScheduleTrait{
 
             
         $startDay = date('Y-m-01');
-        $endDay = date('Y-m-31');
+        $endDay = date('Y-m-t');
 
         if($start_date && $end_date){
             $startDay = $start_date;
