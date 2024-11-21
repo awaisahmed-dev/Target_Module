@@ -333,6 +333,12 @@ $(document).ready(function () {
             console.log('Loading client data from localStorage...');
             storeClients();
         }
+        const selectedClientId = $('#client-dropdown').val();
+        if (selectedClientId) {
+            console.log('Populating details for selected client on initial load...');
+            populateClientDetails(selectedClientId);
+            $('.client-details').show(); 
+        }
     }
 
     $('#client-dropdown').on('change', function () {
@@ -351,12 +357,7 @@ $(document).ready(function () {
         } else {
             $('.client-details').hide();
         }
-        const selectedClientId = $('#client-dropdown').val();
-        if (selectedClientId) {
-            console.log('Populating details for selected client on initial load...');
-            populateClientDetails(selectedClientId);
-            $('.client-details').show(); 
-        }
+       
     });
 
     function loadAllClients(currentUpdatedAt) {
