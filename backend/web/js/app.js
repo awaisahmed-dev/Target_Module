@@ -214,6 +214,12 @@ $(document).ready(function () {
             console.log('Loading provider data from localStorage...');
             storeProviders();
         }
+        const selectedproviderId = $('#provider-dropdown').val();
+        if (selectedproviderId) {
+            console.log('Populating details for selected provider on initial load...');
+            populateProviderDetails(selectedproviderId);
+            $('.provider-details').show(); 
+        }
     }
 
     $('#provider-dropdown').on('change', function () {
@@ -344,6 +350,12 @@ $(document).ready(function () {
             $('.client-details').show();
         } else {
             $('.client-details').hide();
+        }
+        const selectedClientId = $('#client-dropdown').val();
+        if (selectedClientId) {
+            console.log('Populating details for selected client on initial load...');
+            populateClientDetails(selectedClientId);
+            $('.client-details').show(); 
         }
     });
 
