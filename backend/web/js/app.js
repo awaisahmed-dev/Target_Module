@@ -440,7 +440,7 @@ $(document).ready(function() {
 $(document).ready(function () {
     function highlightSelectedType() {
        
-        $('#per-hr-container, #initial-visit-container').css('background-color', '');
+        $('#per-hr-container, #initial-visit-container, #per-day-container').css('background-color', '');
         $('#per-hour-charge-container, #monthly-charge-container, #fix-charge-container, #per-pt-charge-container').css('background-color', '');
 
         // Get selected type
@@ -452,6 +452,9 @@ $(document).ready(function () {
         } else if (selectedType == "1") {
             $('#initial-visit-container').css('background-color', '#d4edda');
         }
+        else if (selectedType == "2") {
+            $('#per-day-container').css('background-color', '#d4edda');
+        }
 
 
          // Highlight client details based on type
@@ -461,6 +464,9 @@ $(document).ready(function () {
             $('#per-pt-charge-container').css('background-color', '#d4edda');
         } else if (selectedType == "2") { // Fix Charge
             $('#fix-charge-container').css('background-color', '#d4edda');
+        } 
+        else if (selectedType == "4") { // Per-MONTH Charge
+            $('#monthly-charge-container').css('background-color', '#d4edda');
         } 
         
     }
