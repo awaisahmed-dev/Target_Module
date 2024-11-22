@@ -6,8 +6,6 @@ use kartik\datetime\DateTimePicker;
 use yii\web\JsExpression;
 use backend\modules\timetrack\models\Provider;
 use backend\modules\timetrack\models\Client;
-use backend\modules\UserManagement\models\iUser as User;
-
 use backend\modules\timetrack\models\Contract;
 use backend\modules\UserManagement\models\iUser as User;
 
