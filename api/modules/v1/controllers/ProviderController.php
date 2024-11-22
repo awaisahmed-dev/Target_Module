@@ -32,7 +32,8 @@ class ProviderController extends ActiveController
     public function prepareDataProvider()
     {
         return new ActiveDataProvider([
-            'query' => Provider::find()
+            'query' => Provider::find(),
+            'pagination' => false,
         ]);
     }
 
