@@ -127,8 +127,15 @@ class UserProfileController extends AdminDefaultController
 //        if(($id != Yii::$app->user->profile->id && Yii::$app->user->role != 'Manager' )or Yii::$app->user->role == 'Instructor')
 //            throw new NotFoundHttpException('User not found');
         
-//        print $model->full_name; die;    
+//        print $model->full_name; die;   
+
+
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
+            $provider = \backend\modules\timetrack\models\Provider::findOne(['user_id' => $user_id]);
+            if ($provider) {
+                $provider->title = ucfirst($model->firstname) . ' ' . ucfirst($model->lastname) . ' ' . ucfirst($model->surname);
+                $provider->save(false); 
+            }
             return $this->redirect(['view', 'user_id' => $model->user_id]);
         } else {
             return $this->render('update', [
