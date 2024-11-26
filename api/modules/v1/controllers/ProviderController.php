@@ -82,7 +82,7 @@ class ProviderController extends ActiveController
 {
     $allowedOrigins = [
         'http://backend_timetrack.local', 'http://backend.time-tracking-app.local',
-        'https://apitt.pmpimed.com'
+        'https://apitt.pmpimed.com','https://timetrack.pmpimed.com'
     ];
 
     $origin = isset($_SERVER['HTTP_ORIGIN']) ? $_SERVER['HTTP_ORIGIN'] : '';
