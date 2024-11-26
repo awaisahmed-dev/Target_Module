@@ -48,7 +48,7 @@ class ProviderController extends ActiveController
     public function beforeAction($action)
 {
     $allowedOrigins = [
-        'http://backend_timetrack.local',
+        'http://backend_timetrack.local', 'http://backend.time-tracking-app.local',
         'https://apitt.pmpimed.com'
     ];
 
