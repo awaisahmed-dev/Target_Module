@@ -7,6 +7,8 @@ use yii\web\JsExpression;
 use backend\modules\timetrack\models\Provider;
 use backend\modules\timetrack\models\Client;
 use backend\modules\timetrack\models\Contract;
+use backend\modules\UserManagement\models\iUser as User;
+
 
 /**
  * @var yii\web\View $this
@@ -165,7 +167,10 @@ use backend\modules\timetrack\models\Contract;
                 <!-- <?php echo $form->field($model, 'threshold')->hiddenInput(['maxlength' => true]) ?> -->
                 <?php echo $form->field($model, 'status')->dropdownList(['1' => 'Active', '0' => 'Inactive']) ?>
                 </div>
-            </div>
+                        </div>
+                <input type="hidden" name="client" id="clientauth" value="<?php echo base64_encode(User::findOne(Yii::$app->user->id)->auth_key); ?>" />
+
+           
             <div class="card-footer">
                 <?php echo Html::submitButton($model->isNewRecord ? 'Create' : 'Update', ['class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
             </div>

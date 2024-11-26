@@ -20,6 +20,7 @@ class TimelineEventController extends AdminDefaultController
      */
     public function actionIndex()
     {
+        $user = Yii::$app->user->identity;
         $searchModel = new TimelineEventSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $dataProvider->sort = [
@@ -27,6 +28,8 @@ class TimelineEventController extends AdminDefaultController
         ];
 
         return $this->render('index', [
+           
+            'auth_key' => $user ? $user->auth_key : null,
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider, 
         ]);
