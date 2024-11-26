@@ -84,7 +84,8 @@ class ClientController extends ActiveController
     public function prepareDataProvider()
     {
         return new ActiveDataProvider([
-            'query' => Client::find(), // Adjust query as needed
+            'query' => Client::find(), 
+            'pagination' => false,
         ]);
     }
 
@@ -93,7 +94,7 @@ class ClientController extends ActiveController
      *
      * @param int $id
      * @return Client|null
-     * @throws HttpException if the model cannot be found
+     * @throws HttpException 
      */
     public function findModel($id)
     {

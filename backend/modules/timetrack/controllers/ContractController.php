@@ -143,12 +143,18 @@ class ContractController extends Controller
                 } elseif ($model->type == 2) {
                     $model->client_charges = $client->fix_charge;
                 }
+                elseif ($model->type == 4) {
+                    $model->client_charges = $client->monthly_charge;
+                }
             }
             if ($provider !== null) {
                 if ($model->type == 0) {
                     $model->provider_fee = $provider->per_hour_fee;
                 } elseif ($model->type == 1) {
                     $model->provider_fee = $provider->per_occurence_initial_fee;
+                }
+                elseif ($model->type == 2) {
+                    $model->provider_fee = $provider->per_day_fee;
                 }
                
             }
