@@ -2,6 +2,7 @@
 
 use yii\helpers\Html;
 use yii\widgets\DetailView;
+use backend\modules\timetrack\models\Contract;
 
 /**
  * @var yii\web\View $this
@@ -35,8 +36,9 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }, 'visible'=> Yii::$app->user->role != "provider"],
                     'title',
                     'details:ntext',
-                    'type',
+                    ['attribute' => 'type', 'value' => function($model) { return Contract::TYPES[$model->type]; }],
                     ['attribute' => 'provider_fee', 'visible'=> Yii::$app->user->role != "client", 'format'=>'currency'],
+                    
                     // ['attribute' => 'per_occurence_initial_fee', 'visible'=> Yii::$app->user->role != "client", 'format'=>'currency'],
                     [ 'attribute' =>'client_charges', 'visible'=> Yii::$app->user->role != "provider" , 'format'=>'currency'],
                     // 'additional_fee_label',
