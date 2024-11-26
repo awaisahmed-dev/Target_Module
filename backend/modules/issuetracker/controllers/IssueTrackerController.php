@@ -72,6 +72,14 @@ class IssueTrackerController extends Controller
         $model->logged_by = Yii::$app->user->id;
         $model->testing_steps =  explode("?", Yii::$app->request->referrer)[1];
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
+            $flashMessage ="Issue Tracker Ticket Updated, Subjet: ".$model->subject ." in priority ". $model->priority ."by".Yii::$app->user->username;
+            $addToTimelineCommand = new \common\commands\AddToTimelineCommand([
+                'category' => 'issuetracker', 
+                'parent_id' => Yii::$app->user->organization->id, 
+                'event' => 'student_admission', 
+                'data' => ['id'=>$model->id, 'title'=>$model->subject, 'content' =>$flashMessage, 'url'=>"/issuetracker/issue-tracker/view?id=".$model->id]
+            ]);
+        Yii::$app->commandBus->handle($addToTimelineCommand);
             return $this->redirect(['view', 'id' => $model->id]);
         }
         return $this->render('create', [

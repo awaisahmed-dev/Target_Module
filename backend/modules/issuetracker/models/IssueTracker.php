@@ -6,6 +6,7 @@ use Yii;
 use yii\behaviors\BlameableBehavior;
 use yii\behaviors\SluggableBehavior;
 use yii\behaviors\TimestampBehavior;
+use common\behaviors\LogTimeLineBehavior;
 use common\components\StatusTrait;
 
 /**
@@ -84,6 +85,10 @@ public static function getPriorityOptions()
         return [
             TimestampBehavior::class,
             BlameableBehavior::class,
+            'afterSaveBehavior' => [
+                'class' =>LogTimeLineBehavior::class, 
+                'category'=>'issuetracker', 'event'=>'ticket-updated', 'titleAttribute'=>'subject']
+            
         ];    
     }
 
