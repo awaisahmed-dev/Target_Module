@@ -10,6 +10,13 @@ use yii\rest\ViewAction;
 use yii\rest\OptionsAction;
 use yii\web\HttpException;
 
+use common\models\User;
+use frontend\modules\api\v1\resources\User as UserResource;
+use yii\filters\auth\CompositeAuth;
+use yii\filters\auth\HttpBasicAuth;
+use yii\filters\auth\HttpBearerAuth;
+use yii\filters\auth\QueryParamAuth;
+
 /**
  * ClientController handles the CRUD operations for Client resources.
  */
@@ -19,6 +26,31 @@ class ClientController extends ActiveController
      * @var string
      */
     public $modelClass = 'api\modules\v1\resources\Client';
+    public function behaviors()
+    {  return \yii\helpers\ArrayHelper::merge(parent::behaviors(), [
+        'authenticator' => [
+            'class' => CompositeAuth::className(),
+            'authMethods' => [
+                // [
+                //     'class' => HttpBasicAuth::className(),
+                // ],
+                // [
+                //     'class' => QueryParamAuth::className(),
+                    
+                // ],
+                [
+                    'class' => HttpBearerAuth::className(),
+                ]
+            ]
+        ],
+       
+                    // HttpBearerAuth::className(),
+                
+            'corsFilter' => [
+                'class' => \yii\filters\Cors::className(),
+            ],
+        ]);
+    }
 
     /**
      * Define actions for the controller.
@@ -52,7 +84,8 @@ class ClientController extends ActiveController
     public function prepareDataProvider()
     {
         return new ActiveDataProvider([
-            'query' => Client::find(), // Adjust query as needed
+            'query' => Client::find(), 
+            'pagination' => false,
         ]);
     }
 
@@ -61,7 +94,7 @@ class ClientController extends ActiveController
      *
      * @param int $id
      * @return Client|null
-     * @throws HttpException if the model cannot be found
+     * @throws HttpException 
      */
     public function findModel($id)
     {
@@ -79,9 +112,10 @@ class ClientController extends ActiveController
      * @return bool
      */
     public function beforeAction($action)
+
 {
     $allowedOrigins = [
-        'http://backend_timetrack.local',
+        'http://backend_timetrack.local','http://backend.time-tracking-app.local'
         'https://apitt.pmpimed.com'
     ];
 

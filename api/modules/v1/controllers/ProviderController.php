@@ -8,10 +8,41 @@ use yii\rest\ActiveController;
 use yii\rest\IndexAction;
 use yii\rest\ViewAction;
 use yii\web\HttpException;
+use yii\filters\auth\CompositeAuth;
+use yii\filters\auth\HttpBasicAuth;
+use yii\filters\auth\HttpBearerAuth;
+use yii\filters\auth\QueryParamAuth;
 
 class ProviderController extends ActiveController
 {
     public $modelClass = 'api\modules\v1\resources\Provider';
+
+    public function behaviors()
+    {  return \yii\helpers\ArrayHelper::merge(parent::behaviors(), [
+        'authenticator' => [
+            'class' => CompositeAuth::className(),
+            'authMethods' => [
+                // [
+                //     'class' => HttpBasicAuth::className(),
+                // ],
+                // [
+                //     'class' => QueryParamAuth::className(),
+                    
+                // ],
+                [
+                    'class' => HttpBearerAuth::className(),
+                ]
+            ]
+        ],
+       
+                    // HttpBearerAuth::className(),
+                
+            'corsFilter' => [
+                'class' => \yii\filters\Cors::className(),
+            ],
+        ]);
+    }
+
 
     public function actions()
     {
@@ -32,7 +63,8 @@ class ProviderController extends ActiveController
     public function prepareDataProvider()
     {
         return new ActiveDataProvider([
-            'query' => Provider::find()
+            'query' => Provider::find(),
+            'pagination' => false,
         ]);
     }
 
@@ -44,6 +76,7 @@ class ProviderController extends ActiveController
         }
         return $model;
     }
+
 
     public function beforeAction($action)
 {
@@ -71,4 +104,9 @@ class ProviderController extends ActiveController
 
 
 }
+
+
+
+
+
 
