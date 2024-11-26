@@ -12,7 +12,10 @@
         <?php echo Yii::$app->formatter->asRelativeTime($model->created_at) ?>
     </span>
     <h3 class="timeline-header bg-warning">
-        <?php echo Yii::t('backend', 'You have '). $model->event ." in ". ucfirst($model->category) .' with '. Yii::$app->formatter->asprioritylabel(($thisData['priority'])). " priority"  ?>
+        <?php echo Yii::t('backend', 'You have '). $model->event ." in ". ucfirst($model->category) 
+        .'#'.$thisData['id'].' with '. Yii::$app->formatter->asprioritylabel(($thisData['priority'])). " priority"
+        .' and status '. Yii::$app->formatter->asIssueStatuslabel(($thisData['status']))
+        ?>
     </h3>
 
     <div class="timeline-body">
