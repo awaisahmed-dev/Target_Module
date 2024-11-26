@@ -101,7 +101,7 @@ use backend\modules\UserManagement\models\iUser as User;
         <div class="client-details-card-header card-header">
             <h3 class="client-details-card-title card-title">
                 <i class="fas fa-bars"></i>
-                <strong>Client Details</strong>
+                <strong>Clinic Group/Client Details</strong>
             </h3>
         </div>
         <div class="client-details-card-body card-body">
