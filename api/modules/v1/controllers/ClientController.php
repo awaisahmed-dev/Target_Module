@@ -115,7 +115,7 @@ class ClientController extends ActiveController
 
 {
     $allowedOrigins = [
-        'http://backend_timetrack.local','http://backend.time-tracking-app.local'
+        'http://backend_timetrack.local','http://backend.time-tracking-app.local',
         'https://apitt.pmpimed.com'
     ];
 
