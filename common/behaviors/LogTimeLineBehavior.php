@@ -8,7 +8,7 @@ use Yii;
 
 class LogTimeLineBehavior extends Behavior
 {
-    public $subject, $priority, $id ;
+    public $subject, $priority, $id, $status ;
     public $category, $event;
     public $titleAttribute;
     public function events()
@@ -31,7 +31,7 @@ class LogTimeLineBehavior extends Behavior
                 'parent_id' => Yii::$app->user->organization->id, 
                 'event' => $this->event, 
                 'data' => ['id'=>$this->owner->id, 'title'=>$this->owner->{$this->titleAttribute},
-                'priority'=> $this->owner->priority,
+                'priority'=> $this->owner->priority, 'status'=> $this->owner->status,
                 'content' =>$flashMessage, 'url'=>"/issuetracker/issue-tracker/view?id=".$this->owner->id]
             ]);
         Yii::$app->commandBus->handle($addToTimelineCommand);
