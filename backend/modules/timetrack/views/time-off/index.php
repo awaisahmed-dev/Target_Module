@@ -41,7 +41,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }, 'visible'=> Yii::$app->user->role != "provider"
                     ,'filter' => ArrayHelper::map(Provider::find()->all(), 'id', 'title'),],
                     // 'details:ntext',
-                    // 'start_date:date',
+                    'start_date:date',
                     'start_time:timelabel',
                     // 'start_time:date',
                     // 'end_date:date',
