@@ -22,8 +22,11 @@ use yii\web\JsExpression;
 
                 <?php echo $form->field($model, 'contract_id')
                 ->dropDownList(\yii\helpers\ArrayHelper::map(
-                    $contracts , 'id',  'title'  ),
-                     ['prompt' => 'Select Contract']) ?>
+                    $contracts , 'id',  'title'  ),['prompt' => 'Select Contract']) ?>
+                <?php if($model->scenario == 'non-scheduled')
+                    echo $form->field($model, 'location_id')
+                ->dropDownList(\yii\helpers\ArrayHelper::map(
+                    $locations , 'id',  'name'  ),['prompt' => 'Select Location']) ?>
                      <?php if($model->isNewRecord and $model->schedule_id): ?>
                         <b>Clinic Group: </b> <?php echo $contracts[0]->client->title?>, <b>Site/Location: </b> <?php echo $model->schedule->location->name?>, <b>Provider: </b><?php echo $model->provider->title;?> 
                         <!-- ,<b>Provider Fee:</b> $<?php //echo $model->provider_fee;?>USD        -->
