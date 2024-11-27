@@ -73,7 +73,7 @@ class Client extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            //[['organization_id'], 'required'],
+            [['title', 'per_hour_charge', 'state_id', 'status'], 'required'],//[['organization_id'], 'required'],
             [['organization_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at', 'ma_user_id', 'client_user_id'], 'integer'],
             [['state_id'], 'integer'],
             [['state_id'], 'exist', 'skipOnError' => true, 'targetClass' => State::className(), 'targetAttribute' => ['state_id' => 'id']],
