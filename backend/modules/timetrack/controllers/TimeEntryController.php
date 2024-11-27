@@ -85,6 +85,7 @@ class TimeEntryController extends Controller
         
         $contracts = Contract::find()->getProviderContracts()->all();
         if(count($contracts) ==1){ $thisContract = $contracts[0];}
+        // load contract from selected contract in non scheduled time entries
         if( $model->load(Yii::$app->request->post()) and $model->contract_id){  $thisContract = Contract::findOne($model->contract_id);}
 
         if($schedule_id){ $thisSchedule = Schedule::findOne($schedule_id);
@@ -111,7 +112,7 @@ class TimeEntryController extends Controller
                     // Add here differerence in minutes to load in form $model->getDifferenceHours($schedule_start, $schedule_end)[1];
                 }
             }
-            if(!$schedule_id){$model->scenario = TimeEntry::SCENARIO_NON_SCHEDULED;}
+            if(!$schedule_id){$model->scenario = TimeEntry::SCENARIO_NON_SCHEDULED;}// This validates contract and location selectio for non scheduled time entries
         
         if ( Yii::$app->request->post() && $model->save()) { //$model->load(Yii::$app->request->post()) &&
             return $this->redirect(['view', 'id' => $model->id]);
