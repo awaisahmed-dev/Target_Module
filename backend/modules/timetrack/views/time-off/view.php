@@ -34,7 +34,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'details:ntext',
                     // 'start_date:date',
                     // 'end_date:Date',
-                    'shift',
+                    // 'shift',
                     'approved_by:userlabel',
                     'approved_at:datetime',
                     'status:statuslabel',
