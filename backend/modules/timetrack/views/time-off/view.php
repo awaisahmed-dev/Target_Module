@@ -32,7 +32,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     // 'organization_id',
                     'provider.title',
                     'details:ntext',
-                    'start_date:date',
+                    // 'start_date:date',
                     // 'end_date:Date',
                     'shift',
                     'approved_by:userlabel',
