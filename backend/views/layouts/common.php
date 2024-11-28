@@ -452,7 +452,8 @@ $logEntries[] = [
                                     'active' => Yii::$app->controller->id === 'category',
                                 ],
                             ],
-                            'visible' => Yii::$app->user->can('administrator'),
+                            // 'visible' => Yii::$app->user->can('administrator'),
+                            'visible' => Yii::$app->user->can('manage-articles'),
                         ],
                         [
                             'label' => Yii::t('backend', 'Widgets'),
