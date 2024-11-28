@@ -21,36 +21,57 @@ use yii\widgets\Pjax;
 
                 <?php echo $form->field($model, 'client_id')->dropDownList(\yii\helpers\ArrayHelper::map($clients, 'id', 'title'), ['prompt' => 'Select Clinic Group','id' => 'client-dropdown']) ?>
                 <?php echo $form->field($model, 'name')->textInput(['maxlength' => true]) ?>
-                <div class="card">
-                <div class="card-header">
-                <h3 class="card-title">
-                <i class="fas fa-bars"></i>
-                <strong>Charges/Rates</strong>
-                </h3>
-               </div>
-              <div class="card-body">
-              <div class="row">
-              <div class="col-md-2">
-                <?php echo $form->field($model, 'per_hour_charge')->textInput(['id' => 'per-hour-charge']) ?>
+                
+                <div class="charges-card card">
+    <div class="charges-card-header card-header">
+        <h3 class="charges-card-title card-title">
+            <i class="fas fa-bars"></i>
+            <strong>Charges/Rates</strong>
+        </h3>
+    </div>
+    <div class="charges-card-body card-body">
+        <div class="row" style="border-top: 1px solid #ddd; padding-top: 5px;">
+            <div class="col-md-2" style="border-right: 1px solid #ddd; padding: 10px;">
+                <?php echo $form->field($model, 'per_hour_charge')->textInput([
+                    'id' => 'per-hour-charge',
+                    'class' => 'charge-input form-control',
+                   
+                ])->label('<strong>Per-Hr:</strong>', ['style' => 'font-weight: bold;']); ?>
             </div>
-            <div class="col-md-2">
-                <?php echo $form->field($model, 'per_pt')->textInput(['id' => 'per-pt-charge']) ?>
+            <div class="col-md-3" style="border-right: 1px solid #ddd; padding: 5px;">
+                <?php echo $form->field($model, 'per_pt')->textInput([
+                    'id' => 'per-pt-charge',
+                    'class' => 'charge-input form-control',
+                    
+                ])->label('<strong>Per-Pt:</strong>', ['style' => 'font-weight: bold;']); ?>
             </div>
-            <div class="col-md-2">
-                <?php echo $form->field($model, 'fix_charge')->textInput(['id' => 'fix-charge']) ?>
+            <div class="col-md-3" style="border-right: 1px solid #ddd; padding: 5px;">
+                <?php echo $form->field($model, 'fix_charge')->textInput([
+                    'id' => 'fix-charge',
+                    'class' => 'charge-input form-control',
+                   
+                ])->label('<strong>Per-Day:</strong>', ['style' => 'font-weight: bold;']); ?>
             </div>
-            <div class="col-md-2">
-                <?php echo $form->field($model, 'monthly_charge')->textInput(['id' => 'monthly-charge']) ?>
+            <div class="col-md-3" style="border-right: 1px solid #ddd; padding: 5px;">
+                <?php echo $form->field($model, 'monthly_charge')->textInput([
+                    'id' => 'monthly-charge',
+                    'class' => 'charge-input form-control',
+                    
+                ])->label('<strong>Per-Mo:</strong>', ['style' => 'font-weight: bold;']); ?>
             </div>
-
-            <div class="col-md-2">
-                <?php echo $form->field($model, 'in_person')->textInput(['id' => 'in-person']) ?>
+        </div>
+        <div class="row" style="border-top: 1px solid #ddd; padding-top: 5px;">
+            <div class="col-md-3" style="border-right: 1px solid #ddd; padding: 10px;">
+                <?php echo $form->field($model, 'in_person')->textInput([
+                    'id' => 'in-person',
+                    'class' => 'charge-input form-control',
+                    
+                ])->label('<strong>In-Person:</strong>', ['style' => 'font-weight: bold;']); ?>
             </div>
-           
-            
         </div>
     </div>
 </div>
+
                 <div class="row">
                     <div class="col-md-6">
                         <?php echo $form->field($model, 'phone')->textInput(['maxlength' => true]) ?>
