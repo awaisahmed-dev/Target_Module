@@ -46,7 +46,7 @@ use yii\web\JsExpression;
                         ]
                     ]
                 ) ?>
-                <label>Hours: </label>   
+                <label>Hrs. Worked: </label>   
                 <div>
                     <button class="btn btn-primary btn-md decrease duration-calculator">-</button>
                     <input type="number" id="time-entry-hours" name="time-entry-hours" step="1" max="8" min="1" value="<?php echo $model->duration?>">:
@@ -81,7 +81,7 @@ use yii\web\JsExpression;
                 
                 <?php echo $form->field($model, 'provider_id')->hiddenInput()->label(false) ?>
                 <?php echo $form->field($model, 'client_id')->hiddenInput()->label(false) ?>
-                <?php echo $form->field($model, 'title')->textInput(['maxlength' => true]) ?>
+                <?php echo $form->field($model, 'title')->textInput(['maxlength' => true])->hint('Leave blank to set this as contract title') ?>
                 <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
                 <?php echo $form->field($model, 'remarks')->textarea(['rows' => 3]) ?>
                 <?php echo $form->field($model, 'feedback')->textarea(['rows' => 3]) ?>
