@@ -40,6 +40,13 @@ use yii\web\JsExpression;
         ->hint('Provide complete postal address including city, state and country.') ?>    
         </div>
     </div>
+    <?php echo $form->field($model, 'state_id')->dropDownList(
+            $model->getStates(), 
+            [
+                'prompt' => 'Select State', 
+                'id' => 'state-dropdown'
+            ]
+        ); ?>
     <div class="row">
                 <div class="col-md-6">
     <?= $form->field($model, 'date_of_birth')->textInput(['maxlength' => true]) ?> 
@@ -88,13 +95,7 @@ use yii\web\JsExpression;
     </div>
     
                     
-                    <?php echo $form->field($model, 'state_id')->dropDownList(
-            $model->getStates(), 
-            [
-                'prompt' => 'Select State', 
-                'id' => 'state-dropdown'
-            ]
-        ); ?>
+                   
         
     
 
