@@ -37,6 +37,7 @@ use yii\behaviors\TimestampBehavior;
 class TimeEntry extends \yii\db\ActiveRecord
 {
     public $reasons = [0=>'Clinic Went Over', 1 =>'Complicated Patient', 3=>'Other (Provide more deatils )'];
+    const SCENARIO_NON_SCHEDULED = 'non-scheduled'; // This senarios selected for validate contract and location selectio for non scheduled time entries
     /**
      * {@inheritdoc}
      */
@@ -51,7 +52,8 @@ class TimeEntry extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['provider_id', 'client_id'], 'required'],
+            [[ 'contract_id', 'duration', 'start_time'], 'required'],  [['provider_id', 'client_id', 'contract_id'], 'required','except' => self::SCENARIO_NON_SCHEDULED],
+            [['type'], 'required','on' => self::SCENARIO_NON_SCHEDULED], [['location_id'], 'realtedToContract','on' => self::SCENARIO_NON_SCHEDULED],// This validates contract and location selectio for non scheduled time entries
             [['organization_id', 'provider_id', 'client_id', 'contract_id', 'service_id', 'schedule_id', 'location_id', 'reason_for_change', 'is_private', 'is_approved', 'approved_by', 'count', 'initial_count', 'is_locked', 'in_person', 'type', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['details', 'remarks', 'feedback'], 'string'],
             [['provider_fee', 'client_charge', 'duration', 'per_hour_rate', 'addon_sum', 'total_fee', 'rate',], 'number'],
@@ -181,13 +183,23 @@ class TimeEntry extends \yii\db\ActiveRecord
         return $totalFee;
     }
 
+    public function realtedToContract($attribute, $params)
+    { // This validates contract and location selectio for non scheduled time entries
+        if($this->client_id != Location::findOne($this->location_id)->client_id )
+        $this->addError($attribute, Yii::t('user', 'You entered an location not relevant to contract.'));
+    }
+
     public function beforeSave($insert) {
         
         if (parent::beforeSave($insert)) {
             
             if(!isset($this->organization_id) && $insert)
               $this->organization_id = Yii::$app->user->organization->id;
+
             
+              // required for create non scheduled time entries
+            if($this->provider_id == null){       $this->provider_id = $this->contract->provider_id; }
+            if($this->client_id == null){       $this->client_id = $this->contract->client_id; }
               // required for create multiple time entries
             if($this->end_time == null){  //Add duration to start time to get endtime
                 $this->end_time = date('Y-m-d H:i:s', strtotime($this->start_time."+".($this->duration*60)." minutes")); 

@@ -9,6 +9,7 @@ use backend\modules\timetrack\models\PaymentCalculation;
 use backend\modules\timetrack\models\Schedule;
 use backend\modules\timetrack\models\Provider;
 use backend\modules\timetrack\models\Client;
+use backend\modules\general_options\models\Location;
 use backend\modules\timetrack\models\Contract;
 use backend\modules\timetrack\models\search\TimeEntrySearch;
 use backend\models\Model;
@@ -84,12 +85,14 @@ class TimeEntryController extends Controller
         
         $contracts = Contract::find()->getProviderContracts()->all();
         if(count($contracts) ==1){ $thisContract = $contracts[0];}
+        // load contract from selected contract in non scheduled time entries
+        if( $model->load(Yii::$app->request->post()) and $model->contract_id){  $thisContract = Contract::findOne($model->contract_id);}
 
         if($schedule_id){ $thisSchedule = Schedule::findOne($schedule_id);
             $thisContract =  $thisSchedule->contract;   
         }
         
-            if(count($contracts) ==1 or $schedule_id){
+            if( $schedule_id or $thisContract instanceof Contract){
 
                 $model->title = "At: ".$thisContract->client->title; 
                 
@@ -97,7 +100,7 @@ class TimeEntryController extends Controller
                 $model->provider_id = $thisContract->provider_id; // == Yii::$app->user->provider->id ;
                 $model->provider_fee = $thisContract->provider_fee ;
                 $model->client_id = $thisContract->client_id ;
-                $model->client_charge = $thisContract->client_charges ;
+                $model->client_charge = $thisContract->client_charges ;//die;
 
                 if($schedule_id){ 
                     // $model->start_time = date('Y-m-d', strtotime("this ". Schedule::WEEKDAYS[$thisSchedule->day_of_week])). "T". $thisSchedule->start_time; 
@@ -109,13 +112,15 @@ class TimeEntryController extends Controller
                     // Add here differerence in minutes to load in form $model->getDifferenceHours($schedule_start, $schedule_end)[1];
                 }
             }
+            if(!$schedule_id){$model->scenario = TimeEntry::SCENARIO_NON_SCHEDULED;}// This validates contract and location selectio for non scheduled time entries
         
-        if ($model->load(Yii::$app->request->post()) && $model->save()) {
+        if ( Yii::$app->request->post() && $model->save()) { //$model->load(Yii::$app->request->post()) &&
             return $this->redirect(['view', 'id' => $model->id]);
         }
         return $this->render('create', [
             'model' => $model,
             'contracts' => Yii::$app->user->role == 'provider'?  Contract::find()->getProviderContracts()->all(): Contract::find()->active()->all(),
+            'locations' => Yii::$app->user->role == 'provider'?  Location::find()->getProviderContractsLocations()->all(): Location::find()->active()->all(),
         ]);
     }
 

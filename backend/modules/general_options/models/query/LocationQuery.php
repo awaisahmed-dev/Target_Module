@@ -9,10 +9,10 @@ namespace backend\modules\general_options\models\query;
  */
 class LocationQuery extends \yii\db\ActiveQuery
 {
-    /*public function active()
+    public function active()
     {
         return $this->andWhere('[[status]]=1');
-    }*/
+    }
 
     /**
      * {@inheritdoc}
@@ -30,5 +30,9 @@ class LocationQuery extends \yii\db\ActiveQuery
     public function one($db = null)
     {
         return parent::one($db);
+    }
+
+    public function getProviderContractsLocations(){ //update this method to load contract client locations for provider login
+        return $this->andWhere(['organization_id' => \Yii::$app->user->identity->organization_id]);
     }
 }
