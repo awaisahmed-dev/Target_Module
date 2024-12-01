@@ -38,6 +38,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'monthly_charge:currency',
                     'fix_charge:currency',
                     'per_pt:currency',
+                    'in_person:currency',
                     'phone',
                     'fax',
                     'website:url',
