@@ -52,7 +52,7 @@ use yii\widgets\Pjax;
                    
                 ])->label('<strong>Per-Day:</strong>', ['style' => 'font-weight: bold;']); ?>
             </div>
-            <div class="col-md-3" style="border-right: 1px solid #ddd; padding: 5px;">
+            <div class="col-md-3" >
                 <?php echo $form->field($model, 'monthly_charge')->textInput([
                     'id' => 'monthly-charge',
                     'class' => 'charge-input form-control',
@@ -61,7 +61,7 @@ use yii\widgets\Pjax;
             </div>
         </div>
         <div class="row" style="border-top: 1px solid #ddd; padding-top: 5px;">
-            <div class="col-md-3" style="border-right: 1px solid #ddd; padding: 10px;">
+            <div class="col-md-3">
                 <?php echo $form->field($model, 'in_person')->textInput([
                     'id' => 'in-person',
                     'class' => 'charge-input form-control',
