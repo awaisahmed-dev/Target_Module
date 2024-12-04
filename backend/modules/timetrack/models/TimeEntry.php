@@ -189,6 +189,15 @@ class TimeEntry extends \yii\db\ActiveRecord
         $this->addError($attribute, Yii::t('user', 'You entered an location not relevant to contract.'));
     }
 
+        /**
+     * {@inheritdoc}
+     * @return \backend\modules\timetrack\models\query\TimeOffQuery the active query used by this AR class.
+     */
+    public static function find()
+    {
+        return new \backend\modules\timetrack\models\query\TimeOffQuery(get_called_class());
+    }
+
     public function beforeSave($insert) {
         
         if (parent::beforeSave($insert)) {

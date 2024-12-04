@@ -79,7 +79,7 @@ class TimeOff extends \yii\db\ActiveRecord
             'shift' => 'Shift',
             'approved_at' => 'Approved At',
             'approved_by' => 'Approved By',
-            'status' => 'Satus',
+            'status' => 'Status',
             'created_by' => 'Created By',
             'updated_by' => 'Updated By',
             'created_at' => 'Created At',

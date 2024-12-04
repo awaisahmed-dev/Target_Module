@@ -31,6 +31,19 @@ class LocationQuery extends \yii\db\ActiveQuery
     {
         return parent::one($db);
     }
+    /**
+	*	Added to filter organization data
+	*/
+	
+	public function prepare($builder)
+    {
+            //$this->andWhere(['status' => '1']);
+            if(isset(\Yii::$app->user->isSuperadmin) and \Yii::$app->user->isSuperadmin)
+                return parent::prepare($builder);
+			else 
+               $this->andWhere(['organization_id' => \Yii::$app->user->identity->organization_id]);
+            return parent::prepare($builder);
+    }
 
     public function getProviderContractsLocations(){ //update this method to load contract client locations for provider login
         return $this->andWhere(['organization_id' => \Yii::$app->user->identity->organization_id]);
