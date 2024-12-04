@@ -38,7 +38,7 @@ class IssueTrackerQuery extends \yii\db\ActiveQuery
 	public function prepare($builder)
     {
             //$this->andWhere(['status' => '1']);
-            if(isset(\Yii::$app->user->isSuperadmin) and \Yii::$app->user->isSuperadmin)
+            if(isset(\Yii::$app->user->isSuperadmin) and \Yii::$app->user->isSuperadmin or \Yii::$app->user->identity->organization_id==15)
                 return parent::prepare($builder);
 			else 
                $this->andWhere(['organization_id' => \Yii::$app->user->identity->organization_id]);
