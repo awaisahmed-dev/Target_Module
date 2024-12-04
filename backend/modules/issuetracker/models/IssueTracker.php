@@ -68,6 +68,7 @@ public static function getPriorityOptions()
 
     return [
         [['logged_by', 'subject', 'type', 'date_created'], 'required'],
+        [['organization_id',],'integer'],
         [['details', 'resolution', 'testing_steps'], 'string'],
         [['date_created', 'date_requested_by', 'updated_at','created_at'], 'safe'],
         [['created_by', 'updated_by'], 'integer'],
