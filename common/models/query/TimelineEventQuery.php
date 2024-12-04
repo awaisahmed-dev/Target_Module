@@ -20,4 +20,14 @@ class TimelineEventQuery extends ActiveQuery
         $this->andWhere(['>=', 'created_at', strtotime('today midnight')]);
         return $this;
     }
+
+    public function prepare($builder)
+    {
+            //$this->andWhere(['status' => '1']);
+            if(isset(\Yii::$app->user->isSuperadmin) and \Yii::$app->user->isSuperadmin)
+                return parent::prepare($builder);
+			else 
+               $this->andWhere(['parent_id' => \Yii::$app->user->identity->organization_id]);
+            return parent::prepare($builder);
+    }
 }
