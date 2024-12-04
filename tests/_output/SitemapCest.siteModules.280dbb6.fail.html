@@ -1,0 +1,1091 @@
+
+
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
+
+    <meta name="csrf-param" content="_csrf">
+<meta name="csrf-token" content="x4aCzddO0HhjcQl50kLVq689F3vB2Qi7GGBPGgumFXepxNaUhz68FyQyRA2fE-PB4g9CTLH0PdZ8WQQtSO1aTw==">
+    <title>Issue Trackers</title>
+    <link href="/assets/4f3f0518/css/bootstrap.css?v=1616685362" rel="stylesheet">
+<link href="/assets/c51d45f5/css/bootstrap-datepicker4.css?v=1613274168" rel="stylesheet">
+<link href="/assets/c51d45f5/css/datepicker-kv.css?v=1613274168" rel="stylesheet">
+<link href="/assets/a23e8a20/css/kv-widgets.css?v=1618333344" rel="stylesheet">
+<link href="/assets/440afa72/css/all.min.css?v=1616685428" rel="stylesheet">
+<link href="//fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic" rel="stylesheet">
+<link href="/assets/c423c8d3/css/adminlte.min.css?v=1616685654" rel="stylesheet">
+<script>window.kvDatepicker_3e32feb0 = {"format":"dd-mm-yyyy","showMeridian":true,"todayBtn":true,"endDate":"0d"};
+</script>
+</head>
+<body class="  sidebar-mini    ">            <div class="wrapper custom-wrapper">
+    <!-- navbar -->
+    <nav id="w3" class="main-header navbar navbar-expand navbar-dark ">
+
+<button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#w3-collapse" aria-controls="w3-collapse" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+<div id="w3-collapse" class="collapse navbar-collapse">
+
+        <!-- left navbar links -->
+        <ul id="w4" class="navbar-nav nav"><li class="nav-item" data-widget="pushmenu" role="button"><a class="nav-link" href="#"><i class="fas fa-bars"></i></a></li></ul>
+        <ul class="nav navbar-nav">
+                                
+            <li id="dropdown" class="dropdown notifications-menu hidden-sm hidden-xs">
+                <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown">
+                    <i class="fa fa-plus fa-4 nav-icon"> <strong> New </strong></i>
+                </a>
+                <ul class="dropdown-menu">
+                                
+                                <li class="">
+                                    <!-- inner menu: contains the actual data -->
+                                    <ul class="menu list-group">
+                                                                                                                            <li class="list-group-item">
+                                                <a href="/time-track/contract/index?selectcontract=1" class="dropdown-item">
+                                                    <i class="fa fa-plus "></i>
+                                                    Schedules                                                </a>
+                                                
+                                            </li>
+                                                                                    <li class="list-group-item">
+                                                <a href="/expense-log/expense/create" class="dropdown-item">
+                                                    <i class="fa fa-plus "></i>
+                                                    Expense                                                </a>
+                                                
+                                            </li>
+                                                                                    <li class="list-group-item">
+                                                <a href="/time-track/time-off/create" class="dropdown-item">
+                                                    <i class="fa fa-plus "></i>
+                                                    Time Off                                                </a>
+                                                
+                                            </li>
+                                                                                    <li class="list-group-item">
+                                                <a href="/time-track/contract/create" class="dropdown-item">
+                                                    <i class="fa fa-plus "></i>
+                                                    Contract                                                </a>
+                                                
+                                            </li>
+                                                                            </ul>
+                                </li>
+								
+                            </ul>
+            </li>
+            <li id="dropdown" class="dropdown notifications-menu hidden-sm hidden-xs">
+                <a href="#" class="dropdown-toggle nav-link" data-toggle="dropdown">
+                    <i class="fa fa-plus fa-4 nav-icon"> <strong> Quick </strong></i>
+                </a>
+                <ul class="dropdown-menu">
+                                
+                                <li class="">
+                                    <!-- inner menu: contains the actual data -->
+                                    <ul class="menu list-group">
+                                                                                    <li class="list-group-item">
+                                                <a href="/time-track/schedule/index?calendar=1" class="dropdown-item">
+                                                    <i class="fa fa-clock "></i>
+                                                    Schedules                                                </a>
+                                                
+                                            </li>
+                                                                                    <li class="list-group-item">
+                                                <a href="/time-track/time-entry" class="dropdown-item">
+                                                    <i class="fa fa-list "></i>
+                                                    Time Entries                                                </a>
+                                                
+                                            </li>
+                                                                                    <li class="list-group-item">
+                                                <a href="/expense-log/expense/index" class="dropdown-item">
+                                                    <i class="fa fa-dollar "></i>
+                                                    Expense                                                </a>
+                                                
+                                            </li>
+                                                                                    <li class="list-group-item">
+                                                <a href="/time-track/due-payments/index" class="dropdown-item">
+                                                    <i class="fa fa-bank "></i>
+                                                    Payments                                                </a>
+                                                
+                                            </li>
+                                                                                    <li class="list-group-item">
+                                                <a href="/time-track/contract/index" class="dropdown-item">
+                                                    <i class="fa fa-stream "></i>
+                                                    Contracts                                                </a>
+                                                
+                                            </li>
+                                                                            </ul>
+                                </li>
+								
+                            </ul>
+            </li>
+            <li  class="  hidden-sm hidden-xs">
+                <a href="/issuetracker/issue-tracker/create" class=" nav-link" target="_blank" >
+                    <i class="fa fa-plus fa-4 nav-icon"> <strong> Support </strong></i>
+                </a>
+            </li>    
+        </ul>    
+        <!-- /left navbar links -->
+
+        <!-- right navbar links -->
+        <ul id="w5" class="navbar-nav ml-auto nav"><li class="nav-item"><a class="nav-link" href="/timeline-event/index"><i class="far fa-bell"></i> <span class="badge badge-success navbar-badge">0</span></a></li>
+<li class="dropdown nav-item"><a class="no-caret dropdown-toggle nav-link" href="#" data-toggle="dropdown"><i class="fas fa-clipboard-list"></i> <span class="badge badge-warning navbar-badge">49673</span></a><div id="w6" class="dropdown-menu dropdown-menu-lg dropdown-menu-right"><h6 class="dropdown-header">You have 49673 log items</h6>
+<div class="dropdown-divider"></div>
+<a class="dropdown-item" href="/system/log/view?id=49692"><i class="text-yellow fas fa-exclamation-triangle"></i> yii\log\Dispatcher::dispatch</a>
+<div class="dropdown-divider"></div>
+<a class="dropdown-item" href="/system/log/view?id=49691"><i class="text-yellow fas fa-exclamation-triangle"></i> yii\log\Dispatcher::dispatch</a>
+<div class="dropdown-divider"></div>
+<a class="dropdown-item" href="/system/log/view?id=49690"><i class="text-yellow fas fa-exclamation-triangle"></i> yii\log\Dispatcher::dispatch</a>
+<div class="dropdown-divider"></div>
+<a class="dropdown-item" href="/system/log/view?id=49689"><i class="text-yellow fas fa-exclamation-triangle"></i> yii\log\Dispatcher::dispatch</a>
+<div class="dropdown-divider"></div>
+<a class="dropdown-item" href="/system/log/view?id=49688"><i class="text-yellow fas fa-exclamation-triangle"></i> yii\log\Dispatcher::dispatch</a>
+<div class="dropdown-divider"></div>
+<a class="dropdown-item dropdown-footer" href="/system/log/index">View all</a></div></li>
+<li class="nav-item dropdown user-menu">
+                    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
+                        
+                        <span class="d-none d-md-inline">tadmin@timetrack</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+                        <!-- User image -->
+                        <li class="user-header bg-primary">
+                            <img class="img-circle elevation-2 bg-white" src="/img/anonymous.png" alt="User image">
+                            <p>
+                                tadmin@timetrack
+                                <small>Member since 9/30/24</small>
+                            </p>
+                        </li>
+                        <!-- Menu Footer-->
+                        <li class="user-footer">
+                            <div class="float-left">
+                                <a class="btn btn-default btn-flat" href="/sign-in/profile">Profile</a>
+                            </div>
+                            <div class="float-left">
+                                <a class="btn btn-default btn-flat" href="/sign-in/account">Account</a>
+                            </div>
+                            <div class="float-right">
+                                <a class="btn btn-default btn-flat" href="/sign-in/logout" data-method="post">Logout</a>
+                            </div>
+                        </li>
+                    </ul>
+                </li>
+                </ul>        <!-- /right navbar links -->
+
+    </div>
+</nav>    <!-- /navbar -->
+
+    <!-- main sidebar -->
+    <aside class="main-sidebar sidebar-dark-primary elevation-4 ">
+        <!-- brand logo -->
+        <a href="/" class="brand-link text-center ">
+            <!-- <img src="dist/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image img-circle elevation-3"
+                style="opacity: .8"> -->
+            <span class="brand-text font-weight-bold">Time Tracking</span>
+        </a>
+        <!-- /brand logo -->
+
+        <!-- sidebar -->
+        <div class="sidebar">
+            <!-- sidebar user panel -->
+            <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+                <div class="image">
+                    <img class="img-circle elevation-2 bg-white" src="/img/anonymous.png" alt="User image">                </div>
+                <div class="info">
+                    <a href="#" class="d-block">tadmin@timetrack</a>
+                </div>
+            </div>
+            <!-- /sidebar user panel -->
+
+            <!-- sidebar menu -->
+            <nav class="mt-2">
+                <ul class="nav nav-pills nav-sidebar flex-column     " data-widget="treeview" data-accordion="false" role="menu"><li class="nav-header">
+Main Navigation
+</li>
+<li class="nav-item"><a href="/timeline-event/index" class="nav-link"><i class="nav-icon fas fa-stream"></i>&nbsp;<p>Timeline<span class="badge right badge-success">0</span></p></a></li>
+<li class="nav-item"><a href="/dashboard" class="nav-link"><i class="nav-icon fas fa-tachometer-alt"></i>&nbsp;<p>Dashboard</p></a></li>
+<li class="nav-item has-treeview"><a href="#" class="nav-link"><i class="nav-icon fas fa-gear"></i>&nbsp;<p>General Options<i class="fas fa-angle-left right"></i></p></a><ul class="nav nav-treeview"><li class="nav-item"><a href="/general-options/category/index" class="nav-link"><i class="nav-icon far fa-circle"></i>&nbsp;<p>Categories</p></a></li>
+<li class="nav-item"><a href="/general-options/service-type/index" class="nav-link"><i class="nav-icon far fa-circle"></i>&nbsp;<p>Service Types</p></a></li>
+<li class="nav-item"><a href="/general-options/service/index" class="nav-link"><i class="nav-icon far fa-circle"></i>&nbsp;<p>Services</p></a></li>
+<li class="nav-item"><a href="/time-track/client/index" class="nav-link"><i class="nav-icon far fa-circle"></i>&nbsp;<p>Clinic Group/Clients</p></a></li>
+<li class="nav-item"><a href="/general-options/location/index" class="nav-link"><i class="nav-icon far fa-circle"></i>&nbsp;<p>Sites/Locations</p></a></li>
+<li class="nav-item"><a href="/time-track/provider/index" class="nav-link"><i class="nav-icon far fa-circle"></i>&nbsp;<p>Providers</p></a></li></ul></li>
+<li class="nav-item has-treeview menu-open"><a href="#" class="nav-link active"><i class="nav-icon fas fa-clock"></i>&nbsp;<p>Time Tracks<i class="fas fa-angle-left right"></i></p></a><ul class="nav nav-treeview"><li class="nav-item"><a href="/time-track/contract/index" class="nav-link"><i class="nav-icon far fa-circle"></i>&nbsp;<p>Contracts</p></a></li>
+<li class="nav-item"><a href="/time-track/schedule/index?calendar=1" class="nav-link"><i class="nav-icon far fa-circle"></i>&nbsp;<p>Schedules</p></a></li>
+<li class="nav-item"><a href="/time-track/time-entry/index" class="nav-link"><i class="nav-icon far fa-circle"></i>&nbsp;<p>Time Entries</p></a></li>
+<li class="nav-item"><a href="/time-track/service-feedback/index" class="nav-link"><i class="nav-icon far fa-circle"></i>&nbsp;<p>Progress / Feeback</p></a></li>
+<li class="nav-item"><a href="/time-track/time-off/index" class="nav-link"><i class="nav-icon far fa-circle"></i>&nbsp;<p>Time Offs</p></a></li>
+<li class="nav-item"><a href="/expense-log/expense/index" class="nav-link"><i class="nav-icon far fa-circle"></i>&nbsp;<p>Expenses</p></a></li>
+<li class="nav-item"><a href="/time-track/due-payments/index" class="nav-link"><i class="nav-icon far fa-circle"></i>&nbsp;<p>Payments</p></a></li>
+<li class="nav-item"><a href="/time-track/invoice/index" class="nav-link"><i class="nav-icon far fa-circle"></i>&nbsp;<p>Invoices</p></a></li></ul></li>
+<li class="nav-item menu-open"><a href="/issuetracker/issue-tracker/index" class="nav-link active"><i class="nav-icon fas fa-tasks"></i>&nbsp;<p>Issue Tracker</p></a></li>
+<li class="nav-item has-treeview"><a href="#" class="nav-link"><i class="nav-icon fas fa-newspaper"></i>&nbsp;<p>Articles<i class="fas fa-angle-left right"></i></p></a><ul class="nav nav-treeview"><li class="nav-item"><a href="/content/article/index" class="nav-link"><i class="nav-icon far fa-circle"></i>&nbsp;<p>Articles</p></a></li>
+<li class="nav-item"><a href="/content/category/index" class="nav-link"><i class="nav-icon far fa-circle"></i>&nbsp;<p>Categories</p></a></li></ul></li>
+<li class="nav-item"><a href="/user-management/user" class="nav-link"><i class="nav-icon fas fa-user"></i>&nbsp;<p>User</p></a></li></ul>            </nav>
+            <!-- /sidebar menu -->
+        </div>
+        <!-- /sidebar -->
+    </aside>
+    <!-- /main sidebar -->
+
+    <!-- content wrapper -->
+    <div class="content-wrapper" style="min-height: 402px;">
+        <!-- content header -->
+        <div class="content-header">
+            <div class="container-fluid">
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1 class="m-0 text-dark">Issue Trackers</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <nav aria-label="breadcrumb"><ol id="w7" class="breadcrumb float-sm-right"><li class="breadcrumb-item"><a href="https://timetrack.pmpimed.com">Home</a></li>
+<li class="breadcrumb-item active" aria-current="page">Issue Trackers</li>
+</ol></nav>                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /content header -->
+
+        <!-- main content -->
+         <!-- Main content -->
+         <section class="content">
+                                
+            </section><!-- /.content -->
+        <section class="content">
+            <div class="container-fluid">
+                                    <div class="box">
+        <div class="box-body">
+            <div class="issue-tracker-index">
+    <div class="card">
+        <div class="card-header">
+            <a class="btn btn-success" href="/issuetracker/issue-tracker/create">Create Issue Tracker</a>            <a  class="btn btn-primary float-right"  data-toggle="collapse" href="#collapseIssueSearch" role="button" aria-expanded="false" aria-controls="collapseIssueSearch">Search</a> 
+        </div>
+        <div id="issue-tracker-grid-pjax" data-pjax-container="" data-pjax-push-state data-pjax-timeout="1000">        <div class="card-body p-0">
+            
+<div class="issue-tracker-search">
+    
+  <div id="collapseIssueSearch" class="collapse collapse show card card-body">
+    
+
+    <form id="w0" action="/issuetracker/issue-tracker/index" method="get">    
+            <div class="row">
+        <div class="col-md-12">
+    <div class="form-group field-issuetrackersearch-details">
+<label for="issuetrackersearch-details">Search</label>
+<input type="text" id="issuetrackersearch-details" class="form-control" name="IssueTrackerSearch[details]">
+
+<div class="invalid-feedback"></div>
+</div>        
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+        <div class="form-group field-issuetrackersearch-type">
+<label for="issuetrackersearch-type">Type</label>
+<select id="issuetrackersearch-type" class="form-control" name="IssueTrackerSearch[type]">
+<option value="">Type</option>
+<option value="0">Issue</option>
+<option value="1">Question</option>
+<option value="2">Enhancement</option>
+</select>
+
+<div class="invalid-feedback"></div>
+</div>        </div>
+        <div class="col-md-4">
+            <div class="form-group field-issuetrackersearch-status">
+<label for="issuetrackersearch-status">Status</label>
+<select id="issuetrackersearch-status" class="form-control" name="IssueTrackerSearch[status]">
+<option value="">Select Status</option>
+<option value="1">New</option>
+<option value="2">Hold-Future Fix</option>
+<option value="3">Need More Details</option>
+<option value="4">In Progress</option>
+<option value="105">Developer QA</option>
+<option value="106">Failed QA</option>
+<option value="5">Ready for Testing</option>
+<option value="6">Fixed or Completed</option>
+<option value="7">Not Required/Out Of Scope</option>
+</select>
+
+<div class="invalid-feedback"></div>
+</div>        </div>
+        <div class="col-md-4">
+            <div class="form-group field-issuetrackersearch-priority">
+<label for="issuetrackersearch-priority">Priority</label>
+<select id="issuetrackersearch-priority" class="form-control" name="IssueTrackerSearch[priority]">
+<option value="">Select Priority</option>
+<option value="high">High</option>
+<option value="medium">Medium</option>
+<option value="low">Low</option>
+</select>
+
+<div class="invalid-feedback"></div>
+</div>        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group field-issuetrackersearch-display_details">
+<div class="custom-control custom-checkbox">
+<input type="hidden" name="IssueTrackerSearch[display_details]" value="0"><input type="checkbox" id="issuetrackersearch-display_details" class="custom-control-input" name="IssueTrackerSearch[display_details]" value="1">
+<label class="custom-control-label" for="issuetrackersearch-display_details">Display Details</label>
+<div class="invalid-feedback"></div>
+
+</div>
+</div>        </div>
+        <div class="col-md-6">
+                    </div>
+    </div>
+        
+    
+                    
+
+    <div class="form-group">
+        <button type="submit" class="btn btn-primary">Search</button>        <button type="reset" class="btn btn-secondary">Reset</button>    </div>
+
+    </form>
+    </div>
+
+
+</div>
+            
+            <div id="w1" class="gridview table-responsive"><table class="table text-nowrap table-striped table-bordered mb-0"><thead>
+<tr><th>#</th><th class="action-column">&nbsp;</th><th><a class="desc" href="/issuetracker/issue-tracker/index?sort=id" data-sort="id">ID</a></th><th><a href="/issuetracker/issue-tracker/index?sort=subject" data-sort="subject">Subject</a></th><th><a href="/issuetracker/issue-tracker/index?sort=related_to" data-sort="related_to">Related To</a></th><th><a href="/issuetracker/issue-tracker/index?sort=priority" data-sort="priority">Priority</a></th><th><a href="/issuetracker/issue-tracker/index?sort=status" data-sort="status">Status</a></th><th><a href="/issuetracker/issue-tracker/index?sort=assigned_to" data-sort="assigned_to">Assigned To</a></th><th><a href="/issuetracker/issue-tracker/index?sort=updated_by" data-sort="updated_by">Updated By</a></th><th><a href="/issuetracker/issue-tracker/index?sort=created_by" data-sort="created_by">Created By</a></th><th><a href="/issuetracker/issue-tracker/index?sort=updated_at" data-sort="updated_at">Updated At</a></th><th><a href="/issuetracker/issue-tracker/index?sort=created_at" data-sort="created_at">Created At</a></th></tr><tr id="w1-filters" class="filters"><td>&nbsp;</td><td>&nbsp;</td><td><input type="text" class="form-control" name="IssueTrackerSearch[id]"></td><td><input type="text" class="form-control" name="IssueTrackerSearch[subject]"></td><td><input type="text" class="form-control" name="IssueTrackerSearch[related_to]"></td><td><select class="form-control" name="IssueTrackerSearch[priority]">
+<option value=""></option>
+<option value="">Select Priority</option>
+<option value="high">High</option>
+<option value="medium">Medium</option>
+<option value="low">Low</option>
+</select></td><td><select class="form-control" name="IssueTrackerSearch[status]">
+<option value=""></option>
+<option value="">Select Status</option>
+<option value="1">New</option>
+<option value="2">Hold-Future Fix</option>
+<option value="3">Need More Details</option>
+<option value="4">In Progress</option>
+<option value="105">Developer QA</option>
+<option value="106">Failed QA</option>
+<option value="5">Ready for Testing</option>
+<option value="6">Fixed or Completed</option>
+<option value="7">Not Required/Out Of Scope</option>
+</select></td><td><input type="text" class="form-control" name="IssueTrackerSearch[assigned_to]"></td><td><select id="issuetrackersearch-updated_by" class="form-control" name="IssueTrackerSearch[updated_by]">
+<option value="">Select User</option>
+<option value="1">superadmin</option>
+<option value="5">dealer@testb</option>
+<option value="6">pm@testb</option>
+<option value="95">test@app</option>
+<option value="96">user@app</option>
+<option value="97">userone@app</option>
+<option value="98">admin@timetrack</option>
+<option value="99">providerone@timetrack</option>
+<option value="100">jag garewal</option>
+<option value="101">provider33@tt</option>
+<option value="102">providermail@tt</option>
+<option value="103">myprovider@timetrack.com</option>
+<option value="104">provider707u@timetracking</option>
+<option value="105">superadmin@timetrack</option>
+<option value="106">AbiolaIzekor@pmpi.com</option>
+<option value="107">Zaydee@timetrack</option>
+<option value="108">Susan Wallace@timetrack</option>
+<option value="109">Hardeep Singh</option>
+<option value="110">Abc@TimeTrack</option>
+<option value="111">Client@timetrack</option>
+<option value="112">suzy@timetrack</option>
+<option value="113">daisycop@timetrack</option>
+<option value="114">hardeep-inactive@timetrack</option>
+<option value="115">office-admin1@timetrack</option>
+<option value="116">markt@timetrack</option>
+<option value="117">hdmin@timetrack</option>
+<option value="118">hardeeps@timetrack</option>
+<option value="119">teel@timetrack</option>
+<option value="120">tadmin@timetrack</option>
+<option value="121">zuser@timetrack</option>
+<option value="122">TestingProviderTitle@timetrack</option>
+<option value="123">test</option>
+<option value="124">badmin@timetrack</option>
+<option value="125">test@TT.com</option>
+<option value="126">titleProvider@timetrack</option>
+<option value="127">Feetest@tinetrack</option>
+<option value="128">imadmin@timetrack</option>
+<option value="129">dev1</option>
+<option value="130">khan</option>
+<option value="131">khan1</option>
+<option value="132">jackpro@timetrack</option>
+<option value="133">j.malon</option>
+<option value="134">trustwothry@timetrack</option>
+<option value="135">test11</option>
+<option value="136">dev111111</option>
+</select></td><td><select id="issuetrackersearch-created_by" class="form-control" name="IssueTrackerSearch[created_by]">
+<option value="">Select User</option>
+<option value="1">superadmin</option>
+<option value="5">dealer@testb</option>
+<option value="6">pm@testb</option>
+<option value="95">test@app</option>
+<option value="96">user@app</option>
+<option value="97">userone@app</option>
+<option value="98">admin@timetrack</option>
+<option value="99">providerone@timetrack</option>
+<option value="100">jag garewal</option>
+<option value="101">provider33@tt</option>
+<option value="102">providermail@tt</option>
+<option value="103">myprovider@timetrack.com</option>
+<option value="104">provider707u@timetracking</option>
+<option value="105">superadmin@timetrack</option>
+<option value="106">AbiolaIzekor@pmpi.com</option>
+<option value="107">Zaydee@timetrack</option>
+<option value="108">Susan Wallace@timetrack</option>
+<option value="109">Hardeep Singh</option>
+<option value="110">Abc@TimeTrack</option>
+<option value="111">Client@timetrack</option>
+<option value="112">suzy@timetrack</option>
+<option value="113">daisycop@timetrack</option>
+<option value="114">hardeep-inactive@timetrack</option>
+<option value="115">office-admin1@timetrack</option>
+<option value="116">markt@timetrack</option>
+<option value="117">hdmin@timetrack</option>
+<option value="118">hardeeps@timetrack</option>
+<option value="119">teel@timetrack</option>
+<option value="120">tadmin@timetrack</option>
+<option value="121">zuser@timetrack</option>
+<option value="122">TestingProviderTitle@timetrack</option>
+<option value="123">test</option>
+<option value="124">badmin@timetrack</option>
+<option value="125">test@TT.com</option>
+<option value="126">titleProvider@timetrack</option>
+<option value="127">Feetest@tinetrack</option>
+<option value="128">imadmin@timetrack</option>
+<option value="129">dev1</option>
+<option value="130">khan</option>
+<option value="131">khan1</option>
+<option value="132">jackpro@timetrack</option>
+<option value="133">j.malon</option>
+<option value="134">trustwothry@timetrack</option>
+<option value="135">test11</option>
+<option value="136">dev111111</option>
+</select></td><td><div id="issuetrackersearch-updated_at-kvdate" class="input-group  date"><input type="text" id="issuetrackersearch-updated_at" class="form-control krajee-datepicker" name="IssueTrackerSearch[updated_at]" data-datepicker-source="issuetrackersearch-updated_at-kvdate" data-datepicker-type="3" data-krajee-kvDatepicker="kvDatepicker_3e32feb0"><div class="input-group-append"><span class="input-group-text kv-date-remove" title="Clear field"><i class="fas fa-times kv-dp-icon"></i></span></div><div class="input-group-append"><span class="input-group-text kv-date-picker" title="Select date"><i class="fas fa-calendar-alt kv-dp-icon"></i></span></div></div></td><td><div id="issuetrackersearch-created_at-kvdate" class="input-group  date"><input type="text" id="issuetrackersearch-created_at" class="form-control krajee-datepicker" name="IssueTrackerSearch[created_at]" data-datepicker-source="issuetrackersearch-created_at-kvdate" data-datepicker-type="3" data-krajee-kvDatepicker="kvDatepicker_3e32feb0"><div class="input-group-append"><span class="input-group-text kv-date-remove" title="Clear field"><i class="fas fa-times kv-dp-icon"></i></span></div><div class="input-group-append"><span class="input-group-text kv-date-picker" title="Select date"><i class="fas fa-calendar-alt kv-dp-icon"></i></span></div></div></td></tr>
+</thead>
+<tbody>
+<tr data-key="117"><td>1</td><td><a class="btn btn-info btn-xs" href="/issuetracker/issue-tracker/view?id=117" title="View" aria-label="View" data-pjax="0"><i class="fa-fw fas fa-eye" aria-hidden></i></a> <a class="btn btn-warning btn-xs" href="/issuetracker/issue-tracker/update?id=117" title="Update" aria-label="Update" data-pjax="0"><i class="fa-fw fas fa-edit" aria-hidden></i></a> <a class="btn btn-danger btn-xs" href="/issuetracker/issue-tracker/delete?id=117" title="Delete" aria-label="Delete" data-pjax="0" data-confirm="Are you sure you want to delete this item?" data-method="post"><i class="fa-fw fas fa-trash" aria-hidden></i></a></td><td>117</td><td>Start date is empty</td><td>time-track time-off view </td><td><span class='badge badge-warning'>Medium</span></td><td><span class='badge badge-success'>Ready for Testing</span></td><td>jawwad</td><td>Tadmin@timetrack</td><td>Imadmin@timetrack</td><td>Nov 30, 2024, 9:07:15 AM</td><td>Nov 26, 2024, 11:46:10 PM</td></tr>
+<tr data-key="116"><td>2</td><td><a class="btn btn-info btn-xs" href="/issuetracker/issue-tracker/view?id=116" title="View" aria-label="View" data-pjax="0"><i class="fa-fw fas fa-eye" aria-hidden></i></a> <a class="btn btn-warning btn-xs" href="/issuetracker/issue-tracker/update?id=116" title="Update" aria-label="Update" data-pjax="0"><i class="fa-fw fas fa-edit" aria-hidden></i></a> <a class="btn btn-danger btn-xs" href="/issuetracker/issue-tracker/delete?id=116" title="Delete" aria-label="Delete" data-pjax="0" data-confirm="Are you sure you want to delete this item?" data-method="post"><i class="fa-fw fas fa-trash" aria-hidden></i></a></td><td>116</td><td>Submitting an empty form</td><td>time-track client create </td><td><span class='badge badge-warning'>Medium</span></td><td><span class='badge badge-success'>Ready for Testing</span></td><td>Jawwad</td><td>Tadmin@timetrack</td><td>Imadmin@timetrack</td><td>Nov 30, 2024, 8:48:01 AM</td><td>Nov 26, 2024, 11:42:20 PM</td></tr>
+<tr data-key="115"><td>3</td><td><a class="btn btn-info btn-xs" href="/issuetracker/issue-tracker/view?id=115" title="View" aria-label="View" data-pjax="0"><i class="fa-fw fas fa-eye" aria-hidden></i></a> <a class="btn btn-warning btn-xs" href="/issuetracker/issue-tracker/update?id=115" title="Update" aria-label="Update" data-pjax="0"><i class="fa-fw fas fa-edit" aria-hidden></i></a> <a class="btn btn-danger btn-xs" href="/issuetracker/issue-tracker/delete?id=115" title="Delete" aria-label="Delete" data-pjax="0" data-confirm="Are you sure you want to delete this item?" data-method="post"><i class="fa-fw fas fa-trash" aria-hidden></i></a></td><td>115</td><td>Schedule should not be created beyond Contract Start And End Dates </td><td>time-track schedule create </td><td><span class='badge badge-warning'>Medium</span></td><td><span class='badge badge-success'>New</span></td><td></td><td>Hardeeps@timetrack</td><td>Hardeeps@timetrack</td><td>Nov 14, 2024, 1:09:47 PM</td><td>Nov 14, 2024, 1:09:04 PM</td></tr>
+<tr data-key="114"><td>4</td><td><a class="btn btn-info btn-xs" href="/issuetracker/issue-tracker/view?id=114" title="View" aria-label="View" data-pjax="0"><i class="fa-fw fas fa-eye" aria-hidden></i></a> <a class="btn btn-warning btn-xs" href="/issuetracker/issue-tracker/update?id=114" title="Update" aria-label="Update" data-pjax="0"><i class="fa-fw fas fa-edit" aria-hidden></i></a> <a class="btn btn-danger btn-xs" href="/issuetracker/issue-tracker/delete?id=114" title="Delete" aria-label="Delete" data-pjax="0" data-confirm="Are you sure you want to delete this item?" data-method="post"><i class="fa-fw fas fa-trash" aria-hidden></i></a></td><td>114</td><td>When Creating Time Off Getting Error for Start Date cannot be blank</td><td>time-track time-off create </td><td><span class='badge badge-warning'>Medium</span></td><td><span class='badge badge-success'>Ready for Testing</span></td><td>Jawwad/Z.</td><td>Office-admin1@timetrack</td><td>Hardeeps@timetrack</td><td>Nov 26, 2024, 8:12:12 PM</td><td>Nov 14, 2024, 12:40:08 PM</td></tr>
+<tr data-key="113"><td>5</td><td><a class="btn btn-info btn-xs" href="/issuetracker/issue-tracker/view?id=113" title="View" aria-label="View" data-pjax="0"><i class="fa-fw fas fa-eye" aria-hidden></i></a> <a class="btn btn-warning btn-xs" href="/issuetracker/issue-tracker/update?id=113" title="Update" aria-label="Update" data-pjax="0"><i class="fa-fw fas fa-edit" aria-hidden></i></a> <a class="btn btn-danger btn-xs" href="/issuetracker/issue-tracker/delete?id=113" title="Delete" aria-label="Delete" data-pjax="0" data-confirm="Are you sure you want to delete this item?" data-method="post"><i class="fa-fw fas fa-trash" aria-hidden></i></a></td><td>113</td><td>Update Screen for Contract should looks like Create Contract Screen showing Charges/Rates</td><td>time-track contract update </td><td><span class='badge badge-danger'>High</span></td><td><span class='badge badge-success'>Ready for Testing</span></td><td>Jawwad/Z.</td><td>Office-admin1@timetrack</td><td>Hardeeps@timetrack</td><td>Nov 26, 2024, 8:14:33 PM</td><td>Nov 14, 2024, 12:24:39 PM</td></tr>
+<tr data-key="112"><td>6</td><td><a class="btn btn-info btn-xs" href="/issuetracker/issue-tracker/view?id=112" title="View" aria-label="View" data-pjax="0"><i class="fa-fw fas fa-eye" aria-hidden></i></a> <a class="btn btn-warning btn-xs" href="/issuetracker/issue-tracker/update?id=112" title="Update" aria-label="Update" data-pjax="0"><i class="fa-fw fas fa-edit" aria-hidden></i></a> <a class="btn btn-danger btn-xs" href="/issuetracker/issue-tracker/delete?id=112" title="Delete" aria-label="Delete" data-pjax="0" data-confirm="Are you sure you want to delete this item?" data-method="post"><i class="fa-fw fas fa-trash" aria-hidden></i></a></td><td>112</td><td>Create Contract Charges/Rates not showing when selected Provider or Client </td><td>time-track contract create </td><td><span class='badge badge-danger'>High</span></td><td><span class='badge badge-success'>Ready for Testing</span></td><td></td><td>Tadmin@timetrack</td><td>Hardeeps@timetrack</td><td>Nov 27, 2024, 3:45:43 AM</td><td>Nov 14, 2024, 12:22:17 PM</td></tr>
+<tr data-key="111"><td>7</td><td><a class="btn btn-info btn-xs" href="/issuetracker/issue-tracker/view?id=111" title="View" aria-label="View" data-pjax="0"><i class="fa-fw fas fa-eye" aria-hidden></i></a> <a class="btn btn-warning btn-xs" href="/issuetracker/issue-tracker/update?id=111" title="Update" aria-label="Update" data-pjax="0"><i class="fa-fw fas fa-edit" aria-hidden></i></a> <a class="btn btn-danger btn-xs" href="/issuetracker/issue-tracker/delete?id=111" title="Delete" aria-label="Delete" data-pjax="0" data-confirm="Are you sure you want to delete this item?" data-method="post"><i class="fa-fw fas fa-trash" aria-hidden></i></a></td><td>111</td><td>Create Contract Screen the Client Charges/Rates field not correct </td><td>time-track contract create </td><td><span class='badge badge-warning'>Medium</span></td><td><span class='badge badge-success'>Ready for Testing</span></td><td>Jawwad/Z.</td><td>Office-admin1@timetrack</td><td>Hardeeps@timetrack</td><td>Nov 26, 2024, 11:29:25 PM</td><td>Nov 14, 2024, 12:14:47 PM</td></tr>
+<tr data-key="110"><td>8</td><td><a class="btn btn-info btn-xs" href="/issuetracker/issue-tracker/view?id=110" title="View" aria-label="View" data-pjax="0"><i class="fa-fw fas fa-eye" aria-hidden></i></a> <a class="btn btn-warning btn-xs" href="/issuetracker/issue-tracker/update?id=110" title="Update" aria-label="Update" data-pjax="0"><i class="fa-fw fas fa-edit" aria-hidden></i></a> <a class="btn btn-danger btn-xs" href="/issuetracker/issue-tracker/delete?id=110" title="Delete" aria-label="Delete" data-pjax="0" data-confirm="Are you sure you want to delete this item?" data-method="post"><i class="fa-fw fas fa-trash" aria-hidden></i></a></td><td>110</td><td>On Feedback Page Remove Provider Fee Field </td><td>time-track service-feedback create-multiple </td><td><span class='badge badge-danger'>High</span></td><td><span class='badge badge-success'>Ready for Testing</span></td><td>Jawwad/Z.</td><td>Office-admin1@timetrack</td><td>Hardeeps@timetrack</td><td>Nov 26, 2024, 11:36:07 PM</td><td>Nov 14, 2024, 11:51:58 AM</td></tr>
+<tr data-key="109"><td>9</td><td><a class="btn btn-info btn-xs" href="/issuetracker/issue-tracker/view?id=109" title="View" aria-label="View" data-pjax="0"><i class="fa-fw fas fa-eye" aria-hidden></i></a> <a class="btn btn-warning btn-xs" href="/issuetracker/issue-tracker/update?id=109" title="Update" aria-label="Update" data-pjax="0"><i class="fa-fw fas fa-edit" aria-hidden></i></a> <a class="btn btn-danger btn-xs" href="/issuetracker/issue-tracker/delete?id=109" title="Delete" aria-label="Delete" data-pjax="0" data-confirm="Are you sure you want to delete this item?" data-method="post"><i class="fa-fw fas fa-trash" aria-hidden></i></a></td><td>109</td><td>When a Contract Is selected without any records getting this error </td><td>time-track service-feedback create-multiple </td><td><span class='badge badge-danger'>High</span></td><td><span class='badge badge-default'>Failed QA</span></td><td>Jawwad/Z.</td><td>Tadmin@timetrack</td><td>Hardeeps@timetrack</td><td>Nov 30, 2024, 8:22:48 AM</td><td>Nov 14, 2024, 11:49:45 AM</td></tr>
+<tr data-key="108"><td>10</td><td><a class="btn btn-info btn-xs" href="/issuetracker/issue-tracker/view?id=108" title="View" aria-label="View" data-pjax="0"><i class="fa-fw fas fa-eye" aria-hidden></i></a> <a class="btn btn-warning btn-xs" href="/issuetracker/issue-tracker/update?id=108" title="Update" aria-label="Update" data-pjax="0"><i class="fa-fw fas fa-edit" aria-hidden></i></a> <a class="btn btn-danger btn-xs" href="/issuetracker/issue-tracker/delete?id=108" title="Delete" aria-label="Delete" data-pjax="0" data-confirm="Are you sure you want to delete this item?" data-method="post"><i class="fa-fw fas fa-trash" aria-hidden></i></a></td><td>108</td><td>State Field Location to be moved after Address Field on Update User Profile Page</td><td>user-management user-profile update </td><td><span class='badge badge-warning'>Medium</span></td><td><span class='badge badge-success'>Ready for Testing</span></td><td>Jawwad/Z.</td><td>Tadmin@timetrack</td><td>Hardeeps@timetrack</td><td>Nov 30, 2024, 8:39:11 AM</td><td>Nov 14, 2024, 11:35:08 AM</td></tr>
+<tr data-key="107"><td>11</td><td><a class="btn btn-info btn-xs" href="/issuetracker/issue-tracker/view?id=107" title="View" aria-label="View" data-pjax="0"><i class="fa-fw fas fa-eye" aria-hidden></i></a> <a class="btn btn-warning btn-xs" href="/issuetracker/issue-tracker/update?id=107" title="Update" aria-label="Update" data-pjax="0"><i class="fa-fw fas fa-edit" aria-hidden></i></a> <a class="btn btn-danger btn-xs" href="/issuetracker/issue-tracker/delete?id=107" title="Delete" aria-label="Delete" data-pjax="0" data-confirm="Are you sure you want to delete this item?" data-method="post"><i class="fa-fw fas fa-trash" aria-hidden></i></a></td><td>107</td><td>Global Help Function to be added for each Page/Screen </td><td>issuetracker issue-tracker index </td><td><span class='badge badge-success'>Low</span></td><td><span class='badge badge-secondary'>Hold-Future Fix</span></td><td></td><td>Hardeeps@timetrack</td><td>Hardeeps@timetrack</td><td>Nov 14, 2024, 11:29:25 AM</td><td>Nov 14, 2024, 11:29:25 AM</td></tr>
+<tr data-key="106"><td>12</td><td><a class="btn btn-info btn-xs" href="/issuetracker/issue-tracker/view?id=106" title="View" aria-label="View" data-pjax="0"><i class="fa-fw fas fa-eye" aria-hidden></i></a> <a class="btn btn-warning btn-xs" href="/issuetracker/issue-tracker/update?id=106" title="Update" aria-label="Update" data-pjax="0"><i class="fa-fw fas fa-edit" aria-hidden></i></a> <a class="btn btn-danger btn-xs" href="/issuetracker/issue-tracker/delete?id=106" title="Delete" aria-label="Delete" data-pjax="0" data-confirm="Are you sure you want to delete this item?" data-method="post"><i class="fa-fw fas fa-trash" aria-hidden></i></a></td><td>106</td><td>Change Sequence of Menu Item move Payment above Invoice</td><td>Main Menu  </td><td><span class='badge badge-danger'>High</span></td><td><span class='badge badge-dark'>Fixed or Completed</span></td><td>J.</td><td>Hardeeps@timetrack</td><td>Hardeeps@timetrack</td><td>Nov 14, 2024, 11:10:26 AM</td><td>Nov 4, 2024, 12:33:56 PM</td></tr>
+<tr data-key="105"><td>13</td><td><a class="btn btn-info btn-xs" href="/issuetracker/issue-tracker/view?id=105" title="View" aria-label="View" data-pjax="0"><i class="fa-fw fas fa-eye" aria-hidden></i></a> <a class="btn btn-warning btn-xs" href="/issuetracker/issue-tracker/update?id=105" title="Update" aria-label="Update" data-pjax="0"><i class="fa-fw fas fa-edit" aria-hidden></i></a> <a class="btn btn-danger btn-xs" href="/issuetracker/issue-tracker/delete?id=105" title="Delete" aria-label="Delete" data-pjax="0" data-confirm="Are you sure you want to delete this item?" data-method="post"><i class="fa-fw fas fa-trash" aria-hidden></i></a></td><td>105</td><td>Contact End Date if Blank Set Contract End Date to Start Date + 1 year</td><td>time-track contract create </td><td><span class='badge badge-warning'>Medium</span></td><td><span class='badge badge-dark'>Fixed or Completed</span></td><td></td><td>Hardeeps@timetrack</td><td>Hardeeps@timetrack</td><td>Nov 2, 2024, 3:29:35 PM</td><td>Nov 2, 2024, 3:29:35 PM</td></tr>
+<tr data-key="104"><td>14</td><td><a class="btn btn-info btn-xs" href="/issuetracker/issue-tracker/view?id=104" title="View" aria-label="View" data-pjax="0"><i class="fa-fw fas fa-eye" aria-hidden></i></a> <a class="btn btn-warning btn-xs" href="/issuetracker/issue-tracker/update?id=104" title="Update" aria-label="Update" data-pjax="0"><i class="fa-fw fas fa-edit" aria-hidden></i></a> <a class="btn btn-danger btn-xs" href="/issuetracker/issue-tracker/delete?id=104" title="Delete" aria-label="Delete" data-pjax="0" data-confirm="Are you sure you want to delete this item?" data-method="post"><i class="fa-fw fas fa-trash" aria-hidden></i></a></td><td>104</td><td>Remove &quot;Provider Fee&quot; from Create time Entry Screen </td><td>time-track time-entry create </td><td><span class='badge badge-warning'>Medium</span></td><td><span class='badge badge-dark'>Fixed or Completed</span></td><td>J.</td><td>Hardeeps@timetrack</td><td>Hardeeps@timetrack</td><td>Nov 14, 2024, 11:12:55 AM</td><td>Nov 2, 2024, 2:30:56 PM</td></tr>
+<tr data-key="103"><td>15</td><td><a class="btn btn-info btn-xs" href="/issuetracker/issue-tracker/view?id=103" title="View" aria-label="View" data-pjax="0"><i class="fa-fw fas fa-eye" aria-hidden></i></a> <a class="btn btn-warning btn-xs" href="/issuetracker/issue-tracker/update?id=103" title="Update" aria-label="Update" data-pjax="0"><i class="fa-fw fas fa-edit" aria-hidden></i></a> <a class="btn btn-danger btn-xs" href="/issuetracker/issue-tracker/delete?id=103" title="Delete" aria-label="Delete" data-pjax="0" data-confirm="Are you sure you want to delete this item?" data-method="post"><i class="fa-fw fas fa-trash" aria-hidden></i></a></td><td>103</td><td>&quot;Status&quot; Drop Down and &quot;Start Date&quot; and &quot;End Date&quot; fields should be searchable </td><td>time-track contract index List View</td><td><span class='badge badge-warning'>Medium</span></td><td><span class='badge badge-default'>Developer QA</span></td><td>Jawwad/Z.</td><td>Zuser@timetrack</td><td>Hardeeps@timetrack</td><td>Dec 1, 2024, 10:59:41 AM</td><td>Nov 2, 2024, 1:45:15 PM</td></tr>
+<tr data-key="102"><td>16</td><td><a class="btn btn-info btn-xs" href="/issuetracker/issue-tracker/view?id=102" title="View" aria-label="View" data-pjax="0"><i class="fa-fw fas fa-eye" aria-hidden></i></a> <a class="btn btn-warning btn-xs" href="/issuetracker/issue-tracker/update?id=102" title="Update" aria-label="Update" data-pjax="0"><i class="fa-fw fas fa-edit" aria-hidden></i></a> <a class="btn btn-danger btn-xs" href="/issuetracker/issue-tracker/delete?id=102" title="Delete" aria-label="Delete" data-pjax="0" data-confirm="Are you sure you want to delete this item?" data-method="post"><i class="fa-fw fas fa-trash" aria-hidden></i></a></td><td>102</td><td>Advance Search Enhancement to search all text Field </td><td>issuetracker issue-tracker index </td><td><span class='badge badge-default'>Select Priority</span></td><td><span class='badge badge-dark'>Fixed or Completed</span></td><td>Jawwad/J.</td><td>Hardeeps@timetrack</td><td>Hardeeps@timetrack</td><td>Nov 14, 2024, 11:40:20 AM</td><td>Nov 2, 2024, 1:24:52 PM</td></tr>
+<tr data-key="101"><td>17</td><td><a class="btn btn-info btn-xs" href="/issuetracker/issue-tracker/view?id=101" title="View" aria-label="View" data-pjax="0"><i class="fa-fw fas fa-eye" aria-hidden></i></a> <a class="btn btn-warning btn-xs" href="/issuetracker/issue-tracker/update?id=101" title="Update" aria-label="Update" data-pjax="0"><i class="fa-fw fas fa-edit" aria-hidden></i></a> <a class="btn btn-danger btn-xs" href="/issuetracker/issue-tracker/delete?id=101" title="Delete" aria-label="Delete" data-pjax="0" data-confirm="Are you sure you want to delete this item?" data-method="post"><i class="fa-fw fas fa-trash" aria-hidden></i></a></td><td>101</td><td>Provider View Page should show Cell Number Field  and Remove Charges/Fees Fields from List View</td><td>time-track provider index View Page</td><td><span class='badge badge-warning'>Medium</span></td><td><span class='badge badge-success'>Ready for Testing</span></td><td>Jawwad/Z.</td><td>Tadmin@timetrack</td><td>Hardeeps@timetrack</td><td>Nov 30, 2024, 8:28:49 AM</td><td>Nov 2, 2024, 1:12:30 PM</td></tr>
+<tr data-key="100"><td>18</td><td><a class="btn btn-info btn-xs" href="/issuetracker/issue-tracker/view?id=100" title="View" aria-label="View" data-pjax="0"><i class="fa-fw fas fa-eye" aria-hidden></i></a> <a class="btn btn-warning btn-xs" href="/issuetracker/issue-tracker/update?id=100" title="Update" aria-label="Update" data-pjax="0"><i class="fa-fw fas fa-edit" aria-hidden></i></a> <a class="btn btn-danger btn-xs" href="/issuetracker/issue-tracker/delete?id=100" title="Delete" aria-label="Delete" data-pjax="0" data-confirm="Are you sure you want to delete this item?" data-method="post"><i class="fa-fw fas fa-trash" aria-hidden></i></a></td><td>100</td><td>Contract Title relabel needed </td><td>time-track contract create /View and Time Entry Screen Create/View</td><td><span class='badge badge-warning'>Medium</span></td><td><span class='badge badge-dark'>Fixed or Completed</span></td><td>Jawwad/Z.</td><td>Hardeeps@timetrack</td><td>Hardeeps@timetrack</td><td>Nov 14, 2024, 12:17:08 PM</td><td>Nov 1, 2024, 1:23:18 PM</td></tr>
+<tr data-key="99"><td>19</td><td><a class="btn btn-info btn-xs" href="/issuetracker/issue-tracker/view?id=99" title="View" aria-label="View" data-pjax="0"><i class="fa-fw fas fa-eye" aria-hidden></i></a> <a class="btn btn-warning btn-xs" href="/issuetracker/issue-tracker/update?id=99" title="Update" aria-label="Update" data-pjax="0"><i class="fa-fw fas fa-edit" aria-hidden></i></a> <a class="btn btn-danger btn-xs" href="/issuetracker/issue-tracker/delete?id=99" title="Delete" aria-label="Delete" data-pjax="0" data-confirm="Are you sure you want to delete this item?" data-method="post"><i class="fa-fw fas fa-trash" aria-hidden></i></a></td><td>99</td><td>Contract Details to be Reviewed for Charges/Rates </td><td>time-track contract create </td><td><span class='badge badge-default'>Select Priority</span></td><td><span class='badge badge-warning'>Need More Details</span></td><td></td><td>Hardeeps@timetrack</td><td>Hardeeps@timetrack</td><td>Nov 2, 2024, 12:52:41 PM</td><td>Nov 1, 2024, 1:05:28 PM</td></tr>
+<tr data-key="98"><td>20</td><td><a class="btn btn-info btn-xs" href="/issuetracker/issue-tracker/view?id=98" title="View" aria-label="View" data-pjax="0"><i class="fa-fw fas fa-eye" aria-hidden></i></a> <a class="btn btn-warning btn-xs" href="/issuetracker/issue-tracker/update?id=98" title="Update" aria-label="Update" data-pjax="0"><i class="fa-fw fas fa-edit" aria-hidden></i></a> <a class="btn btn-danger btn-xs" href="/issuetracker/issue-tracker/delete?id=98" title="Delete" aria-label="Delete" data-pjax="0" data-confirm="Are you sure you want to delete this item?" data-method="post"><i class="fa-fw fas fa-trash" aria-hidden></i></a></td><td>98</td><td>User Creation Profiles Needed </td><td>user-management user create </td><td><span class='badge badge-success'>Low</span></td><td><span class='badge badge-warning'>Need More Details</span></td><td></td><td>Hardeeps@timetrack</td><td>Hardeeps@timetrack</td><td>Nov 1, 2024, 12:59:31 PM</td><td>Nov 1, 2024, 12:59:31 PM</td></tr>
+</tbody></table>
+<nav id="w2"><ul class="pagination"><li class="page-item prev disabled"><a class="page-link" href="/issuetracker/issue-tracker/index?page=1" data-page="0" tabindex="-1"><span aria-hidden="true">&laquo;</span>
+<span class="sr-only">Previous</span></a></li>
+<li class="page-item active"><a class="page-link" href="/issuetracker/issue-tracker/index?page=1" data-page="0">1</a></li>
+<li class="page-item"><a class="page-link" href="/issuetracker/issue-tracker/index?page=2" data-page="1">2</a></li>
+<li class="page-item"><a class="page-link" href="/issuetracker/issue-tracker/index?page=3" data-page="2">3</a></li>
+<li class="page-item"><a class="page-link" href="/issuetracker/issue-tracker/index?page=4" data-page="3">4</a></li>
+<li class="page-item"><a class="page-link" href="/issuetracker/issue-tracker/index?page=5" data-page="4">5</a></li>
+<li class="page-item"><a class="page-link" href="/issuetracker/issue-tracker/index?page=6" data-page="5">6</a></li>
+<li class="page-item next"><a class="page-link" href="/issuetracker/issue-tracker/index?page=2" data-page="1"><span aria-hidden="true">&raquo;</span>
+<span class="sr-only">Next</span></a></li></ul></nav></div>
+        
+        </div>
+        <div class="card-footer">
+            <div>Showing <b>1-20</b> of <b>117</b> items.</div>        </div>
+        </div>    </div>
+</div>
+        </div>
+    </div>
+            </div>
+        </section>
+        <!-- /main content -->
+
+        <a class="btn btn-primary back-to-top" href="#" role="button" aria-label="Scroll to top"><i class="fas fa-chevron-up"></i></a>    </div>
+    <!-- /content wrapper -->
+
+    <!-- footer -->
+    <footer class="main-footer ">
+        <strong>&copy; TechKorner 2024</strong>
+        <div class="float-right d-none d-sm-inline-block">Powered by <a href="http://www.yiiframework.com/" rel="external">Yii Framework</a></div>
+    </footer>
+    <!-- /footer -->
+
+        <!-- control sidebar -->
+    <div class="control-sidebar control-sidebar-dark overflow-auto">
+        <div class="control-sidebar-content p-3">
+            <form id="w8" action="/system/settings/index" method="post">
+<input type="hidden" name="_csrf" value="x4aCzddO0HhjcQl50kLVq689F3vB2Qi7GGBPGgumFXepxNaUhz68FyQyRA2fE-PB4g9CTLH0PdZ8WQQtSO1aTw=="><h5>Frontend Options</h5><div class="form-group field-formmodel-frontendmaintenance">
+<label for="formmodel-frontendmaintenance">Maintenance mode</label>
+<select id="formmodel-frontendmaintenance" class="form-control" name="FormModel[frontendMaintenance]">
+<option value="disabled" selected>Disabled</option>
+<option value="enabled">Enabled</option>
+</select>
+
+<div class="invalid-feedback"></div>
+</div><h5>Backend Options</h5><div class="form-group field-formmodel-adminltebodysmalltext">
+<div class="custom-control custom-checkbox">
+<input type="hidden" name="FormModel[adminlteBodySmallText]" value="0"><input type="checkbox" id="formmodel-adminltebodysmalltext" class="custom-control-input" name="FormModel[adminlteBodySmallText]" value="1">
+<label class="custom-control-label" for="formmodel-adminltebodysmalltext">Body small text</label>
+<div class="invalid-feedback"></div>
+
+</div>
+</div><div class="form-group field-formmodel-adminltenonavbarborder">
+<div class="custom-control custom-checkbox">
+<input type="hidden" name="FormModel[adminlteNoNavbarBorder]" value="0"><input type="checkbox" id="formmodel-adminltenonavbarborder" class="custom-control-input" name="FormModel[adminlteNoNavbarBorder]" value="1">
+<label class="custom-control-label" for="formmodel-adminltenonavbarborder">No navbar border</label>
+<div class="invalid-feedback"></div>
+
+</div>
+</div><div class="form-group field-formmodel-adminltenavbarsmalltext">
+<div class="custom-control custom-checkbox">
+<input type="hidden" name="FormModel[adminlteNavbarSmallText]" value="0"><input type="checkbox" id="formmodel-adminltenavbarsmalltext" class="custom-control-input" name="FormModel[adminlteNavbarSmallText]" value="1">
+<label class="custom-control-label" for="formmodel-adminltenavbarsmalltext">Navbar small text</label>
+<div class="invalid-feedback"></div>
+
+</div>
+</div><div class="form-group field-formmodel-adminltenavbarfixed">
+<div class="custom-control custom-checkbox">
+<input type="hidden" name="FormModel[adminlteNavbarFixed]" value="0"><input type="checkbox" id="formmodel-adminltenavbarfixed" class="custom-control-input" name="FormModel[adminlteNavbarFixed]" value="1">
+<label class="custom-control-label" for="formmodel-adminltenavbarfixed">Fixed navbar</label>
+<div class="invalid-feedback"></div>
+
+</div>
+</div><div class="form-group field-formmodel-adminltefootersmalltext">
+<div class="custom-control custom-checkbox">
+<input type="hidden" name="FormModel[adminlteFooterSmallText]" value="0"><input type="checkbox" id="formmodel-adminltefootersmalltext" class="custom-control-input" name="FormModel[adminlteFooterSmallText]" value="1">
+<label class="custom-control-label" for="formmodel-adminltefootersmalltext">Footer small text</label>
+<div class="invalid-feedback"></div>
+
+</div>
+</div><div class="form-group field-formmodel-adminltefooterfixed">
+<div class="custom-control custom-checkbox">
+<input type="hidden" name="FormModel[adminlteFooterFixed]" value="0"><input type="checkbox" id="formmodel-adminltefooterfixed" class="custom-control-input" name="FormModel[adminlteFooterFixed]" value="1">
+<label class="custom-control-label" for="formmodel-adminltefooterfixed">Fixed footer</label>
+<div class="invalid-feedback"></div>
+
+</div>
+</div><div class="form-group field-formmodel-adminltesidebarsmalltext">
+<div class="custom-control custom-checkbox">
+<input type="hidden" name="FormModel[adminlteSidebarSmallText]" value="0"><input type="checkbox" id="formmodel-adminltesidebarsmalltext" class="custom-control-input" name="FormModel[adminlteSidebarSmallText]" value="1">
+<label class="custom-control-label" for="formmodel-adminltesidebarsmalltext">Sidebar small text</label>
+<div class="invalid-feedback"></div>
+
+</div>
+</div><div class="form-group field-formmodel-adminltesidebarflat">
+<div class="custom-control custom-checkbox">
+<input type="hidden" name="FormModel[adminlteSidebarFlat]" value="0"><input type="checkbox" id="formmodel-adminltesidebarflat" class="custom-control-input" name="FormModel[adminlteSidebarFlat]" value="1">
+<label class="custom-control-label" for="formmodel-adminltesidebarflat">Sidebar flat style</label>
+<div class="invalid-feedback"></div>
+
+</div>
+</div><div class="form-group field-formmodel-adminltesidebarlegacy">
+<div class="custom-control custom-checkbox">
+<input type="hidden" name="FormModel[adminlteSidebarLegacy]" value="0"><input type="checkbox" id="formmodel-adminltesidebarlegacy" class="custom-control-input" name="FormModel[adminlteSidebarLegacy]" value="1">
+<label class="custom-control-label" for="formmodel-adminltesidebarlegacy">Sidebar legacy style</label>
+<div class="invalid-feedback"></div>
+
+</div>
+</div><div class="form-group field-formmodel-adminltesidebarcompact">
+<div class="custom-control custom-checkbox">
+<input type="hidden" name="FormModel[adminlteSidebarCompact]" value="0"><input type="checkbox" id="formmodel-adminltesidebarcompact" class="custom-control-input" name="FormModel[adminlteSidebarCompact]" value="1">
+<label class="custom-control-label" for="formmodel-adminltesidebarcompact">Sidebar compact style</label>
+<div class="invalid-feedback"></div>
+
+</div>
+</div><div class="form-group field-formmodel-adminltesidebarfixed">
+<div class="custom-control custom-checkbox">
+<input type="hidden" name="FormModel[adminlteSidebarFixed]" value="0"><input type="checkbox" id="formmodel-adminltesidebarfixed" class="custom-control-input" name="FormModel[adminlteSidebarFixed]" value="1">
+<label class="custom-control-label" for="formmodel-adminltesidebarfixed">Fixed sidebar</label>
+<div class="invalid-feedback"></div>
+
+</div>
+</div><div class="form-group field-formmodel-adminltesidebarcollapsed">
+<div class="custom-control custom-checkbox">
+<input type="hidden" name="FormModel[adminlteSidebarCollapsed]" value="0"><input type="checkbox" id="formmodel-adminltesidebarcollapsed" class="custom-control-input" name="FormModel[adminlteSidebarCollapsed]" value="1">
+<label class="custom-control-label" for="formmodel-adminltesidebarcollapsed">Collapsed sidebar</label>
+<div class="invalid-feedback"></div>
+
+</div>
+</div><div class="form-group field-formmodel-adminltesidebarmini">
+<div class="custom-control custom-checkbox">
+<input type="hidden" name="FormModel[adminlteSidebarMini]" value="0"><input type="checkbox" id="formmodel-adminltesidebarmini" class="custom-control-input" name="FormModel[adminlteSidebarMini]" value="1" checked>
+<label class="custom-control-label" for="formmodel-adminltesidebarmini">Mini sidebar</label>
+<div class="invalid-feedback"></div>
+
+</div>
+</div><div class="form-group field-formmodel-adminltesidebarchildindent">
+<div class="custom-control custom-checkbox">
+<input type="hidden" name="FormModel[adminlteSidebarChildIndent]" value="0"><input type="checkbox" id="formmodel-adminltesidebarchildindent" class="custom-control-input" name="FormModel[adminlteSidebarChildIndent]" value="1">
+<label class="custom-control-label" for="formmodel-adminltesidebarchildindent">Indent sidebar child menu items</label>
+<div class="invalid-feedback"></div>
+
+</div>
+</div><div class="form-group field-formmodel-adminltesidebarnoexpand">
+<div class="custom-control custom-checkbox">
+<input type="hidden" name="FormModel[adminlteSidebarNoExpand]" value="0"><input type="checkbox" id="formmodel-adminltesidebarnoexpand" class="custom-control-input" name="FormModel[adminlteSidebarNoExpand]" value="1">
+<label class="custom-control-label" for="formmodel-adminltesidebarnoexpand">Disable sidebar hover/focus auto expand</label>
+<div class="invalid-feedback"></div>
+
+</div>
+</div><div class="form-group field-formmodel-adminltebrandsmalltext">
+<div class="custom-control custom-checkbox">
+<input type="hidden" name="FormModel[adminlteBrandSmallText]" value="0"><input type="checkbox" id="formmodel-adminltebrandsmalltext" class="custom-control-input" name="FormModel[adminlteBrandSmallText]" value="1">
+<label class="custom-control-label" for="formmodel-adminltebrandsmalltext">Brand small text</label>
+<div class="invalid-feedback"></div>
+
+</div>
+</div><button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save</button></form>        </div>
+    </div>
+    <!-- /control sidebar -->
+         <link href="/css/custom.css" rel="stylesheet">
+</div>
+    <div id="yii-debug-toolbar" data-url="/debug/default/toolbar?tag=674f5b21c76a0" data-skip-urls="[]" style="display:none" class="yii-debug-toolbar-bottom"></div><style>#yii-debug-toolbar-logo{position:fixed;right:31px;bottom:4px}@media print{.yii-debug-toolbar{display:none !important}}.yii-debug-toolbar{font:11px Verdana, Arial, sans-serif;text-align:left;width:96px;transition:width .3s ease;z-index:1000000}.yii-debug-toolbar.yii-debug-toolbar_active:not(.yii-debug-toolbar_animating) .yii-debug-toolbar__bar{overflow:visible;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.yii-debug-toolbar.yii-debug-toolbar_iframe_active:not(.yii-debug-toolbar_animating) .yii-debug-toolbar__resize-handle{display:block;height:4px;cursor:ns-resize;margin-bottom:0;z-index:1000001;position:absolute;left:0;right:0}.yii-debug-toolbar:not(.yii-debug-toolbar_active) .yii-debug-toolbar__bar,.yii-debug-toolbar.yii-debug-toolbar_animating .yii-debug-toolbar__bar{height:40px}.yii-debug-toolbar_active{width:100%}.yii-debug-toolbar_active .yii-debug-toolbar__toggle-icon{-webkit-transform:rotate(0);transform:rotate(0)}.yii-debug-toolbar_position_top{margin:0 0 20px 0;width:100%}.yii-debug-toolbar_position_bottom{position:fixed;right:0;bottom:0;margin:0}.yii-debug-toolbar__bar{position:relative;padding:0;font:11px Verdana, Arial, sans-serif;text-align:left;overflow:hidden;box-sizing:content-box;display:flex;flex-wrap:wrap;background:#fff;background:-moz-linear-gradient(top, #fff 0%, #f7f7f7 100%);background:-webkit-linear-gradient(top, #fff 0%, #f7f7f7 100%);background:linear-gradient(to bottom, #fff 0%, #f7f7f7 100%);filter:progid:DXImageTransform.Microsoft.gradient(startColorstr='#ffffff', endColorstr='#f7f7f7', GradientType=0);border:1px solid rgba(0,0,0,0.11);direction:ltr}.yii-debug-toolbar__bar::after{content:'';display:table;clear:both}.yii-debug-toolbar__view{height:0;overflow:hidden;background:white}.yii-debug-toolbar__view iframe{margin:0;padding:10px 0 0;height:100%;width:100%;border:0}.yii-debug-toolbar_iframe_active .yii-debug-toolbar__view{height:100%}.yii-debug-toolbar_iframe_active .yii-debug-toolbar__toggle-icon{-webkit-transform:rotate(90deg);transform:rotate(90deg)}.yii-debug-toolbar_iframe_active .yii-debug-toolbar__external{display:block}.yii-debug-toolbar_iframe_animating .yii-debug-toolbar__view{transition:height .3s ease}.yii-debug-toolbar__block{margin:0;border-right:1px solid rgba(0,0,0,0.11);border-bottom:1px solid rgba(0,0,0,0.11);padding:4px 8px;line-height:32px;white-space:nowrap}@media (max-width: 767.98px){.yii-debug-toolbar__block{flex-grow:1;text-align:center}}.yii-debug-toolbar__block a{display:inline-block;text-decoration:none;color:black}.yii-debug-toolbar__block img{vertical-align:middle;width:30px;height:30px}.yii-debug-toolbar__block_active,.yii-debug-toolbar__ajax:hover{background:#f7f7f7;background:-moz-linear-gradient(top, #f7f7f7 0%, #e0e0e0 100%);background:-webkit-linear-gradient(top, #f7f7f7 0%, #e0e0e0 100%);background:linear-gradient(to bottom, #f7f7f7 0%, #e0e0e0 100%);filter:progid:DXImageTransform.Microsoft.gradient(startColorstr='#f7f7f7', endColorstr='#e0e0e0', GradientType=0)}.yii-debug-toolbar__label{display:inline-block;padding:2px 4px;font-size:12px;font-weight:normal;line-height:14px;white-space:nowrap;vertical-align:middle;max-width:100px;overflow-x:hidden;text-overflow:ellipsis;color:#ffffff;text-shadow:0 -1px 0 rgba(0,0,0,0.25);background-color:#737373;-webkit-border-radius:3px;-moz-border-radius:3px;border-radius:3px}.yii-debug-toolbar__label:empty{display:none}a.yii-debug-toolbar__label:hover,a.yii-debug-toolbar__label:focus{color:#ffffff;text-decoration:none;cursor:pointer}.yii-debug-toolbar__label_important,.yii-debug-toolbar__label_error{background-color:#b94a48}.yii-debug-toolbar__label_important[href]{background-color:#953b39}.yii-debug-toolbar__label_warning,.yii-debug-toolbar__badge_warning{background-color:#f89406}.yii-debug-toolbar__label_warning[href]{background-color:#c67605}.yii-debug-toolbar__label_success{background-color:#217822}.yii-debug-toolbar__label_success[href]{background-color:#356635}.yii-debug-toolbar__label_info{background-color:#0b72b8}.yii-debug-toolbar__label_info[href]{background-color:#2d6987}.yii-debug-toolbar__label_inverse,.yii-debug-toolbar__badge_inverse{background-color:#333333}.yii-debug-toolbar__label_inverse[href],.yii-debug-toolbar__badge_inverse[href]{background-color:#1a1a1a}.yii-debug-toolbar__title{background:#f7f7f7;background:-moz-linear-gradient(top, #f7f7f7 0%, #e0e0e0 100%);background:-webkit-linear-gradient(top, #f7f7f7 0%, #e0e0e0 100%);background:linear-gradient(to bottom, #f7f7f7 0%, #e0e0e0 100%);filter:progid:DXImageTransform.Microsoft.gradient(startColorstr='#f7f7f7', endColorstr='#e0e0e0', GradientType=0)}.yii-debug-toolbar__block_last{width:80px;height:40px;float:left}.yii-debug-toolbar__toggle,.yii-debug-toolbar__external{cursor:pointer;position:absolute;width:30px;height:30px;font-size:25px;font-weight:100;line-height:28px;color:#ffffff;text-align:center;opacity:0.5;filter:alpha(opacity=50);transition:opacity .3s ease}.yii-debug-toolbar__toggle:hover,.yii-debug-toolbar__toggle:focus,.yii-debug-toolbar__external:hover,.yii-debug-toolbar__external:focus{color:#ffffff;text-decoration:none;opacity:0.9;filter:alpha(opacity=90)}.yii-debug-toolbar__toggle-icon,.yii-debug-toolbar__external-icon{display:inline-block;background-position:50% 50%;background-repeat:no-repeat}.yii-debug-toolbar__toggle{right:10px;bottom:4px}.yii-debug-toolbar__toggle-icon{padding:7px 0;width:10px;height:16px;background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNSIgaGVpZ2h0PSIxNSIgdmlld0JveD0iMCAwIDUwIDUwIj48cGF0aCBmaWxsPSIjNDQ0IiBkPSJNMTUuNTYzIDQwLjgzNmEuOTk3Ljk5NyAwIDAgMCAxLjQxNCAwbDE1LTE1YTEgMSAwIDAgMCAwLTEuNDE0bC0xNS0xNWExIDEgMCAwIDAtMS40MTQgMS40MTRMMjkuODU2IDI1LjEzIDE1LjU2MyAzOS40MmExIDEgMCAwIDAgMCAxLjQxNHoiLz48L3N2Zz4=");transition:-webkit-transform .3s ease-out;transition:transform .3s ease-out;-webkit-transform:rotate(180deg);transform:rotate(180deg)}.yii-debug-toolbar__external{display:none;right:50px;bottom:4px}.yii-debug-toolbar__external-icon{padding:8px 0;width:14px;height:14px;background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNSIgaGVpZ2h0PSIxNSIgdmlld0JveD0iMCAwIDUwIDUwIj48cGF0aCBmaWxsPSIjNDQ0IiBkPSJNMzkuNjQyIDkuNzIyYTEuMDEgMS4wMSAwIDAgMC0uMzgyLS4wNzdIMjguMTAzYTEgMSAwIDAgMCAwIDJoOC43NDNMMjEuNyAyNi43OWExIDEgMCAwIDAgMS40MTQgMS40MTVMMzguMjYgMTMuMDZ2OC43NDNhMSAxIDAgMCAwIDIgMFYxMC42NDZhMS4wMDUgMS4wMDUgMCAwIDAtLjYxOC0uOTI0eiIvPjxwYXRoIGQ9Ik0zOS4yNiAyNy45ODVhMSAxIDAgMCAwLTEgMXYxMC42NmgtMjh2LTI4aDEwLjY4M2ExIDEgMCAwIDAgMC0ySDkuMjZhMSAxIDAgMCAwLTEgMXYzMGExIDEgMCAwIDAgMSAxaDMwYTEgMSAwIDAgMCAxLTF2LTExLjY2YTEgMSAwIDAgMC0xLTF6Ii8+PC9zdmc+")}.yii-debug-toolbar__switch-icon{margin-left:10px;padding:5px 10px;width:18px;height:18px;background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxuczpzdmc9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgdmlld0JveD0iMCAwIDUwIDUwIiB2ZXJzaW9uPSIxLjEiPjxwYXRoIGQ9Im00MS4xIDIzYy0wLjYgMC0xIDAuNC0xIDF2MTAuN2wtMjUuNi0wLjFjMCAwIDAtMiAwLTIuOCAwLTAuOC0wLjctMS0xLTAuNmwtMy41IDMuNWMtMC42IDAuNi0wLjYgMS4zIDAgMmwzLjQgMy40YzAuNCAwLjQgMS4xIDAuMiAxLTAuNmwwLTIuOWMwIDAgMjAuOCAwLjEgMjYuNiAwIDAuNiAwIDEtMC40IDEtMXYtMTEuN2MwLTAuNi0wLjQtMS0xLTF6TTkgMjYuOSA5IDI2LjkgOSAyNi45IDkgMjYuOSIvPjxwYXRoIGQ9Im05IDI2LjljMC42IDAgMS0wLjQgMS0xdi0xMC43bDI1LjYgMC4xYzAgMCAwIDIgMCAyLjggMCAwLjggMC43IDEgMSAwLjZsMy41LTMuNWMwLjYtMC42IDAuNi0xLjMgMC0ybC0zLjQtMy40Yy0wLjQtMC40LTEuMS0wLjItMSAwLjZsMCAyLjljMCAwLTIwLjgtMC4xLTI2LjYgMC0wLjYgMC0xIDAuNC0xIDF2MTEuN2MwIDAuNiAwLjQgMSAxIDF6Ii8+PC9zdmc+")}.yii-debug-toolbar__ajax{position:relative}.yii-debug-toolbar__ajax:hover .yii-debug-toolbar__ajax_info,.yii-debug-toolbar__ajax:focus .yii-debug-toolbar__ajax_info{visibility:visible}.yii-debug-toolbar__ajax a{color:#337ab7}.yii-debug-toolbar__ajax table{width:100%;table-layout:auto;border-spacing:0;border-collapse:collapse}.yii-debug-toolbar__ajax table td{padding:4px;font-size:12px;line-height:normal;vertical-align:top;border-top:1px solid #ddd}.yii-debug-toolbar__ajax table th{padding:4px;font-size:11px;line-height:normal;vertical-align:bottom;border-bottom:2px solid #ddd}.yii-debug-toolbar__ajax_info{visibility:hidden;transition:visibility .2s linear;background-color:white;box-shadow:inset 0 -10px 10px -10px #e1e1e1;position:absolute;bottom:40px;left:-1px;padding:10px;max-width:480px;max-height:480px;word-wrap:break-word;overflow:hidden;overflow-y:auto;box-sizing:border-box;border:1px solid rgba(0,0,0,0.11);z-index:1000001}.yii-debug-toolbar__ajax_request_status{color:white;padding:2px 5px}.yii-debug-toolbar__ajax_request_url{max-width:170px;overflow:hidden;text-overflow:ellipsis}
+</style><script>(function () {
+    'use strict';
+
+    var findToolbar = function () {
+            return document.querySelector('#yii-debug-toolbar');
+        },
+        ajax = function (url, settings) {
+            var xhr = window.XMLHttpRequest ? new XMLHttpRequest() : new ActiveXObject('Microsoft.XMLHTTP');
+            settings = settings || {};
+            xhr.open(settings.method || 'GET', url, true);
+            xhr.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+            xhr.setRequestHeader('Accept', 'text/html');
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState === 4) {
+                    if (xhr.status === 200 && settings.success) {
+                        settings.success(xhr);
+                    } else if (xhr.status !== 200 && settings.error) {
+                        settings.error(xhr);
+                    }
+                }
+            };
+            xhr.send(settings.data || '');
+        },
+        url,
+        div,
+        toolbarEl = findToolbar(),
+        toolbarAnimatingClass = 'yii-debug-toolbar_animating',
+        barSelector = '.yii-debug-toolbar__bar',
+        viewSelector = '.yii-debug-toolbar__view',
+        blockSelector = '.yii-debug-toolbar__block',
+        toggleSelector = '.yii-debug-toolbar__toggle',
+        externalSelector = '.yii-debug-toolbar__external',
+
+        CACHE_KEY = 'yii-debug-toolbar',
+        ACTIVE_STATE = 'active',
+
+        animationTime = 300,
+
+        activeClass = 'yii-debug-toolbar_active',
+        iframeActiveClass = 'yii-debug-toolbar_iframe_active',
+        iframeAnimatingClass = 'yii-debug-toolbar_iframe_animating',
+        titleClass = 'yii-debug-toolbar__title',
+        blockClass = 'yii-debug-toolbar__block',
+        ignoreClickClass = 'yii-debug-toolbar__ignore_click',
+        blockActiveClass = 'yii-debug-toolbar__block_active',
+        requestStack = [];
+
+    if (toolbarEl) {
+        url = toolbarEl.getAttribute('data-url');
+
+        ajax(url, {
+            success: function (xhr) {
+                div = document.createElement('div');
+                div.innerHTML = xhr.responseText;
+
+                toolbarEl.parentNode && toolbarEl.parentNode.replaceChild(div, toolbarEl);
+
+                showToolbar(findToolbar());
+
+                var event;
+                if (typeof(Event) === 'function') {
+                    event = new Event('yii.debug.toolbar_attached', {'bubbles': true});
+                } else {
+                    event = document.createEvent('Event');
+                    event.initEvent('yii.debug.toolbar_attached', true, true);
+                }
+
+                div.dispatchEvent(event);
+            },
+            error: function (xhr) {
+                toolbarEl.innerText = xhr.responseText;
+            }
+        });
+    }
+
+    function showToolbar(toolbarEl) {
+        var barEl = toolbarEl.querySelector(barSelector),
+            viewEl = toolbarEl.querySelector(viewSelector),
+            toggleEl = toolbarEl.querySelector(toggleSelector),
+            externalEl = toolbarEl.querySelector(externalSelector),
+            blockEls = barEl.querySelectorAll(blockSelector),
+            blockLinksEls = document.querySelectorAll(blockSelector + ':not(.' + titleClass + ') a'),
+            iframeEl = viewEl.querySelector('iframe'),
+            iframeHeight = function () {
+                return (window.innerHeight * (toolbarEl.dataset.height / 100) - barEl.clientHeight) + 'px';
+            },
+            isIframeActive = function () {
+                return toolbarEl.classList.contains(iframeActiveClass);
+            },
+            resizeIframe = function(mouse) {
+                var availableHeight = window.innerHeight - barEl.clientHeight;
+                viewEl.style.height = Math.min(availableHeight, availableHeight - mouse.y) + "px";
+            },
+            showIframe = function (href) {
+                toolbarEl.classList.add(iframeAnimatingClass);
+                toolbarEl.classList.add(iframeActiveClass);
+
+                iframeEl.src = externalEl.href = href;
+                iframeEl.removeAttribute('tabindex');
+
+                viewEl.style.height = iframeHeight();
+                setTimeout(function () {
+                    toolbarEl.classList.remove(iframeAnimatingClass);
+                }, animationTime);
+            },
+            hideIframe = function () {
+                toolbarEl.classList.add(iframeAnimatingClass);
+                toolbarEl.classList.remove(iframeActiveClass);
+                iframeEl.setAttribute("tabindex", "-1");
+                removeActiveBlocksCls();
+
+                externalEl.href = '#';
+                viewEl.style.height = '';
+                setTimeout(function () {
+                    toolbarEl.classList.remove(iframeAnimatingClass);
+                }, animationTime);
+            },
+            removeActiveBlocksCls = function () {
+                [].forEach.call(blockEls, function (el) {
+                    el.classList.remove(blockActiveClass);
+                });
+            },
+            toggleToolbarClass = function (className) {
+                toolbarEl.classList.add(toolbarAnimatingClass);
+                if (toolbarEl.classList.contains(className)) {
+                    toolbarEl.classList.remove(className);
+                    [].forEach.call(blockLinksEls, function (el) {
+                        el.setAttribute('tabindex', "-1");
+                    });
+                } else {
+                    [].forEach.call(blockLinksEls, function (el) {
+                        el.removeAttribute('tabindex');
+                    });
+                    toolbarEl.classList.add(className);
+                }
+                setTimeout(function () {
+                    toolbarEl.classList.remove(toolbarAnimatingClass);
+                }, animationTime);
+            },
+            toggleStorageState = function (key, value) {
+                if (window.localStorage) {
+                    var item = localStorage.getItem(key);
+
+                    if (item) {
+                        localStorage.removeItem(key);
+                    } else {
+                        localStorage.setItem(key, value);
+                    }
+                }
+            },
+            restoreStorageState = function (key) {
+                if (window.localStorage) {
+                    return localStorage.getItem(key);
+                }
+            },
+            togglePosition = function () {
+                if (isIframeActive()) {
+                    hideIframe();
+                } else {
+                    toggleToolbarClass(activeClass);
+                    toggleStorageState(CACHE_KEY, ACTIVE_STATE);
+                }
+            };
+
+        if (restoreStorageState(CACHE_KEY) === ACTIVE_STATE) {
+            var transition = toolbarEl.style.transition;
+            toolbarEl.style.transition = 'none';
+            toolbarEl.classList.add(activeClass);
+            setTimeout(function () {
+                toolbarEl.style.transition = transition;
+            }, animationTime);
+        } else {
+            [].forEach.call(blockLinksEls, function (el) {
+                el.setAttribute('tabindex', "-1");
+            });
+        }
+
+        toolbarEl.style.display = 'block';
+
+        window.onresize = function () {
+            if (toolbarEl.classList.contains(iframeActiveClass)) {
+                viewEl.style.height = iframeHeight();
+            }
+        };
+
+        toolbarEl.addEventListener("mousedown", function(e) {
+            if (isIframeActive() && (e.y - toolbarEl.offsetTop < 4 /* 4px click zone */)) {
+                document.addEventListener("mousemove", resizeIframe, false);
+            }
+        }, false);
+
+        document.addEventListener("mouseup", function(){
+            if (isIframeActive()) {
+                document.removeEventListener("mousemove", resizeIframe, false);
+            }
+        }, false);
+
+        barEl.onclick = function (e) {
+            var target = e.target,
+                block = findAncestor(target, blockClass);
+
+            if (block
+                && !block.classList.contains(titleClass)
+                && !block.classList.contains(ignoreClickClass)
+                && e.which !== 2 && !e.ctrlKey // not mouse wheel and not ctrl+click
+            ) {
+                while (target !== this) {
+                    if (target.href) {
+                        removeActiveBlocksCls();
+                        block.classList.add(blockActiveClass);
+                        showIframe(target.href);
+                    }
+                    target = target.parentNode;
+                }
+
+                e.preventDefault();
+            }
+        };
+
+        toggleEl.onclick = togglePosition;
+    }
+
+    function findAncestor(el, cls) {
+        while ((el = el.parentElement) && !el.classList.contains(cls)) ;
+        return el;
+    }
+
+    function renderAjaxRequests() {
+        var requestCounter = document.getElementsByClassName('yii-debug-toolbar__ajax_counter');
+        if (!requestCounter.length) {
+            return;
+        }
+        var ajaxToolbarPanel = document.querySelector('.yii-debug-toolbar__ajax');
+        var tbodies = document.getElementsByClassName('yii-debug-toolbar__ajax_requests');
+        var state = 'ok';
+        if (tbodies.length) {
+            var tbody = tbodies[0];
+            var rows = document.createDocumentFragment();
+            if (requestStack.length) {
+                var firstItem = requestStack.length > 20 ? requestStack.length - 20 : 0;
+                for (var i = firstItem; i < requestStack.length; i++) {
+                    var request = requestStack[i];
+                    var row = document.createElement('tr');
+                    rows.appendChild(row);
+
+                    var methodCell = document.createElement('td');
+                    methodCell.innerHTML = request.method;
+                    row.appendChild(methodCell);
+
+                    var statusCodeCell = document.createElement('td');
+                    var statusCode = document.createElement('span');
+                    if (request.statusCode < 300) {
+                        statusCode.setAttribute('class', 'yii-debug-toolbar__ajax_request_status yii-debug-toolbar__label_success');
+                    } else if (request.statusCode < 400) {
+                        statusCode.setAttribute('class', 'yii-debug-toolbar__ajax_request_status yii-debug-toolbar__label_warning');
+                    } else {
+                        statusCode.setAttribute('class', 'yii-debug-toolbar__ajax_request_status yii-debug-toolbar__label_error');
+                    }
+                    statusCode.textContent = request.statusCode || '-';
+                    statusCodeCell.appendChild(statusCode);
+                    row.appendChild(statusCodeCell);
+
+                    var pathCell = document.createElement('td');
+                    pathCell.className = 'yii-debug-toolbar__ajax_request_url';
+                    pathCell.innerHTML = request.url;
+                    pathCell.setAttribute('title', request.url);
+                    row.appendChild(pathCell);
+
+                    var durationCell = document.createElement('td');
+                    durationCell.className = 'yii-debug-toolbar__ajax_request_duration';
+                    if (request.duration) {
+                        durationCell.innerText = request.duration + " ms";
+                    } else {
+                        durationCell.innerText = '-';
+                    }
+                    row.appendChild(durationCell);
+                    row.appendChild(document.createTextNode(' '));
+
+                    var profilerCell = document.createElement('td');
+                    if (request.profilerUrl) {
+                        var profilerLink = document.createElement('a');
+                        profilerLink.setAttribute('href', request.profilerUrl);
+                        profilerLink.innerText = request.profile;
+                        profilerCell.appendChild(profilerLink);
+                    } else {
+                        profilerCell.innerText = 'n/a';
+                    }
+                    row.appendChild(profilerCell);
+
+                    if (request.error) {
+                        if (state !== "loading" && i > requestStack.length - 4) {
+                            state = 'error';
+                        }
+                    } else if (request.loading) {
+                        state = 'loading'
+                    }
+                    row.className = 'yii-debug-toolbar__ajax_request';
+                }
+                while (tbody.firstChild) {
+                    tbody.removeChild(tbody.firstChild);
+                }
+                tbody.appendChild(rows);
+            }
+            ajaxToolbarPanel.style.display = 'block';
+        }
+        requestCounter[0].innerText = requestStack.length;
+        var className = 'yii-debug-toolbar__label yii-debug-toolbar__ajax_counter';
+        if (state === 'ok') {
+            className += ' yii-debug-toolbar__label_success';
+        } else if (state === 'error') {
+            className += ' yii-debug-toolbar__label_error';
+        }
+        requestCounter[0].className = className;
+    }
+
+    /**
+     * Should AJAX request to be logged in debug panel
+     *
+     * @param requestUrl
+     * @returns {boolean}
+     */
+    function shouldTrackRequest(requestUrl) {
+        var a = document.createElement('a');
+        a.href = requestUrl;
+        var skipAjaxRequestUrls = JSON.parse(toolbarEl.getAttribute('data-skip-urls'));
+        if (Array.isArray(skipAjaxRequestUrls) && skipAjaxRequestUrls.length && skipAjaxRequestUrls.includes(requestUrl)) {
+            return false;
+        }
+        return a.host === location.host;
+    }
+
+    var proxied = XMLHttpRequest.prototype.open;
+
+    XMLHttpRequest.prototype.open = function (method, url, async, user, pass) {
+        var self = this;
+
+        if (shouldTrackRequest(url)) {
+            var stackElement = {
+                loading: true,
+                error: false,
+                url: url,
+                method: method,
+                start: new Date()
+            };
+            requestStack.push(stackElement);
+            this.addEventListener('readystatechange', function () {
+                if (self.readyState === 4) {
+                    stackElement.duration = self.getResponseHeader('X-Debug-Duration') || new Date() - stackElement.start;
+                    stackElement.loading = false;
+                    stackElement.statusCode = self.status;
+                    stackElement.error = self.status < 200 || self.status >= 400;
+                    stackElement.profile = self.getResponseHeader('X-Debug-Tag');
+                    stackElement.profilerUrl = self.getResponseHeader('X-Debug-Link');
+                    renderAjaxRequests();
+                }
+            }, false);
+            renderAjaxRequests();
+        }
+        proxied.apply(this, Array.prototype.slice.call(arguments));
+    };
+
+    // catch fetch AJAX requests
+    if (window.fetch) {
+        var originalFetch = window.fetch;
+
+        window.fetch = function (input, init) {
+            var method;
+            var url;
+            if (typeof input === 'string') {
+                method = (init && init.method) || 'GET';
+                url = input;
+            } else if (window.URL && input instanceof URL) { // fix https://github.com/yiisoft/yii2-debug/issues/296
+                method = (init && init.method) || 'GET';
+                url = input.href;
+            } else if (window.Request && input instanceof Request) {
+                method = input.method;
+                url = input.url;
+            }
+            var promise = originalFetch(input, init);
+
+            if (shouldTrackRequest(url)) {
+                var stackElement = {
+                    loading: true,
+                    error: false,
+                    url: url,
+                    method: method,
+                    start: new Date()
+                };
+                requestStack.push(stackElement);
+                promise.then(function (response) {
+                    stackElement.duration = response.headers.get('X-Debug-Duration') || new Date() - stackElement.start;
+                    stackElement.loading = false;
+                    stackElement.statusCode = response.status;
+                    stackElement.error = response.status < 200 || response.status >= 400;
+                    stackElement.profile = response.headers.get('X-Debug-Tag');
+                    stackElement.profilerUrl = response.headers.get('X-Debug-Link');
+                    renderAjaxRequests();
+
+                    return response;
+                }).catch(function (error) {
+                    stackElement.loading = false;
+                    stackElement.error = true;
+                    renderAjaxRequests();
+
+                    throw error;
+                });
+                renderAjaxRequests();
+            }
+
+            return promise;
+        };
+    }
+
+})();
+</script><script src="/assets/a09e76b1/jquery.js?v=1616685310"></script>
+<script src="/assets/c1768178/yii.js?v=1616685330"></script>
+<script src="/assets/c1768178/yii.activeForm.js?v=1616685330"></script>
+<script src="/assets/c51d45f5/js/bootstrap-datepicker.js?v=1613274168"></script>
+<script src="/assets/c51d45f5/js/datepicker-kv.js?v=1613274168"></script>
+<script src="/assets/a23e8a20/js/kv-widgets.js?v=1618333344"></script>
+<script src="/assets/c1768178/yii.gridView.js?v=1616685330"></script>
+<script src="/assets/6e29f58a/jquery.pjax.js?v=1613273724"></script>
+<script src="/assets/4f3f0518/js/bootstrap.bundle.js?v=1616685364"></script>
+<script src="/assets/5633dbd3/jquery.slimscroll.min.js?v=1613274330"></script>
+<script src="/assets/c423c8d3/js/adminlte.min.js?v=1616685654"></script>
+<!--[if lt IE 9]>
+<script src="/assets/8bff681f/dist/html5shiv.min.js?v=1613274324"></script>
+<![endif]-->
+<script src="/js/app.js?v=1732623218"></script>
+<script>jQuery(function ($) {
+jQuery('#w0').yiiActiveForm([], {"errorSummary":".alert.alert-danger","errorCssClass":"is-invalid","successCssClass":"is-valid","validationStateOn":"input"});
+jQuery.fn.kvDatepicker.dates={};
+jQuery&&jQuery.pjax&&(jQuery.pjax.defaults.maxCacheLength=0);
+if (jQuery('#issuetrackersearch-updated_at').data('kvDatepicker')) { jQuery('#issuetrackersearch-updated_at').kvDatepicker('destroy'); }
+jQuery('#issuetrackersearch-updated_at-kvdate').kvDatepicker(kvDatepicker_3e32feb0);
+
+initDPRemove('issuetrackersearch-updated_at');
+initDPAddon('issuetrackersearch-updated_at');
+if (jQuery('#issuetrackersearch-created_at').data('kvDatepicker')) { jQuery('#issuetrackersearch-created_at').kvDatepicker('destroy'); }
+jQuery('#issuetrackersearch-created_at-kvdate').kvDatepicker(kvDatepicker_3e32feb0);
+
+initDPRemove('issuetrackersearch-created_at');
+initDPAddon('issuetrackersearch-created_at');
+jQuery('#w1').yiiGridView({"filterUrl":"\/issuetracker\/issue-tracker","filterSelector":"#w1-filters input, #w1-filters select","filterOnFocusOut":true});
+jQuery(document).pjax("#issue-tracker-grid-pjax a", {"push":true,"replace":false,"timeout":1000,"scrollTo":false,"container":"#issue-tracker-grid-pjax"});
+jQuery(document).off("submit", "#issue-tracker-grid-pjax form[data-pjax]").on("submit", "#issue-tracker-grid-pjax form[data-pjax]", function (event) {jQuery.pjax.submit(event, {"push":true,"replace":false,"timeout":1000,"scrollTo":false,"container":"#issue-tracker-grid-pjax"});});
+jQuery('#w8').yiiActiveForm([], {"errorSummary":".alert.alert-danger","errorCssClass":"is-invalid","successCssClass":"is-valid","validationStateOn":"input"});
+});</script></body></html>
