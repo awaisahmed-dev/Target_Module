@@ -6,6 +6,7 @@ use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
 use backend\modules\timetrack\models\DuePayments;
+use common\models\User; 
 
 /**
  * DuePaymentsSearch represents the model behind the search form about `backend\modules\timetrack\models\DuePayments`.
@@ -18,7 +19,9 @@ class DuePaymentsSearch extends DuePayments
     public function rules()
     {
         return [
-            [['id', 'organization_id', 'provider_id', 'payment_status', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at', 'contract_id'], 'integer'],
+            [['id', 'organization_id', 'provider_id', 'payment_status', 'status', 'created_by', 'updated_by', 'contract_id'], 'integer'],
+            [[ 'created_at', 'updated_at'], 'filter', 'filter' => 'strtotime', 'skipOnEmpty' => true],
+            [['created_at', 'updated_at'], 'default', 'value' => null],
             [['title', 'details', 'date'], 'safe'],
             [['total_amount'], 'number'],
         ];
@@ -32,6 +35,10 @@ class DuePaymentsSearch extends DuePayments
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
+    public function getUserList()
+{
+    return User::find()->select(['username', 'id'])->indexBy('id')->column();
+}
 
     /**
      * Creates data provider instance with search query applied
@@ -52,6 +59,13 @@ class DuePaymentsSearch extends DuePayments
         if (!($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
+        if ($this->created_at !== null) {
+            $query->andFilterWhere(['between', 'created_at', $this->created_at, $this->created_at + 3600 * 24]);
+        }
+
+        if ($this->updated_at !== null) {
+            $query->andFilterWhere(['between', 'updated_at', $this->updated_at, $this->updated_at + 3600 * 24]);
+        }
 
         $query->andFilterWhere([
             'id' => $this->id,
@@ -61,15 +75,14 @@ class DuePaymentsSearch extends DuePayments
             'total_amount' => $this->total_amount,
             'payment_status' => $this->payment_status,
             'status' => $this->status,
-            'created_by' => $this->created_by,
-            'updated_by' => $this->updated_by,
-            'created_at' => $this->created_at,
-            'updated_at' => $this->updated_at,
+            
             'contract_id' => $this->contract_id,
         ]);
 
         $query->andFilterWhere(['like', 'title', $this->title])
-            ->andFilterWhere(['like', 'details', $this->details]);
+            ->andFilterWhere(['like', 'details', $this->details])
+            ->andFilterWhere(['created_by' => $this->created_by])
+            ->andFilterWhere(['updated_by' => $this->updated_by]);
 
         return $dataProvider;
     }
