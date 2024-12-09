@@ -53,8 +53,45 @@ $this->params['breadcrumbs'][] = $this->title;
                 'status:expensestatuslabel',
                 'date:date',
                 'total_amount:currency',
-                'created_by:userlabel',
-                'created_at:date',
+                [
+                    'attribute' => 'updated_by',
+                    
+                    'label' => 'Updated By',
+                    'format'=>'userlabel',
+                    'filter' => \yii\helpers\Html::activeDropDownList($searchModel, 'updated_by', $searchModel->getUserList(), [
+                        'prompt' => 'Select User',
+                        'class' => 'form-control',
+                    ]),
+                ],
+                [
+                    'attribute' => 'created_by',
+                    
+                    'label' => 'Created By',
+                    'format'=>'userlabel',
+                    'filter' => \yii\helpers\Html::activeDropDownList($searchModel, 'created_by', $searchModel->getUserList(), [
+                        'prompt' => 'Select User',
+                        'class' => 'form-control',
+                    ]),
+                ],
+                //'updated_by:userlabel',
+                [
+                    'attribute' => 'updated_at',
+                    
+                    'format' => 'datetime',
+                    'filter' => \common\widgets\DateRangePicker::widget([
+                        'model' => $searchModel,
+                        'attribute' => 'updated_at',
+                    ]),
+                ],
+                [
+                    'attribute' => 'created_at',
+                    
+                    'format' => 'datetime',
+                    'filter' => \common\widgets\DateRangePicker::widget([
+                        'model' => $searchModel,
+                        'attribute' => 'created_at',
+                    ]),
+                ],
                     
                     
                     ['class' => \common\widgets\ActionColumn::class],
