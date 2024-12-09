@@ -6,6 +6,7 @@ use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
 use backend\modules\timetrack\models\Contract;
+use common\models\User; 
 
 /**
  * ContractSearch represents the model behind the search form about `backend\modules\timetrack\models\Contract`.
@@ -21,7 +22,9 @@ public $end_date;
     public function rules()
     {
         return [
-            [['id', 'organization_id', 'service_id', 'client_id', 'provider_id', 'type', 'currency', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['id', 'organization_id', 'service_id', 'client_id', 'provider_id', 'type', 'currency', 'status', 'created_by', 'updated_by'], 'integer'],
+            [[ 'created_at', 'updated_at'], 'filter', 'filter' => 'strtotime', 'skipOnEmpty' => true],
+            [['created_at', 'updated_at'], 'default', 'value' => null],
             [['title', 'details', 'additional_fee_label', 'start_date', 'end_date'], 'safe'],
             [['provider_fee', 'additional_fee', 'client_charges'], 'number'],
             [['start_date', 'end_date'], 'safe'],
@@ -36,7 +39,10 @@ public $end_date;
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-
+    public function getUserList()
+    {
+        return User::find()->select(['username', 'id'])->indexBy('id')->column();
+    }
     /**
      * Creates data provider instance with search query applied
      *
@@ -62,6 +68,13 @@ public $end_date;
         if ($this->end_date) {
             $query->andFilterWhere(['>=', 'end_date', strtotime($this->end_date)]);
         }
+        if ($this->created_at !== null) {
+            $query->andFilterWhere(['between', 'created_at', $this->created_at, $this->created_at + 3600 * 24]);
+        }
+
+        if ($this->updated_at !== null) {
+            $query->andFilterWhere(['between', 'updated_at', $this->updated_at, $this->updated_at + 3600 * 24]);
+        }
 
         $query->andFilterWhere([
             'id' => $this->id,
@@ -77,15 +90,14 @@ public $end_date;
             'start_date' => $this->start_date,
             'end_date' => $this->end_date,
             'status' => $this->status,
-            'created_by' => $this->created_by,
-            'updated_by' => $this->updated_by,
-            'created_at' => $this->created_at,
-            'updated_at' => $this->updated_at,
+            
         ]);
 
         $query->andFilterWhere(['like', 'title', $this->title])
             ->andFilterWhere(['like', 'details', $this->details])
-            ->andFilterWhere(['like', 'additional_fee_label', $this->additional_fee_label]);
+            ->andFilterWhere(['like', 'additional_fee_label', $this->additional_fee_label])
+            ->andFilterWhere(['created_by' => $this->created_by])
+            ->andFilterWhere(['updated_by' => $this->updated_by]);
 
         return $dataProvider;
     }
