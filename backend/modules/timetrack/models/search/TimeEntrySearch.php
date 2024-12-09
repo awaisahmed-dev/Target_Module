@@ -6,6 +6,7 @@ use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
 use backend\modules\timetrack\models\TimeEntry;
+use common\models\User; 
 
 /**
  * TimeEntrySearch represents the model behind the search form about `backend\modules\timetrack\models\TimeEntry`.
@@ -18,7 +19,9 @@ class TimeEntrySearch extends TimeEntry
     public function rules()
     {
         return [
-            [['id', 'organization_id', 'provider_id', 'client_id', 'contract_id', 'count', 'is_locked', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['id', 'organization_id', 'provider_id', 'client_id', 'contract_id', 'count', 'is_locked', 'status', 'created_by', 'updated_by'], 'integer'],
+            [[ 'created_at', 'updated_at'] ,'filter', 'filter' => 'strtotime', 'skipOnEmpty' => true],
+            [['created_at', 'updated_at'], 'default', 'value' => null],
             [['title', 'details', 'start_time', 'end_time'], 'safe'],
             [['provider_fee', 'client_charge'], 'number'],
         ];
@@ -32,7 +35,10 @@ class TimeEntrySearch extends TimeEntry
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
-
+    public function getUserList()
+    {
+        return User::find()->select(['username', 'id'])->indexBy('id')->column();
+    }
     /**
      * Creates data provider instance with search query applied
      *
@@ -52,6 +58,13 @@ class TimeEntrySearch extends TimeEntry
         if (!($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
+        if ($this->created_at !== null) {
+            $query->andFilterWhere(['between', 'created_at', $this->created_at, $this->created_at + 3600 * 24]);
+        }
+
+        if ($this->updated_at !== null) {
+            $query->andFilterWhere(['between', 'updated_at', $this->updated_at, $this->updated_at + 3600 * 24]);
+        }
 
         $query->andFilterWhere([
             'id' => $this->id,
@@ -66,14 +79,13 @@ class TimeEntrySearch extends TimeEntry
             'count' => $this->count,
             'is_locked' => $this->is_locked,
             'status' => $this->status,
-            'created_by' => $this->created_by,
-            'updated_by' => $this->updated_by,
-            'created_at' => $this->created_at,
-            'updated_at' => $this->updated_at,
+           
         ]);
 
         $query->andFilterWhere(['like', 'title', $this->title])
-            ->andFilterWhere(['like', 'details', $this->details]);
+            ->andFilterWhere(['like', 'details', $this->details])
+            ->andFilterWhere(['created_by' => $this->created_by])
+            ->andFilterWhere(['updated_by' => $this->updated_by]);
 
         return $dataProvider;
     }
