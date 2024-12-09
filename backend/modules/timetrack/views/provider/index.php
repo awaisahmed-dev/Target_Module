@@ -67,7 +67,7 @@ $this->params['breadcrumbs'][] = $this->title;
                    'template' => '{view}&nbsp;&nbsp;{update}&nbsp;&nbsp;{update-profile}&nbsp;&nbsp;',  //{delete}
                    'buttons'=>[                
                        'update-profile' => function ($a, $data)  {
-                               $url = Url::to('/user-management/user-profile/update?user_id=' . $data->user_id);
+                               $url = Url::to('/user-management/user-profile/view?user_id=' . $data->user_id);
                                
                            return Html::a('<span class="fas fa-edit"></span> Profile', $url, [
                                        'title' => Yii::t('app', 'Upadte Profile') , 'class'=>'btn btn-success btn-xs  text-white', 'data-pjax' => 0
