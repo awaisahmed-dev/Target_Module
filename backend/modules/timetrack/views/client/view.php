@@ -44,12 +44,8 @@ $this->params['breadcrumbs'][] = $this->title;
                     'per_pt:currency',
                     'phone',
                     'fax',
-                    'city',
-                    'postal_code',
-                    'county',
-                    'website:url',
                     'address:ntext',
-
+                    'city',
                     [
                         'attribute' => 'state_id',
                         'label' => 'State',
@@ -62,6 +58,12 @@ $this->params['breadcrumbs'][] = $this->title;
                             return 'No State Selected';
                         },
                     ],
+                    'postal_code',
+                    'county',
+                    'website:url',
+                    
+
+                    
                     'type',
                     'dmh_level',
                     'clinic_license',
