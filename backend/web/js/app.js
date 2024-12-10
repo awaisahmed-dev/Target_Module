@@ -436,23 +436,30 @@ $(document).ready(function () {
 });
 
 $(document).ready(function() {
-  
+    
     function getFullName() {
         var firstName = $('#firstname').val();
         var lastName = $('#lastname').val();
         var surname = $('#surname').val();
-        
+
         var fullName = firstName + ' ' + lastName;
         if (surname) {
             fullName += ', ' + surname;
         }
         return fullName;
     }
-  $('#firstname, #lastname, #surname').on('input', function() {
+
+    
+    var initialFullName = getFullName();
+    $('#full_name').val(initialFullName);
+
+    
+    $('#firstname, #lastname, #surname').on('input', function() {
         var fullName = getFullName();
         $('#full_name').val(fullName);  
     });
-  });
+});
+
 $(document).ready(function () {
     function highlightSelectedType() {
        
