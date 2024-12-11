@@ -112,6 +112,10 @@ class Provider extends \yii\db\ActiveRecord
     {
         return $this->hasMany(Contract::className(), ['provider_id' => 'id']);
     }
+    public function getSchedules()
+{
+    return $this->hasMany(Schedule::class, ['provider_id' => 'id']);
+}
 
     public function getStates()
 {

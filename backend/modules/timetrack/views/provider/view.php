@@ -5,6 +5,7 @@ use backend\modules\UserManagement\models\UserProfile;
 use yii\widgets\DetailView;
 use yii\bootstrap4\Tabs;
 use app\models\State;
+use miloschuman\highcharts\Highcharts;
 
 /**
  * @var yii\web\View $this
@@ -15,138 +16,442 @@ $this->title = $model->title;
 $this->params['breadcrumbs'][] = ['label' => 'Providers', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
-<div class="provider-view">
-    <div class="card">
-        <div class="card-header">
-            <?php echo Html::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
-            <?php echo Html::a('Delete', ['delete', 'id' => $model->id], [
-                'class' => 'btn btn-danger',
-                'data' => [
-                    'confirm' => 'Are you sure you want to delete this item?',
-                    'method' => 'post',
-                ],
-            ]) ?>
 
-        
-        <div class="btn-group float-right ml-2">
-            <button type="button" class="btn btn-primary dropdown-toggle float-right" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            Credentials
-            </button>
-            <div class="dropdown-menu">
-                <?php if(is_array($model->credentials)):
-                    foreach($model->credentials as $credential):
-                    ?>
-                <?php echo Html::a( $credential->state ."/". $credential->medical_license, 
-                ['credentials/view', 'id' => $credential->id], ['class' => 'dropdown-item']) ?>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card card-primary card-outline">
+                <div class="card-header">
+                <div class="text-left">
+                        <?= Html::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
+                        <?= Html::a('Delete', ['delete', 'id' => $model->id], [
+                            'class' => 'btn btn-danger',
+                            'data' => [
+                                'confirm' => 'Are you sure you want to delete this item?',
+                                'method' => 'post',
+                            ],
+                        ]) ?>
+                    </div>
                     
-                <?php endforeach; endif;?>    
-                <div class="dropdown-divider"></div>
-               <?php echo Html::a( "<i class='fas fa-plus'></i> Credentials", 
-        ['credentials/create', 'provider_id' => $model->id], ['class' => 'btn btn-success  ml-2']) ; ?>
-            </div>
-        </div>
-        <?php echo Html::a('Update Profile', ['/user-management/user-profile/update', 'user_id' => $model->user_id], ['class' => 'btn btn-primary float-right']) ?>
-        </div>
-        <div class="card-body">
-            <?php echo DetailView::widget([
-                'model' => $model,
-                'attributes' => [
-                    'id',
-                    // 'organization_id',
-                    'user.username',
-                    'title',
-                    'details:ntext',
-                    [
-                        'attribute' => 'supervisor.title',
-                        'label' => 'Supervised By',  // Custom label
+                    
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <!-- Profile Card -->
+                            <div class="card card-primary card-outline">
+                                <div class="card-body box-profile">
+                                    <!-- <div class="text-center">
+                                        <img class="profile-user-img img-fluid img-circle" 
+                                             src="/api/placeholder/160/160" 
+                                             alt="Provider profile picture">
+                                    </div> -->
+                                    <h3 class="profile-username text-center"><?= $model->user->username ?></h3>
+
+                                    <ul class="list-group list-group-unbordered mb-3">
+                                        <li class="list-group-item">
+                                            <b>Contracts</b> <a class="float-right"><?= count($contracts) ?></a>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <b>Schedules</b> <a class="float-right"><?= count($schedules) ?></a>
+                                        </li>
+                                        <li class="list-group-item">
+                                            <b>Time Entries</b> <a class="float-right"><?= count($timeEntries) ?></a>
+                                        </li>
+                                        
+                                    </ul>
+
+                                    <?= Html::a('Update Profile', 
+                                        ['/user-management/user-profile/update', 'user_id' => $model->user_id], 
+                                        ['class' => 'btn btn-primary btn-block']
+                                    ) ?>
+                                </div>
+                            </div>
+
+                            <!-- Provider Details Card -->
+                            <div class="card card-primary">
+                                <div class="card-header">
+                                    <h3 class="card-title">Provider Details</h3>
+                                </div>
+                                <div class="card-body">
+                                    <strong><i class="fas fa-money-bill-wave mr-1"></i> Fees</strong>
+                                    <p class="text-muted">
+                                        Per-Hr: <?= Yii::$app->formatter->asCurrency($model->per_hour_fee) ?><br>
+                                        Initial Visit: <?= Yii::$app->formatter->asCurrency($model->per_occurence_initial_fee) ?><br>
+                                        Follow-up Visit: <?= Yii::$app->formatter->asCurrency($model->per_occurence_follow_up_fee) ?><br>
+                                        In-Person: <?= Yii::$app->formatter->asCurrency($model->in_person) ?><br>
+                                        NP Supervision/Mo: <?= Yii::$app->formatter->asCurrency($model->np_supervision_fee) ?><br>
+                                        Student Supervision/Wk: <?= Yii::$app->formatter->asCurrency($model->student_supervision_wk) ?>
+                                    </p>
+
+                                    <hr>
+
+                                    <strong><i class="fas fa-map-marker-alt mr-1"></i> State</strong>
+                                    <p class="text-muted">
+    <?php
+    if ($model->state_id) {
+        $state = State::findOne($model->state_id);
+        echo $state ? $state->state_name : 'Not Found';
+    } else {
+        echo 'No State Selected';
+    }
+    ?>
+</p>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-9">
+                            <!-- Tabs Navigation -->
+                            <div class="card">
+                                <div class="card-header p-2">
+                                    <ul class="nav nav-pills">
+                                        <li class="nav-item"><a class="nav-link active" href="#contracts" data-toggle="tab">Contracts</a></li>
+                                        <li class="nav-item"><a class="nav-link" href="#schedules" data-toggle="tab">Schedules</a></li>
+                                        <li class="nav-item"><a class="nav-link" href="#timeEntries" data-toggle="tab">Time Entries</a></li>
+                                        <li class="nav-item"><a class="nav-link" href="#analytics" data-toggle="tab">Analytics</a></li>
+                                    </ul>
+                                </div>
+                                <div class="card-body">
+                                    <div class="tab-content">
+                                        <!-- Contracts Tab -->
+                                        <div class="active tab-pane" id="contracts">
+                                            <div class="card">
+                                                <div class="card-body">
+                                                    <?php if (!empty($contracts)): ?>
+                                                        <table class="table table-striped table-hover">
+                                                            <!-- Existing contracts table code -->
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>ID</th>
+                                                                    <th>Title</th>
+                                                                    <th>Start Date</th>
+                                                                    <th>End Date</th>
+                                                                    <th>Status</th>
+                                                                    <th>Actions</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <?php foreach ($contracts as $contract): ?>
+                                                                    <tr>
+                                                                        <td><?= $contract->id; ?></td>
+                                                                        <td><?= $contract->title; ?></td>
+                                                                        <td><?= Yii::$app->formatter->asDate($contract->start_date); ?></td>
+                                                                        <td><?= Yii::$app->formatter->asDate($contract->end_date); ?></td>
+                                                                        <td><?= $contract->status; ?></td>
+                                                                        <td>
+                                                                            <?= Html::a('View', ['contracts/view', 'id' => $contract->id], ['class' => 'btn btn-xs btn-primary']); ?>
+                                                                        </td>
+                                                                    </tr>
+                                                                <?php endforeach; ?>
+                                                            </tbody>
+                                                        </table>
+                                                    <?php else: ?>
+                                                        <p>No contracts found.</p>
+                                                    <?php endif; ?>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Schedules Tab -->
+                                        <div class="tab-pane" id="schedules">
+                                            <div class="card">
+                                                <div class="card-body">
+                                                    <?php if (!empty($schedules)): ?>
+                                                        <table class="table table-striped table-hover">
+                                                            <!-- Existing schedules table code -->
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>ID</th>
+                                                                    <th>Title</th>
+                                                                    <th>Day of Week</th>
+                                                                    <th>Start Time</th>
+                                                                    <th>End Time</th>
+                                                                    <th>Location</th>
+                                                                    <th>Actions</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <?php foreach ($schedules as $schedule): ?>
+                                                                    <tr>
+                                                                        <td><?= $schedule->id; ?></td>
+                                                                        <td><?= $schedule->title; ?></td>
+                                                                        <td><?= $schedule->getWeekday(); ?></td>
+                                                                        <td><?= $schedule->start_time; ?></td>
+                                                                        <td><?= $schedule->end_time; ?></td>
+                                                                        <td><?= $schedule->location ? $schedule->location->name : 'N/A'; ?></td>
+                                                                        <td>
+                                                                            <?= Html::a('View', ['schedules/view', 'id' => $schedule->id], ['class' => 'btn btn-xs btn-primary']); ?>
+                                                                        </td>
+                                                                    </tr>
+                                                                <?php endforeach; ?>
+                                                            </tbody>
+                                                        </table>
+                                                    <?php else: ?>
+                                                        <p>No schedules found.</p>
+                                                    <?php endif; ?>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Time Entries Tab -->
+                                        <div class="tab-pane" id="timeEntries">
+                                            <div class="card">
+                                                <div class="card-body">
+                                                    <h4>Existing Time Entries</h4>
+                                                    <?php if (!empty($timeEntries)): ?>
+                                                        <table class="table table-striped table-hover">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>ID</th>
+                                                                    <th>Date</th>
+                                                                    <th>Start Time</th>
+                                                                    <th>End Time</th>
+                                                                    <th>Duration</th>
+                                                                    <th>Actions</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <?php foreach ($timeEntries as $entry): ?>
+                                                                    <tr>
+                                                                        <td><?= $entry->id; ?></td>
+                                                                        <!-- -->
+                                                                        <td><?= $entry->start_time; ?></td>
+                                                                        <td><?= $entry->end_time; ?></td>
+                                                                        <td><?= $entry->duration; ?> hours</td>
+                                                                        <td>
+                                                                            <?= Html::a('View', ['time-entries/view', 'id' => $entry->id], ['class' => 'btn btn-xs btn-primary']); ?>
+                                                                        </td>
+                                                                    </tr>
+                                                                <?php endforeach; ?>
+                                                            </tbody>
+                                                        </table>
+                                                    <?php else: ?>
+                                                        <p>No existing time entries found.</p>
+                                                    <?php endif; ?>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                       <!-- Analytics Tab -->
+<div class="tab-pane" id="analytics">
+    <div class="row">
+        <div class="col-md-6">
+            <!-- Time Entries by Month Chart -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Time Entries by Month</h3>
+                </div>
+                <div class="card-body">
+                    <?php
+                    // Group time entries by month
+                    $monthlyHours = array_reduce($timeEntries, function($carry, $entry) {
+                        // Use start_time if available, otherwise fall back to created_at
+                        $entryDate = !empty($entry->start_time) 
+                            ? $entry->start_time 
+                            : $entry->created_at;
                         
-                    ],
-                    [
-                        'label' => 'Subordinates',
-                        'value' => function($model) {
-                            return implode(', ', $model->getSubordinateLinks());
-                        },
-                        'format' => 'raw',
-                    ],
-                    'per_hour_fee:currency',
-                    'per_occurence_initial_fee:currency',
-                    'per_occurence_follow_up_fee:currency',
-                    'np_supervision_fee:currency',
-                    'student_supervision_wk:currency',
-                    'per_day_fee:currency',
-                    
-                    'in_person',
-                    [
-                        'attribute' => 'state_id',
-                        'label' => 'State',
-                        'value' => function($model) {
-                            return $model->state ? $model->state->state_name : 'Unknown State';
-                        },
-                    ],
-                    ['attribute'=> 'user.profile.cell_number', 'label'=>'Cell Number'],
-                    
-                    
-                    'status:statuslabel',
-                    'created_by:userlabel',
-                    'updated_by:userlabel',
-                    'created_at:date',
-                    'updated_at:date',
-                    
-                ],
-            ]) ?>
-        </div>
-        <?php if($model->credentials):?>
-            <div class="card-body">
-            <h2>Credentails</h2>
-            <?php $tabItems= []; ?>
-            <?php foreach($model->credentials as $index=> $credential):
-                
-               $tabItems[$index] = [
-                  'label' => (isset(State::getStateList()[$credential->state]) ? State::getStateList()[$credential->state] : 'Unknown State') . "/" . $credential->medical_license,
+                        // Calculate time duration
+                        $duration = !empty($entry->end_time) && !empty($entry->start_time)
+                            ? (strtotime($entry->end_time) - strtotime($entry->start_time)) / 3600 // convert to hours
+                            : 0;
 
-                    'content' =>  DetailView::widget([
-                        'model' => $credential,
-                        'attributes' => [
-                            // 'id',
-                            // 'organization_id',
-                            ['attribute' => 'state', 
-    'value' => function($model) use ($credential) { 
-        // Get the list of states
-        $stateList = State::getStateList(); 
-        // Return the state name based on the state_id
-        return isset($stateList[$model->state]) ? 
-            $stateList[$model->state] . Html::a("<i class='fas fa-pencil'></i> Update Credential", 
-            ['credentials/update', 'id' => $credential->id], ['class' => 'btn btn-primary float-right ml-2']) 
-            : 'Unknown State'; 
-    }, 
-    'format' => 'raw'
-],
+                        $month = date('n', strtotime($entryDate));
+                        $carry[$month] = ($carry[$month] ?? 0) + $duration;
+                        return $carry;
+                    }, array_fill(1, 12, 0));
 
-                            ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }],
-                            'medical_license',
-                            'medical_license_expiration_date:date',
-                            'medical_license_issuance_date:Date',
-                            'dea_number',
-                            'dea_expiration_date:date',
-                            'malpractice_insurance',
-                            'malpractice_expiration_date:date',
-                            'credentialing',
-                            'pave_username',
-                            'pave_password',
-                            'status:statuslabel',
-                            
-                        ],
-                    ]),
-                    'options' => ['id' => "cred-".$credential->id],
-                    // 'active' => true
-                ];
-
-                endforeach;
-            ?>
-            <?php echo Html::a( "<i class='fas fa-plus'></i> Credentials", 
-        ['credentials/create', 'provider_id' => $model->id], ['class' => 'btn btn-success float-right ml-2']) ; ?>
-        <?php    echo Tabs::widget(['items' => $tabItems])  ?>
+                    // Find max hours for scaling
+                    $maxHours = max($monthlyHours);
+                    $monthNames = [
+                        1 => 'Jan', 2 => 'Feb', 3 => 'Mar', 4 => 'Apr', 
+                        5 => 'May', 6 => 'Jun', 7 => 'Jul', 8 => 'Aug', 
+                        9 => 'Sep', 10 => 'Oct', 11 => 'Nov', 12 => 'Dec'
+                    ];
+                    ?>
+                    <div class="chart-container" style="position: relative; height:250px;">
+                        <div class="chart-grid" style="display: flex; align-items: flex-end; height: 100%; gap: 5px;">
+                            <?php foreach ($monthlyHours as $month => $hours): ?>
+                                <div class="chart-bar-container" style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                                    <div class="chart-bar" style="
+                                        width: 20px; 
+                                        background-color: <?= $hours > 0 ? 'rgba(60,141,188,0.9)' : '#e0e0e0' ?>; 
+                                        height: <?= $maxHours > 0 ? ($hours / $maxHours * 200) : 0 ?>px;
+                                        transition: height 0.3s ease;
+                                    "></div>
+                                    <small class="text-muted"><?= $monthNames[$month] ?></small>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                </div>
             </div>
+        </div>
+        
+        <div class="col-md-6">
+            <!-- Time Entry Metrics -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="info-box bg-info">
+                        <span class="info-box-icon"><i class="fas fa-clock"></i></span>
+                        <div class="info-box-content">
+                            <?php
+                            // Current month calculations
+                            $currentMonth = date('n');
+                            $currentMonthHours = array_reduce($timeEntries, function($carry, $entry) use ($currentMonth) {
+                                // Use start_time if available, otherwise fall back to created_at
+                                $entryDate = !empty($entry->start_time) 
+                                    ? $entry->start_time 
+                                    : $entry->created_at;
+                                
+                                // Calculate time duration
+                                $duration = !empty($entry->end_time) && !empty($entry->start_time)
+                                    ? (strtotime($entry->end_time) - strtotime($entry->start_time)) / 3600 // convert to hours
+                                    : 0;
 
-            <?php endif;?>
+                                return date('n', strtotime($entryDate)) == $currentMonth 
+                                    ? $carry + $duration 
+                                    : $carry;
+                            }, 0);
+
+                            // Previous month calculations
+                            $previousMonth = date('n', strtotime('-1 month'));
+                            $previousMonthHours = array_reduce($timeEntries, function($carry, $entry) use ($previousMonth) {
+                                // Use start_time if available, otherwise fall back to created_at
+                                $entryDate = !empty($entry->start_time) 
+                                    ? $entry->start_time 
+                                    : $entry->created_at;
+                                
+                                // Calculate time duration
+                                $duration = !empty($entry->end_time) && !empty($entry->start_time)
+                                    ? (strtotime($entry->end_time) - strtotime($entry->start_time)) / 3600 // convert to hours
+                                    : 0;
+
+                                return date('n', strtotime($entryDate)) == $previousMonth 
+                                    ? $carry + $duration 
+                                    : $carry;
+                            }, 0);
+
+                            // Calculate progress percentage
+                            $progressPercentage = $previousMonthHours > 0 
+                                ? (($currentMonthHours - $previousMonthHours) / $previousMonthHours * 100)
+                                : 0;
+                            $progressPercentage = min(max($progressPercentage, -100), 100);
+                            ?>
+                            <span class="info-box-text">Total Hours This Month</span>
+                            <span class="info-box-number"><?= number_format($currentMonthHours, 2) ?> hours</span>
+                            
+                            <div class="progress">
+                                <div class="progress-bar" style="width: <?= abs($progressPercentage) ?>%"></div>
+                            </div>
+                            <span class="progress-description">
+                                <?= $progressPercentage >= 0 ? '+' : '' ?><?= number_format($progressPercentage, 1) ?>% from Last Month
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5>Time Entry Insights</h5>
+                            <?php
+                            // Calculate total hours based on start and end times
+                            $totalHours = array_reduce($timeEntries, function($carry, $entry) {
+                                $duration = !empty($entry->end_time) && !empty($entry->start_time)
+                                    ? (strtotime($entry->end_time) - strtotime($entry->start_time)) / 3600 // convert to hours
+                                    : 0;
+                                return $carry + $duration;
+                            }, 0);
+
+                            $averageHoursPerEntry = count($timeEntries) > 0 ? $totalHours / count($timeEntries) : 0;
+                            
+                            // Group by day of week
+                            $dayOfWeekHours = array_reduce($timeEntries, function($carry, $entry) {
+                                // Use start_time if available, otherwise fall back to created_at
+                                $entryDate = !empty($entry->start_time) 
+                                    ? $entry->start_time 
+                                    : $entry->created_at;
+                                
+                                // Calculate time duration
+                                $duration = !empty($entry->end_time) && !empty($entry->start_time)
+                                    ? (strtotime($entry->end_time) - strtotime($entry->start_time)) / 3600 // convert to hours
+                                    : 0;
+
+                                $dayOfWeek = date('l', strtotime($entryDate));
+                                $carry[$dayOfWeek] = ($carry[$dayOfWeek] ?? 0) + $duration;
+                                return $carry;
+                            }, []);
+                            
+                            // Find most productive day
+                            $mostProductiveDay = $dayOfWeekHours 
+                                ? array_search(max($dayOfWeekHours), $dayOfWeekHours) 
+                                : 'N/A';
+                            ?>
+                            <ul class="list-unstyled">
+                                <li><strong>Total Hours:</strong> <?= number_format($totalHours, 2) ?></li>
+                                <li><strong>Average Entry Duration:</strong> <?= number_format($averageHoursPerEntry, 2) ?> hours</li>
+                                <li><strong>Total Entries:</strong> <?= count($timeEntries) ?></li>
+                                <li><strong>Most Productive Day:</strong> <?= $mostProductiveDay ?></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
+
+    <!-- Credentials Section (Kept from original view) -->
+    <!-- Credentials Section -->
+    <?php if($model->credentials):?>
+        <div class="card card-secondary">
+            <div class="card-header">
+                <h3 class="card-title">Credentials</h3>
+                <div class="card-tools">
+                    <?= Html::a("<i class='fas fa-plus'></i> Add Credentials", 
+                        ['credentials/create', 'provider_id' => $model->id], 
+                        ['class' => 'btn btn-success btn-sm']) ; ?>
+                </div>
+            </div>
+            <div class="card-body">
+                <?php $tabItems= []; ?>
+                <?php foreach($model->credentials as $index=> $credential):
+                   $tabItems[$index] = [
+                      'label' => (isset(State::getStateList()[$credential->state]) ? State::getStateList()[$credential->state] : 'Unknown State') . "/" . $credential->medical_license,
+                        'content' =>  DetailView::widget([
+                            'model' => $credential,
+                            'attributes' => [
+                                ['attribute' => 'state', 
+                                'value' => function($model) use ($credential) { 
+                                    $stateList = State::getStateList(); 
+                                    return isset($stateList[$model->state]) ? 
+                                        $stateList[$model->state] . Html::a("<i class='fas fa-pencil'></i> Update Credential", 
+                                        ['credentials/update', 'id' => $credential->id], ['class' => 'btn btn-primary float-right ml-2']) 
+                                        : 'Unknown State'; 
+                                }, 
+                                'format' => 'raw'
+                                ],
+                                ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }],
+                                'medical_license',
+                                'medical_license_expiration_date:date',
+                                'medical_license_issuance_date:Date',
+                                'dea_number',
+                                'dea_expiration_date:date',
+                                'malpractice_insurance',
+                                'malpractice_expiration_date:date',
+                                'credentialing',
+                                'pave_username',
+                                'pave_password',
+                                'status:statuslabel',
+                            ],
+                        ]),
+                        'options' => ['id' => "cred-".$credential->id],
+                    ];
+                endforeach;
+                ?>
+                <?php echo Tabs::widget(['items' => $tabItems])  ?>
+            </div>
+        </div>
+    <?php endif;?>
