@@ -62,6 +62,7 @@ public $end_date;
         if (!($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
+
         if ($this->start_date) {
             $query->andFilterWhere(['>=', 'start_date', strtotime($this->start_date)]);
         }
@@ -75,6 +76,14 @@ public $end_date;
         if ($this->updated_at !== null) {
             $query->andFilterWhere(['between', 'updated_at', $this->updated_at, $this->updated_at + 3600 * 24]);
         }
+
+        // if ($this->start_date) {
+        //     $query->andFilterWhere(['>=', 'start_date', strtotime($this->start_date)]);
+        // }
+        // if ($this->end_date) {
+        //     $query->andFilterWhere(['>=', 'end_date', strtotime($this->end_date)]);
+        // }
+
 
         $query->andFilterWhere([
             'id' => $this->id,

@@ -5,6 +5,7 @@ use trntv\filekit\behaviors\UploadBehavior;
 use yii\behaviors\TimestampBehavior;
 use yii\behaviors\BlameableBehavior;
 use backend\modules\timetrack\models\Client;
+use backend\modules\timetrack\models\Organization;
 
 use Yii;
 
@@ -77,7 +78,7 @@ class Expense extends \yii\db\ActiveRecord
             ],
             
             [['details_description'], 'string'],
-            [['client_id','status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['client_id','status', 'created_by', 'updated_by', 'created_at', 'updated_at','organization_id'], 'integer'],
             [['date', 'uploadAttr'], 'safe'],
             [['total_amount'], 'number'],
             [['expense_report_by_user', 'subject', 'type', 'upload_receipt', 'upload_receipt_base_url'], 'string', 'max' => 255],
@@ -134,7 +135,10 @@ class Expense extends \yii\db\ActiveRecord
         return $this->hasOne(Client::className(), ['id' => 'client_id']);
     }
 
-
+    public function getOrganization()
+    {
+        return $this->hasOne(Organization::className(), ['id' => 'organization_id']);
+    }
     public function getLoggedBy()
     {
         return $this->hasOne(User::class, ['id' => 'created_by']);
