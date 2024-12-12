@@ -6,6 +6,7 @@ use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
 use backend\modules\timetrack\models\Client;
+use common\models\User; 
 
 /**
  * ClientSearch represents the model behind the search form about `backend\modules\timetrack\models\Client`.
@@ -18,7 +19,9 @@ class ClientSearch extends Client
     public function rules()
     {
         return [
-            [['id', 'organization_id', 'status', 'updated_by',  'updated_at', 'user_id', 'ma_user_id', 'client_user_id'], 'integer'],
+            [['id', 'organization_id', 'status', 'updated_by', 'ma_user_id', 'client_user_id','created_by'], 'integer'],
+            [[ 'created_at', 'updated_at'], 'filter', 'filter' => 'strtotime', 'skipOnEmpty' => true],
+            [['created_at', 'updated_at'], 'default', 'value' => null],
             [['title', 'details', 'phone', 'website', 'address', 'city', 'postal_code', 'state', 'county', 'type', 'dmh_level', 'clinic_license', 'dea_status', 'schedule_II_IV', 'emr', 'emr_staff_id', 'camera_ext', 'polycom_ip_address'], 'safe'],
             [['per_hour_charge', 'monthly_charge', 'fix_charge'], 'number'],
         ];
@@ -32,6 +35,11 @@ class ClientSearch extends Client
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
+
+    public function getUserList()
+{
+    return User::find()->select(['username', 'id'])->indexBy('id')->column();
+}
 
     /**
      * Creates data provider instance with search query applied
@@ -52,6 +60,13 @@ class ClientSearch extends Client
         if (!($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
+        if ($this->created_at !== null) {
+            $query->andFilterWhere(['between', 'created_at', $this->created_at, $this->created_at + 3600 * 24]);
+        }
+
+        if ($this->updated_at !== null) {
+            $query->andFilterWhere(['between', 'updated_at', $this->updated_at, $this->updated_at + 3600 * 24]);
+        }
 
         $query->andFilterWhere([
             'id' => $this->id,
@@ -62,9 +77,8 @@ class ClientSearch extends Client
             'status' => $this->status,
             'created_by' => $this->created_by,
             'updated_by' => $this->updated_by,
-            'created_at' => $this->created_at,
-            'updated_at' => $this->updated_at,
-            'user_id' => $this->user_id,
+           
+            //'user_id' => $this->user_id,
             'ma_user_id' => $this->ma_user_id,
             'client_user_id' => $this->client_user_id,
         ]);
@@ -86,7 +100,9 @@ class ClientSearch extends Client
             ->andFilterWhere(['like', 'emr', $this->emr])
             ->andFilterWhere(['like', 'emr_staff_id', $this->emr_staff_id])
             ->andFilterWhere(['like', 'camera_ext', $this->camera_ext])
-            ->andFilterWhere(['like', 'polycom_ip_address', $this->polycom_ip_address]);
+            ->andFilterWhere(['like', 'polycom_ip_address', $this->polycom_ip_address])
+            ->andFilterWhere(['created_by' => $this->created_by])
+            ->andFilterWhere(['updated_by' => $this->updated_by]);
 
         return $dataProvider;
     }
