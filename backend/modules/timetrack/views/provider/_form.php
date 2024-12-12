@@ -20,6 +20,8 @@ use yii\widgets\Pjax;
             <?php echo $form->field($profileModel, 'firstname')->textInput() ?>
             <?php echo $form->field($profileModel, 'lastname')->textInput() ?>
             <?php echo $form->field($profileModel, 'surname')->textInput()->label('Title') ?>
+            <?php if (!$model->isNewRecord)
+                echo $form->field($model, 'title')->textInput() ?>
             <?php if ($model->isNewRecord): ?>
                 <?php echo $form->field($userModel, 'username')->textInput()->label('Username/Login') ?>
                 <?php echo $form->field($userModel, 'email')->textInput() ?>
@@ -39,8 +41,7 @@ use yii\widgets\Pjax;
 
 
             <?php //echo $form->field($model, 'organization_id')->textInput() ?>
-            <?php if (!$model->isNewRecord)
-                echo $form->field($model, 'title')->textInput() ?>
+            
 
             <?php echo $form->field($model, 'user_id')->hiddenInput()->label(false); //for update display title to update ?>
             <?php //if(!$model->isNewRecord)  echo $form->field($model, 'title')->textInput(['maxlength' => true]) ?>

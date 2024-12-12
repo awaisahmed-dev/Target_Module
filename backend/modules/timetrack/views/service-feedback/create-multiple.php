@@ -71,7 +71,8 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="time-entries-form">
 
 	
-    <?php if(Yii::$app->request->get('schedule_contract') != null and count($schedules) > 0): ?>
+<?php if (Yii::$app->request->get('schedule_contract') !== null): ?>
+    <?php if (!empty($schedules) && is_array($schedules) && count($schedules) > 0): ?>
     <?php $form = ActiveForm::begin(); ?>
     <div class="card">
         <div class="card-header">
@@ -183,7 +184,9 @@ $this->params['breadcrumbs'][] = $this->title;
                             
                             
                     </div>
-                <?php endif;?>    
+                <?php endif;?>  
+                 
+                 
                
             <?php endforeach;?>    
             </div>
@@ -192,8 +195,11 @@ $this->params['breadcrumbs'][] = $this->title;
             </div>
         </div>
     <?php ActiveForm::end(); ?>
+    
+    
 	<?php elseif(Yii::$app->request->get('schedule_contract')!== null): ?>
 	<div class = "alert alert-info">Please select contract, either contract is not seleted or there are no schedules in this contract.</div>
     <?php endif;?>
 	
 </div>
+<?php endif; ?>

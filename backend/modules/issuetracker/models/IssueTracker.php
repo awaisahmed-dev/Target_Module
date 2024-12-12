@@ -8,6 +8,7 @@ use yii\behaviors\SluggableBehavior;
 use yii\behaviors\TimestampBehavior;
 use common\behaviors\LogTimeLineBehavior;
 use common\components\StatusTrait;
+use backend\modules\timetrack\models\Organization;
 
 /**
  * This is the model class for table "issue_tracker".
@@ -138,6 +139,10 @@ public static function getPriorityOptions()
     public function getLoggedBy()
     {
         return $this->hasOne(User::class, ['id' => 'logged_by']);
+    }
+    public function getOrganization()
+    {
+        return $this->hasOne(Organization::className(), ['id' => 'organization_id']);
     }
 
     public function beforeSave($insert) {
