@@ -146,7 +146,9 @@ $this->params['breadcrumbs'][] = $this->title;
                                                                         <td><?= $contract->title; ?></td>
                                                                         <td><?= Yii::$app->formatter->asDate($contract->start_date); ?></td>
                                                                         <td><?= Yii::$app->formatter->asDate($contract->end_date); ?></td>
-                                                                        <td><?= $contract->status; ?></td>
+                                                                        <td>  <?= Yii::$app->formatter->asStatuslabel($model->status)  ?></td>
+    
+                                        
                                                                         <td>
                                                                             <?= Html::a('View', ['contracts/view', 'id' => $contract->id], ['class' => 'btn btn-xs btn-primary']); ?>
                                                                         </td>
