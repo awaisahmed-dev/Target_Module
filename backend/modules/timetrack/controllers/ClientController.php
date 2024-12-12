@@ -50,9 +50,14 @@ class ClientController extends Controller
      */
     public function actionView($id)
     {
+        $model = $this->findModel($id);
+        $contracts = $model->contracts;
+    $schedules = $model->schedules;
         return $this->render('view', [
             
             'model' => $this->findModel($id),
+            'contracts' => $contracts,
+        'schedules' => $schedules,
         ]);
     }
 
