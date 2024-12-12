@@ -74,17 +74,24 @@ $this->params['breadcrumbs'][] = $this->title;
                                     <h3 class="card-title">Provider Details</h3>
                                 </div>
                                 <div class="card-body">
-                                    <strong><i class="fas fa-money-bill-wave mr-1"></i> Fees</strong>
-                                    <p class="text-muted">
+                                    <strong><i class="fas fa-money-bill-wave mr-1"></i>Provider Charges/Rates</strong>
+                                    <p>
                                         Per-Hr: <?= Yii::$app->formatter->asCurrency($model->per_hour_fee) ?><br>
                                         Initial Visit: <?= Yii::$app->formatter->asCurrency($model->per_occurence_initial_fee) ?><br>
                                         Follow-up Visit: <?= Yii::$app->formatter->asCurrency($model->per_occurence_follow_up_fee) ?><br>
                                         In-Person: <?= Yii::$app->formatter->asCurrency($model->in_person) ?><br>
                                         NP Supervision/Mo: <?= Yii::$app->formatter->asCurrency($model->np_supervision_fee) ?><br>
                                         Student Supervision/Wk: <?= Yii::$app->formatter->asCurrency($model->student_supervision_wk) ?>
+                                        Per Day: <?= Yii::$app->formatter->asCurrency($model->per_day_fee) ?>
                                     </p>
 
                                     <hr>
+                                    <p>
+                                       Supervised By: <?php echo  $model->supervisor->title?>
+                                       Subordinates: <?php echo  $model->getSubordinateLinks()?>
+
+                                    </p>
+
 
                                     <strong><i class="fas fa-map-marker-alt mr-1"></i> State</strong>
                                     <p class="text-muted">
@@ -110,7 +117,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                         <li class="nav-item"><a class="nav-link active" href="#contracts" data-toggle="tab">Contracts</a></li>
                                         <li class="nav-item"><a class="nav-link" href="#schedules" data-toggle="tab">Schedules</a></li>
                                         <li class="nav-item"><a class="nav-link" href="#timeEntries" data-toggle="tab">Time Entries</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="#analytics" data-toggle="tab">Analytics</a></li>
+                                        <li class="nav-item"><a class="nav-link" href="#analytics" data-toggle="tab">Time Entries Progress</a></li>
                                     </ul>
                                 </div>
                                 <div class="card-body">
@@ -412,7 +419,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 <div class="card-tools">
                     <?= Html::a("<i class='fas fa-plus'></i> Add Credentials", 
                         ['credentials/create', 'provider_id' => $model->id], 
-                        ['class' => 'btn btn-success btn-sm']) ; ?>
+                        ['class' => 'btn btn-success']) ; ?>
                 </div>
             </div>
             <div class="card-body">
