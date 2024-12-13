@@ -12,6 +12,8 @@ class m241209_083852_add_foreign_key_to_organization_id_in_issue_tracker_table e
      */
     public function safeUp()
     {
+        $this->update( '{{%issue_tracker}}',  ['organization_id' => '15']);
+
         $this->addForeignKey(
             'fk-issue_tracker-organization_id', 
             '{{%issue_tracker}}',              
