@@ -68,43 +68,110 @@ $this->params['breadcrumbs'][] = $this->title;
                                 </div>
                             </div>
 
-                            <!-- Provider Details Card -->
                             <div class="card card-primary">
                                 <div class="card-header">
                                     <h3 class="card-title">Provider Details</h3>
                                 </div>
                                 <div class="card-body">
-                                    <strong><i class="fas fa-money-bill-wave mr-1"></i>Provider Charges/Rates</strong>
-                                    <p>
-                                        Per-Hr: <?= Yii::$app->formatter->asCurrency($model->per_hour_fee) ?><br>
-                                        Initial Visit: <?= Yii::$app->formatter->asCurrency($model->per_occurence_initial_fee) ?><br>
-                                        Follow-up Visit: <?= Yii::$app->formatter->asCurrency($model->per_occurence_follow_up_fee) ?><br>
-                                        In-Person: <?= Yii::$app->formatter->asCurrency($model->in_person) ?><br>
-                                        NP Supervision/Mo: <?= Yii::$app->formatter->asCurrency($model->np_supervision_fee) ?><br>
-                                        Student Supervision/Wk: <?= Yii::$app->formatter->asCurrency($model->student_supervision_wk) ?>
-                                        Per Day: <?= Yii::$app->formatter->asCurrency($model->per_day_fee) ?>
-                                    </p>
+                                    <div class="row border-bottom pb-2 mb-2">
+                                        <div class="col-4"><strong><i class="fas fa-id-badge mr-1"></i> ID</strong></div>
+                                        <div class="col-8 text-muted"><?= $model->id ?? 'N/A' ?></div>
+                                    </div>
 
-                                    <hr>
-                                    <p>
-                                       Supervised By: <?php echo  $model->supervisor->title?>
-                                       Subordinates: <?php echo  $model->getSubordinateLinks()?>
+                                    <div class="row border-bottom pb-2 mb-2">
+                                        <div class="col-4"><strong><i class="fas fa-user mr-1"></i> Username</strong></div>
+                                        <div class="col-8 text-muted"><?= $model->user->username ?? 'N/A' ?></div>
+                                    </div>
 
-                                    </p>
+                                    <div class="row border-bottom pb-2 mb-2">
+                                        <div class="col-4"><strong><i class="fas fa-heading mr-1"></i> Title</strong></div>
+                                        <div class="col-8 text-muted"><?= $model->title ?? 'N/A' ?></div>
+                                    </div>
 
+                                    <div class="row border-bottom pb-2 mb-2">
+                                        <div class="col-4"><strong><i class="fas fa-info-circle mr-1"></i> Details</strong></div>
+                                        <div class="col-8 text-muted"><?= $model->details ?? 'N/A' ?></div>
+                                    </div>
 
-                                    <strong><i class="fas fa-map-marker-alt mr-1"></i> State</strong>
-                                    <p class="text-muted">
-    <?php
-    if ($model->state_id) {
-        $state = State::findOne($model->state_id);
-        echo $state ? $state->state_name : 'Not Found';
-    } else {
-        echo 'No State Selected';
-    }
-    ?>
-</p>
+                                    <div class="row border-bottom pb-2 mb-2">
+                                        <div class="col-4"><strong><i class="fas fa-user-tie mr-1"></i> Supervised By</strong></div>
+                                        <div class="col-8 text-muted"><?= $model->supervisor->title ?? 'N/A' ?></div>
+                                    </div>
 
+                                    <div class="row border-bottom pb-2 mb-2">
+                                        <div class="col-4"><strong><i class="fas fa-users mr-1"></i> Subordinates</strong></div>
+                                        <div class="col-8 text-muted"><?= implode(', ', $model->getSubordinateLinks()) ?? 'N/A' ?></div>
+                                    </div>
+
+                                    <div class="row border-bottom pb-2 mb-2">
+                                        <div class="col-4"><strong><i class="fas fa-dollar-sign mr-1"></i> Per Hour Fee</strong></div>
+                                        <div class="col-8 text-muted"><?= Yii::$app->formatter->asCurrency($model->per_hour_fee) ?? 'N/A' ?></div>
+                                    </div>
+
+                                    <div class="row border-bottom pb-2 mb-2">
+                                        <div class="col-4"><strong><i class="fas fa-dollar-sign mr-1"></i> Initial Visit Fee</strong></div>
+                                        <div class="col-8 text-muted"><?= Yii::$app->formatter->asCurrency($model->per_occurence_initial_fee) ?? 'N/A' ?></div>
+                                    </div>
+
+                                    <div class="row border-bottom pb-2 mb-2">
+                                        <div class="col-4"><strong><i class="fas fa-dollar-sign mr-1"></i> Follow-up Visit Fee</strong></div>
+                                        <div class="col-8 text-muted"><?= Yii::$app->formatter->asCurrency($model->per_occurence_follow_up_fee) ?? 'N/A' ?></div>
+                                    </div>
+
+                                    <div class="row border-bottom pb-2 mb-2">
+                                        <div class="col-4"><strong><i class="fas fa-dollar-sign mr-1"></i> NP Supervision Fee</strong></div>
+                                        <div class="col-8 text-muted"><?= Yii::$app->formatter->asCurrency($model->np_supervision_fee) ?? 'N/A' ?></div>
+                                    </div>
+
+                                    <div class="row border-bottom pb-2 mb-2">
+                                        <div class="col-4"><strong><i class="fas fa-dollar-sign mr-1"></i> Student Supervision Fee</strong></div>
+                                        <div class="col-8 text-muted"><?= Yii::$app->formatter->asCurrency($model->student_supervision_wk) ?? 'N/A' ?></div>
+                                    </div>
+
+                                    <div class="row border-bottom pb-2 mb-2">
+                                        <div class="col-4"><strong><i class="fas fa-dollar-sign mr-1"></i> Per Day Fee</strong></div>
+                                        <div class="col-8 text-muted"><?= Yii::$app->formatter->asCurrency($model->per_day_fee) ?? 'N/A' ?></div>
+                                    </div>
+
+                                    <div class="row border-bottom pb-2 mb-2">
+                                        <div class="col-4"><strong><i class="fas fa-map-marker-alt mr-1"></i> In-Person</strong></div>
+                                        <div class="col-8 text-muted"><?= $model->in_person ?? 'N/A' ?></div>
+                                    </div>
+
+                                    <div class="row border-bottom pb-2 mb-2">
+                                        <div class="col-4"><strong><i class="fas fa-flag mr-1"></i> State</strong></div>
+                                        <div class="col-8 text-muted"><?= $model->state ? $model->state->state_name : 'N/A' ?></div>
+                                    </div>
+
+                                    <div class="row border-bottom pb-2 mb-2">
+                                        <div class="col-4"><strong><i class="fas fa-phone mr-1"></i> Cell Number</strong></div>
+                                        <div class="col-8 text-muted"><?= $model->user->profile->cell_number ?? 'N/A' ?></div>
+                                    </div>
+
+                                    <div class="row border-bottom pb-2 mb-2">
+                                        <div class="col-4"><strong><i class="fas fa-info-circle mr-1"></i> Status</strong></div>
+                                        <div class="col-8 text-muted"><?= Yii::$app->formatter->asStatusLabel($model->status) ?? 'N/A' ?></div>
+                                    </div>
+
+                                    <div class="row border-bottom pb-2 mb-2">
+                                        <div class="col-4"><strong><i class="fas fa-user mr-1"></i> Created By</strong></div>
+                                        <div class="col-8 text-muted"><?= Yii::$app->formatter->asUserLabel($model->created_by) ?? 'N/A' ?></div>
+                                    </div>
+
+                                    <div class="row border-bottom pb-2 mb-2">
+                                        <div class="col-4"><strong><i class="fas fa-user mr-1"></i> Updated By</strong></div>
+                                        <div class="col-8 text-muted"><?= Yii::$app->formatter->asUserLabel($model->updated_by) ?? 'N/A' ?></div>
+                                    </div>
+
+                                    <div class="row border-bottom pb-2 mb-2">
+                                        <div class="col-4"><strong><i class="fas fa-calendar-alt mr-1"></i> Created At</strong></div>
+                                        <div class="col-8 text-muted"><?= Yii::$app->formatter->asDate($model->created_at) ?? 'N/A' ?></div>
+                                    </div>
+
+                                    <div class="row border-bottom pb-2 mb-2">
+                                        <div class="col-4"><strong><i class="fas fa-calendar-alt mr-1"></i> Updated At</strong></div>
+                                        <div class="col-8 text-muted"><?= Yii::$app->formatter->asDate($model->updated_at) ?? 'N/A' ?></div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
