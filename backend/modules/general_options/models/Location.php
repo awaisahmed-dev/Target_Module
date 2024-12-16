@@ -5,6 +5,7 @@ namespace backend\modules\general_options\models;
 use Yii;
 use backend\modules\timetrack\models\Organization;
 use backend\modules\timetrack\models\Client;
+use backend\modules\timetrack\models\TimeEntry;
 use yii\behaviors\BlameableBehavior;
 use yii\behaviors\SluggableBehavior;
 use yii\behaviors\TimestampBehavior;

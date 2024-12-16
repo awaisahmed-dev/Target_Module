@@ -4,6 +4,7 @@ namespace backend\modules\general_options\controllers;
 
 use Yii;
 use backend\modules\timetrack\models\Client;
+use backend\modules\timetrack\models\TimeEntry;
 use backend\modules\general_options\models\Location;
 use backend\modules\general_options\models\search\LocationSearch;
 use yii\web\Controller;
@@ -51,8 +52,15 @@ class LocationController extends Controller
      */
     public function actionView($id)
     {
+
+        $model = $this->findModel($id);
+        $timeEntries = $model->timeEntries;
+        $clients = $model->client;
+
         return $this->render('view', [
             'model' => $this->findModel($id),
+            'timeEntries' => $timeEntries,
+            'clients'=> $clients
         ]);
     }
 
