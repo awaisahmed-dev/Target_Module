@@ -297,7 +297,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                                                         <td><?= Yii::$app->formatter->asCurrency($entry->client_charge); ?></td>
                                                                         <td><?= Yii::$app->formatter->asCurrency($entry->provider_fee); ?></td>
                                                                         <td>
-                                                                            <?= Html::a('View', ['time-track/time-entry/view','id' => $entry->id], ['class' => 'btn btn-xs btn-primary']); ?>
+                                                                            <?= Html::a('View', ['time-track/time-entry/view','id' =>$entry->id], ['class' => 'btn btn-xs btn-primary']); ?>
                                                                         </td>
                                                                     </tr>
                                                                 <?php endforeach; ?>
