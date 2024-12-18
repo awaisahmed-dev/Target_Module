@@ -4,6 +4,7 @@ namespace backend\modules\general_options\models;
 
 use Yii;
 use backend\modules\timetrack\models\Organization;
+use backend\modules\timetrack\models\Contract;
 use yii\behaviors\BlameableBehavior;
 use yii\behaviors\SluggableBehavior;
 use yii\behaviors\TimestampBehavior;

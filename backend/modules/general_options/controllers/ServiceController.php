@@ -52,8 +52,13 @@ class ServiceController extends Controller
      */
     public function actionView($id)
     {
-        return $this->render('view', [
+        $model = $this->findModel($id);
+        $contracts = $model->contracts;
+        $serviceTypes = $model->serviceType;
+        return $this->render('view',[
             'model' => $this->findModel($id),
+            'contracts' => $contracts,
+            'serviceTypes' => $serviceTypes
         ]);
     }
 
