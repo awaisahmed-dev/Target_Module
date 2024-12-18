@@ -217,7 +217,7 @@ $this->params['breadcrumbs'][] = $this->title;
     
                                         
                                                                         <td>
-                                                                            <?= Html::a('View', ['contracts/view', 'id' => $contract->id], ['class' => 'btn btn-xs btn-primary']); ?>
+                                                                            <?= Html::a('View', ['/time-track/contract/view', 'id' => $contract->id], ['class' => 'btn btn-xs btn-primary']); ?>
                                                                         </td>
                                                                     </tr>
                                                                 <?php endforeach; ?>
@@ -245,7 +245,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                                                     <th>Start Time</th>
                                                                     <th>End Time</th>
                                                                     <th>Location</th>
-                                                                    <th>Actions</th>
+                                                                   
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
@@ -257,9 +257,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                                                         <td><?= $schedule->start_time; ?></td>
                                                                         <td><?= $schedule->end_time; ?></td>
                                                                         <td><?= $schedule->location ? $schedule->location->name : 'N/A'; ?></td>
-                                                                        <td>
-                                                                            <?= Html::a('View', ['schedules/view', 'id' => $schedule->id], ['class' => 'btn btn-xs btn-primary']); ?>
-                                                                        </td>
+                                                                       
                                                                     </tr>
                                                                 <?php endforeach; ?>
                                                             </tbody>
@@ -281,11 +279,11 @@ $this->params['breadcrumbs'][] = $this->title;
                                                             <thead>
                                                                 <tr>
                                                                     <th>ID</th>
-                                                                    <th>Date</th>
+                                                                    
                                                                     <th>Start Time</th>
                                                                     <th>End Time</th>
-                                                                    <th>Duration</th>
-                                                                    <th>Actions</th>
+                                                                   <th>Actions</th>
+                                                                    
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
@@ -295,9 +293,10 @@ $this->params['breadcrumbs'][] = $this->title;
                                                                         <!-- -->
                                                                         <td><?= $entry->start_time; ?></td>
                                                                         <td><?= $entry->end_time; ?></td>
-                                                                        <td><?= $entry->duration; ?> hours</td>
+                                                                        
+                                                                        
                                                                         <td>
-                                                                            <?= Html::a('View', ['time-entries/view', 'id' => $entry->id], ['class' => 'btn btn-xs btn-primary']); ?>
+                                                                            <?= Html::a('View', ['/time-track/time-entry/view', 'id' => $entry->id], ['class' => 'btn btn-xs btn-primary']); ?>
                                                                         </td>
                                                                     </tr>
                                                                 <?php endforeach; ?>
