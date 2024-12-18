@@ -206,7 +206,7 @@ $this->params['breadcrumbs'][] = $this->title;
 
         <div class="row border-bottom pb-2 mb-2">
             <div class="col-4"><strong><i class="fas fa-check-circle mr-1"></i> Status</strong></div>
-            <div class="col-8 text-muted"><?= $model->status ?? 'N/A' ?></div>
+            <div class="col-8 text-muted"> <?= Yii::$app->formatter->asStatuslabel($model->status) ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
@@ -263,7 +263,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                                                     <th>Start Time</th>
                                                                     <th>End Time</th>
                                                                     <th>Location</th>
-                                                                    <th>Actions</th>
+                                                                    
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
@@ -275,9 +275,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                                                         <td><?= $schedule->start_time; ?></td>
                                                                         <td><?= $schedule->end_time; ?></td>
                                                                         <td><?= $schedule->location ? $schedule->location->name : 'N/A'; ?></td>
-                                                                        <td>
-                                                                            <?= Html::a('View', ['schedules/view', 'id' => $schedule->id], ['class' => 'btn btn-xs btn-primary']); ?>
-                                                                        </td>
+                                                                       
                                                                     </tr>
                                                                 <?php endforeach; ?>
                                                             </tbody>
@@ -312,9 +310,9 @@ $this->params['breadcrumbs'][] = $this->title;
                                                                         <td><?= $contract->title; ?></td>
                                                                         <td><?= Yii::$app->formatter->asDate($contract->start_date); ?></td>
                                                                         <td><?= Yii::$app->formatter->asDate($contract->end_date); ?></td>
-                                                                        <td><?= $contract->status; ?></td>
+                                                                        <td> <?= Yii::$app->formatter->asStatuslabel($contract->status) ?></td>
                                                                         <td>
-                                                                            <?= Html::a('View', ['contracts/view', 'id' => $contract->id], ['class' => 'btn btn-xs btn-primary']); ?>
+                                                                            <?= Html::a('View', ['/time-track/contract/view', 'id' => $contract->id], ['class' => 'btn btn-xs btn-primary']); ?>
                                                                         </td>
                                                                     </tr>
                                                                 <?php endforeach; ?>
