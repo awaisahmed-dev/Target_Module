@@ -129,7 +129,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                                                         <td><?= Yii::$app->formatter->asDate($contract->end_date); ?></td>
                                                                         <td><?= Yii::$app->formatter->asStatusLabel($contract->status); ?></td>
                                                                         <td>
-                                                                            <?= Html::a('View', ['contracts/view', 'id' => $contract->id], ['class' => 'btn btn-xs btn-primary']); ?>
+                                                                            <?= Html::a('View', ['/time-track/contract/view', 'id' => $contract->id], ['class' => 'btn btn-xs btn-primary']); ?>
                                                                         </td>
                                                                     </tr>
                                                                 <?php endforeach; ?>
