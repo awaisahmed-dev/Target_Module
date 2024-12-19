@@ -83,37 +83,33 @@ $this->params['breadcrumbs'][] = $this->title;
                         'label' => 'Status',
                         'filter' => Contract::getContractStatusOptions(),
                     ],
-                
                     [
                         'attribute' => 'start_date',
-                       
-                        'format' => 'date',
-                        'filter' => DatePicker::widget([
-                            'model' => $searchModel,
-                            'attribute' => 'start_date',
-                            
-                            'options' => ['placeholder' => 'Start Date','style' => 'width: 200 px'],
-                            
-                            'pluginOptions' => [
-                                
-                                'format' => 'yyyy-mm-dd',
-                            ],
-                        ]),
+'filter' => \kartik\date\DatePicker::widget([
+    'model' => $searchModel,
+    'attribute' => 'start_date',
+    'pluginOptions' => [
+        'format' => 'yyyy-mm-dd',
+        'autoclose' => true,
+        'todayHighlight' => true,
+    ],
+]),
                     ],
+                    
                     [
-                        'attribute' => 'end_date',
-                        'format' => 'date',
-                        'filter' => DatePicker::widget([
-                            'model' => $searchModel,
-                            'attribute' => 'end_date',
-                            'options' => ['placeholder' => 'End Date'],
-                            'pluginOptions' => [
-                                'autoclose' => true,
-                                'format' => 'yyyy-mm-dd',
-                            ],
-                        ]),
+                        'attribute' => 'start_date',
+'filter' => \kartik\date\DatePicker::widget([
+    'model' => $searchModel,
+    'attribute' => 'end_date',
+    'pluginOptions' => [
+        'format' => 'yyyy-mm-dd',
+        'autoclose' => true,
+        'todayHighlight' => true,
+    ],
+]),
                     ],
-                   
+                    
+                    
                     // 'created_by',
                     // 'updated_by',
                     [

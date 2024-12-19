@@ -16,6 +16,7 @@ class ContractSearch extends Contract
     public $start_date;
 public $end_date;
 
+
     /**
      * @inheritdoc
      */
@@ -25,6 +26,7 @@ public $end_date;
             [['id', 'organization_id', 'service_id', 'client_id', 'provider_id', 'type', 'currency', 'status', 'created_by', 'updated_by'], 'integer'],
             [[ 'created_at', 'updated_at'], 'filter', 'filter' => 'strtotime', 'skipOnEmpty' => true],
             [['created_at', 'updated_at'], 'default', 'value' => null],
+            [['start_date', 'end_date'], 'safe'],
             [['title', 'details', 'additional_fee_label', 'start_date', 'end_date'], 'safe'],
             [['provider_fee', 'additional_fee', 'client_charges'], 'number'],
             [['start_date', 'end_date'], 'safe'],
@@ -62,13 +64,21 @@ public $end_date;
         if (!($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
+        if (!empty($this->start_date)) {
+            $start_date = strtotime($this->start_date);
+            if ($start_date) {
+                $query->andFilterWhere(['>=', 'start_date', date('Y-m-d', $start_date)]);
+            }
+        }
 
-        if ($this->start_date) {
-            $query->andFilterWhere(['>=', 'start_date', strtotime($this->start_date)]);
+        // Handle end_date filtering
+        if (!empty($this->end_date)) {
+            $end_date = strtotime($this->end_date);
+            if ($end_date) {
+                $query->andFilterWhere(['<=', 'end_date', date('Y-m-d', $end_date)]);
+            }
         }
-        if ($this->end_date) {
-            $query->andFilterWhere(['>=', 'end_date', strtotime($this->end_date)]);
-        }
+       
         if ($this->created_at !== null) {
             $query->andFilterWhere(['between', 'created_at', $this->created_at, $this->created_at + 3600 * 24]);
         }
@@ -96,8 +106,7 @@ public $end_date;
             'additional_fee' => $this->additional_fee,
             'client_charges' => $this->client_charges,
             'currency' => $this->currency,
-            'start_date' => $this->start_date,
-            'end_date' => $this->end_date,
+            
             'status' => $this->status,
             
         ]);
@@ -107,6 +116,7 @@ public $end_date;
             ->andFilterWhere(['like', 'additional_fee_label', $this->additional_fee_label])
             ->andFilterWhere(['created_by' => $this->created_by])
             ->andFilterWhere(['updated_by' => $this->updated_by]);
+            
 
         return $dataProvider;
     }
