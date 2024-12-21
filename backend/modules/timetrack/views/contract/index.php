@@ -97,7 +97,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     ],
                     
                     [
-                        'attribute' => 'start_date',
+                        'attribute' => 'end_date',
 'filter' => \kartik\date\DatePicker::widget([
     'model' => $searchModel,
     'attribute' => 'end_date',
