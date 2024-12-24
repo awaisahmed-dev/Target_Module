@@ -75,7 +75,8 @@ $this->params['breadcrumbs'][] = $this->title;
                     'student_supervision_wk:currency',
                     'per_day_fee:currency',
                     
-                    'in_person',
+                    'in_person:currency',
+                    
                     [
                         'attribute' => 'state_id',
                         'label' => 'State',
@@ -84,6 +85,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         },
                     ],
                     ['attribute'=> 'user.profile.cell_number', 'label'=>'Cell Number'],
+                    ['attribute'=> 'user.profile.address', 'label'=>'Address'],
                     
                     
                     'status:statuslabel',

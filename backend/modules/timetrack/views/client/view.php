@@ -69,6 +69,7 @@ $this->params['breadcrumbs'][] = $this->title;
             <div class="col-8 text-muted"><?= $model->title ?? 'N/A' ?></div>
         </div>
 
+
         <div class="row border-bottom pb-2 mb-2">
             <div class="col-4"><strong><i class="fas fa-info-circle mr-1"></i> Details</strong></div>
             <div class="col-8 text-muted"><?= $model->details ?? 'N/A' ?></div>
@@ -227,6 +228,7 @@ $this->params['breadcrumbs'][] = $this->title;
         <div class="row border-bottom pb-2 mb-2">
             <div class="col-4"><strong><i class="fas fa-calendar-check mr-1"></i> Updated At</strong></div>
             <div class="col-8 text-muted"><?= Yii::$app->formatter->asDate($model->updated_at) ?? 'N/A' ?></div>
+
         </div>
     </div>
 </div>

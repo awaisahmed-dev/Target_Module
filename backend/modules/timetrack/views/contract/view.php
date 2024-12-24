@@ -44,6 +44,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     // 'additional_fee_label',
                     // 'additional_fee:currency',
                     
+                    ['attribute' => 'in_person_charge_method', 'value' => function($model) { return Contract::BILLABLE[$model->in_person_charge_method]; }],
                     // 'currency',
                     'start_date:date',
                     'end_date:date',

@@ -53,7 +53,45 @@ $this->params['breadcrumbs'][] = $this->title;
                     'status:statuslabel',
                     // 'created_by',
                     // 'updated_by',
-                    'created_at:date',
+                    [
+                        'attribute' => 'updated_by',
+                        
+                        'label' => 'Updated By',
+                        'format'=>'userlabel',
+                        'filter' => \yii\helpers\Html::activeDropDownList($searchModel, 'updated_by', $searchModel->getUserList(), [
+                            'prompt' => 'Select User',
+                            'class' => 'form-control',
+                        ]),
+                    ],
+                    [
+                        'attribute' => 'created_by',
+                        
+                        'label' => 'Created By',
+                        'format'=>'userlabel',
+                        'filter' => \yii\helpers\Html::activeDropDownList($searchModel, 'created_by', $searchModel->getUserList(), [
+                            'prompt' => 'Select User',
+                            'class' => 'form-control',
+                        ]),
+                    ],
+                    //'updated_by:userlabel',
+                    [
+                        'attribute' => 'updated_at',
+                        
+                        'format' => 'datetime',
+                        'filter' => \common\widgets\DateRangePicker::widget([
+                            'model' => $searchModel,
+                            'attribute' => 'updated_at',
+                        ]),
+                    ],
+                    [
+                        'attribute' => 'created_at',
+                        
+                        'format' => 'datetime',
+                        'filter' => \common\widgets\DateRangePicker::widget([
+                            'model' => $searchModel,
+                            'attribute' => 'created_at',
+                        ]),
+                    ],
                     // 'updated_at',
                     
                     ['class' => \common\widgets\ActionColumn::class,
@@ -67,7 +105,7 @@ $this->params['breadcrumbs'][] = $this->title;
                    'template' => '{view}&nbsp;&nbsp;{update}&nbsp;&nbsp;{update-profile}&nbsp;&nbsp;',  //{delete}
                    'buttons'=>[                
                        'update-profile' => function ($a, $data)  {
-                               $url = Url::to('/user-management/user-profile/update?user_id=' . $data->user_id);
+                               $url = Url::to('/user-management/user-profile/view?user_id=' . $data->user_id);
                                
                            return Html::a('<span class="fas fa-edit"></span> Profile', $url, [
                                        'title' => Yii::t('app', 'Upadte Profile') , 'class'=>'btn btn-success btn-xs  text-white', 'data-pjax' => 0
