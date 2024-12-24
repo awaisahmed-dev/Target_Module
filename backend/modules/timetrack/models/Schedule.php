@@ -54,11 +54,19 @@ class Schedule extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [[ 'provider_id', 'client_id', 'contract_id','start_time', 'end_time', 'day_of_week', 'location_id'], 'required'],
+            [[ 'provider_id', 'client_id', 'contract_id','start_time', 'end_time', 'location_id'], 'required'],
             [['start_date', 'end_date'], 'required', 'when' => function ($model) { return $model->follow_contract_dates != 1;}, 
              'whenClient' => "function (attribute, value) {
                 return !$('#schedule-follow_contract_dates').is(':checked');
             }" ],
+
+            [['day_of_week'], 'required', 'when' => function ($model) { return !isset($model->date);}, // to skip day of week validation for single date schedule
+             'whenClient' => "function (attribute, value) {
+                return $('#schedule-date').val()==''; ;
+            }" ],
+
+             [['start_date', 'end_date'],'validateDates'],
+
             [['service_id', 'location_id', 'organization_id', 'provider_id', 'client_id', 'contract_id', 'max_hours_allowed', 'schedule_type', 'follow_contract_dates', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['date', 'expiry_date', 'day_of_week', 'start_date', 'end_date'], 'safe'],
             [['details', 'instructions'], 'string'],
@@ -195,5 +203,12 @@ class Schedule extends \yii\db\ActiveRecord
         }
 
         return parent::beforeSave($insert);
+    }
+
+    public function validateDates(){
+        if(strtotime($this->end_date) <= strtotime($this->start_date)){
+            $this->addError('start_date','Please give correct Start and End dates');
+            $this->addError('end_date','Please give correct Start and End dates');
+        }
     }
 }

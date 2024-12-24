@@ -48,9 +48,45 @@ $this->params['breadcrumbs'][] = $this->title;
                     
                     'payment_status:statuslabel',
                     'status:statuslabel',
-                    'created_by:userlabel',
-                    // 'updated_by',
-                    'created_at:date',
+                    [
+                        'attribute' => 'updated_by',
+                        
+                        'label' => 'Updated By',
+                        'format'=>'userlabel',
+                        'filter' => \yii\helpers\Html::activeDropDownList($searchModel, 'updated_by', $searchModel->getUserList(), [
+                            'prompt' => 'Select User',
+                            'class' => 'form-control',
+                        ]),
+                    ],
+                    [
+                        'attribute' => 'created_by',
+                        
+                        'label' => 'Created By',
+                        'format'=>'userlabel',
+                        'filter' => \yii\helpers\Html::activeDropDownList($searchModel, 'created_by', $searchModel->getUserList(), [
+                            'prompt' => 'Select User',
+                            'class' => 'form-control',
+                        ]),
+                    ],
+                    //'updated_by:userlabel',
+                    [
+                        'attribute' => 'updated_at',
+                        
+                        'format' => 'datetime',
+                        'filter' => \common\widgets\DateRangePicker::widget([
+                            'model' => $searchModel,
+                            'attribute' => 'updated_at',
+                        ]),
+                    ],
+                    [
+                        'attribute' => 'created_at',
+                        
+                        'format' => 'datetime',
+                        'filter' => \common\widgets\DateRangePicker::widget([
+                            'model' => $searchModel,
+                            'attribute' => 'created_at',
+                        ]),
+                    ],
                     // 'updated_at',
                     // 'contract_id',
                     

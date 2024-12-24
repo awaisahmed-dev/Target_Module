@@ -58,6 +58,8 @@ use yii\web\JsExpression;
                                         // 'showMeridian' => true,
                                         'autoclose' => true,
                                         'minView'=> 2,
+                                        'startDate'=> $model->contract->start_date,
+                                        'endDate'=> $model->contract->end_date,
 
                                         'todayBtn' => true,
                                     ]
@@ -91,6 +93,8 @@ use yii\web\JsExpression;
                                     // 'showMeridian' => true,
                                     'autoclose' => true,
                                     'minView'=> 2,
+                                    'startDate'=> $model->contract->start_date,
+                                    'endDate'=> $model->contract->end_date,
 
                                     'todayBtn' => true,
                                 ]
@@ -106,6 +110,9 @@ use yii\web\JsExpression;
                                     // 'showMeridian' => true,
                                     'autoclose' => true,
                                     'minView'=> 2,
+                                    'startDate'=> $model->contract->start_date,
+                                    'endDate'=> $model->contract->end_date,
+
 
                                     'todayBtn' => true,
                                 ]

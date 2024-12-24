@@ -195,7 +195,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                                 <div class="card-body">
                                                     <?php if (!empty($contracts)): ?>
                                                         <table class="table table-striped table-hover">
-                                                            <!-- Existing contracts table code -->
+                                                            
                                                             <thead>
                                                                 <tr>
                                                                     <th>ID</th>
@@ -331,6 +331,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         $duration = !empty($entry->end_time) && !empty($entry->start_time)
                             ? (strtotime($entry->end_time) - strtotime($entry->start_time)) / 3600 // convert to hours
                             : 0;
+
 
                         $month = date('n', strtotime($entryDate));
                         $carry[$month] = ($carry[$month] ?? 0) + $duration;
