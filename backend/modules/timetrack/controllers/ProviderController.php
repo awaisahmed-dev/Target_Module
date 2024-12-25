@@ -57,6 +57,7 @@ class ProviderController extends Controller
     $schedules = $model->schedules;
     $timeEntries = $model->timeEntries;
     $newTimeEntries = $model->getNewTimeEntries(0)->all();
+    $duePayments = $model->duePayments;
         
         return $this->render('view', [
             'model' => $this->findModel($id),
@@ -64,6 +65,7 @@ class ProviderController extends Controller
         'schedules' => $schedules,
         'timeEntries' => $timeEntries,
         'newTimeEntries' => $newTimeEntries,
+        'duePayments' => $duePayments,
         ]);
     }
 

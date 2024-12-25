@@ -181,10 +181,12 @@ $this->params['breadcrumbs'][] = $this->title;
                             <div class="card">
                                 <div class="card-header p-2">
                                     <ul class="nav nav-pills">
+                                    <li class="nav-item"><a class="nav-link" href="#timeEntries" data-toggle="tab">Time Entries</a></li>
+                                    <li class="nav-item"><a class="nav-link" href="#analytics" data-toggle="tab">Time Entries Progress</a></li>
                                         <li class="nav-item"><a class="nav-link active" href="#contracts" data-toggle="tab">Contracts</a></li>
                                         <li class="nav-item"><a class="nav-link" href="#schedules" data-toggle="tab">Schedules</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="#timeEntries" data-toggle="tab">Time Entries</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="#analytics" data-toggle="tab">Time Entries Progress</a></li>
+                                        <li class="nav-item"><a class="nav-link" href="#payments" data-toggle="tab">Due Payments</a></li>
+                                       
                                     </ul>
                                 </div>
                                 <div class="card-body">
@@ -308,6 +310,45 @@ $this->params['breadcrumbs'][] = $this->title;
                                                 </div>
                                             </div>
                                         </div>
+<!-- Payments Tab -->
+<div class="tab-pane" id="payments">
+    <div class="card">
+        <div class="card-body">
+            <h4>Payments</h4>
+            <?php if (!empty($duePayments)): ?>
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Date</th>
+                            <th>Total Amount</th>
+                            <th>Payment Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($duePayments as $payment): ?>
+                            <tr>
+                                <td><?= $payment->id; ?></td>
+                                <td><?= $payment->title; ?></td>
+                               
+                                <td><?= Yii::$app->formatter->asDate($payment->date); ?></td>
+                                <td><?= Yii::$app->formatter->asCurrency($payment->total_amount); ?></td>
+                                <td><?=Yii::$app->formatter->asStatusLabel($payment->payment_status) ?></td>
+                                <td>
+                                    <?= Html::a('View', ['/time-track/due-payments/view', 'id' => $payment->id], ['class' => 'btn btn-xs btn-primary']); ?>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            <?php else: ?>
+                <p>No payments found.</p>
+            <?php endif; ?>
+        </div>
+    </div>
+</div>
 
                                        <!-- Analytics Tab -->
 <div class="tab-pane" id="analytics">
