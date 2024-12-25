@@ -135,32 +135,32 @@ use backend\modules\UserManagement\models\iUser as User;
                 <?php echo $form->field($model, 'client_charges')->hiddenInput(['id' => 'client-charges'])->label(false) ?>
                 <?php echo $form->field($model, 'currency')->hiddenInput()->label(false)?>
                 <?php echo $form->field($model, 'start_date')->widget(
-                    DateTimePicker::class,
-                    [
-                        // 'type' => DateTimePicker::TYPE_INLINE,
-                        'pluginOptions' => [
-                            'format' => 'yyyy-mm-dd',
-                            // 'showMeridian' => true,
-                            'autoclose' => true,
-                            'minView'=> 2,
+    DateTimePicker::class,
+    [
+        'pluginOptions' => [
+            'format' => 'yyyy-mm-dd', // Ensure it matches the DATE format stored in the database
+            'autoclose' => true,
+            'minView' => 2, // Minimum view is "date"
+            'todayBtn' => true,
+            'todayHighlight' => true,
+        ]
+    ]
+) ?>
 
-                            'todayBtn' => true,
-                        ]
-                    ]
-                ) ?>
-                <?php echo $form->field($model, 'end_date')->widget(
-                    DateTimePicker::class,
-                    [
-                        // 'type' => DateTimePicker::TYPE_INLINE,
-                        'pluginOptions' => [
-                            'format' => 'yyyy-mm-dd',
-                            // 'showMeridian' => true,
-                            'autoclose' => true,
-                            'minView'=> 2,
-                            'todayBtn' => true,
-                        ]
-                    ]
-                ) ->hint(" Leave blank to set for one year.") ?>
+<?php echo $form->field($model, 'end_date')->widget(
+    DateTimePicker::class,
+    [
+        'pluginOptions' => [
+            'format' => 'yyyy-mm-dd', // Ensure it matches the DATE format stored in the database
+            'autoclose' => true,
+            'minView' => 2, // Minimum view is "date"
+            'todayBtn' => true,
+            'todayHighlight' => true,
+        ]
+    ]
+) ?>
+
+
               <?php 
                 echo $form->field($model, 'in_person_charge_method')->dropDownList(Contract::BILLABLE, ['prompt' => 'Select In Person Charge Method']); 
                 ?>
