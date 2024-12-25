@@ -247,6 +247,8 @@ $this->params['breadcrumbs'][] = $this->title;
                                     <ul class="nav nav-pills">
                                         <li class="nav-item"><a class="nav-link active" href="#schedules" data-toggle="tab">Schedules</a></li>
                                         <li class="nav-item"><a class="nav-link" href="#contracts" data-toggle="tab">Contracts</a></li>
+                                        <li class="nav-item"><a class="nav-link" href="#locations" data-toggle="tab">Locations</a></li>
+                                        <li class="nav-item"><a class="nav-link" href="#invoices" data-toggle="tab">Invoices</a></li>
                                     </ul>
                                 </div>
                                 <div class="card-body">
@@ -288,6 +290,89 @@ $this->params['breadcrumbs'][] = $this->title;
                                                 </div>
                                             </div>
                                         </div>
+                                        <!-- Invoices Tab -->
+            <div class="tab-pane" id="invoices">
+                <div class="card">
+                    <div class="card-body">
+                        <h4>Invoices</h4>
+                        <?php if (!empty($invoices)): ?>
+                            <table class="table table-striped table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Title</th>
+                                       
+                                        <th>Date</th>
+                                        <th>Total Amount</th>
+                                        <th>Payment Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <?php foreach ($invoices as $invoice): ?>
+                                        <tr>
+                                            <td><?= $invoice->id; ?></td>
+                                            <td><?= $invoice->title; ?></td>
+                                          
+                                            <td><?= Yii::$app->formatter->asDate($invoice->date); ?></td>
+                                            <td><?= Yii::$app->formatter->asCurrency($invoice->total_amount); ?></td>
+                                            <td><?=  Yii::$app->formatter->asStatuslabel($invoice->payment_status)?></td>
+                                            <td>
+                                                <?= Html::a('View', ['/time-track/invoice/view', 'id' => $invoice->id], ['class' => 'btn btn-xs btn-primary']); ?>
+                                            </td>
+                                        </tr>
+                                    <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                        <?php else: ?>
+                            <p>No invoices found.</p>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Locations Tab -->
+            <div class="tab-pane" id="locations">
+                <div class="card">
+                    <div class="card-body">
+                        <h4>Locations</h4>
+                        <?php if (!empty($locations)): ?>
+                            <table class="table table-striped table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Site/Location</th>
+                                        <th>Address</th>
+                                        <th>City</th>
+                                        <th>Postal Code</th>
+                                        <th>State</th>
+                                        <th>County</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <?php foreach ($locations as $location): ?>
+                                        <tr>
+                                            <td><?= $location->id; ?></td>
+                                            <td><?= $location->name; ?></td>
+                                            <td><?= $location->address; ?></td>
+                                            <td><?= $location->city; ?></td>
+                                            <td><?= $location->postal_code; ?></td>
+                                            <td><?= $location->state; ?></td>
+                                            <td><?= $location->county; ?></td>
+                                            <td>
+                                                <?= Html::a('View', ['/general-options/location/view', 'id' => $location->id], ['class' => 'btn btn-xs btn-primary']); ?>
+                                            </td>
+                                        </tr>
+                                    <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                        <?php else: ?>
+                            <p>No locations found.</p>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
 
                                         <!-- Contracts Tab -->
                                         <div class="tab-pane" id="contracts">
