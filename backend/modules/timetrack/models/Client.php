@@ -73,7 +73,7 @@ class Client extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['title', 'per_hour_charge', 'state_id', 'status'], 'required'],//[['organization_id'], 'required'],
+            [['title',  'state_id', 'status'], 'required'],//[['organization_id'], 'required'],
             [['organization_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at', 'ma_user_id', 'client_user_id'], 'integer'],
             [['state_id'], 'integer'],
             [['state_id'], 'exist', 'skipOnError' => true, 'targetClass' => State::className(), 'targetAttribute' => ['state_id' => 'id']],
@@ -81,6 +81,26 @@ class Client extends \yii\db\ActiveRecord
             [['per_hour_charge', 'monthly_charge', 'fix_charge','per_pt','in_person'], 'number'],
             [['title', 'phone', 'website', 'city', 'fax','postal_code', 'county', 'type', 'dmh_level', 'clinic_license', 'dea_status', 'schedule_II_IV', 'emr', 'emr_staff_id', 'camera_ext', 'polycom_ip_address'], 'string', 'max' => 255],
             [['organization_id'], 'exist', 'skipOnError' => true, 'targetClass' => Organization::className(), 'targetAttribute' => ['organization_id' => 'id']],
+            [
+                ['per_hour_charge', 'monthly_charge', 'fix_charge', 'per_pt', 'in_person'], 
+                'required', 
+                'when' => function ($model) {
+                    return empty($model->per_hour_charge) &&
+                           empty($model->monthly_charge) &&
+                           empty($model->fix_charge) &&
+                           empty($model->per_pt) &&
+                           empty($model->in_person);
+                },
+                'whenClient' => "function (attribute, value) {
+                    return $('#model-per_hour_charge').val() === '' &&
+                           $('#model-monthly_charge').val() === '' &&
+                           $('#model-fix_charge').val() === '' &&
+                           $('#model-per_pt').val() === '' &&
+                           $('#model-in_person').val() === '';
+                }",
+               
+            ],
+            
             //[['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['user_id' => 'id']],
         ];
     }
