@@ -52,8 +52,20 @@ class ProviderController extends Controller
      */
     public function actionView($id)
     {
+        $model = $this->findModel($id);
+        $contracts = $model->contracts;
+    $schedules = $model->schedules;
+    $timeEntries = $model->timeEntries;
+    $newTimeEntries = $model->getNewTimeEntries(0)->all();
+    $duePayments = $model->duePayments;
+        
         return $this->render('view', [
             'model' => $this->findModel($id),
+            'contracts' => $contracts,
+        'schedules' => $schedules,
+        'timeEntries' => $timeEntries,
+        'newTimeEntries' => $newTimeEntries,
+        'duePayments' => $duePayments,
         ]);
     }
 
