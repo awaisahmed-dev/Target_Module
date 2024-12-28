@@ -62,7 +62,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                     </ul>
 
                                     <?= Html::a('Update Profile', 
-                                        ['/user-management/user-profile/update', 'user_id' => $model->user_id], 
+                                        ['/user-management/user-profile/view', 'user_id' => $model->user_id], 
                                         ['class' => 'btn btn-primary btn-block']
                                     ) ?>
                                 </div>
