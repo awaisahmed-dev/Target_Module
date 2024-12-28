@@ -49,13 +49,13 @@ use yii\web\JsExpression;
         ); ?>
     <div class="row">
                 <div class="col-md-6">
-    <?= $form->field($model, 'date_of_birth')->textInput(['maxlength' => true]) ?> 
+    <!-- <?= $form->field($model, 'date_of_birth')->textInput(['maxlength' => true]) ?> 
     <?php
     // if date of birth is not set set to 30 years ago
     if (!$model->date_of_birth) {
         $model->date_of_birth = date('Y-m-d', strtotime('-30 years'));
     }
-    ?>
+    ?> -->
     <?php echo $form->field($model, 'date_of_birth')->widget(
                     DateTimePicker::class,
                     [
