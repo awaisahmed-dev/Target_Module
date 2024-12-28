@@ -25,18 +25,40 @@ use yii\bootstrap4\ActiveForm;
     
 
     <div class="row">
-        <div class="col-md-4">
-        <?php echo $form->field($model, 'time_entry_date')?>
-        </div>
-        <div class="col-md-4">
-            <?php  echo $form->field($model, 'status') ?>
-        </div>
-        
-        <div class="col-md-6">
-            <?php // echo $form->field($model, 'related_to') ?>
-        </div>
+    <div class="col-md-4">
+    <?= $form->field($model, 'time_entry_date')->dropDownList(
+        [
+            '1' => 'January',
+            '2' => 'February',
+            '3' => 'March',
+            '4' => 'April',
+            '5' => 'May',
+            '6' => 'June',
+            '7' => 'July',
+            '8' => 'August',
+            '9' => 'September',
+            '10' => 'October',
+            '11' => 'November',
+            '12' => 'December',
+        ],
+        ['prompt' => 'Select Month']
+    ); ?>
+</div>
+
+    <div class="col-md-4">
+        <?php
+        echo $form->field($model, 'status')->dropDownList(
+            [
+                0 => 'Pending',
+                1 => 'Active',
+                2 => 'Inactive',
+            ],
+            ['prompt' => 'Select Status']
+        );
+        ?>
     </div>
-        
+</div>
+
     
     <?php // echo $form->field($model, 'date_created') ?>
     <?php // echo $form->field($model, 'date_requested_by') ?>

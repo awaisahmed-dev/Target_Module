@@ -13,6 +13,8 @@ use common\models\User;
  */
 class ServiceFeedbackSearch extends ServiceFeedback
 {
+    public $time_entry_month;
+
     /**
      * @inheritdoc
      */
@@ -22,7 +24,7 @@ class ServiceFeedbackSearch extends ServiceFeedback
             [['id', 'organization_id', 'provider_id', 'time_entry_id', 'scheduled_patients', 'new_patients', 'follow_up', 'no_show', 'canceled_patients', 'unutilized_time', 'is_private', 'status', 'created_by', 'updated_by'], 'integer'],
             [[ 'created_at', 'updated_at'], 'filter', 'filter' => 'strtotime', 'skipOnEmpty' => true],
             [['created_at', 'updated_at'], 'default', 'value' => null],
-            [['time_entry_date', 'details'], 'safe'],
+            [['time_entry_date', 'details','time_entry_month', 'status'], 'safe'],
         ];
     }
 
@@ -54,7 +56,7 @@ class ServiceFeedbackSearch extends ServiceFeedback
             'query' => $query,
             'sort'=>['defaultOrder'=>['id'=>SORT_DESC,],]
         ]);
-
+       
         if (!($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
@@ -65,13 +67,18 @@ class ServiceFeedbackSearch extends ServiceFeedback
         if ($this->updated_at !== null) {
             $query->andFilterWhere(['between', 'updated_at', $this->updated_at, $this->updated_at + 3600 * 24]);
         }
-
+        if (!empty($this->time_entry_date)) {
+            $query->andWhere(new \yii\db\Expression('MONTH(time_entry_date) = :month', [
+                ':month' => $this->time_entry_date
+            ]));
+        }
+        
         $query->andFilterWhere([
             'id' => $this->id,
             'organization_id' => $this->organization_id,
             'provider_id' => $this->provider_id,
             'time_entry_id' => $this->time_entry_id,
-            'time_entry_date' => $this->time_entry_date,
+            // 'time_entry_date' => $this->time_entry_date,
             'scheduled_patients' => $this->scheduled_patients,
             'new_patients' => $this->new_patients,
             'follow_up' => $this->follow_up,
