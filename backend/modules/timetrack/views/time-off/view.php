@@ -32,6 +32,8 @@ $this->params['breadcrumbs'][] = $this->title;
                     // 'organization_id',
                     'provider.title',
                     'details:ntext',
+                    'start_time:datetime',
+                    'end_time:datetime',
                     // 'start_date:date',
                     // 'end_date:Date',
                     // 'shift',
