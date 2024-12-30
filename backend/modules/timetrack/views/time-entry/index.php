@@ -6,6 +6,7 @@ use backend\modules\timetrack\models\Provider;
 use backend\modules\timetrack\models\Client;
 use backend\modules\timetrack\models\Contract;
 use yii\helpers\ArrayHelper;
+use kartik\datetime\DateTimePicker;
 
 /**
  * @var yii\web\View $this
@@ -26,7 +27,7 @@ $this->params['breadcrumbs'][] = $this->title;
         </div>
 
         <div class="card-body p-0">
-            <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
+            <?php  echo $this->render('_search', ['model' => $searchModel]); ?>
     
             <?php echo GridView::widget([
                 'layout' => "{items}\n{pager}",
@@ -54,11 +55,45 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['attribute' =>'duration', 'format'=>'html', 'value'=> function($model) {  $inPerson = $model->in_person? ' <i class="fa-fw fas fa-user text-success" title="in person"></i>': ""; return $model->duration. $inPerson ; }, 'visible'=> Yii::$app->request->get('TimeEntrySearch')['contract_id'] == null || Contract::findOne(Yii::$app->request->get('TimeEntrySearch')['contract_id'])->type ==0],
                     ['attribute' =>'count', 'visible'=> Yii::$app->request->get('TimeEntrySearch')['contract_id'] == null || Contract::findOne(Yii::$app->request->get('TimeEntrySearch')['contract_id'])->type ==1],
                     'total_fee:currency',
-                    'start_time:timelabel',
-                    'end_time:timelabel',
-                    
-                    'is_locked:locklabel',
-                    'status:statuslabel',
+                    [
+                        'attribute' => 'start_time',
+                        
+                        'format' => 'timelabel',
+                        'filter' => DateTimePicker::widget([
+                            'model' => $searchModel,
+                            'attribute' => 'start_time',
+                        ]),
+                    ],
+                    [
+                        'attribute' => 'end_time',
+                        
+                        'format' => 'timelabel',
+                        'filter' => DateTimePicker::widget([
+                            'model' => $searchModel,
+                            'attribute' => 'end_time',
+                        ]),
+                    ],
+                    // 'start_time:timelabel',
+                    // 'end_time:timelabel',
+                   
+                    [
+                        'attribute' => 'is_locked',
+                        
+                        'filter' => [
+                            1 => 'Locked',
+                            0 => 'New'
+                        ],
+                        'format' => 'locklabel', 
+                    ],
+                    [
+                        'attribute' => 'status',
+                        
+                        'filter' => [
+                            1 => 'Active',
+                            0 => 'Inactive'
+                        ],
+                        'format' => 'statuslabel', 
+                    ],
                     // 'created_by',
                     // 'updated_by',
                     [
