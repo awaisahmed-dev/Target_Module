@@ -4,8 +4,12 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use backend\modules\timetrack\models\Provider;
 use backend\modules\timetrack\models\Client;
+use backend\modules\general_options\models\Location;
 use backend\modules\timetrack\models\Contract;
 use yii\helpers\ArrayHelper;
+use webvimark\extensions\GridPageSize\GridPageSize;
+use yii\helpers\Url;
+use yii\widgets\Pjax;
 
 /**
  * @var yii\web\View $this
@@ -22,12 +26,20 @@ $this->params['breadcrumbs'][] = $this->title;
         <div class="card-header">
             <?php echo Html::a('Create Time Entry', ['create'], ['class' => 'btn btn-success']) ?>
             <?php echo Html::a('Create Multiple Time Entries', ['create-multiple'], ['class' => 'btn btn-primary']) ?>
+            <?php echo Html::a('<i class="fa fa-print"></i> Print', null,
+                        ['class' => 'btn btn-primary float-right ml-2', 'data-toggle' => "collapse", 'id' => "grid-print", 
+                            'data'=> GuzzleHttp\json_encode(array('grid_name'=>'time-entry-grid', 'hide_col' => '18,17,16,15,7,5,4',
+                                'sub_title'=>'Time Entries List','logo_image' => Yii::$app->user->organization->id, 'main_title' => Yii::$app->user->organization->title)) ]) ?>
             <?php echo Html::a('Process Payments', ['index?process=1'], ['class' => 'btn btn-success float-right']) ?>
+            <div class="ml-2 mr-2 float-right">
+            <?=  webvimark\extensions\GridPageSize\GridPageSize::widget([        'pjaxId'=>'time-entry-grid-pjax', 'class'=>'float-right']) ?>
+            </div>
         </div>
 
         <div class="card-body p-0">
             <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
-    
+            
+            <?php yii\widgets\Pjax::begin([        'id'=>'time-entry-grid-pjax','timeout' => 5000 ]) ?>
             <?php echo GridView::widget([
                 'layout' => "{items}\n{pager}",
                 'options' => [
@@ -36,6 +48,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 'tableOptions' => [
                     'class' => ['table', 'text-nowrap', 'table-striped', 'table-bordered', 'mb-0'],
                 ],
+                'id'=>'time-entry-grid',
                 'dataProvider' => $dataProvider,
                 'filterModel' => $searchModel,
                 'columns' => [
@@ -46,6 +59,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['attribute' => 'contract_id', 'value' => function($model) { return $model->contract->title; }, 'filter' => ArrayHelper::map(Contract::find()->getContractsList()->all(), 'id', 'title'),],
                     ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; },'filter' => ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'), 'visible'=> Yii::$app->user->role != "provider"],
                     ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'filter' => ArrayHelper::map(Client::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'), 'visible'=> Yii::$app->user->role != "client"],
+                    ['attribute' => 'location_id', 'value' => function($model) { return $model->location->name; }, 'filter' => ArrayHelper::map(Location::find()->orderBy(['name' => SORT_ASC])->all(), 'id', 'name'), 'visible'=> Yii::$app->user->role != "client"],
                     'title',
                     // 'details:ntext',
                     
@@ -105,6 +119,8 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['class' => \common\widgets\ActionColumn::class],
                 ],
             ]); ?>
+
+<?php yii\widgets\Pjax::end() ?>
     
         </div>
         <div class="card-footer">
