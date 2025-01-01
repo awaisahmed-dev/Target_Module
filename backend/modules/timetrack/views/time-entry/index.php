@@ -10,6 +10,8 @@ use yii\helpers\ArrayHelper;
 use webvimark\extensions\GridPageSize\GridPageSize;
 use yii\helpers\Url;
 use yii\widgets\Pjax;
+use kartik\datetime\DateTimePicker;
+
 
 /**
  * @var yii\web\View $this
@@ -25,11 +27,15 @@ $this->params['breadcrumbs'][] = $this->title;
     <div class="card">
         <div class="card-header">
             <?php echo Html::a('Create Time Entry', ['create'], ['class' => 'btn btn-success']) ?>
+
             <?php echo Html::a('Create Multiple Time Entries', ['create-multiple'], ['class' => 'btn btn-primary']) ?>
             <?php echo Html::a('<i class="fa fa-print"></i> Print', null,
                         ['class' => 'btn btn-primary float-right ml-2', 'data-toggle' => "collapse", 'id' => "grid-print", 
                             'data'=> GuzzleHttp\json_encode(array('grid_name'=>'time-entry-grid', 'hide_col' => '18,17,16,15,7,5,4',
                                 'sub_title'=>'Time Entries List','logo_image' => Yii::$app->user->organization->id, 'main_title' => Yii::$app->user->organization->title)) ]) ?>
+
+            <?php echo Html::a('Process Schedule Time Entries', ['create-multiple'], ['class' => 'btn btn-primary']) ?>
+
             <?php echo Html::a('Process Payments', ['index?process=1'], ['class' => 'btn btn-success float-right']) ?>
             <div class="ml-2 mr-2 float-right">
             <?=  webvimark\extensions\GridPageSize\GridPageSize::widget([        'pjaxId'=>'time-entry-grid-pjax', 'class'=>'float-right']) ?>
@@ -37,9 +43,14 @@ $this->params['breadcrumbs'][] = $this->title;
         </div>
 
         <div class="card-body p-0">
+
             <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
             
             <?php yii\widgets\Pjax::begin([        'id'=>'time-entry-grid-pjax','timeout' => 5000 ]) ?>
+
+            <?php  echo $this->render('_search', ['model' => $searchModel]); ?>
+    
+
             <?php echo GridView::widget([
                 'layout' => "{items}\n{pager}",
                 'options' => [
@@ -68,11 +79,45 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['attribute' =>'duration', 'format'=>'html', 'value'=> function($model) {  $inPerson = $model->in_person? ' <i class="fa-fw fas fa-user text-success" title="in person"></i>': ""; return $model->duration. $inPerson ; }, 'visible'=> Yii::$app->request->get('TimeEntrySearch')['contract_id'] == null || Contract::findOne(Yii::$app->request->get('TimeEntrySearch')['contract_id'])->type ==0],
                     ['attribute' =>'count', 'visible'=> Yii::$app->request->get('TimeEntrySearch')['contract_id'] == null || Contract::findOne(Yii::$app->request->get('TimeEntrySearch')['contract_id'])->type ==1],
                     'total_fee:currency',
-                    'start_time:timelabel',
-                    'end_time:timelabel',
-                    
-                    'is_locked:locklabel',
-                    'status:statuslabel',
+                    [
+                        'attribute' => 'start_time',
+                        
+                        'format' => 'timelabel',
+                        'filter' => DateTimePicker::widget([
+                            'model' => $searchModel,
+                            'attribute' => 'start_time',
+                        ]),
+                    ],
+                    [
+                        'attribute' => 'end_time',
+                        
+                        'format' => 'timelabel',
+                        'filter' => DateTimePicker::widget([
+                            'model' => $searchModel,
+                            'attribute' => 'end_time',
+                        ]),
+                    ],
+                    // 'start_time:timelabel',
+                    // 'end_time:timelabel',
+                   
+                    [
+                        'attribute' => 'is_locked',
+                        
+                        'filter' => [
+                            1 => 'Locked',
+                            0 => 'New'
+                        ],
+                        'format' => 'locklabel', 
+                    ],
+                    [
+                        'attribute' => 'status',
+                        
+                        'filter' => [
+                            1 => 'Active',
+                            0 => 'Inactive'
+                        ],
+                        'format' => 'statuslabel', 
+                    ],
                     // 'created_by',
                     // 'updated_by',
                     [

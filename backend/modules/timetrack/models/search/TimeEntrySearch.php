@@ -49,13 +49,17 @@ class TimeEntrySearch extends TimeEntry
     public function search($params)
     {
         $query = TimeEntry::find();
-
+        
+       
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => ['pageSize' => Yii::$app->request->cookies->getValue('_grid_page_size', 20),
 			],
             'sort'=>['defaultOrder'=>['id'=>SORT_DESC,],],
         ]);
+        
+        $query->andFilterWhere(['month(start_time)'=>Yii::$app->request->get('_month')]);
+        $query->andFilterWhere(['year(start_time)'=>Yii::$app->request->get('_year')]);
 
         if (!($this->load($params) && $this->validate())) {
             return $dataProvider;
@@ -67,6 +71,8 @@ class TimeEntrySearch extends TimeEntry
         if ($this->updated_at !== null) {
             $query->andFilterWhere(['between', 'updated_at', $this->updated_at, $this->updated_at + 3600 * 24]);
         }
+        
+        //  $query->month('start_time', '12');
 
         $query->andFilterWhere([
             'id' => $this->id,
@@ -84,7 +90,7 @@ class TimeEntrySearch extends TimeEntry
             'status' => $this->status,
            
         ]);
-
+       
         $query->andFilterWhere(['like', 'title', $this->title])
             ->andFilterWhere(['like', 'details', $this->details])
             ->andFilterWhere(['created_by' => $this->created_by])
