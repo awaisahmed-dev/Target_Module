@@ -5,6 +5,7 @@ use Yii;
 use backend\modules\timetrack\models\Contract;
 use backend\modules\timetrack\models\Schedule;
 use backend\modules\timetrack\models\TimeEntry;
+use backend\modules\timetrack\models\TimeOff;
 
 trait MultipleScheduleTrait{
 
@@ -23,6 +24,8 @@ trait MultipleScheduleTrait{
             $startDay = $year.'-'.$month.'-01';
             $endDay = $year.'-'.$month.'-'.cal_days_in_month(CAL_GREGORIAN,$month,$year);
         }
+        
+        if(strtotime($startDay) > time()) return []; // to restrict future time entries
         $thisSchedules = [];
         //for loop through startdate and enddate to get all the days in between
         for($start = new \DateTime($startDay); $start < new \DateTime($endDay); $start->modify('+1 day')){
@@ -41,7 +44,7 @@ trait MultipleScheduleTrait{
         $schedules = Schedule::find()
         ->joinWith('contract')
         ->where(["<=", 'schedule.start_date', $start])
-        ->where(["<=", 'schedule.start_date', $end])
+        ->andWhere(["<=", 'schedule.start_date', $end])
         ->andWhere([">=", 'schedule.end_date',  $start])
         
         ->orWhere(['and',
@@ -60,8 +63,25 @@ trait MultipleScheduleTrait{
         ->andFilterWhere(['contract_id' => Yii::$app->request->get('schedule_contract')])
         ->andFilterWhere(['provider_id' => Yii::$app->user->provider->id])
         ->all();
+
+        if(Yii::$app->user->provider->id or Yii::$app->request->get('schedule_contract')){
+
+            if(Yii::$app->request->get('schedule_contract'))
+            $contract = Contract::findOne(Yii::$app->request->get('schedule_contract'));
+        
+            
+        }
         foreach ($schedules as $key=> $model) { 
+            if( TimeOff::find()->where(['provider_id' => $contract? $contract->provider_id: Yii::$app->user->provider->id])
+                     ->andWhere( [ '<=', 'start_time', $eventsDate ] )
+                     ->andWhere( [ '>=', 'end_time', $eventsDate ] )
+                ->exists() 
+                )  $event['is_time_off'] = 1;
+
+
             if($model->day_of_week == $dayOfWeek){ 
+
+                
                 $event['title'] = $this->generateTitle($model);
                 $event['id'] = $model->id;
                 $event['schedule'] = $model;

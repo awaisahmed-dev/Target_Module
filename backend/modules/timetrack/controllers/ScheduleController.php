@@ -7,6 +7,7 @@ use backend\modules\general_options\models\Service;
 use backend\modules\general_options\models\Location;
 use backend\modules\timetrack\models\Schedule;
 use backend\modules\timetrack\models\TimeEntry;
+use backend\modules\timetrack\models\TimeOff;
 use backend\modules\timetrack\models\Client;
 use backend\modules\timetrack\models\Provider;
 use backend\modules\timetrack\models\Contract;
@@ -187,7 +188,16 @@ class ScheduleController extends Controller
        $evenstKey = count($this->events);
        $evenstKey++;
        $event = [];
+
+      
         foreach ($dataProvider->models as $key=> $model) { 
+            
+            if( TimeOff::find()->where(['provider_id' => Yii::$app->request->get('ScheduleSearch')['provider_id'] ])
+                     ->andWhere( [ '<=', 'start_time', $eventsDate ] )
+                     ->andWhere( [ '>=', 'end_time', $eventsDate ] )
+                ->exists() 
+                )  $event['is_time_off'] = 1;
+
             if($model->day_of_week == $dayOfWeek 
                 and (
                     ($eventsDate >= $model->start_date && $eventsDate <= $model->end_date) 
@@ -202,7 +212,7 @@ class ScheduleController extends Controller
                 
                 $event['start'] = date('Y-m-d', strtotime( $eventsDate)). "T". $model->start_time;
                 $event['end'] = date('Y-m-d', strtotime( $eventsDate)). "T". $model->end_time;
-                if(date('Y-m-d', strtotime( $eventsDate)) <= date('Y-m-d') && $model->status != 0){
+                if(date('Y-m-d', strtotime( $eventsDate)) <= date('Y-m-d') && $model->status != 0 && $event['is_time_off']!=1 ){
                     $event['url'] = "/time-track/time-entry/create?schedule_id=".$model->id."&schedule_start=".$event['start']."&schedule_end=".$event['end'];
                 }
                 // Set event background color in full calendar if $venetsDate is greated than today
@@ -217,6 +227,10 @@ class ScheduleController extends Controller
                 }
                 if($model->status == 0){
                     $event['color'] = "lightpink";
+                }
+               
+                if($event['is_time_off'] == 1 ){
+                    $event['color'] = "gray";
                 }
                 
                 if( TimeEntry::find()->where( [ '>=', 'start_time', $event['start'] ] )

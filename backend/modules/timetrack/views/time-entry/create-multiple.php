@@ -148,8 +148,8 @@ $this->params['breadcrumbs'][] = $this->title;
                     <?php echo $form->field($modelsEntries[$key], "[{$key}]start_time")->hiddenInput()->label(false)?>   
                     
                     
-                <?php if($modelSchedule["is_exists"] == 1):?>        
-                    <div class="row <?php if($modelSchedule["is_exists"] == 1):?> bg-light <?php endif;?>" >
+                <?php if($modelSchedule["is_exists"] == 1 or $modelSchedule["is_time_off"] == 1 ):?>        
+                    <div class="row <?php if($modelSchedule["is_exists"] == 1):?> bg-success <?php elseif($modelSchedule["is_time_off"] == 1): ?> bg-gray<?php endif;?>" >
                         <div class="col-md-2">
                                 <?php echo $key+1 .". "; echo $modelSchedule['schedule']->location->name;?>
                         
@@ -165,7 +165,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <?php echo $modelSchedule['schedule']->weekday;?>
                             </div> 
                             <?php if($modelSchedule['schedule']->contract->type == 0): ?>
-                                <div class="col-md-2">  <?php echo $modelsEntries[$key]->duration?> / <?php echo $modelSchedule['schedule']->hours?> Hours</div>
+                                <div class="col-md-2">  <?php if($modelSchedule["is_time_off"] == 1) echo "Time Off"; else {echo $modelsEntries[$key]->duration?> / <?php echo $modelSchedule['schedule']->hours; ?> Hours <?php }?></div>
                             <?php endif;?>
                             <?php if($modelSchedule['schedule']->contract->type == 1):  ?>
                                 <div class="col-md-1"> -- </div>
@@ -176,11 +176,11 @@ $this->params['breadcrumbs'][] = $this->title;
                             </div>
                             <div class="col-md-2">
                             <?php if($modelSchedule["is_exists"] == 1): echo ($modelsEntries[$key]->in_person == 1)? "<i class='fa fa-check text-success'></i>" : "<i class='fa fa-exclamation'></i>";
-                                  else: echo $form->field($modelsEntries[$key], "[{$key}]in_person")->checkbox(); endif ?>
+                                  elseif($modelSchedule["is_time_off"] != 1): echo $form->field($modelsEntries[$key], "[{$key}]in_person")->checkbox(); endif ?>
                             </div>
                     </div>
                <?php else: ?> 
-                <div class="row <?php if($modelSchedule["is_exists"] == 1):?> bg-light <?php endif;?>" >
+                <div class="row <?php if($modelSchedule["is_exists"] == 1):?> bg-gray <?php endif;?>" >
                         <div class="col-md-2">
                                 <?php echo $key+1 .". "; echo $modelSchedule['schedule']->location->name;?>
                         
