@@ -160,6 +160,17 @@ public function getState()
     return $this->hasOne(State::class, ['id' => 'state_id']);
 }
 
+public function beforeSave($insert)
+{
+    if (parent::beforeSave($insert)) {
+        $this->full_name = $this->firstname . ',' . $this->lastname;
+        if ($this->surname) {
+            $this->full_name .= ', ' . $this->surname;
+        }
+        return true;
+    }
+    return false;
+}
 
 
     
