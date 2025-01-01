@@ -16,12 +16,32 @@ use yii\bootstrap4\ActiveForm;
         'action' => ['index'],
         'method' => 'get',
     ]); ?>
+    
 
-    <?php echo $form->field($model, 'id') ?>
-    <?php echo $form->field($model, 'organization_id') ?>
-    <?php echo $form->field($model, 'provider_id') ?>
-    <?php echo $form->field($model, 'client_id') ?>
-    <?php echo $form->field($model, 'title') ?>
+    <div class="card" >
+    <div class="card-header">
+        <h1 class="card-title"> Select to filter time entries</h1>
+    </div>
+    <div class="card-body">
+    <div class="row">
+        <div class="col-md-6">        
+        <?php echo  Html::label("Month"); ?>
+        <?php echo Html::dropDownList('_month', Yii::$app->request->get('_month')? Yii::$app->request->get('_month'):date('m'), Yii::$app->params['_months'],
+                        ['prompt' => 'Select Months', 'class' => 'form-control']) ?>                
+        </div>
+        <div class="col-md-6">
+        <?php echo Html::label("Year"); ?>
+        <?php echo Html::dropDownList('_year', Yii::$app->request->get('_year')?Yii::$app->request->get('_year'):date('Y') , Yii::$app->params['_years'],
+                        ['prompt' => 'Select Year', 'class' => 'form-control']) ?>                
+        </div>
+    </div>
+    
+
+    <?php //echo $form->field($model, 'id') ?>
+    <?php //echo $form->field($model, 'organization_id') ?>
+    <?php //echo $form->field($model, 'provider_id') ?>
+    <?php //echo $form->field($model, 'client_id') ?>
+    <?php //echo $form->field($model, 'title') ?>
     <?php // echo $form->field($model, 'details') ?>
     <?php // echo $form->field($model, 'contract_id') ?>
     <?php // echo $form->field($model, 'provider_fee') ?>
@@ -35,12 +55,12 @@ use yii\bootstrap4\ActiveForm;
     <?php // echo $form->field($model, 'updated_by') ?>
     <?php // echo $form->field($model, 'created_at') ?>
     <?php // echo $form->field($model, 'updated_at') ?>
-
-    <div class="form-group">
+    </div>
+    <div class="card-footer form-group">
         <?php echo Html::submitButton('Filter', ['class' => 'btn btn-primary']) ?>
         <?php echo Html::resetButton('Reset', ['class' => 'btn btn-secondary']) ?>
     </div>
 
     <?php ActiveForm::end(); ?>
-
+    
 </div>
