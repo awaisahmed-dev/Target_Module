@@ -264,18 +264,19 @@ $logEntries[] = [
                             'label' => Yii::t('backend', 'Main Navigation'),
                             'options' => ['class' => 'nav-header'],
                         ],
-                        [
-                            'label' => Yii::t('backend', 'Timeline'),
-                            'icon' => FAS::icon('stream', ['class' => ['nav-icon']]),
-                            'url' => ['/timeline-event/index'],
-                            'badge' => TimelineEvent::find()->today()->count(),
-                            'badgeBgClass' => 'badge-success',
-                        ],
+                        
                         [
                             'label' => Yii::t('backend', 'Dashboard'),
                             'icon' => FAS::icon('tachometer-alt', ['class' => ['nav-icon']]),
                             'url' => ['/dashboard'],
                             // 'badge' => TimelineEvent::find()->today()->count(),
+                            'badgeBgClass' => 'badge-success',
+                        ],
+                        [
+                            'label' => Yii::t('backend', 'Timeline'),
+                            'icon' => FAS::icon('stream', ['class' => ['nav-icon']]),
+                            'url' => ['/timeline-event/index'],
+                            'badge' => TimelineEvent::find()->today()->count(),
                             'badgeBgClass' => 'badge-success',
                         ],
                         
