@@ -37,6 +37,8 @@ $this->params['breadcrumbs'][] = $this->title;
                     // 'shift',
                     'approved_by:userlabel',
                     'approved_at:datetime',
+                    'start_time:date',
+                    'end_time:date',
                     'status:statuslabel',
                     'created_by:userlabel',
                     'updated_by:userlabel',

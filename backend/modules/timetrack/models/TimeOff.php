@@ -51,7 +51,7 @@ class TimeOff extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [[ 'provider_id'], 'required'],
+            [[ 'provider_id','start_time','end_time'], 'required'],
             [['organization_id', 'isApproved',  'provider_id', 'status', 'approved_by', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['details'], 'string'],
             [['start_date', 'end_date', 'approved_at'], 'safe'],
