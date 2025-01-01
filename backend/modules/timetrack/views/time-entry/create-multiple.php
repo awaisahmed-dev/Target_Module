@@ -10,7 +10,7 @@ use yii\bootstrap4\ActiveForm;
  * @var yii\bootstrap4\ActiveForm $form
  */
 
-$this->title = 'Create Multiple Time Entries';
+$this->title = 'Process Schedule Time Entries';
 $this->params['breadcrumbs'][] = ['label' => 'Time Entries', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 
