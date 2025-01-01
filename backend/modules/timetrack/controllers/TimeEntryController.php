@@ -17,15 +17,15 @@ use phpDocumentor\Reflection\Types\Null_;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
-
+use webvimark\components\AdminDefaultController;
 /**
  * TimeEntryController implements the CRUD actions for TimeEntry model.
  */
-class TimeEntryController extends Controller
+class TimeEntryController extends AdminDefaultController
 {
     use MultipleScheduleTrait; use PaymentCalculation;
-    public $freeAccessActions = ['create-multiple', 'report'];
-    public $thisSchedules;
+    public $freeAccessActions = ['create-multiple', 'report', 'grid-page-size'];
+    public $thisSchedules; 
 
     /** @inheritdoc */
     public function behaviors()

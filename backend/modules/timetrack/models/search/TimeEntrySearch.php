@@ -19,7 +19,7 @@ class TimeEntrySearch extends TimeEntry
     public function rules()
     {
         return [
-            [['id', 'organization_id', 'provider_id', 'client_id', 'contract_id', 'count', 'is_locked', 'status', 'created_by', 'updated_by'], 'integer'],
+            [['id', 'organization_id', 'provider_id', 'client_id', 'location_id', 'contract_id', 'count', 'is_locked', 'status', 'created_by', 'updated_by'], 'integer'],
             [[ 'created_at', 'updated_at'] ,'filter', 'filter' => 'strtotime', 'skipOnEmpty' => true],
             [['created_at', 'updated_at'], 'default', 'value' => null],
             [['title', 'details', 'start_time', 'end_time'], 'safe'],
@@ -53,7 +53,9 @@ class TimeEntrySearch extends TimeEntry
        
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
-            'sort'=>['defaultOrder'=>['id'=>SORT_DESC,],]
+            'pagination' => ['pageSize' => Yii::$app->request->cookies->getValue('_grid_page_size', 20),
+			],
+            'sort'=>['defaultOrder'=>['id'=>SORT_DESC,],],
         ]);
         
         $query->andFilterWhere(['month(start_time)'=>Yii::$app->request->get('_month')]);
@@ -77,6 +79,7 @@ class TimeEntrySearch extends TimeEntry
             'organization_id' => $this->organization_id,
             'provider_id' => $this->provider_id,
             'client_id' => $this->client_id,
+            'location_id' => $this->location_id,
             'contract_id' => $this->contract_id,
             'provider_fee' => $this->provider_fee,
             'client_charge' => $this->client_charge,
