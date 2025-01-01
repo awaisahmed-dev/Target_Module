@@ -52,7 +52,7 @@ use yii\web\JsExpression;
                 <label>Hrs. Worked: </label>   
                 <div>
                     <button class="btn btn-primary btn-md decrease duration-calculator">-</button>
-                    <input type="number" id="time-entry-hours" name="time-entry-hours" step="1" max="8" min="1" value="<?php echo $model->duration?>">:
+                    <input type="number" id="time-entry-hours" name="time-entry-hours" step="1" max="8" min="1" value="<?php echo $model->duration ? $model->duration : '0'?>">:
                     <input type="number" id="time-entry-minutes" name="time-entry-minutes" step="15" max="60" min="00" value="00">
                     <button class="btn btn-primary btn-md increase duration-calculator">+</button>
                 </div>    
