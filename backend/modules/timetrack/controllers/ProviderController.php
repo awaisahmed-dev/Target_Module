@@ -81,7 +81,7 @@ class ProviderController extends Controller
         $profileModel = new UserProfile();
         $profileModel->scenario = 'create_provider';
 
-        if ($model->load(Yii::$app->request->post()) ) {
+        if ($model->load(Yii::$app->request->post()) and $userModel->load(Yii::$app->request->post())) {
             $userModel->load(Yii::$app->request->post()); 
             $userModel->password = $userModel->username;
             

@@ -47,7 +47,7 @@ class iUser
         if (parent::beforeSave($insert)) {
             if(!isset($this->organization_id) && !Yii::$app->user->isSuperadmin)
                 $this->organization_id = Yii::$app->user->organization->id;
-			$this->email = $this->username;
+			if($this->email == '')	{$this->email = $this->username;}
         }
         return parent::beforeSave($insert);
         
