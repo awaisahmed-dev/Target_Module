@@ -24,6 +24,30 @@ $this->params['breadcrumbs'][] = $this->title;
             ]), ['create', 'related_to' => $relatedToValue], ['class' => 'btn btn-success']); 
             ?>
             <a  class="btn btn-primary float-right"  data-toggle="collapse" href="#collapseIssueSearch" role="button" aria-expanded="false" aria-controls="collapseIssueSearch">Search</a> 
+            
+                <a class="btn btn-primary float-right mr-2 ml-2" data-toggle="collapse" href="#collapseIssueHelp" role="button" aria-expanded="false" aria-controls="collapseIssueHelp">
+                     Tickets SOP
+                </a>
+                
+                
+                <div class="collapse" id="collapseIssueHelp">
+                <div class="card card-body">
+                 <?php if(Yii::$app->user->organization->id == 15):?>
+                    <div class="display-4">Tickets SOP </div>
+                        <ul class="display-4">
+                            <li><?php echo Yii::$app->formatter->asissuestatuslabel(1) ;?>: Client or Admin will create tickets in <?php echo Yii::$app->formatter->asissuestatuslabel(1) ;?></li>
+                            <li><?php echo Yii::$app->formatter->asissuestatuslabel(2) ;?>: Client /Admin will set tickets to <?php echo Yii::$app->formatter->asissuestatuslabel(2) ;?></li>
+                            <li><?php echo Yii::$app->formatter->asissuestatuslabel(3) ;?>: Client /admin will set tickets to <?php echo Yii::$app->formatter->asissuestatuslabel(3) ;?></li>
+                            <li><?php echo Yii::$app->formatter->asissuestatuslabel(4) ;?>: Developer /admin will set tickets to <?php echo Yii::$app->formatter->asissuestatuslabel(4) ;?></li>
+                            <li><?php echo Yii::$app->formatter->asissuestatuslabel(105) ;?>: Developer /QA/admin will set tickets to <?php echo Yii::$app->formatter->asissuestatuslabel(105) ;?></li>
+                            <li><?php echo Yii::$app->formatter->asissuestatuslabel(106) ;?>: Client/QA/admin will set tickets to <?php echo Yii::$app->formatter->asissuestatuslabel(106) ;?></li>
+                            <li><?php echo Yii::$app->formatter->asissuestatuslabel(5) ;?>: QA/admin will set tickets to <?php echo Yii::$app->formatter->asissuestatuslabel(5) ;?></li>
+                            <li><?php echo Yii::$app->formatter->asissuestatuslabel(6) ;?>: Only Client will set tickets to <?php echo Yii::$app->formatter->asissuestatuslabel(6) ;?></li>
+                            <li><?php echo Yii::$app->formatter->asissuestatuslabel(7) ;?>: Client/admin will set tickets to <?php echo Yii::$app->formatter->asissuestatuslabel(7) ;?></li>
+                        </ul>
+                    <?php endif; ?>    
+                </div>
+                </div>
         </div>
         <?php yii\widgets\Pjax::begin([
                             'id'=>'issue-tracker-grid-pjax',
