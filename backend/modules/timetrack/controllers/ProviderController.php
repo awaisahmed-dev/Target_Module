@@ -89,6 +89,7 @@ class ProviderController extends Controller
             if($userModel->save()) {
                 $userModel->assignRole($userModel->id, 'provider');
                 $profileModel->user_id = $userModel->id; $model->user_id = $userModel->id;} //set prfile and provider user id
+                $profileModel->state_id = $model->state_id; 
               if($profileModel->save()){
                 $model->title =ucfirst($profileModel->firstname). " ". ucfirst($profileModel->lastname). " ". ucfirst($profileModel->surname);// Set default provider label to firstname and lastname
                 $model->save();
