@@ -51,7 +51,7 @@ $formatter = Yii::$app->formatter;
         <div class="small-box bg-warning">
             <div class="inner">
                 <h3>44</h3>
-                <p>Client Registrations</p>
+                <p>Client/Clinic</p>
             </div>
             <div class="icon">
                 <i class="fas fa-user-plus"></i>
@@ -110,7 +110,7 @@ $formatter = Yii::$app->formatter;
                             <strong>Most Used Fee Types</strong>
                         </p>
                         <div class="progress-group">
-                            Hourly Rate Usage
+                            Hourly Entries Usage
                             <span class="float-right"><b>82</b>%</span>
                             <div class="progress progress-sm">
                                 <div class="progress-bar bg-primary" style="width: 82%"></div>
@@ -144,14 +144,14 @@ $formatter = Yii::$app->formatter;
                 <div class="row">
                     <div class="col-sm-3 col-6">
                         <div class="description-block border-right">
-                            <span class="description-text text-sm">HOURLY RATE</span>
+                            <span class="description-text text-sm">HOURLY </span>
                             <h5 class="description-header">$150</h5>
-                            <span class="badge badge-success">Standard Rate</span>
+                            <span class="badge badge-success">Standard </span>
                         </div>
                     </div>
                     <div class="col-sm-3 col-6">
                         <div class="description-block border-right">
-                            <span class="description-text text-sm">DAILY RATE</span>
+                            <span class="description-text text-sm">DAILY </span>
                             <h5 class="description-header">$120</h5>
                             <span class="badge badge-info">Full Day</span>
                         </div>
@@ -211,7 +211,7 @@ $formatter = Yii::$app->formatter;
                         <div class="info-box bg-gradient-light">
                             <span class="info-box-icon"><i class="fas fa-handshake"></i></span>
                             <div class="info-box-content">
-                                <span class="info-box-text">In-Person Rate</span>
+                                <span class="info-box-text">In-Person </span>
                                 <span class="info-box-number">$180</span>
                                 <span class="progress-description">Description 3</span>
                             </div>
@@ -289,7 +289,7 @@ $formatter = Yii::$app->formatter;
                         <div class="description-block border-right">
                             <span class="description-text text-sm">PER HOUR</span>
                             <h5 class="description-header">$200</h5>
-                            <span class="badge badge-primary">Hourly Rate</span>
+                            <span class="badge badge-primary">Hourly </span>
                         </div>
                     </div>
                     <div class="col-sm-3 col-6">
@@ -310,7 +310,7 @@ $formatter = Yii::$app->formatter;
                         <div class="description-block">
                             <span class="description-text text-sm">IN-PERSON</span>
                             <h5 class="description-header">$250</h5>
-                            <span class="badge badge-danger">Visit Rate</span>
+                            <span class="badge badge-danger">Visit </span>
                         </div>
                     </div>
                 </div>
@@ -325,7 +325,7 @@ $formatter = Yii::$app->formatter;
             <div class="card-header border-0">
                 <h3 class="card-title">
                     <i class="fas fa-dollar-sign mr-1"></i>
-                    Additional Client Rates
+                    Additional Client s
                 </h3>
             </div>
             <div class="card-body">
@@ -334,7 +334,7 @@ $formatter = Yii::$app->formatter;
                         <div class="info-box bg-gradient-light">
                             <span class="info-box-icon"><i class="fas fa-clock"></i></span>
                             <div class="info-box-content">
-                                <span class="info-box-text">Daily Rate</span>
+                                <span class="info-box-text">Daily </span>
                                 <span class="info-box-number">$800</span>
                                 <span class="progress-description">Fixed Day Charge</span>
                             </div>
