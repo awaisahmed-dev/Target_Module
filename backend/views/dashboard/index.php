@@ -65,7 +65,7 @@ $formatter = Yii::$app->formatter;
         <div class="small-box bg-danger">
             <div class="inner">
                 <h3>65</h3>
-                <p>Invoice Amount</p>
+                <p>Pending Invoices</p>
             </div>
             <div class="icon">
                 <i class="fas fa-chart-pie"></i>
