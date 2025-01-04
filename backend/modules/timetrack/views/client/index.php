@@ -41,7 +41,15 @@ $this->params['breadcrumbs'][] = $this->title;
                     'city',
                     'postal_code',
                     'county',
-                    'status:statuslabel',
+                    [
+                        'attribute' => 'status',
+                        
+                        'filter' => [
+                            1 => 'Active',
+                            0 => 'Inactive'
+                        ],
+                        'format' => 'statuslabel', 
+                    ],
                     [
                         'attribute' => 'updated_by',
                         

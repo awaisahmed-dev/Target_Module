@@ -50,7 +50,15 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['attribute'=> 'user.profile.phone', 'label'=>'Phone'],
                     ['attribute'=> 'user.profile.cell_number', 'label'=>'Cell Number'],
                     ['attribute'=> 'user.profile.fax', 'label'=>'Fax'],
-                    'status:statuslabel',
+                    [
+                        'attribute' => 'status',
+                        
+                        'filter' => [
+                            1 => 'Active',
+                            0 => 'Inactive'
+                        ],
+                        'format' => 'statuslabel', 
+                    ],
                     // 'created_by',
                     // 'updated_by',
                     [

@@ -49,7 +49,15 @@ $this->params['breadcrumbs'][] = $this->title;
                    'end_time:timelabel',
                    'approved_at:date',
                     'approved_by:userlabel',
-                    'status:statuslabel',
+                    [
+                        'attribute' => 'status',
+                        
+                        'filter' => [
+                            1 => 'Active',
+                            0 => 'Inactive'
+                        ],
+                        'format' => 'statuslabel', 
+                    ],
                     [
                         'attribute' => 'updated_by',
                         

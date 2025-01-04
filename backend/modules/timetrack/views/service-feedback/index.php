@@ -53,7 +53,15 @@ $this->params['breadcrumbs'][] = $this->title;
                     'unutilized_time',
                     // 'details:ntext',
                     // 'is_private',
-                    'status:statuslabel',
+                    [
+                        'attribute' => 'status',
+                        
+                        'filter' => [
+                            1 => 'Active',
+                            0 => 'Inactive'
+                        ],
+                        'format' => 'statuslabel', 
+                    ],
                     [
                         'attribute' => 'updated_by',
                         
