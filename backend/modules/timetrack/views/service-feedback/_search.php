@@ -26,9 +26,9 @@ use yii\bootstrap4\ActiveForm;
             </div>
 
             <div class="card-body">
-                <div class="row">
+                
                     <!-- Month Dropdown -->
-                    <div class="col-md-4">
+                    
                         <div class="form-group">
                             <?php echo Html::label("Month", null, ['class' => 'form-label']); ?>
                             <?php echo Html::dropDownList('_month', Yii::$app->request->get('_month') ?: date('m'), Yii::$app->params['_months'], [
@@ -36,10 +36,10 @@ use yii\bootstrap4\ActiveForm;
                                 'class' => 'form-control'
                             ]); ?>
                         </div>
-                    </div>
+                    
 
-                    <!-- Status Dropdown -->
-                    <div class="col-md-4">
+                    
+                    <!-- <div class="col-md-4">
                         <?php echo $form->field($model, 'status')->dropDownList(
                             [
                                 0 => 'Pending',
@@ -51,8 +51,8 @@ use yii\bootstrap4\ActiveForm;
                                 'class' => 'form-control'
                             ]
                         )->label("Status", ['class' => 'form-label']); ?>
-                    </div>
-                </div>
+                    </div> -->
+                
             
 
     
@@ -65,7 +65,7 @@ use yii\bootstrap4\ActiveForm;
 
     <div class="form-group">
         <?php echo Html::submitButton(Yii::t('backend', 'Search'), ['class' => 'btn btn-primary']) ?>
-        <?php echo Html::resetButton(Yii::t('backend', 'Reset'), ['class' => 'btn btn-secondary']) ?>
+        <?php echo Html::a('Reset', ['index'], ['class' => 'btn btn-secondary']); ?>
     </div>
 
     <?php ActiveForm::end(); ?>
