@@ -28,7 +28,7 @@ $this->params['breadcrumbs'][] = $this->title;
         <div class="card-header">
             <?php echo Html::a('Create Time Entry', ['create'], ['class' => 'btn btn-success']) ?>
 
-            <?php echo Html::a('Create Multiple Time Entries', ['create-multiple'], ['class' => 'btn btn-primary']) ?>
+            <!-- <?php echo Html::a('Create Multiple Time Entries', ['create-multiple'], ['class' => 'btn btn-primary']) ?> -->
             <?php echo Html::a('<i class="fa fa-print"></i> Print', null,
                         ['class' => 'btn btn-primary float-right ml-2', 'data-toggle' => "collapse", 'id' => "grid-print", 
                             'data'=> GuzzleHttp\json_encode(array('grid_name'=>'time-entry-grid', 'hide_col' => '18,17,16,15,7,5,4',
