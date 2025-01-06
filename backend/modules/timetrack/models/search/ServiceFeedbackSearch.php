@@ -67,18 +67,17 @@ class ServiceFeedbackSearch extends ServiceFeedback
         if ($this->updated_at !== null) {
             $query->andFilterWhere(['between', 'updated_at', $this->updated_at, $this->updated_at + 3600 * 24]);
         }
-        if (!empty($this->time_entry_date)) {
-            $query->andWhere(new \yii\db\Expression('MONTH(time_entry_date) = :month', [
-                ':month' => $this->time_entry_date
-            ]));
-        }
+        $query->andWhere(new \yii\db\Expression('DATE_FORMAT(time_entry_date, "%m") = :month'), [
+            ':month' => str_pad(Yii::$app->request->get('_month'), 2, '0', STR_PAD_LEFT),
+        ]);
+        
         
         $query->andFilterWhere([
             'id' => $this->id,
             'organization_id' => $this->organization_id,
             'provider_id' => $this->provider_id,
             'time_entry_id' => $this->time_entry_id,
-            // 'time_entry_date' => $this->time_entry_date,
+            'time_entry_date' => $this->time_entry_date,
             'scheduled_patients' => $this->scheduled_patients,
             'new_patients' => $this->new_patients,
             'follow_up' => $this->follow_up,

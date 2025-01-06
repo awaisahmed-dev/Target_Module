@@ -20,44 +20,40 @@ use yii\bootstrap4\ActiveForm;
         'method' => 'get',
     ]); ?>
     
-    <?php //echo $form->field($model, 'id') ?>
-    <?php //echo $form->field($model, 'logged_by') ?>
-    
+    <div class="card">
+            <div class="card-header">
+                <h1 class="card-title">Filter Feedback</h1>
+            </div>
 
-    <div class="row">
-    <div class="col-md-4">
-    <?= $form->field($model, 'time_entry_date')->dropDownList(
-        [
-            '1' => 'January',
-            '2' => 'February',
-            '3' => 'March',
-            '4' => 'April',
-            '5' => 'May',
-            '6' => 'June',
-            '7' => 'July',
-            '8' => 'August',
-            '9' => 'September',
-            '10' => 'October',
-            '11' => 'November',
-            '12' => 'December',
-        ],
-        ['prompt' => 'Select Month']
-    ); ?>
-</div>
+            <div class="card-body">
+                <div class="row">
+                    <!-- Month Dropdown -->
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <?php echo Html::label("Month", null, ['class' => 'form-label']); ?>
+                            <?php echo Html::dropDownList('_month', Yii::$app->request->get('_month') ?: date('m'), Yii::$app->params['_months'], [
+                                'prompt' => 'Select Month',
+                                'class' => 'form-control'
+                            ]); ?>
+                        </div>
+                    </div>
 
-    <div class="col-md-4">
-        <?php
-        echo $form->field($model, 'status')->dropDownList(
-            [
-                0 => 'Pending',
-                1 => 'Active',
-                2 => 'Inactive',
-            ],
-            ['prompt' => 'Select Status']
-        );
-        ?>
-    </div>
-</div>
+                    <!-- Status Dropdown -->
+                    <div class="col-md-4">
+                        <?php echo $form->field($model, 'status')->dropDownList(
+                            [
+                                0 => 'Pending',
+                                1 => 'Active',
+                                2 => 'Inactive',
+                            ],
+                            [
+                                'prompt' => 'Select Status',
+                                'class' => 'form-control'
+                            ]
+                        )->label("Status", ['class' => 'form-label']); ?>
+                    </div>
+                </div>
+            
 
     
     <?php // echo $form->field($model, 'date_created') ?>
