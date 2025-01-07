@@ -67,6 +67,8 @@ class UserProfile extends ActiveRecord
         return [
             [['user_id'], 'required'],
             [['state_id'], 'integer'],
+        //     ['date_of_birth', 'required'],
+        // ['date_of_birth', 'date', 'format' => 'php:Y-m-d'],
             
             [['firstname', 'lastname'], 'required', 'on' => 'create_provider'],
             [['firstname', 'lastname'], 'string', 'max' => 40],
@@ -163,6 +165,11 @@ public function getState()
 public function beforeSave($insert)
 {
     if (parent::beforeSave($insert)) {
+        if (!empty($this->date_of_birth)) {
+            // Convert MM/DD/YYYY to YYYY-MM-DD for database
+            $this->date_of_birth = date('Y-m-d', strtotime($this->date_of_birth));
+        }
+
         $this->full_name = $this->firstname . ',' . $this->lastname;
         if ($this->surname) {
             $this->full_name .= ', ' . $this->surname;
@@ -171,6 +178,16 @@ public function beforeSave($insert)
     }
     return false;
 }
+
+public function afterFind()
+{
+    parent::afterFind();
+    if (!empty($this->date_of_birth)) {
+        // Convert from YYYY-MM-DD to MM/DD/YYYY
+        $this->date_of_birth = date('m/d/Y', strtotime($this->date_of_birth));
+    }
+}
+
 
 
     

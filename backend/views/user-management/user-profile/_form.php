@@ -53,7 +53,7 @@ use yii\web\JsExpression;
     <?php
     // if date of birth is not set set to 30 years ago
     if (!$model->date_of_birth) {
-        $model->date_of_birth = date('Y-m-d', strtotime('-30 years'));
+        $model->date_of_birth = date('m/d/y', strtotime('-30 years'));
     }
     ?> -->
     <?php echo $form->field($model, 'date_of_birth')->widget(
@@ -61,7 +61,7 @@ use yii\web\JsExpression;
                     [
                         // 'type' => DateTimePicker::TYPE_INLINE,
                         'pluginOptions' => [
-                            'format' => 'yyyy-mm-dd',
+                            'format' => 'mm/dd/yyyy',
                             // 'showMeridian' => true,
                             'autoclose' => true,
                             'minView'=> 2,
