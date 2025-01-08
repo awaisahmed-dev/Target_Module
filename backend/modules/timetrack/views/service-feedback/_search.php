@@ -12,33 +12,65 @@ use yii\bootstrap4\ActiveForm;
 
 <div class="service-feedback-search">
 
+<div id="collapseIssueSearch" class="collapse collapse show card card-body">
+    
+
     <?php $form = ActiveForm::begin([
         'action' => ['index'],
         'method' => 'get',
     ]); ?>
+    
+    <div class="card">
+            <div class="card-header">
+                <h1 class="card-title">Filter Feedback</h1>
+            </div>
 
-    <?php echo $form->field($model, 'id') ?>
-    <?php echo $form->field($model, 'organization_id') ?>
-    <?php echo $form->field($model, 'provider_id') ?>
-    <?php echo $form->field($model, 'time_entry_id') ?>
-    <?php echo $form->field($model, 'time_entry_date') ?>
-    <?php // echo $form->field($model, 'scheduled_patients') ?>
-    <?php // echo $form->field($model, 'new_patients') ?>
-    <?php // echo $form->field($model, 'follow_up') ?>
-    <?php // echo $form->field($model, 'no_show') ?>
-    <?php // echo $form->field($model, 'details') ?>
-    <?php // echo $form->field($model, 'is_private') ?>
-    <?php // echo $form->field($model, 'status') ?>
-    <?php // echo $form->field($model, 'created_by') ?>
-    <?php // echo $form->field($model, 'updated_by') ?>
-    <?php // echo $form->field($model, 'created_at') ?>
-    <?php // echo $form->field($model, 'updated_at') ?>
+            <div class="card-body">
+                
+                    <!-- Month Dropdown -->
+                    
+                        <div class="form-group">
+                            <?php echo Html::label("Month", null, ['class' => 'form-label']); ?>
+                            <?php echo Html::dropDownList('_month', Yii::$app->request->get('_month') ?: date('m'), Yii::$app->params['_months'], [
+                                'prompt' => 'Select Month',
+                                'class' => 'form-control'
+                            ]); ?>
+                        </div>
+                    
+
+                    
+                    <!-- <div class="col-md-4">
+                        <?php echo $form->field($model, 'status')->dropDownList(
+                            [
+                                0 => 'Pending',
+                                1 => 'Active',
+                                2 => 'Inactive',
+                            ],
+                            [
+                                'prompt' => 'Select Status',
+                                'class' => 'form-control'
+                            ]
+                        )->label("Status", ['class' => 'form-label']); ?>
+                    </div> -->
+                
+            
+
+    
+    <?php // echo $form->field($model, 'date_created') ?>
+    <?php // echo $form->field($model, 'date_requested_by') ?>
+    <?php // echo $form->field($model, 'assigned_to') ?>
+    <?php // echo $form->field($model, 'resolution') ?>
+    <?php // echo $form->field($model, 'testing_steps') ?>
+
 
     <div class="form-group">
-        <?php echo Html::submitButton('Search', ['class' => 'btn btn-primary']) ?>
-        <?php echo Html::resetButton('Reset', ['class' => 'btn btn-secondary']) ?>
+        <?php echo Html::submitButton(Yii::t('backend', 'Search'), ['class' => 'btn btn-primary']) ?>
+        <?php echo Html::a('Reset', ['index'], ['class' => 'btn btn-secondary']); ?>
     </div>
 
     <?php ActiveForm::end(); ?>
+
+    </div>
+
 
 </div>
