@@ -54,7 +54,11 @@ $this->params['breadcrumbs'][] = $this->title;
             'cell_number',
             'fax',
             'work_at',
-            'date_of_birth:date',
+            [
+                'attribute' => 'date_of_birth',
+                'value' => $model->date_of_birth ? date('m/d/Y', strtotime($model->date_of_birth)) : null,
+            ],
+            
             'address:ntext',
             [
                 'attribute' => 'state_id',
