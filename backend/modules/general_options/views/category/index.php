@@ -40,9 +40,15 @@ $this->params['breadcrumbs'][] = $this->title;
                     'name',
                     [
                         'attribute' => 'details',
-                        'format' => 'ntext',
-                        'contentOptions' => ['style' => 'white-space: normal; word-break: break-word;'],
+                        'format' => 'raw',
+                        'value' => function ($model) {
+                            return '<span title="' . htmlspecialchars($model->details, ENT_QUOTES) . '">' .
+                                \yii\helpers\StringHelper::truncate($model->details, 40, '...') .
+                                '</span>';
+                        },
+                        // 'contentOptions' => ['style' => 'white-space: normal; word-break: break-word;'],
                     ],
+                    
                     [
                         'attribute' => 'status',
                         'value' => function ($model) {
