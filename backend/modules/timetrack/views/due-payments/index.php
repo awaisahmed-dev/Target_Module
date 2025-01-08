@@ -47,7 +47,15 @@ $this->params['breadcrumbs'][] = $this->title;
                     'date:date',
                     
                     'payment_status:statuslabel',
-                    'status:statuslabel',
+                    [
+                        'attribute' => 'status',
+                        
+                        'filter' => [
+                            1 => 'Active',
+                            0 => 'Inactive'
+                        ],
+                        'format' => 'statuslabel', 
+                    ],
                     [
                         'attribute' => 'updated_by',
                         

@@ -50,7 +50,17 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'visible'=> Yii::$app->user->role != "client",
                     'filter' => ArrayHelper::map(Client::find()->all(), 'id', 'title'),
                     ],
-                'status:expensestatuslabel',
+                //'status:expensestatuslabel',
+                [
+                    'attribute' => 'status',
+                    
+                    'filter' => [
+                        1 => 'Draft',
+                        2 => 'Submitted',
+                        3 =>  'Paid'
+                    ],
+                    'format' => 'expensestatuslabel', 
+                ],
                 'date:date',
                 'total_amount:currency',
                 [
