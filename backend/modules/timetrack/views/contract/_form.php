@@ -138,9 +138,9 @@ use backend\modules\UserManagement\models\iUser as User;
     DateTimePicker::class,
     [
         'pluginOptions' => [
-            'format' => 'yyyy-mm-dd', // Ensure it matches the DATE format stored in the database
+            'format' => 'yyyy-mm-dd', 
             'autoclose' => true,
-            'minView' => 2, // Minimum view is "date"
+            'minView' => 2, 
             'todayBtn' => true,
             'todayHighlight' => true,
         ]
@@ -151,11 +151,12 @@ use backend\modules\UserManagement\models\iUser as User;
     DateTimePicker::class,
     [
         'pluginOptions' => [
-            'format' => 'yyyy-mm-dd', // Ensure it matches the DATE format stored in the database
+            'format' => 'yyyy-mm-dd', 
             'autoclose' => true,
-            'minView' => 2, // Minimum view is "date"
+            'minView' => 2, 
             'todayBtn' => true,
             'todayHighlight' => true,
+            'startDate' => date('Y-m-d')
         ]
     ]
 ) ?>
