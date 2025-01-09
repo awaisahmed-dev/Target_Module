@@ -443,13 +443,29 @@ $(document).ready(function () {
     function populateClientDetails(clientId) {
         const client = clientData.find(c => c.id == clientId);
         if (client) {
-            setElementValue('#per-hour-charge', client.per_hour_charge);
-            setElementValue('#monthly-charge', client.monthly_charge);
-            setElementValue('#fix-charge', client.fix_charge);
-            setElementValue('#per-pt-charge', client.per_pt);
-            setElementValue('#in-personc', client.in_person);
+            // Check if fields are already populated (assume saved charges from DB if non-empty)
+            const isFieldPopulated = (selector) => !!$(selector).val().trim();
+    
+            if (!isFieldPopulated('#per-hour-charge')) {
+                setElementValue('#per-hour-charge', client.per_hour_charge);
+            }
+            if (!isFieldPopulated('#monthly-charge')) {
+                setElementValue('#monthly-charge', client.monthly_charge);
+            }
+            if (!isFieldPopulated('#fix-charge')) {
+                setElementValue('#fix-charge', client.fix_charge);
+            }
+            if (!isFieldPopulated('#per-pt-charge')) {
+                setElementValue('#per-pt-charge', client.per_pt);
+            }
+            if (!isFieldPopulated('#in-person')) {
+                setElementValue('#in-person', client.in_person);
+            }
         }
     }
+    
+    
+    
 });
 
 $(document).ready(function() {

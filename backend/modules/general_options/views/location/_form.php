@@ -13,7 +13,7 @@ use yii\widgets\Pjax;
  */
 ?>
 
-<div class="location-form">
+<div class="location-form" data-module="location" >
     <?php $form = ActiveForm::begin(); ?>
         <div class="card">
             <div class="card-body">
