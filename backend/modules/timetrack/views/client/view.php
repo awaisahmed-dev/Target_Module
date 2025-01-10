@@ -247,7 +247,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                     <ul class="nav nav-pills">
                                         <li class="nav-item"><a class="nav-link active" href="#schedules" data-toggle="tab">Schedules</a></li>
                                         <li class="nav-item"><a class="nav-link" href="#contracts" data-toggle="tab">Contracts</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="#locations" data-toggle="tab">Locations</a></li>
+                                        <li class="nav-item"><a class="nav-link" href="#locations" data-toggle="tab">Sites/Locations</a></li>
                                         <li class="nav-item"><a class="nav-link" href="#invoices" data-toggle="tab">Invoices</a></li>
                                     </ul>
                                 </div>
