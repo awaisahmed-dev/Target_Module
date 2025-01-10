@@ -63,3 +63,5 @@ class CategoryMigrationController extends Controller
         }
     }
 }
+
+//php yii category-migration/move organization_id
