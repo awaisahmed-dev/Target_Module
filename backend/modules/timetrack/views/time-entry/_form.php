@@ -19,14 +19,34 @@ use yii\web\JsExpression;
         <div class="card">
             <div class="card-body">
                 <?php echo $form->errorSummary($model); ?>
+                <?php
+                // Prepare the contract dropdown options with data attributes
+                $contractOptions = [];
+                foreach ($contracts as $contract) {
+                    $locations = $contract->client->locations; // Assuming client has related locations
+                    $locationData = [];
+                    foreach ($locations as $location) {
+                        $locationData[] = ['id' => $location->id, 'name' => $location->name];
+                    }
+                    $contractOptions[$contract->id] = [
+                        'value' => $contract->id,
+                        'data-locations' => htmlspecialchars(json_encode($locationData)),
+                    ];
+                }
+                ?>
 
                 <?php echo $form->field($model, 'contract_id')
                 ->dropDownList(\yii\helpers\ArrayHelper::map(
-                    $contracts , 'id',  'title'  ),['prompt' => 'Select Contract']) ?>
+                    $contracts , 'id',  'title'  ),['prompt' => 'Select Contract','id' => 'contract-id-dropdown',
+                        'options' => $contractOptions]) ?>
                 <?php if($model->scenario == 'non-scheduled')
-                    echo $form->field($model, 'location_id')
-                ->dropDownList(\yii\helpers\ArrayHelper::map(
-                    $locations , 'id',  'name'  ),['prompt' => 'Select Location']) ?>
+                   echo $form->field($model, 'location_id')->dropDownList(
+                    [],
+                    [
+                        'prompt' => 'Select Location',
+                        'id' => 'location-id-dropdown',
+                    ]
+                ); ?>
                      <?php if($model->isNewRecord and $model->schedule_id): ?>
                         <b>Clinic Group: </b> <?php echo $contracts[0]->client->title?>, <b>Site/Location: </b> <?php echo $model->schedule->location->name?>, <b>Provider: </b><?php echo $model->provider->title;?> 
                         <!-- ,<b>Provider Fee:</b> $<?php //echo $model->provider_fee;?>USD        -->

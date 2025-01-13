@@ -500,3 +500,40 @@ $(document).ready(function () {
   
     highlightSelectedType();
 });
+
+document.addEventListener('DOMContentLoaded', function () {
+    const contractDropdown = document.getElementById('contract-id-dropdown');
+    const locationDropdown = document.getElementById('location-id-dropdown');
+
+    contractDropdown.addEventListener('change', function () {
+        const selectedOption = this.options[this.selectedIndex];
+        const locationDataEncoded = selectedOption.getAttribute('data-locations');
+        console.log('Encoded Data:', locationDataEncoded); // Debugging
+
+        // Clear and reset location dropdown
+        locationDropdown.innerHTML = '<option value="">Select Location</option>';
+
+        if (locationDataEncoded) {
+            try {
+                // Decode HTML entities in data-locations
+                const parser = new DOMParser();
+                const decodedString = parser.parseFromString(locationDataEncoded, 'text/html').body.textContent;
+                console.log('Decoded String:', decodedString); // Debugging
+
+                // Parse decoded JSON string
+                const locations = JSON.parse(decodedString);
+                console.log('Parsed Locations:', locations); // Debugging
+
+                // Populate the location dropdown
+                locations.forEach(location => {
+                    const option = document.createElement('option');
+                    option.value = location.id;
+                    option.textContent = location.name;
+                    locationDropdown.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error processing locations:', error);
+            }
+        }
+    });
+});
