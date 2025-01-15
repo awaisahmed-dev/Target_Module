@@ -192,11 +192,11 @@ class TimeEntry extends \yii\db\ActiveRecord
 
         /**
      * {@inheritdoc}
-     * @return \backend\modules\timetrack\models\query\TimeOffQuery the active query used by this AR class.
+     * @return \backend\modules\timetrack\models\query\TimeEntryQuery the active query used by this AR class.
      */
     public static function find()
     {
-        return new \backend\modules\timetrack\models\query\TimeOffQuery(get_called_class());
+        return new \backend\modules\timetrack\models\query\TimeEntryQuery(get_called_class());
     }
 
     public function beforeSave($insert) {
