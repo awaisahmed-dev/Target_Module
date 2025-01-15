@@ -101,7 +101,7 @@ class UserController extends AdminDefaultController
 
 		$model->scenario = 'changePassword';
 
-		if ( $model->load(Yii::$app->request->post()) && $model->save(false, ['password']) )
+		if ( $model->load(Yii::$app->request->post()) && $model->save(false) )
 		{
 			return $this->redirect(['view',	'id' => $model->id]);
 		}
