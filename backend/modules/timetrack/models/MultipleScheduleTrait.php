@@ -61,7 +61,7 @@ trait MultipleScheduleTrait{
         ])
         ->andWhere(['schedule.status' => Schedule::STATUS_ACTIVE])
         ->andFilterWhere(['contract_id' => Yii::$app->request->get('schedule_contract')])
-        ->andFilterWhere(['provider_id' => Yii::$app->user->provider->id])
+        ->andFilterWhere(['schedule.provider_id' => Yii::$app->user->provider->id])
         ->all();
 
         if(Yii::$app->user->provider->id or Yii::$app->request->get('schedule_contract')){
