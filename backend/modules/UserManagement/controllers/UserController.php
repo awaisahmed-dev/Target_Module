@@ -101,11 +101,11 @@ class UserController extends AdminDefaultController
 
 		$model->scenario = 'changePassword';
 
-		if ( $model->load(Yii::$app->request->post()) && $model->save() )
+		if ( $model->load(Yii::$app->request->post()) && $model->save(false, ['password']) )
 		{
 			return $this->redirect(['view',	'id' => $model->id]);
 		}
-
+		print_r($model->getErrors());
 		return $this->renderIsAjax('changePassword', compact('model'));
 	}
 
