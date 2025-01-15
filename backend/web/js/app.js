@@ -364,6 +364,18 @@ $(document).ready(function () {
         } else {
             $('.client-details').hide();
         }
+        $('.charge-input').on('input', function () {
+            if (!$(this).data('warned')) {
+                const confirmEdit = confirm("Are you sure you want to change Parent Clinic Group/Client Charges/Rate for This Site/Location?");
+                if (!confirmEdit) {
+                    // Reset value to original
+                    const originalValue = $(this).data('original-value') || '';
+                    $(this).val(originalValue);
+                } else {
+                    $(this).data('warned', true);
+                }
+            }
+        });
        
     });
 
@@ -420,19 +432,40 @@ $(document).ready(function () {
             clientData = [];
         }
     }
-
+    function setElementValue(selector, value, defaultValue = 'N/A') {
+        const element = $(selector);
+        if (element.is('input')) {
+            element.val(value || '');
+        } else {
+            element.text(value || defaultValue);
+        }
+    }
     function populateClientDetails(clientId) {
         const client = clientData.find(c => c.id == clientId);
         if (client) {
-            $('#per-hour-charge').text(client.per_hour_charge || 'N/A');
-            $('#monthly-charge').text(client.monthly_charge || 'N/A');
-            $('#fix-charge').text(client.fix_charge || 'N/A');
-            $('#per-pt-charge').text(client.per_pt || 'N/A');
-            console.log($('#in-person')); 
-            console.log('In-Person:', client.in_person);
-            $('#in-personc').text(client.in_person || 'N/A');
+            // Check if fields are already populated (assume saved charges from DB if non-empty)
+            const isFieldPopulated = (selector) => !!$(selector).val().trim();
+    
+            if (!isFieldPopulated('#per-hour-charge')) {
+                setElementValue('#per-hour-charge', client.per_hour_charge);
+            }
+            if (!isFieldPopulated('#monthly-charge')) {
+                setElementValue('#monthly-charge', client.monthly_charge);
+            }
+            if (!isFieldPopulated('#fix-charge')) {
+                setElementValue('#fix-charge', client.fix_charge);
+            }
+            if (!isFieldPopulated('#per-pt-charge')) {
+                setElementValue('#per-pt-charge', client.per_pt);
+            }
+            if (!isFieldPopulated('#in-person')) {
+                setElementValue('#in-person', client.in_person);
+            }
         }
     }
+    
+    
+    
 });
 
 $(document).ready(function() {
