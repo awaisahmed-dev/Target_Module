@@ -41,12 +41,13 @@ $this->params['breadcrumbs'][] = $this->title;
             <?=  webvimark\extensions\GridPageSize\GridPageSize::widget([        'pjaxId'=>'time-entry-grid-pjax', 'class'=>'float-right']) ?>
             </div>
         </div>
+        <?php yii\widgets\Pjax::begin([        'id'=>'time-entry-grid-pjax','timeout' => 5000 ]) ?>
 
         <div class="card-body p-0">
 
             <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
             
-            <?php yii\widgets\Pjax::begin([        'id'=>'time-entry-grid-pjax','timeout' => 5000 ]) ?>
+            
 
             <?php  echo $this->render('_search', ['model' => $searchModel]); ?>
     
@@ -164,13 +165,11 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['class' => \common\widgets\ActionColumn::class],
                 ],
             ]); ?>
-
-<?php yii\widgets\Pjax::end() ?>
-    
         </div>
         <div class="card-footer">
             <?php echo getDataProviderSummary($dataProvider) ?>
         </div>
+        <?php yii\widgets\Pjax::end() ?>
     </div>
 
 </div>
