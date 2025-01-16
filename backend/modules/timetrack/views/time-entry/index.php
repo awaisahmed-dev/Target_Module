@@ -31,7 +31,7 @@ $this->params['breadcrumbs'][] = $this->title;
            
             <?php echo Html::a('<i class="fa fa-print"></i> Print', null,
                         ['class' => 'btn btn-primary float-right ml-2', 'data-toggle' => "collapse", 'id' => "grid-print", 
-                            'data'=> GuzzleHttp\json_encode(array('grid_name'=>'time-entry-grid', 'hide_col' => '18,17,16,15,7,5,4',
+                            'data'=> GuzzleHttp\json_encode(array('grid_name'=>'time-entry-grid', 'hide_col' => '21,20,19,18,17,16,7,5,4',
                                 'sub_title'=>'Time Entries List','logo_image' => Yii::$app->user->organization->id, 'main_title' => Yii::$app->user->organization->title)) ]) ?>
 
             <?php echo Html::a('Process Schedule Time Entries', ['create-multiple'], ['class' => 'btn btn-primary']) ?>
@@ -63,13 +63,18 @@ $this->params['breadcrumbs'][] = $this->title;
                 'id'=>'time-entry-grid',
                 'dataProvider' => $dataProvider,
                 'filterModel' => $searchModel,
+                'showFooter' =>true,
                 'columns' => [
                     ['class' => 'yii\grid\SerialColumn'],
 
                     'id',
                     // 'organization_id',
                     ['attribute' => 'contract_id', 'value' => function($model) { return $model->contract->title; }, 'filter' => ArrayHelper::map(Contract::find()->getContractsList()->all(), 'id', 'title'),],
-                    ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; },'filter' => ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'), 'visible'=> Yii::$app->user->role != "provider"],
+                    ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; },'filter' => ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'), 'visible'=> Yii::$app->user->role != "provider",
+                    'footer' => Yii::$app->request->get('TimeEntrySearch')['provider_id']?
+                    'Provider Total'
+                    :""
+                    ],
                     ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'filter' => ArrayHelper::map(Client::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'), 'visible'=> Yii::$app->user->role != "client"],
                     ['attribute' => 'location_id', 'value' => function($model) { return $model->location->name; }, 'filter' => ArrayHelper::map(Location::find()->orderBy(['name' => SORT_ASC])->all(), 'id', 'name'), 'visible'=> Yii::$app->user->role != "client"],
                     'title',
@@ -79,7 +84,25 @@ $this->params['breadcrumbs'][] = $this->title;
                     // ['attribute' =>'client_charge',  'visible'=> Yii::$app->user->role != "provider"],
                     ['attribute' =>'duration', 'format'=>'html', 'value'=> function($model) {  $inPerson = $model->in_person? ' <i class="fa-fw fas fa-user text-success" title="in person"></i>': ""; return $model->duration. $inPerson ; }, 'visible'=> Yii::$app->request->get('TimeEntrySearch')['contract_id'] == null || Contract::findOne(Yii::$app->request->get('TimeEntrySearch')['contract_id'])->type ==0],
                     ['attribute' =>'count', 'visible'=> Yii::$app->request->get('TimeEntrySearch')['contract_id'] == null || Contract::findOne(Yii::$app->request->get('TimeEntrySearch')['contract_id'])->type ==1],
-                    'total_fee:currency',
+                    // 'total_fee:currency',
+                    ['attribute'=>'total_fee', 'format'=>'currency', 
+                        'footer' => Yii::$app->request->get('TimeEntrySearch')['provider_id']?
+                        Yii::$app->formatter->asCurrency( Provider::findOne(Yii::$app->request->get('TimeEntrySearch')['provider_id'])->getTotalFeeSum())
+                        :""
+                    ],
+                    ['attribute'=>'addon_sum', 'format'=>'currency',
+                        'footer' => Yii::$app->request->get('TimeEntrySearch')['provider_id']?
+                        Yii::$app->formatter->asCurrency( Provider::findOne(Yii::$app->request->get('TimeEntrySearch')['provider_id'])->getAddonSum())
+                        :""] ,
+                    ['label'=>'Total', 'format'=>'currency', 'value'=> function($model) { return $model->total_fee + $model->addon_sum; },
+                        'footer' => Yii::$app->request->get('TimeEntrySearch')['provider_id']?
+                        Yii::$app->formatter->asCurrency( Provider::findOne(Yii::$app->request->get('TimeEntrySearch')['provider_id'])->getTotalSum())
+                        :""] ,
+                    ['attribute'=>'rate', 'format'=>'currency', 'label' =>'Client Total',
+                        'footer' => Yii::$app->request->get('TimeEntrySearch')['client_id']?
+                        Yii::$app->formatter->asCurrency( Client::findOne(Yii::$app->request->get('TimeEntrySearch')['client_id'])->getRateSum())
+                        :""
+                    ],
                     [
                         'attribute' => 'start_time',
                         
