@@ -13,11 +13,33 @@ use yii\helpers\ArrayHelper;
 
 $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
 
+// Check user role
+$isAuthorized = Yii::$app->user->can('superadmin') || Yii::$app->user->can('officeadmin');
+
+// Queries for clinic statistics
+$totalActiveClinicGroups = 0;
+$totalActiveLocations = 0;
+
+if ($isAuthorized) {
+    // Get active clinic groups count
+    $totalActiveClinicGroups = (new \yii\db\Query())
+        ->from('clinic_groups')
+        ->where(['status' => 1])
+        ->count();
+
+    // Get active locations count
+    $totalActiveLocations = (new \yii\db\Query())
+        ->from('clinic_locations')
+        ->where(['status' => 1])
+        ->count();
+}
+
 $formatter = Yii::$app->formatter;
 ?>
 
 <?php \yii\widgets\Pjax::begin() ?>
 
+<!-- Existing Stats Widgets -->
 <div class="row">
     <div class="col-lg-3 col-6">
         <div class="small-box bg-info">
@@ -77,143 +99,46 @@ $formatter = Yii::$app->formatter;
     </div>
 </div>
 
-
-
-<h5 class="mb-2 mt-4">Provider Fee Structure</h5>
-
-<div class="row">
-    <div class="col-md-12">
-        <div class="card">
-            <div class="card-header">
-                <h5 class="card-title">Fee Overview & Analytics</h5>
-                <div class="card-tools">
-                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
-                        <i class="fas fa-minus"></i>
-                    </button>
-                    <button type="button" class="btn btn-tool" data-card-widget="remove">
-                        <i class="fas fa-times"></i>
-                    </button>
-                </div>
-            </div>
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-md-8">
-                        <p class="text-center">
-                            <strong>Fee Distribution Analysis</strong>
-                        </p>
-                        <div class="chart">
-                            <canvas id="feeDistributionChart" height="180"></canvas>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <p class="text-center">
-                            <strong>Most Used Fee Types</strong>
-                        </p>
-                        <div class="progress-group">
-                            Hourly Entries Usage
-                            <span class="float-right"><b>82</b>%</span>
-                            <div class="progress progress-sm">
-                                <div class="progress-bar bg-primary" style="width: 82%"></div>
-                            </div>
-                        </div>
-                        <div class="progress-group">
-                            Initial Visits
-                            <span class="float-right"><b>68</b>%</span>
-                            <div class="progress progress-sm">
-                                <div class="progress-bar bg-success" style="width: 68%"></div>
-                            </div>
-                        </div>
-                        <div class="progress-group">
-                            Follow-up Visits
-                            <span class="float-right"><b>75</b>%</span>
-                            <div class="progress progress-sm">
-                                <div class="progress-bar bg-warning" style="width: 75%"></div>
-                            </div>
-                        </div>
-                        <div class="progress-group">
-                            Supervision Hours
-                            <span class="float-right"><b>45</b>%</span>
-                            <div class="progress progress-sm">
-                                <div class="progress-bar bg-danger" style="width: 45%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="card-footer">
-                <div class="row">
-                    <div class="col-sm-3 col-6">
-                        <div class="description-block border-right">
-                            <span class="description-text text-sm">HOURLY </span>
-                            <h5 class="description-header">$150</h5>
-                            <span class="badge badge-success">Standard </span>
-                        </div>
-                    </div>
-                    <div class="col-sm-3 col-6">
-                        <div class="description-block border-right">
-                            <span class="description-text text-sm">DAILY </span>
-                            <h5 class="description-header">$120</h5>
-                            <span class="badge badge-info">Full Day</span>
-                        </div>
-                    </div>
-                    <div class="col-sm-3 col-6">
-                        <div class="description-block border-right">
-                            <span class="description-text text-sm">STUDENT SUPERVISION</span>
-                            <h5 class="description-header">$75</h5>
-                            <span class="badge badge-warning">Per Week</span>
-                        </div>
-                    </div>
-                    <div class="col-sm-3 col-6">
-                        <div class="description-block">
-                            <span class="description-text text-sm">NP SUPERVISION</span>
-                            <h5 class="description-header">$500</h5>
-                            <span class="badge badge-danger">Monthly</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
+<!-- New Clinic Groups and Locations Stats Section -->
+<?php if ($isAuthorized): ?>
 <div class="row">
     <div class="col-12">
         <div class="card bg-gradient-info">
             <div class="card-header border-0">
                 <h3 class="card-title">
-                    <i class="fas fa-clock mr-1"></i>
-                    Additional Fee Details
+                    <i class="fas fa-hospital-alt mr-1"></i>
+                    Clinic Groups & Locations Overview
                 </h3>
             </div>
             <div class="card-body">
                 <div class="row">
-                    <div class="col-md-4">
-                        <div class="info-box bg-gradient-light">
-                            <span class="info-box-icon"><i class="fas fa-user-md"></i></span>
+                    <div class="col-md-6">
+                        <div class="info-box bg-gradient-success">
+                            <span class="info-box-icon"><i class="fas fa-hospital-user"></i></span>
                             <div class="info-box-content">
-                                <span class="info-box-text">Initial Visit</span>
-                                <span class="info-box-number">$300</span>
-                                <span class="progress-description">Description 1</span>
+                                <span class="info-box-text">Total Active Clinic Groups</span>
+                                <span class="info-box-number"><?= $totalActiveClinicGroups ?></span>
+                                <div class="progress">
+                                    <div class="progress-bar" style="width: 100%"></div>
+                                </div>
+                                <span class="progress-description">
+                                    Currently Active Groups
+                                </span>
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-4">
-                        <div class="info-box bg-gradient-light">
-                            <span class="info-box-icon"><i class="fas fa-clipboard-check"></i></span>
+                    <div class="col-md-6">
+                        <div class="info-box bg-gradient-primary">
+                            <span class="info-box-icon"><i class="fas fa-map-marker-alt"></i></span>
                             <div class="info-box-content">
-                                <span class="info-box-text">Follow-up Visit</span>
-                                <span class="info-box-number">$120</span>
-                                <span class="progress-description">Description 2</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="info-box bg-gradient-light">
-                            <span class="info-box-icon"><i class="fas fa-handshake"></i></span>
-                            <div class="info-box-content">
-                                <span class="info-box-text">In-Person </span>
-                                <span class="info-box-number">$180</span>
-                                <span class="progress-description">Description 3</span>
+                                <span class="info-box-text">Total Active Locations/Sites</span>
+                                <span class="info-box-number"><?= $totalActiveLocations ?></span>
+                                <div class="progress">
+                                    <div class="progress-bar" style="width: 100%"></div>
+                                </div>
+                                <span class="progress-description">
+                                    Active Locations Across All Groups
+                                </span>
                             </div>
                         </div>
                     </div>
@@ -222,148 +147,6 @@ $formatter = Yii::$app->formatter;
         </div>
     </div>
 </div>
-<h5 class="mb-2 mt-4">Client Fee Structure</h5>
-
-<div class="row">
-    <div class="col-md-12">
-        <div class="card">
-            <div class="card-header">
-                <h5 class="card-title">Client Fee Overview</h5>
-                <div class="card-tools">
-                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
-                        <i class="fas fa-minus"></i>
-                    </button>
-                    <button type="button" class="btn btn-tool" data-card-widget="remove">
-                        <i class="fas fa-times"></i>
-                    </button>
-                </div>
-            </div>
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-md-8">
-                        <p class="text-center">
-                            <strong>Client Fee Distribution</strong>
-                        </p>
-                        <div class="chart">
-                            <canvas id="clientFeeChart" height="180"></canvas>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <p class="text-center">
-                            <strong>Fee Type Usage</strong>
-                        </p>
-                        <div class="progress-group">
-                            Hourly Charges
-                            <span class="float-right"><b>78</b>%</span>
-                            <div class="progress progress-sm">
-                                <div class="progress-bar bg-primary" style="width: 78%"></div>
-                            </div>
-                        </div>
-                        <div class="progress-group">
-                            Monthly Plans
-                            <span class="float-right"><b>65</b>%</span>
-                            <div class="progress progress-sm">
-                                <div class="progress-bar bg-success" style="width: 65%"></div>
-                            </div>
-                        </div>
-                        <div class="progress-group">
-                            Per Patient
-                            <span class="float-right"><b>70</b>%</span>
-                            <div class="progress progress-sm">
-                                <div class="progress-bar bg-warning" style="width: 70%"></div>
-                            </div>
-                        </div>
-                        <div class="progress-group">
-                            In-Person Visits
-                            <span class="float-right"><b>55</b>%</span>
-                            <div class="progress progress-sm">
-                                <div class="progress-bar bg-danger" style="width: 55%"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="card-footer">
-                <div class="row">
-                    <div class="col-sm-3 col-6">
-                        <div class="description-block border-right">
-                            <span class="description-text text-sm">PER HOUR</span>
-                            <h5 class="description-header">$200</h5>
-                            <span class="badge badge-primary">Hourly </span>
-                        </div>
-                    </div>
-                    <div class="col-sm-3 col-6">
-                        <div class="description-block border-right">
-                            <span class="description-text text-sm">MONTHLY</span>
-                            <h5 class="description-header">$2500</h5>
-                            <span class="badge badge-success">Monthly Plan</span>
-                        </div>
-                    </div>
-                    <div class="col-sm-3 col-6">
-                        <div class="description-block border-right">
-                            <span class="description-text text-sm">PER PATIENT</span>
-                            <h5 class="description-header">$150</h5>
-                            <span class="badge badge-warning">Per Case</span>
-                        </div>
-                    </div>
-                    <div class="col-sm-3 col-6">
-                        <div class="description-block">
-                            <span class="description-text text-sm">IN-PERSON</span>
-                            <h5 class="description-header">$250</h5>
-                            <span class="badge badge-danger">Visit </span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="row">
-    <div class="col-12">
-        <div class="card bg-gradient-success">
-            <div class="card-header border-0">
-                <h3 class="card-title">
-                    <i class="fas fa-dollar-sign mr-1"></i>
-                    Additional Client s
-                </h3>
-            </div>
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-md-4">
-                        <div class="info-box bg-gradient-light">
-                            <span class="info-box-icon"><i class="fas fa-clock"></i></span>
-                            <div class="info-box-content">
-                                <span class="info-box-text">Daily </span>
-                                <span class="info-box-number">$800</span>
-                                <span class="progress-description">Fixed Day Charge</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="info-box bg-gradient-light">
-                            <span class="info-box-icon"><i class="fas fa-calendar-alt"></i></span>
-                            <div class="info-box-content">
-                                <span class="info-box-text">Monthly Package</span>
-                                <span class="info-box-number">$3000</span>
-                                <span class="progress-description">Unlimited Access</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="info-box bg-gradient-light">
-                            <span class="info-box-icon"><i class="fas fa-user-friends"></i></span>
-                            <div class="info-box-content">
-                                <span class="info-box-text">In-Person</span>
-                                <span class="info-box-number">$350</span>
-                                <span class="progress-description">Per Session</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+<?php endif; ?>
 
 <?php \yii\widgets\Pjax::end() ?>
