@@ -29,23 +29,21 @@ class DashboardController extends AdminDefaultController
     $activeLocationCount = \backend\modules\general_options\models\Location::find()->where(['status' => 1])->count();
     $totalActiveProviders = Provider::find()->where(['status' => 1])->count();
     $providersByState = Provider::find()
-            ->select(['state_id', 'COUNT(*) AS count'])
-            ->where(['status' => 1])
-            ->groupBy('state_id')
-            ->asArray()
-            ->all();
-
-        // Providers by Title
-        $providersByTitle = Provider::find()
-            ->select(['title', 'COUNT(*) AS count'])
-            ->where(['status' => 1])
-            ->groupBy('title')
-            ->asArray()
-            ->all();
-        $dataProvider->sort = [
-            'defaultOrder' => ['created_at' => SORT_DESC]
-        ];
-
+    ->select(['COALESCE(s.state_name, "Unassigned") as state', 'COUNT(*) AS count'])
+    ->leftJoin('states s', 'provider.state_id = s.id')
+    ->where(['provider.status' => 1])
+    ->andWhere(['provider.organization_id' => 15])
+    ->groupBy('s.state_name')
+    ->asArray()
+    ->all();
+$providersByTitle = Provider::find()
+    ->select(['COALESCE(title, "Unspecified") as title', 'COUNT(*) AS count'])
+    ->where(['status' => 1])
+    ->andWhere(['organization_id' => 15])  // Keeping organization filter consistent
+    ->andWhere(['IS NOT', 'title', null])
+    ->groupBy('title')
+    ->asArray()
+    ->all();
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
