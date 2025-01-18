@@ -5,6 +5,7 @@ use backend\models\search\TimelineEventSearch;
 use webvimark\components\AdminDefaultController;
 use Yii;
 use yii\web\Controller;
+use \backend\modules\timetrack\models\Provider;
 
 /**
  * Description of DashboardController
@@ -24,6 +25,23 @@ class DashboardController extends AdminDefaultController
     {
         $searchModel = new TimelineEventSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+        $activeClinicGroupCount = \backend\modules\timetrack\models\Client::find()->where(['status' => 1])->count();
+    $activeLocationCount = \backend\modules\general_options\models\Location::find()->where(['status' => 1])->count();
+    $totalActiveProviders = Provider::find()->where(['status' => 1])->count();
+    $providersByState = Provider::find()
+            ->select(['state_id', 'COUNT(*) AS count'])
+            ->where(['status' => 1])
+            ->groupBy('state_id')
+            ->asArray()
+            ->all();
+
+        // Providers by Title
+        $providersByTitle = Provider::find()
+            ->select(['title', 'COUNT(*) AS count'])
+            ->where(['status' => 1])
+            ->groupBy('title')
+            ->asArray()
+            ->all();
         $dataProvider->sort = [
             'defaultOrder' => ['created_at' => SORT_DESC]
         ];
@@ -31,6 +49,11 @@ class DashboardController extends AdminDefaultController
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
+            'activeClinicGroupCount' => $activeClinicGroupCount,
+            'activeLocationCount' => $activeLocationCount,
+            'totalActiveProviders' => $totalActiveProviders,
+            'providersByState' => $providersByState,
+            'providersByTitle' => $providersByTitle,
         ]);
     }
     

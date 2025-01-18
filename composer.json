@@ -59,7 +59,8 @@
     "rmrevin/yii2-fontawesome": "^3.4",
     "kartik-v/yii2-widgets": "^3.4",
     "webvimark/module-user-management": "^1.0",
-    "wbraganca/yii2-dynamicform": "*"
+    "wbraganca/yii2-dynamicform": "*",
+    "miloschuman/yii2-highcharts-widget": "*"
   },
   "require-dev": {
     "yiisoft/yii2-gii": "^2.0.0",
