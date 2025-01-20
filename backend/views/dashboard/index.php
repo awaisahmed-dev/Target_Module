@@ -90,71 +90,12 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
 
 <?php
 $this->registerJsFile('https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.js', ['position' => \yii\web\View::POS_HEAD]);
-?>
 
-<?php
+// Pass chart data to JS
 $stateData = json_encode(array_column($providersByState, 'state'));
 $stateCounts = json_encode(array_column($providersByState, 'count'));
 $titleData = json_encode(array_column($providersByTitle, 'title'));
 $titleCounts = json_encode(array_column($providersByTitle, 'count'));
 
-$js = <<<JS
-document.addEventListener('DOMContentLoaded', function () {
-    // Bar Chart
-    const barCtx = document.getElementById('barChart').getContext('2d');
-    new Chart(barCtx, {
-        type: 'bar',
-        data: {
-            labels: $stateData,
-            datasets: [{
-                label: 'Number of Providers',
-                data: $stateCounts,
-                backgroundColor: 'rgba(40, 167, 69, 0.8)',
-                borderColor: 'rgba(40, 167, 69, 1)',
-                borderWidth: 1
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    ticks: {
-                        stepSize: 1
-                    }
-                }
-            }
-        }
-    });
-
-    // Pie Chart
-    const pieCtx = document.getElementById('pieChart').getContext('2d');
-    new Chart(pieCtx, {
-        type: 'pie',
-        data: {
-            labels: $titleData,
-            datasets: [{
-                data: $titleCounts,
-                backgroundColor: [
-                    '#f56954', '#00a65a', '#f39c12', '#00c0ef', '#3c8dbc', '#d2d6de',
-                    '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF', '#FF9F40'
-                ]
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: {
-                    position: 'right',
-                    display: true
-                }
-            }
-        }
-    });
-});
-JS;
-
-$this->registerJs($js, \yii\web\View::POS_END);
+$this->registerJs("window.chartData = {stateData: $stateData, stateCounts: $stateCounts, titleData: $titleData, titleCounts: $titleCounts};", \yii\web\View::POS_HEAD);
 ?>
