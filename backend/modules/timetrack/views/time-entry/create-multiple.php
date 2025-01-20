@@ -103,9 +103,10 @@ $this->params['breadcrumbs'][] = $this->title;
                         <b> In Person </b>
                     </div>
                 </div>   
-                <?php foreach($schedules as $key=> $modelSchedule): ?>
-                     <?php 
-                        $modelsEntries[$key] = new backend\modules\timetrack\models\TimeEntry();
+                <?php 
+                $key = 0;
+                foreach($schedules as $ikey=> $modelSchedule): ?>
+                     <?php  $modelsEntries[$key] = new backend\modules\timetrack\models\TimeEntry();
                         
 						$modelsEntries[$key]->schedule_id = $modelSchedule["schedule"]->id;
 						$modelsEntries[$key]->provider_id = $modelSchedule["schedule"]->provider_id;
@@ -151,7 +152,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 <?php if($modelSchedule["is_exists"] == 1 or $modelSchedule["is_time_off"] == 1 ):?>        
                     <div class="row <?php if($modelSchedule["is_exists"] == 1):?> bg-success <?php elseif($modelSchedule["is_time_off"] == 1): ?> bg-gray<?php endif;?>" >
                         <div class="col-md-2">
-                                <?php echo $key+1 .". "; echo $modelSchedule['schedule']->location->name;?>
+                                <?php  echo $modelSchedule['schedule']->location->name;?>
                         
                         </div> 
                         
@@ -213,7 +214,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             
                     </div>    
                <?php endif;?>
-            <?php endforeach;?>    
+            <?php  if($modelSchedule["is_exists"] != 1 and $modelSchedule["is_time_off"] != 1 ){  $key++;; } endforeach;?>    
             </div>
             <div class="card-footer">
                 <?php echo Html::submitButton($model->isNewRecord ? 'Submit Time Entries' : 'Update', ['class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
