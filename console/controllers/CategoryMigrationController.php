@@ -9,17 +9,17 @@ use yii\db\Expression;
 use yii\helpers\Console;
 
 /**
- * Migrates categories from one organization to another
+ * Copies new categories from one organization to another without redundancy.
  */
 class CategoryMigrationController extends Controller
 {
     /**
-     * 
+     * Copies new categories from source organization to target organization.
+     *
      * @return int Exit code
      */
-    public function actionMove()
+    public function actionCopy()
     {
-
         $fromOrganizationId = $this->prompt(
             "Enter the source organization ID:",
             [
@@ -30,7 +30,6 @@ class CategoryMigrationController extends Controller
                 'error' => 'Organization ID must be a number.'
             ]
         );
-
 
         $toOrganizationId = $this->prompt(
             "Enter the target organization ID:",
@@ -43,7 +42,6 @@ class CategoryMigrationController extends Controller
             ]
         );
 
-
         if ($fromOrganizationId == $toOrganizationId) {
             $this->stderr("Error: Source and target organization IDs must be different.\n", Console::FG_RED);
             return ExitCode::DATAERR;
@@ -52,7 +50,7 @@ class CategoryMigrationController extends Controller
         $transaction = Yii::$app->db->beginTransaction();
 
         try {
-
+            // Check if source organization exists
             $fromExists = Yii::$app->db->createCommand('
                 SELECT COUNT(*) FROM organization WHERE id = :id
             ', [':id' => $fromOrganizationId])->queryScalar();
@@ -61,7 +59,7 @@ class CategoryMigrationController extends Controller
                 throw new \Exception("Source organization with ID {$fromOrganizationId} does not exist");
             }
 
-
+            // Check if target organization exists
             $toExists = Yii::$app->db->createCommand('
                 SELECT COUNT(*) FROM organization WHERE id = :id
             ', [':id' => $toOrganizationId])->queryScalar();
@@ -70,22 +68,53 @@ class CategoryMigrationController extends Controller
                 throw new \Exception("Target organization with ID {$toOrganizationId} does not exist");
             }
 
+            // Fetch all active categories from source organization
+            $categories = Yii::$app->db->createCommand('
+                SELECT * FROM category WHERE organization_id = :id AND status = 1
+            ', [':id' => $fromOrganizationId])->queryAll();
 
-            $updated = Yii::$app->db->createCommand()
-                ->update('category', [
-                    'organization_id' => $toOrganizationId,
-                    'updated_at' => new Expression('UNIX_TIMESTAMP()'),
-                    'updated_by' => 1
-                ], [
-                    'status' => 1,
-                    'organization_id' => $fromOrganizationId,
-                ])
-                ->execute();
+            if (empty($categories)) {
+                throw new \Exception("No active categories found for source organization ID: {$fromOrganizationId}");
+            }
+
+            $insertedCount = 0;
+            $timestamp = new Expression('UNIX_TIMESTAMP()');
+
+            foreach ($categories as $category) {
+                // Check if the category already exists in the target organization
+                $exists = Yii::$app->db->createCommand('
+                    SELECT COUNT(*) FROM category 
+                    WHERE organization_id = :organizationId 
+                    AND name = :name 
+                    AND status = 1
+                ', [
+                    ':organizationId' => $toOrganizationId,
+                    ':name' => $category['name']
+                ])->queryScalar();
+
+                if (!$exists) {
+                    // Insert the category if it doesn't already exist
+                    Yii::$app->db->createCommand()
+                        ->insert('category', [
+                            'organization_id' => $toOrganizationId,
+                            'name' => $category['name'],
+                            'description' => $category['description'], // Adjust for actual columns
+                            'status' => $category['status'],
+                            'created_at' => $timestamp,
+                            'created_by' => 1,
+                            'updated_at' => $timestamp,
+                            'updated_by' => 1
+                        ])
+                        ->execute();
+
+                    $insertedCount++;
+                }
+            }
 
             $transaction->commit();
 
             $this->stdout(
-                "Successfully moved {$updated} categories from organization ID: {$fromOrganizationId} to organization ID: {$toOrganizationId}\n",
+                "Successfully copied {$insertedCount} new categories from organization ID: {$fromOrganizationId} to organization ID: {$toOrganizationId}\n",
                 Console::FG_GREEN
             );
 
