@@ -302,7 +302,7 @@ $logEntries[] = [
                                 || 'location' === Yii::$app->controller->id  || 'client' === Yii::$app->controller->id || 'provider' === Yii::$app->controller->id
                                 || 'credentials' === Yii::$app->controller->id
                                 ),
-                            'visible' => Yii::$app->user->can('view-general_permission'),
+                            'visible' => Yii::$app->user->can('view-general_options'),
 
                             'items' => [
                                 [
