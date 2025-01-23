@@ -302,7 +302,7 @@ $logEntries[] = [
                                 || 'location' === Yii::$app->controller->id  || 'client' === Yii::$app->controller->id || 'provider' === Yii::$app->controller->id
                                 || 'credentials' === Yii::$app->controller->id
                                 ),
-                            
+                            'visible' => Yii::$app->user->can('view-general_permission'),
 
                             'items' => [
                                 [
@@ -338,7 +338,7 @@ $logEntries[] = [
                                     'url' => ['/general-options/location/index'],
                                     'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
                                     'active' => Yii::$app->controller->id === 'location',
-                                    'visible' => Yii::$app->user->can('general_permission'),
+                                    'visible' => Yii::$app->user->can('manageLocation'),
                                 ],
                                 [
                                     'label' => Yii::t('backend', 'Providers'),
@@ -591,7 +591,7 @@ $logEntries[] = [
                             'url' => ['/user-management/user'],
                             'icon' => FAS::icon('user', ['class' => ['nav-icon']]),
                             'active' => Yii::$app->controller->id === 'page',
-                            'visible' => Yii::$app->user->can('trackAdmin'),
+                            'visible' => Yii::$app->user->can('viewUsers'),
                         ],
                         [
                             'label' => Yii::t('backend', 'RBAC'),
