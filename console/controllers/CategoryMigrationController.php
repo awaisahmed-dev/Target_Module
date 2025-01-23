@@ -98,7 +98,7 @@ class CategoryMigrationController extends Controller
                         ->insert('category', [
                             'organization_id' => $toOrganizationId,
                             'name' => $category['name'],
-                            'description' => $category['description'], // Adjust for actual columns
+                            'details' => $category['details'], // Adjust for actual columns
                             'status' => $category['status'],
                             'created_at' => $timestamp,
                             'created_by' => 1,
