@@ -22,13 +22,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 <div class="card-header">
                     <div class="text-left">
                         <?= Html::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
-                        <?= Html::a('Delete', ['delete', 'id' => $model->id], [
-                            'class' => 'btn btn-danger',
-                            'data' => [
-                                'confirm' => 'Are you sure you want to delete this item?',
-                                'method' => 'post',
-                            ],
-                        ]) ?>
+                       
                         <?= Html::a('Add Location', ['/general-options/location/create'], ['class' => 'btn btn-success float-right']) ?>
                     </div>
                 </div>
