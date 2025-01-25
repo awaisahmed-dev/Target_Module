@@ -207,7 +207,7 @@ public function getSupervisor()
         // return $this->timeEntries->sum('(UNIX_TIMESTAMP(end_time)-UNIX_TIMESTAMP(start_time))/3600')->where(['status' => 1, 'is_locked'=>0]);
         return TimeEntry::find()
         ->where(['provider_id' => $this->id])
-        ->andWhere(['status' => 1, 'is_locked'=>NULL])
+        ->andWhere(['status' => 1, 'is_locked'=>0])
         ->sum('(UNIX_TIMESTAMP(end_time)-UNIX_TIMESTAMP(start_time))/3600')
         ;
     }

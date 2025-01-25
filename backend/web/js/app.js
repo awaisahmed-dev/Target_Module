@@ -15,14 +15,15 @@ $(function() {
                 + (currentdate.getMonth()+1)  + "-" 
                 + currentdate.getFullYear();
         
-    $('#grid-print, .grid-print').on('click', function(){
+    $('#grid-print, .grid-print').on('click', function(e){
      
-     
+     event.preventDefault();
 //   $('table').attr('border','1');
    var grid = $(this).attr('data');
    
    var gridData = $.parseJSON(grid);
    
+   var printType = gridData.printType;
    var gridName = gridData.grid_name;
    var mainTitle = gridData.main_title;
    var logoImage = gridData.logo_image;
@@ -44,6 +45,8 @@ $(function() {
   $('#'+gridName+'-filters').hide();
   $('.non-print').hide();
   $('.print-only').show();
+  if(printType == "client-print") $('.client-non-print').hide();
+  if(printType == "provider-print") $('.provider-non-print').hide();
 //   $('table tr td:nth-child(9), th:nth-child(9)').hide()// gr
 
    $.each(gridColToHide, function(index, val){

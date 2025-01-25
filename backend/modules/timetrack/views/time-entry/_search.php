@@ -2,7 +2,9 @@
 
 use yii\helpers\Html;
 use yii\bootstrap4\ActiveForm;
-
+use yii\helpers\ArrayHelper;
+use backend\modules\timetrack\models\Provider;
+use backend\modules\timetrack\models\Client;
 /**
  * @var yii\web\View $this
  * @var backend\modules\timetrack\models\TimeEntry $model
@@ -33,6 +35,19 @@ use yii\bootstrap4\ActiveForm;
         <?php echo Html::label("Year"); ?>
         <?php echo Html::dropDownList('_year', Yii::$app->request->get('_year')?Yii::$app->request->get('_year'):date('Y') , Yii::$app->params['_years'],
                         ['prompt' => 'Select Year', 'class' => 'form-control']) ?>                
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">        
+        <?php echo $form->field($model, 'provider_id')
+            ->dropdownList(ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'),
+                ['prompt' => 'Select Provider'])?>
+                    
+        </div>
+        <div class="col-md-6">
+        <?php echo $form->field($model, 'client_id')
+            ->dropdownList(ArrayHelper::map(Client::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'),
+                ['prompt' => 'Select Client'])?>               
         </div>
     </div>
     

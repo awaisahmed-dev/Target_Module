@@ -83,6 +83,7 @@ class TimeEntry extends \yii\db\ActiveRecord
             'organization_id' => 'Organization ID',
             'provider_id' => 'Provider',
             'client_id' => 'Clinic Group/Clients',
+            'location_id' => 'Location',
             'title' => ' Title/Label',
             'details' => 'Details',
             'contract_id' => 'Contract',
@@ -196,6 +197,17 @@ class TimeEntry extends \yii\db\ActiveRecord
     { // This validates contract and location selectio for non scheduled time entries
         if($this->client_id != Location::findOne($this->location_id)->client_id )
         $this->addError($attribute, Yii::t('user', 'You entered an location not relevant to contract.'));
+    }
+
+    public static function getTotal($provider, $fieldName)
+    {
+        $total = 0;
+
+        foreach ($provider as $item) {
+            $total += $item[$fieldName];
+        }
+
+        return $total;
     }
 
         /**

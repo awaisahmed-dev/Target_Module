@@ -6,6 +6,7 @@ use backend\modules\timetrack\models\Provider;
 use backend\modules\timetrack\models\Client;
 use backend\modules\general_options\models\Location;
 use backend\modules\timetrack\models\Contract;
+use backend\modules\timetrack\models\TimeEntry;
 use yii\helpers\ArrayHelper;
 use webvimark\extensions\GridPageSize\GridPageSize;
 use yii\helpers\Url;
@@ -27,14 +28,21 @@ $this->params['breadcrumbs'][] = $this->title;
     <div class="card">
         <div class="card-header">
             <?php echo Html::a('Create Time Entry', ['create'], ['class' => 'btn btn-success']) ?>
-
-           
-            <?php echo Html::a('<i class="fa fa-print"></i> Print', null,
-                        ['class' => 'btn btn-primary float-right ml-2', 'data-toggle' => "collapse", 'id' => "grid-print", 
-                            'data'=> GuzzleHttp\json_encode(array('grid_name'=>'time-entry-grid', 'hide_col' => '21,20,19,18,17,16,7,5,4',
-                                'sub_title'=>'Time Entries List','logo_image' => Yii::$app->user->organization->id, 'main_title' => Yii::$app->user->organization->title)) ]) ?>
-
             <?php echo Html::a('Process Schedule Time Entries', ['create-multiple'], ['class' => 'btn btn-primary']) ?>
+
+            <div class="dropdown float-right ml-2">
+                <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
+                <i class="fa fa-print"></i> Print 
+                </button>
+                <div class="dropdown-menu">
+                    <a href="null"class="dropdown-item grid-print" data= '<?php echo GuzzleHttp\json_encode(array('grid_name'=>'time-entry-grid', 'hide_col' => '100', 'printType'=>'all', 
+                    'sub_title'=>'Time Entries List','logo_image' => Yii::$app->user->organization->id, 'main_title' => Yii::$app->user->organization->title)) ?>' >All</a>
+                    <a href="null"class="dropdown-item grid-print" data= '<?php echo GuzzleHttp\json_encode(array('grid_name'=>'time-entry-grid', 'hide_col' => '100', 'printType'=>'client-print', 
+                    'sub_title'=>'Time Entries List','logo_image' => Yii::$app->user->organization->id, 'main_title' => Yii::$app->user->organization->title)) ?>' >Client</a>
+                    <a href="null"class="dropdown-item grid-print" data= '<?php echo GuzzleHttp\json_encode(array('grid_name'=>'time-entry-grid', 'hide_col' => '100', 'printType'=>'provider-print', 
+                    'sub_title'=>'Time Entries List','logo_image' => Yii::$app->user->organization->id, 'main_title' => Yii::$app->user->organization->title )) ?>' >Provider</a>
+                </div>
+            </div>
 
             <?php echo Html::a('Process Payments', ['index?process=1'], ['class' => 'btn btn-success float-right']) ?>
             <div class="ml-2 mr-2 float-right">
@@ -47,11 +55,8 @@ $this->params['breadcrumbs'][] = $this->title;
 
             <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
             
-            
-
             <?php  echo $this->render('_search', ['model' => $searchModel]); ?>
     
-
             <?php echo GridView::widget([
                 'layout' => "{items}\n{pager}",
                 'options' => [
@@ -70,37 +75,47 @@ $this->params['breadcrumbs'][] = $this->title;
                     'id',
                     // 'organization_id',
                     ['attribute' => 'contract_id', 'value' => function($model) { return $model->contract->title; }, 'filter' => ArrayHelper::map(Contract::find()->getContractsList()->all(), 'id', 'title'),],
-                    ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; },'filter' => ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'), 'visible'=> Yii::$app->user->role != "provider",
+                    ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; },'filter' => ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'), 'visible'=> (Yii::$app->user->role != "provider" && Yii::$app->request->get('TimeEntrySearch')['provider_id'] == null),
                     'footer' => Yii::$app->request->get('TimeEntrySearch')['provider_id']?
                     'Provider Total'
                     :""
                     ],
-                    ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'filter' => ArrayHelper::map(Client::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'), 'visible'=> Yii::$app->user->role != "client"],
+                    ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'filter' => ArrayHelper::map(Client::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'), 'visible'=> Yii::$app->user->role != "client" && Yii::$app->request->get('TimeEntrySearch')['client_id'] == null,],
                     ['attribute' => 'location_id', 'value' => function($model) { return $model->location->name; }, 'filter' => ArrayHelper::map(Location::find()->orderBy(['name' => SORT_ASC])->all(), 'id', 'name'), 'visible'=> Yii::$app->user->role != "client"],
-                    'title',
+                   [ 'attribute' => 'title', 
+                    'contentOptions' => ['class' => 'non-print'],  'headerOptions' => ['class' => 'non-print'] ,  'footerOptions' => ['class' => 'non-print'],
+                   ],
                     // 'details:ntext',
                     
                     // ['attribute'=> 'provider_fee', 'visible'=> Yii::$app->user->role != "client"],
                     // ['attribute' =>'client_charge',  'visible'=> Yii::$app->user->role != "provider"],
-                    ['attribute' =>'duration', 'format'=>'html', 'value'=> function($model) {  $inPerson = $model->in_person? ' <i class="fa-fw fas fa-user text-success" title="in person"></i>': ""; return $model->duration. $inPerson ; }, 'visible'=> Yii::$app->request->get('TimeEntrySearch')['contract_id'] == null || Contract::findOne(Yii::$app->request->get('TimeEntrySearch')['contract_id'])->type ==0],
+                    ['attribute' =>'duration', 'format'=>'html', 'value'=> function($model) {  $inPerson = $model->in_person? ' <i class="fa-fw fas fa-user text-success" title="in person"></i>': ""; return $model->duration. $inPerson ; }, 'visible'=> Yii::$app->request->get('TimeEntrySearch')['contract_id'] == null || Contract::findOne(Yii::$app->request->get('TimeEntrySearch')['contract_id'])->type ==0,
+                        'footer' => Yii::$app->request->get('TimeEntrySearch')['provider_id']?
+                            TimeEntry::getTotal($dataProvider->models, 'duration')
+                            :""
+                    ],
                     ['attribute' =>'count', 'visible'=> Yii::$app->request->get('TimeEntrySearch')['contract_id'] == null || Contract::findOne(Yii::$app->request->get('TimeEntrySearch')['contract_id'])->type ==1],
                     // 'total_fee:currency',
                     ['attribute'=>'total_fee', 'format'=>'currency', 
+                        'contentOptions' => ['class' => 'client-non-print'],  'headerOptions' => ['class' => 'client-non-print'] ,  'footerOptions' => ['class' => 'client-non-print'],
                         'footer' => Yii::$app->request->get('TimeEntrySearch')['provider_id']?
-                        Yii::$app->formatter->asCurrency( Provider::findOne(Yii::$app->request->get('TimeEntrySearch')['provider_id'])->getTotalFeeSum())
+                        Yii::$app->formatter->asCurrency( TimeEntry::getTotal($dataProvider->models, 'total_fee'))
                         :""
                     ],
                     ['attribute'=>'addon_sum', 'format'=>'currency',
+                        'contentOptions' => ['class' => 'client-non-print'],  'headerOptions' => ['class' => 'client-non-print'] ,  'footerOptions' => ['class' => 'client-non-print'],
                         'footer' => Yii::$app->request->get('TimeEntrySearch')['provider_id']?
-                        Yii::$app->formatter->asCurrency( Provider::findOne(Yii::$app->request->get('TimeEntrySearch')['provider_id'])->getAddonSum())
+                        Yii::$app->formatter->asCurrency( TimeEntry::getTotal($dataProvider->models, 'addon_sum'))
                         :""] ,
                     ['label'=>'Total', 'format'=>'currency', 'value'=> function($model) { return $model->total_fee + $model->addon_sum; },
+                        'contentOptions' => ['class' => 'client-non-print'],  'headerOptions' => ['class' => 'client-non-print'] ,  'footerOptions' => ['class' => 'client-non-print'],
                         'footer' => Yii::$app->request->get('TimeEntrySearch')['provider_id']?
-                        Yii::$app->formatter->asCurrency( Provider::findOne(Yii::$app->request->get('TimeEntrySearch')['provider_id'])->getTotalSum())
+                        Yii::$app->formatter->asCurrency( TimeEntry::getTotal($dataProvider->models, 'addon_sum')+TimeEntry::getTotal($dataProvider->models, 'total_fee'))
                         :""] ,
                     ['attribute'=>'rate', 'format'=>'currency', 'label' =>'Client Total',
+                        'contentOptions' => ['class' => 'provider-non-print'],  'headerOptions' => ['class' => 'provider-non-print'] ,  'footerOptions' => ['class' => 'provider-non-print'],
                         'footer' => Yii::$app->request->get('TimeEntrySearch')['client_id']?
-                        Yii::$app->formatter->asCurrency( Client::findOne(Yii::$app->request->get('TimeEntrySearch')['client_id'])->getRateSum())
+                        Yii::$app->formatter->asCurrency( TimeEntry::getTotal($dataProvider->models, 'rate'))
                         :""
                     ],
                     [
@@ -131,7 +146,9 @@ $this->params['breadcrumbs'][] = $this->title;
                             1 => 'Locked',
                             0 => 'New'
                         ],
-                        'format' => 'locklabel', 
+                        'format' => 'locklabel',
+                        // 'contentOptions' => ['class' => 'non-print'],  'headerOptions' => ['class' => 'non-print'] ,  'footerOptions' => ['class' => 'non-print'],
+                         
                     ],
                     [
                         'attribute' => 'status',
@@ -149,6 +166,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         
                         'label' => 'Updated By',
                         'format'=>'userlabel',
+                        'contentOptions' => ['class' => 'non-print'],  'headerOptions' => ['class' => 'non-print'] ,  'footerOptions' => ['class' => 'non-print'],
                         'filter' => \yii\helpers\Html::activeDropDownList($searchModel, 'updated_by', $searchModel->getUserList(), [
                             'prompt' => 'Select User',
                             'class' => 'form-control',
@@ -159,6 +177,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         
                         'label' => 'Created By',
                         'format'=>'userlabel',
+                        'contentOptions' => ['class' => 'non-print'],  'headerOptions' => ['class' => 'non-print'] ,  'footerOptions' => ['class' => 'non-print'],
                         'filter' => \yii\helpers\Html::activeDropDownList($searchModel, 'created_by', $searchModel->getUserList(), [
                             'prompt' => 'Select User',
                             'class' => 'form-control',
@@ -169,6 +188,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         'attribute' => 'updated_at',
                         
                         'format' => 'datetime',
+                        'contentOptions' => ['class' => 'non-print'],  'headerOptions' => ['class' => 'non-print'] ,  'footerOptions' => ['class' => 'non-print'],
                         'filter' => \common\widgets\DateRangePicker::widget([
                             'model' => $searchModel,
                             'attribute' => 'updated_at',
@@ -178,14 +198,18 @@ $this->params['breadcrumbs'][] = $this->title;
                         'attribute' => 'created_at',
                         
                         'format' => 'datetime',
+                        'contentOptions' => ['class' => 'non-print'],  'headerOptions' => ['class' => 'non-print'] ,  'footerOptions' => ['class' => 'non-print'],
                         'filter' => \common\widgets\DateRangePicker::widget([
                             'model' => $searchModel,
                             'attribute' => 'created_at',
+                           
                         ]),
                     ],
                     // 'updated_at',
                     
-                    ['class' => \common\widgets\ActionColumn::class],
+                    ['class' => \common\widgets\ActionColumn::class,
+                    'contentOptions' => ['class' => 'non-print'],  'headerOptions' => ['class' => 'non-print'] ,  'footerOptions' => ['class' => 'non-print'],
+                    ],
                 ],
             ]); ?>
         </div>
