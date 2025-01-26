@@ -38,9 +38,13 @@ $this->params['breadcrumbs'][] = $this->title;
                     <a href="null"class="dropdown-item grid-print" data= '<?php echo GuzzleHttp\json_encode(array('grid_name'=>'time-entry-grid', 'hide_col' => '100', 'printType'=>'all', 
                     'sub_title'=>'Time Entries List','logo_image' => Yii::$app->user->organization->id, 'main_title' => Yii::$app->user->organization->title)) ?>' >All</a>
                     <a href="null"class="dropdown-item grid-print" data= '<?php echo GuzzleHttp\json_encode(array('grid_name'=>'time-entry-grid', 'hide_col' => '100', 'printType'=>'client-print', 
-                    'sub_title'=>'Time Entries List','logo_image' => Yii::$app->user->organization->id, 'main_title' => Yii::$app->user->organization->title)) ?>' >Client</a>
+                    'sub_title'=>'Time Entries List','logo_image' => Yii::$app->user->organization->id, 'main_title' => Yii::$app->user->organization->title, 
+                    'client' =>['_name'=>$client->title, '_phone'=>$client->phone, '_address'=>$client->address],
+                    '_month'=>Yii::$app->params['_months'][Yii::$app->request->get('_month')] , '_year'=>Yii::$app->request->get('_year') )) ?>'>Client</a>
                     <a href="null"class="dropdown-item grid-print" data= '<?php echo GuzzleHttp\json_encode(array('grid_name'=>'time-entry-grid', 'hide_col' => '100', 'printType'=>'provider-print', 
-                    'sub_title'=>'Time Entries List','logo_image' => Yii::$app->user->organization->id, 'main_title' => Yii::$app->user->organization->title )) ?>' >Provider</a>
+                    'sub_title'=>'Time Entries List','logo_image' => Yii::$app->user->organization->id, 'main_title' => Yii::$app->user->organization->title ,
+                     'provider' =>['_name'=>$provider->title, '_dba'=>$provider->user->profile->work_at, '_phone'=>$provider->user->profile->phone, '_address'=>$provider->user->profile->address], 
+                     '_month'=>Yii::$app->params['_months'][Yii::$app->request->get('_month')] , '_year'=>Yii::$app->request->get('_year') )) ?>' >Provider</a>
                 </div>
             </div>
 
@@ -80,7 +84,9 @@ $this->params['breadcrumbs'][] = $this->title;
                     'Provider Total'
                     :""
                     ],
-                    ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'filter' => ArrayHelper::map(Client::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'), 'visible'=> Yii::$app->user->role != "client" && Yii::$app->request->get('TimeEntrySearch')['client_id'] == null,],
+                    ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'filter' => ArrayHelper::map(Client::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'), 'visible'=> Yii::$app->user->role != "client" && Yii::$app->request->get('TimeEntrySearch')['client_id'] == null,
+                    'contentOptions' => ['class' => 'provider-non-print'],  'headerOptions' => ['class' => 'provider-non-print'] ,  'footerOptions' => ['class' => 'provider-non-print'],
+                    ],
                     ['attribute' => 'location_id', 'value' => function($model) { return $model->location->name; }, 'filter' => ArrayHelper::map(Location::find()->orderBy(['name' => SORT_ASC])->all(), 'id', 'name'), 'visible'=> Yii::$app->user->role != "client"],
                    [ 'attribute' => 'title', 
                     'contentOptions' => ['class' => 'non-print'],  'headerOptions' => ['class' => 'non-print'] ,  'footerOptions' => ['class' => 'non-print'],
@@ -90,12 +96,17 @@ $this->params['breadcrumbs'][] = $this->title;
                     // ['attribute'=> 'provider_fee', 'visible'=> Yii::$app->user->role != "client"],
                     // ['attribute' =>'client_charge',  'visible'=> Yii::$app->user->role != "provider"],
                     ['attribute' =>'duration', 'format'=>'html', 'value'=> function($model) {  $inPerson = $model->in_person? ' <i class="fa-fw fas fa-user text-success" title="in person"></i>': ""; return $model->duration. $inPerson ; }, 'visible'=> Yii::$app->request->get('TimeEntrySearch')['contract_id'] == null || Contract::findOne(Yii::$app->request->get('TimeEntrySearch')['contract_id'])->type ==0,
-                        'footer' => Yii::$app->request->get('TimeEntrySearch')['provider_id']?
+                        'footer' => (Yii::$app->request->get('TimeEntrySearch')['provider_id'] or Yii::$app->request->get('TimeEntrySearch')['client_id'])?
                             TimeEntry::getTotal($dataProvider->models, 'duration')
                             :""
                     ],
                     ['attribute' =>'count', 'visible'=> Yii::$app->request->get('TimeEntrySearch')['contract_id'] == null || Contract::findOne(Yii::$app->request->get('TimeEntrySearch')['contract_id'])->type ==1],
-                    // 'total_fee:currency',
+                    
+                    ['attribute'=>'reason_for_change',
+                        'value'=> function($model) {  return $model->reasons[$model->reason_for_change]; }, 
+                        'contentOptions' => ['class' => 'client-non-print'],  'headerOptions' => ['class' => 'client-non-print'] ,  'footerOptions' => ['class' => 'client-non-print'],
+                        'visible'=> ( Yii::$app->request->get('TimeEntrySearch')['provider_id'] != null)
+                    ],    
                     ['attribute'=>'total_fee', 'format'=>'currency', 
                         'contentOptions' => ['class' => 'client-non-print'],  'headerOptions' => ['class' => 'client-non-print'] ,  'footerOptions' => ['class' => 'client-non-print'],
                         'footer' => Yii::$app->request->get('TimeEntrySearch')['provider_id']?
@@ -147,7 +158,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             0 => 'New'
                         ],
                         'format' => 'locklabel',
-                        // 'contentOptions' => ['class' => 'non-print'],  'headerOptions' => ['class' => 'non-print'] ,  'footerOptions' => ['class' => 'non-print'],
+                        'contentOptions' => ['class' => 'non-print'],  'headerOptions' => ['class' => 'non-print'] ,  'footerOptions' => ['class' => 'non-print'],
                          
                     ],
                     [

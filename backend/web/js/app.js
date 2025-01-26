@@ -27,6 +27,8 @@ $(function() {
    var gridName = gridData.grid_name;
    var mainTitle = gridData.main_title;
    var logoImage = gridData.logo_image;
+   var thisMonth = gridData._month;
+   var thisYear = gridData._year;
    var subTitle = gridData.sub_title;
    var subTitleFloat = gridData.sub_title_float;
    var selectedSection, monthSelected ; var tblPadding = gridData.tblPadding;
@@ -45,8 +47,17 @@ $(function() {
   $('#'+gridName+'-filters').hide();
   $('.non-print').hide();
   $('.print-only').show();
-  if(printType == "client-print") $('.client-non-print').hide();
-  if(printType == "provider-print") $('.provider-non-print').hide();
+  if(printType == "client-print"){ $('.client-non-print').hide();
+    clientName = gridData.client._name;
+    clientPhone = gridData.client._phone;
+    clientAddress = gridData.client._address;
+  }
+  if(printType == "provider-print"){ $('.provider-non-print').hide(); 
+    providerName = gridData.provider._name;
+    providerDBA = gridData.provider._dba;
+    providerPhone = gridData.provider._phone;
+    providerAddress = gridData.provider._address;
+    }
 //   $('table tr td:nth-child(9), th:nth-child(9)').hide()// gr
 
    $.each(gridColToHide, function(index, val){
@@ -84,15 +95,40 @@ $(function() {
  var divHead = '<div >'+'<img src="/img/'+logoImage+'.png" alt="LOGO"  width="120pt" align="center" style="padding:0 15px;" >'
                 +'<div style ="font-size:25px; font-weight:bold;text-align: center;" >'
    +mainTitle+' </div>';
-//  divHead+='<h2>Student Admission List From 01st April 2017 to 15th April 2017<h2>';
-  divHead+='<div style="'+subTitleFloat+'; margin:10px"><span style="text-align:left; float:'+subTitleFloat+'; font-size:22px;"><span>'+subTitle +" "+selectedSection
-          +',</span> <span style="font-size:14px;">Date:'+cdate+'</span></span>'
+
+//   divHead+='<div style="'+subTitleFloat+'; margin:10px"><span style="text-align:left; float:'+subTitleFloat+'; font-size:22px;"><span>'+subTitle +" "+selectedSection
+//           +',</span> <span style="font-size:14px;">Date:'+cdate+'</span></span>'
+//             +'</div></div>';
+  
             +'</div></div>';
-    console.log('<html><head>'+stylesheet+'</head><body>'+divHead+"<div style='float:left'>"+divToPrint.innerHTML+'</div></body></html>');
+        if(printType == "client-print" && clientName != null){
+            divHead+='<h2>Confidential Service Invoice </h2>';     
+            divHead+='<div style="margin:2px 15px;"><span style="text-align:left; font-size:22px;">'+ 
+            '<span style="font-size:14px;">Client:'+clientName+'</span>,  </span>'
+                        +'</div></div>';
+            divHead+='<div style="margin:2px 15px;"><span style="text-align:left; font-size:22px;">'+ 
+            '<span style="font-size:14px;">Client Phone:'+clientPhone+'</span>, <span style="font-size:14px;">Client Address:'+clientAddress+'</span></span>'
+                        +'</div></div>';
+        }
+        if(printType == "provider-print" && providerName != null){
+            divHead+='<h2>Confidential Service Invoice </h2>';     
+            divHead+='<div style="margin:2px 15px;"><span style="text-align:left; font-size:22px;">'+ 
+            '<span style="font-size:14px;">Provider:'+providerName+'</span>, <span style="font-size:14px;">DBA:'+providerDBA+'</span>  </span>'
+                        +'</div></div>';
+            divHead+='<div style="margin:2px 15px;"><span style="text-align:left; font-size:22px;">'+ 
+            '<span style="font-size:14px;">Provider Phone:'+providerPhone+'</span>, <span style="font-size:14px;">Provider Address:'+providerAddress+'</span></span>'
+                        +'</div></div>';
+            divHead+='<div style="margin:2px 15px;"><span style="text-align:left; font-size:22px;">'+ 
+            '<span style="font-size:14px;">Month:'+thisMonth+'</span>, <span style="font-size:14px;">Year:'+thisYear+'</span></span>'
+                        +'</div></div>';
+        }
+        divHead+='<div style="margin:2px 15px;"><span style="text-align:right; font-size:22px;">'+ 
+  '<span style="font-size:14px;">Date:'+cdate+'</span> </span>'
+    // console.log('<html><head>'+stylesheet+'</head><body>'+divHead+"<div style='float:left'>"+divToPrint.innerHTML+'</div></body></html>');
   newWin.document.write('<html><head>'+stylesheet+'</head><body>'+divHead+"<div style='float:left'>"+divToPrint.innerHTML+'</div></body></html>');
 
 //  newWin.document.print();
-  newWin.print(); 
+  newWin.print();
 
 //   setTimeout(function(){newWin.close(); $('.pagination').show(); $('.non-print').show(); $('table tr td:last-child').show()
 //    $('table tr th:last-child').show();  $('#student-grid-filters').show();  },8500);
