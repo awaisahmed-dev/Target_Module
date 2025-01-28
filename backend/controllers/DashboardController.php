@@ -29,56 +29,56 @@ class DashboardController extends AdminDefaultController
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $last30Days = (new \DateTime('-30 days'))->format('Y-m-d');
         // Count active clients with time entries
-       // Get the count of active clients with time entries in the last 30 days
-$activeClinicGroupCount = \backend\modules\timetrack\models\Client::find()
-->where(['client.status' => 1])
-->andWhere([
-    'exists',
-    TimeEntry::find()
-        ->select(new Expression('1'))
-        ->where('time_entry.client_id = client.id')
-        ->andWhere(['>=', 'time_entry.created_at', $last30Days])
-])
-->count();
+        // Get the count of active clients with time entries in the last 30 days
+        $activeClinicGroupCount = \backend\modules\timetrack\models\Client::find()
+            ->where(['client.status' => 1])
+            ->andWhere([
+                'exists',
+                TimeEntry::find()
+                    ->select(new Expression('1'))
+                    ->where('time_entry.client_id = client.id')
+                    ->andWhere(['>=', 'time_entry.created_at', $last30Days])
+            ])
+            ->count();
 
-// Get the total number of clients with status = 1
-$totalClients = \backend\modules\timetrack\models\Client::find()
-->where(['status' => 1])
-->count();
+        // Get the total number of clients with status = 1
+        $totalClients = \backend\modules\timetrack\models\Client::find()
+            ->where(['status' => 1])
+            ->count();
 
-// Get the count of active locations with time entries in the last 30 days
-$activeLocationCount = \backend\modules\general_options\models\Location::find()
-->where(['location.status' => 1])
-->andWhere([
-    'exists',
-    TimeEntry::find()
-        ->select(new Expression('1'))
-        ->where('time_entry.location_id = location.id')
-        ->andWhere(['>=', 'time_entry.created_at', $last30Days])
-])
-->count();
+        // Get the count of active locations with time entries in the last 30 days
+        $activeLocationCount = \backend\modules\general_options\models\Location::find()
+            ->where(['location.status' => 1])
+            ->andWhere([
+                'exists',
+                TimeEntry::find()
+                    ->select(new Expression('1'))
+                    ->where('time_entry.location_id = location.id')
+                    ->andWhere(['>=', 'time_entry.created_at', $last30Days])
+            ])
+            ->count();
 
-// Get the total number of locations with status = 1
-$totalLocations = \backend\modules\general_options\models\Location::find()
-->where(['status' => 1])
-->count();
+        // Get the total number of locations with status = 1
+        $totalLocations = \backend\modules\general_options\models\Location::find()
+            ->where(['status' => 1])
+            ->count();
 
-// Get the count of active providers with time entries in the last 30 days
-$activeProviderCount = Provider::find()
-->where(['provider.status' => 1])
-->andWhere([
-    'exists',
-    TimeEntry::find()
-        ->select(new Expression('1'))
-        ->where('time_entry.provider_id = provider.id')
-        ->andWhere(['>=', 'time_entry.created_at', $last30Days])
-])
-->count();
+        // Get the count of active providers with time entries in the last 30 days
+        $activeProviderCount = Provider::find()
+            ->where(['provider.status' => 1])
+            ->andWhere([
+                'exists',
+                TimeEntry::find()
+                    ->select(new Expression('1'))
+                    ->where('time_entry.provider_id = provider.id')
+                    ->andWhere(['>=', 'time_entry.created_at', $last30Days])
+            ])
+            ->count();
 
-// Get the total number of providers with status = 1
-$totalProviders = Provider::find()
-->where(['status' => 1])
-->count();
+        // Get the total number of providers with status = 1
+        $totalProviders = Provider::find()
+            ->where(['status' => 1])
+            ->count();
         $providersByState = Provider::find()
             ->select(['COALESCE(s.state_name, "Unassigned") as state', 'COUNT(*) AS count'])
             ->leftJoin('states s', 'provider.state_id = s.id')
@@ -87,18 +87,18 @@ $totalProviders = Provider::find()
             ->groupBy('s.state_name')
             ->asArray()
             ->all();
-            
 
-            $providersByTitle = (new Query())
-                ->select(['surname' => 'COALESCE(up.surname, "Unspecified")', 'count' => 'COUNT(*)'])
-                ->from(['p' => 'provider'])
-                ->leftJoin(['u' => 'user'], 'p.user_id = u.id')
-                ->leftJoin(['up' => 'user_profile'], 'u.id = up.user_id')
-                ->where(['p.status' => 1])
-                ->andWhere(['p.organization_id' => 15])
-                ->andWhere(['IS NOT', 'up.surname', null])
-                ->groupBy('up.surname')
-                ->all();
+
+        $providersByTitle = (new Query())
+            ->select(['surname' => 'COALESCE(up.surname, "Unspecified")', 'count' => 'COUNT(*)'])
+            ->from(['p' => 'provider'])
+            ->leftJoin(['u' => 'user'], 'p.user_id = u.id')
+            ->leftJoin(['up' => 'user_profile'], 'u.id = up.user_id')
+            ->where(['p.status' => 1])
+            ->andWhere(['p.organization_id' => 15])
+            ->andWhere(['IS NOT', 'up.surname', null])
+            ->groupBy('up.surname')
+            ->all();
 
 
 
@@ -110,9 +110,9 @@ $totalProviders = Provider::find()
             'activeClinicGroupCount' => $activeClinicGroupCount,
             'activeLocationCount' => $activeLocationCount,
             'totalActiveProviders' => $activeProviderCount,
-            'totalProviders'=>$totalProviders,
-            'totalClients'=>$totalClients,
-            'totalLocations'=>$totalLocations,
+            'totalProviders' => $totalProviders,
+            'totalClients' => $totalClients,
+            'totalLocations' => $totalLocations,
             'providersByState' => $providersByState,
             'providersByTitle' => $providersByTitle,
         ]);
