@@ -20,7 +20,7 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
     <div class="col-lg-4">
         <div class="small-box bg-success">
             <div class="inner">
-                <h3><?= $activeProviderCount ?> / <?= $totalProviders ?></h3>
+                <h3><?= $totalActiveProviders ?> / <?= $totalProviders ?></h3>
                 <p>Active Providers</p>
             </div>
             <div class="icon">
