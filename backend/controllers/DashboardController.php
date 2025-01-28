@@ -95,7 +95,6 @@ class DashboardController extends AdminDefaultController
             ->leftJoin(['u' => 'user'], 'p.user_id = u.id')
             ->leftJoin(['up' => 'user_profile'], 'u.id = up.user_id')
             ->where(['p.status' => 1])
-            ->andWhere(['p.organization_id' => 15])
             ->andWhere(['IS NOT', 'up.surname', null])
             ->groupBy('up.surname')
             ->all();
