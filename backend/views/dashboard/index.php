@@ -20,7 +20,7 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
     <div class="col-lg-4">
         <div class="small-box bg-success">
             <div class="inner">
-                <h3><?= $totalActiveProviders ?></h3>
+                <h3><?= $activeProviderCount ?> / <?= $totalProviders ?></h3>
                 <p>Active Providers</p>
             </div>
             <div class="icon">
@@ -34,7 +34,7 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
     <div class="col-lg-4">
         <div class="small-box bg-primary">
             <div class="inner">
-                <h3><?= $activeClinicGroupCount ?></h3>
+                <h3><?= $activeClinicGroupCount ?> / <?= $totalClients ?></h3>
                 <p>Active Clinic Groups</p>
             </div>
             <div class="icon">
@@ -48,7 +48,7 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
     <div class="col-lg-4">
         <div class="small-box bg-secondary">
             <div class="inner">
-                <h3><?= $activeLocationCount ?></h3>
+                <h3><?= $activeLocationCount ?> / <?= $totalLocations?></h3>
                 <p>Active Locations/Sites</p>
             </div>
             <div class="icon">
@@ -94,7 +94,7 @@ $this->registerJsFile('https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.mi
 // Pass chart data to JS
 $stateData = json_encode(array_column($providersByState, 'state'));
 $stateCounts = json_encode(array_column($providersByState, 'count'));
-$titleData = json_encode(array_column($providersByTitle, 'title'));
+$titleData = json_encode(array_column($providersByTitle, 'surname'));
 $titleCounts = json_encode(array_column($providersByTitle, 'count'));
 
 $this->registerJs("window.chartData = {stateData: $stateData, stateCounts: $stateCounts, titleData: $titleData, titleCounts: $titleCounts};", \yii\web\View::POS_HEAD);
