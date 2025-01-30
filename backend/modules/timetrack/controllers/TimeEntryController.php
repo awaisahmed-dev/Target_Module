@@ -55,10 +55,17 @@ class TimeEntryController extends AdminDefaultController
             $this->process();
 
         }
-
+        if(Yii::$app->request->get('TimeEntrySearch')['provider_id'] != null){
+            $provider = Provider::findOne(Yii::$app->request->get('TimeEntrySearch')['provider_id']);
+        }
+        if(Yii::$app->request->get('TimeEntrySearch')['client_id'] != null){
+            $client = Client::findOne(Yii::$app->request->get('TimeEntrySearch')['client_id']);
+        }
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
+            'provider' => $provider,
+            'client' => $client
         ]);
     }
 

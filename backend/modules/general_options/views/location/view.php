@@ -262,7 +262,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <div class="card-header p-2">
                                     <ul class="nav nav-pills">
                                         <li class="nav-item"><a class="nav-link active" href="#time-entries" data-toggle="tab">Time Entries</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="#client-details" data-toggle="tab">Client Details</a></li>
+                                        <li class="nav-item"><a class="nav-link" href="#client-details" data-toggle="tab">Clinic Group/Client Details</a></li>
         
                                     </ul>
                                 </div>

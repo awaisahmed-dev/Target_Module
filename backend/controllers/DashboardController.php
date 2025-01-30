@@ -5,6 +5,7 @@ use backend\models\search\TimelineEventSearch;
 use webvimark\components\AdminDefaultController;
 use Yii;
 use yii\web\Controller;
+use \backend\modules\timetrack\models\Provider;
 
 /**
  * Description of DashboardController
@@ -24,13 +25,33 @@ class DashboardController extends AdminDefaultController
     {
         $searchModel = new TimelineEventSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-        $dataProvider->sort = [
-            'defaultOrder' => ['created_at' => SORT_DESC]
-        ];
-
+        $activeClinicGroupCount = \backend\modules\timetrack\models\Client::find()->where(['status' => 1])->count();
+    $activeLocationCount = \backend\modules\general_options\models\Location::find()->where(['status' => 1])->count();
+    $totalActiveProviders = Provider::find()->where(['status' => 1])->count();
+    $providersByState = Provider::find()
+    ->select(['COALESCE(s.state_name, "Unassigned") as state', 'COUNT(*) AS count'])
+    ->leftJoin('states s', 'provider.state_id = s.id')
+    ->where(['provider.status' => 1])
+    ->andWhere(['provider.organization_id' => 15])
+    ->groupBy('s.state_name')
+    ->asArray()
+    ->all();
+$providersByTitle = Provider::find()
+    ->select(['COALESCE(title, "Unspecified") as title', 'COUNT(*) AS count'])
+    ->where(['status' => 1])
+    ->andWhere(['organization_id' => 15])  // Keeping organization filter consistent
+    ->andWhere(['IS NOT', 'title', null])
+    ->groupBy('title')
+    ->asArray()
+    ->all();
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
+            'activeClinicGroupCount' => $activeClinicGroupCount,
+            'activeLocationCount' => $activeLocationCount,
+            'totalActiveProviders' => $totalActiveProviders,
+            'providersByState' => $providersByState,
+            'providersByTitle' => $providersByTitle,
         ]);
     }
     

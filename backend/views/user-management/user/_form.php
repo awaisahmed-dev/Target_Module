@@ -12,10 +12,13 @@ use webvimark\extensions\BootstrapSwitch\BootstrapSwitch;
  * @var yii\bootstrap\ActiveForm $form
  */
 $rolesArray = ['provider'=>'Provider', 'client'=>'Clinic Group'];
+$rolesArray = ['provider'=>'Provider', 'client'=>'Clinic Group', 'operation-assistant-data-entry'=>'Operation Assistant/ Data Entry'];
 
-if(Yii::$app->user->role =='track-admin')
-$rolesArray = ['general-manager'  =>'General Manager', 'teacher'=>'Teacher', 'accounts-manager'=>'Accounts Manager',
-    'teacher'=>'Teacher', 'user'=>'Student'];
+if(Yii::$app->user->role =='trackAdmin')
+$rolesArray = [''=>'Select User Type', 'provider'=>'Provider', 'client'=>'Clinic Group', 'operation-assistant-data-entry'=>'Operation Assistant/ Data Entry',
+'medical-assistant' => 'Medical Assistant', 'office-admin-scheduler' => 'Office Admin/Scheduler', 'manager-submissions'=>'Manager Submissions',
+'finance-manager'=>'Finance Manager', 'executive-manager'=>'Executive Manager'
+];
 else if(Yii::$app->user->role =='general-manager')
 $rolesArray = ['teacher'=>'Teacher', 'user'=>'Student'
     ];
@@ -80,8 +83,8 @@ $rolesArray = ['teacher'=>'Teacher', 'user'=>'Student'
                  <?php echo HTML::label('User Type ('.$roleName.')','user_role',['class'=>'control-label col-sm-3']); ?>
                
 		
-                <?php         echo HTML::radioList('user_role',$roleName
-                        ,$rolesArray,['class'=> 'col-sm-6']);?>
+                <?php         echo HTML::dropDownList('user_role',$roleName
+                        ,$rolesArray,['class'=> 'col-sm-6 form-control'], ['prompt' => 'Select User Type']);?>
 				<?php if(Yii::$app->user->role == 'student-admin'): ?>		
 				<?= $form->field($model, 'user_student_id')->textInput(['maxlength' => 5, 'autocomplete'=>'off']) ?>
 				<?php endif;?>

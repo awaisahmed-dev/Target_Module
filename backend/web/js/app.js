@@ -15,17 +15,20 @@ $(function() {
                 + (currentdate.getMonth()+1)  + "-" 
                 + currentdate.getFullYear();
         
-    $('#grid-print, .grid-print').on('click', function(){
+    $('#grid-print, .grid-print').on('click', function(e){
      
-     
+     event.preventDefault();
 //   $('table').attr('border','1');
    var grid = $(this).attr('data');
    
    var gridData = $.parseJSON(grid);
    
+   var printType = gridData.printType;
    var gridName = gridData.grid_name;
    var mainTitle = gridData.main_title;
    var logoImage = gridData.logo_image;
+   var thisMonth = gridData._month;
+   var thisYear = gridData._year;
    var subTitle = gridData.sub_title;
    var subTitleFloat = gridData.sub_title_float;
    var selectedSection, monthSelected ; var tblPadding = gridData.tblPadding;
@@ -44,6 +47,17 @@ $(function() {
   $('#'+gridName+'-filters').hide();
   $('.non-print').hide();
   $('.print-only').show();
+  if(printType == "client-print"){ $('.client-non-print').hide();
+    clientName = gridData.client._name;
+    clientPhone = gridData.client._phone;
+    clientAddress = gridData.client._address;
+  }
+  if(printType == "provider-print"){ $('.provider-non-print').hide(); 
+    providerName = gridData.provider._name;
+    providerDBA = gridData.provider._dba;
+    providerPhone = gridData.provider._phone;
+    providerAddress = gridData.provider._address;
+    }
 //   $('table tr td:nth-child(9), th:nth-child(9)').hide()// gr
 
    $.each(gridColToHide, function(index, val){
@@ -72,6 +86,7 @@ $(function() {
   newWin.document.open();
   var stylesheet = '<meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">'
 //         +ifbootstrap(gridData)
+         +'<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"> '  
          +'<style type="text/css"> @media all { body{font-family: Source Sans Pro,Helvetica Neue ,Helvetica,Arial,sans-serif;'
          +' } table, th, td{ font-size: 16px; border-collapse:collapse;          border: 2px solid black;  padding:'+tblPadding+';'
           +'text-align:left;        } a {text-decoration:none; color:black}}  </style>';
@@ -80,15 +95,40 @@ $(function() {
  var divHead = '<div >'+'<img src="/img/'+logoImage+'.png" alt="LOGO"  width="120pt" align="center" style="padding:0 15px;" >'
                 +'<div style ="font-size:25px; font-weight:bold;text-align: center;" >'
    +mainTitle+' </div>';
-//  divHead+='<h2>Student Admission List From 01st April 2017 to 15th April 2017<h2>';
-  divHead+='<div style="'+subTitleFloat+'; margin:10px"><span style="text-align:left; float:'+subTitleFloat+'; font-size:22px;"><span>'+subTitle +" "+selectedSection
-          +',</span> <span style="font-size:14px;">Date:'+cdate+'</span></span>'
+
+//   divHead+='<div style="'+subTitleFloat+'; margin:10px"><span style="text-align:left; float:'+subTitleFloat+'; font-size:22px;"><span>'+subTitle +" "+selectedSection
+//           +',</span> <span style="font-size:14px;">Date:'+cdate+'</span></span>'
+//             +'</div></div>';
+  
             +'</div></div>';
-    console.log('<html><head>'+stylesheet+'</head><body>'+divHead+"<div style='float:left'>"+divToPrint.innerHTML+'</div></body></html>');
+        if(printType == "client-print" && clientName != null){
+            divHead+='<h2>Confidential Service Invoice </h2>';     
+            divHead+='<div style="margin:2px 15px;"><span style="text-align:left; font-size:22px;">'+ 
+            '<span style="font-size:14px;">Client:'+clientName+'</span>,  </span>'
+                        +'</div></div>';
+            divHead+='<div style="margin:2px 15px;"><span style="text-align:left; font-size:22px;">'+ 
+            '<span style="font-size:14px;">Client Phone:'+clientPhone+'</span>, <span style="font-size:14px;">Client Address:'+clientAddress+'</span></span>'
+                        +'</div></div>';
+        }
+        if(printType == "provider-print" && providerName != null){
+            divHead+='<h2>Confidential Service Invoice </h2>';     
+            divHead+='<div style="margin:2px 15px;"><span style="text-align:left; font-size:22px;">'+ 
+            '<span style="font-size:14px;">Provider:'+providerName+'</span>, <span style="font-size:14px;">DBA:'+providerDBA+'</span>  </span>'
+                        +'</div></div>';
+            divHead+='<div style="margin:2px 15px;"><span style="text-align:left; font-size:22px;">'+ 
+            '<span style="font-size:14px;">Provider Phone:'+providerPhone+'</span>, <span style="font-size:14px;">Provider Address:'+providerAddress+'</span></span>'
+                        +'</div></div>';
+            divHead+='<div style="margin:2px 15px;"><span style="text-align:left; font-size:22px;">'+ 
+            '<span style="font-size:14px;">Month:'+thisMonth+'</span>, <span style="font-size:14px;">Year:'+thisYear+'</span></span>'
+                        +'</div></div>';
+        }
+        divHead+='<div style="margin:2px 15px;"><span style="text-align:right; font-size:22px;">'+ 
+  '<span style="font-size:14px;">Date:'+cdate+'</span> </span>'
+    // console.log('<html><head>'+stylesheet+'</head><body>'+divHead+"<div style='float:left'>"+divToPrint.innerHTML+'</div></body></html>');
   newWin.document.write('<html><head>'+stylesheet+'</head><body>'+divHead+"<div style='float:left'>"+divToPrint.innerHTML+'</div></body></html>');
 
 //  newWin.document.print();
-  newWin.print(); 
+  newWin.print();
 
 //   setTimeout(function(){newWin.close(); $('.pagination').show(); $('.non-print').show(); $('table tr td:last-child').show()
 //    $('table tr th:last-child').show();  $('#student-grid-filters').show();  },8500);
@@ -364,6 +404,18 @@ $(document).ready(function () {
         } else {
             $('.client-details').hide();
         }
+        $('.charge-input').on('input', function () {
+            if (!$(this).data('warned')) {
+                const confirmEdit = confirm("Are you sure you want to change Parent Clinic Group/Client Charges/Rate for This Site/Location?");
+                if (!confirmEdit) {
+                    // Reset value to original
+                    const originalValue = $(this).data('original-value') || '';
+                    $(this).val(originalValue);
+                } else {
+                    $(this).data('warned', true);
+                }
+            }
+        });
        
     });
 
@@ -420,19 +472,40 @@ $(document).ready(function () {
             clientData = [];
         }
     }
-
+    function setElementValue(selector, value, defaultValue = 'N/A') {
+        const element = $(selector);
+        if (element.is('input')) {
+            element.val(value || '');
+        } else {
+            element.text(value || defaultValue);
+        }
+    }
     function populateClientDetails(clientId) {
         const client = clientData.find(c => c.id == clientId);
         if (client) {
-            $('#per-hour-charge').text(client.per_hour_charge || 'N/A');
-            $('#monthly-charge').text(client.monthly_charge || 'N/A');
-            $('#fix-charge').text(client.fix_charge || 'N/A');
-            $('#per-pt-charge').text(client.per_pt || 'N/A');
-            console.log($('#in-person')); 
-            console.log('In-Person:', client.in_person);
-            $('#in-personc').text(client.in_person || 'N/A');
+            // Check if fields are already populated (assume saved charges from DB if non-empty)
+            const isFieldPopulated = (selector) => !!$(selector).val().trim();
+    
+            if (!isFieldPopulated('#per-hour-charge')) {
+                setElementValue('#per-hour-charge', client.per_hour_charge);
+            }
+            if (!isFieldPopulated('#monthly-charge')) {
+                setElementValue('#monthly-charge', client.monthly_charge);
+            }
+            if (!isFieldPopulated('#fix-charge')) {
+                setElementValue('#fix-charge', client.fix_charge);
+            }
+            if (!isFieldPopulated('#per-pt-charge')) {
+                setElementValue('#per-pt-charge', client.per_pt);
+            }
+            if (!isFieldPopulated('#in-person')) {
+                setElementValue('#in-person', client.in_person);
+            }
         }
     }
+    
+    
+    
 });
 
 $(document).ready(function() {
@@ -499,4 +572,99 @@ $(document).ready(function () {
 
   
     highlightSelectedType();
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+    const contractDropdown = document.getElementById('contract-id-dropdown');
+    const locationDropdown = document.getElementById('location-id-dropdown');
+
+    contractDropdown.addEventListener('change', function () {
+        const selectedOption = this.options[this.selectedIndex];
+        const locationDataEncoded = selectedOption.getAttribute('data-locations');
+        console.log('Encoded Data:', locationDataEncoded); // Debugging
+
+        // Clear and reset location dropdown
+        locationDropdown.innerHTML = '<option value="">Select Location</option>';
+
+        if (locationDataEncoded) {
+            try {
+                // Decode HTML entities in data-locations
+                const parser = new DOMParser();
+                const decodedString = parser.parseFromString(locationDataEncoded, 'text/html').body.textContent;
+                console.log('Decoded String:', decodedString); // Debugging
+
+                // Parse decoded JSON string
+                const locations = JSON.parse(decodedString);
+                console.log('Parsed Locations:', locations); // Debugging
+
+                // Populate the location dropdown
+                locations.forEach(location => {
+                    const option = document.createElement('option');
+                    option.value = location.id;
+                    option.textContent = location.name;
+                    locationDropdown.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error processing locations:', error);
+            }
+        }
+    });
+});
+document.addEventListener('DOMContentLoaded', function () {
+    // Retrieve chart data from the global variable
+    const { stateData, stateCounts, titleData, titleCounts } = window.chartData;
+
+    // Bar Chart
+    const barCtx = document.getElementById('barChart').getContext('2d');
+    new Chart(barCtx, {
+        type: 'bar',
+        data: {
+            labels: stateData,
+            datasets: [{
+                label: 'Number of Providers',
+                data: stateCounts,
+                backgroundColor: 'rgba(40, 167, 69, 0.8)',
+                borderColor: 'rgba(40, 167, 69, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1
+                    }
+                }
+            }
+        }
+    });
+
+    // Pie Chart
+    const pieCtx = document.getElementById('pieChart').getContext('2d');
+    new Chart(pieCtx, {
+        type: 'pie',
+        data: {
+            labels: titleData,
+            datasets: [{
+                data: titleCounts,
+                backgroundColor: [
+                    '#f56954', '#00a65a', '#f39c12', '#00c0ef', '#3c8dbc', '#d2d6de',
+                    '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF', '#FF9F40'
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'right',
+                    display: true
+                }
+            }
+        }
+    });
 });

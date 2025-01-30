@@ -83,6 +83,7 @@ class TimeEntry extends \yii\db\ActiveRecord
             'organization_id' => 'Organization ID',
             'provider_id' => 'Provider',
             'client_id' => 'Clinic Group/Clients',
+            'location_id' => 'Location',
             'title' => ' Title/Label',
             'details' => 'Details',
             'contract_id' => 'Contract',
@@ -183,6 +184,14 @@ class TimeEntry extends \yii\db\ActiveRecord
         }
         return $totalFee;
     }
+    public function calculateTotalRate(){
+        
+        $totalFee = ($this->duration * $this->client_charge);
+        if($this->contract->type == 1){
+            $totalFee = ( ( (int) $this->count + (int) $this->initial_count) * $this->client_charge);
+        }
+        return $totalFee;
+    }
 
     public function realtedToContract($attribute, $params)
     { // This validates contract and location selectio for non scheduled time entries
@@ -190,13 +199,24 @@ class TimeEntry extends \yii\db\ActiveRecord
         $this->addError($attribute, Yii::t('user', 'You entered an location not relevant to contract.'));
     }
 
+    public static function getTotal($provider, $fieldName)
+    {
+        $total = 0;
+
+        foreach ($provider as $item) {
+            $total += $item[$fieldName];
+        }
+
+        return $total;
+    }
+
         /**
      * {@inheritdoc}
-     * @return \backend\modules\timetrack\models\query\TimeOffQuery the active query used by this AR class.
+     * @return \backend\modules\timetrack\models\query\TimeEntryQuery the active query used by this AR class.
      */
     public static function find()
     {
-        return new \backend\modules\timetrack\models\query\TimeOffQuery(get_called_class());
+        return new \backend\modules\timetrack\models\query\TimeEntryQuery(get_called_class());
     }
 
     public function beforeSave($insert) {
@@ -214,7 +234,10 @@ class TimeEntry extends \yii\db\ActiveRecord
             if($this->end_time == null){  //Add duration to start time to get endtime
                 $this->end_time = date('Y-m-d H:i:s', strtotime($this->start_time."+".($this->duration*60)." minutes")); 
             }
+            $this->addon_sum = $this->in_person == 1 ? $this->provider->in_person : 0; 
             $this->total_fee = $this->calculateTotalFee();
+
+            $this->rate = $this->calculateTotalRate();
 
         }
 

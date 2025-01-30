@@ -60,69 +60,69 @@ $this->params['breadcrumbs'][] = $this->title;
     </div>
     <div class="card-body">
         <div class="row border-bottom pb-2 mb-2">
-            <div class="col-4"><strong><i class="fas fa-id-badge mr-1"></i> ID</strong></div>
-            <div class="col-8 text-muted"><?= $model->id ?? 'N/A' ?></div>
+            <div class="col-6"><strong><i class="fas fa-id-badge mr-1"></i> ID</strong></div>
+            <div class="col-6 text-muted"><?= $model->id ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
-            <div class="col-4"><strong><i class="fas fa-heading mr-1"></i> Title</strong></div>
-            <div class="col-8 text-muted"><?= $model->title ?? 'N/A' ?></div>
+            <div class="col-6"><strong><i class="fas fa-heading mr-1"></i> Title</strong></div>
+            <div class="col-6 text-muted"><?= $model->title ?? 'N/A' ?></div>
         </div>
 
 
         <div class="row border-bottom pb-2 mb-2">
-            <div class="col-4"><strong><i class="fas fa-info-circle mr-1"></i> Details</strong></div>
-            <div class="col-8 text-muted"><?= $model->details ?? 'N/A' ?></div>
+            <div class="col-6"><strong><i class="fas fa-info-circle mr-1"></i> Details</strong></div>
+            <div class="col-6 text-muted"><?= $model->details ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
-            <div class="col-4"><strong><i class="fas fa-dollar-sign mr-1"></i> Per Hour Charge</strong></div>
-            <div class="col-8 text-muted"><?= Yii::$app->formatter->asCurrency($model->per_hour_charge) ?? 'N/A' ?></div>
+            <div class="col-6"><strong><i class="fas fa-dollar-sign mr-1"></i> Per Hour Charge</strong></div>
+            <div class="col-6 text-muted"><?= Yii::$app->formatter->asCurrency($model->per_hour_charge) ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
-            <div class="col-4"><strong><i class="fas fa-dollar-sign mr-1"></i> Monthly Charge</strong></div>
-            <div class="col-8 text-muted"><?= Yii::$app->formatter->asCurrency($model->monthly_charge) ?? 'N/A' ?></div>
+            <div class="col-6"><strong><i class="fas fa-dollar-sign mr-1"></i> Monthly Charge</strong></div>
+            <div class="col-6 text-muted"><?= Yii::$app->formatter->asCurrency($model->monthly_charge) ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
-            <div class="col-4"><strong><i class="fas fa-dollar-sign mr-1"></i> Fix Charge</strong></div>
-            <div class="col-8 text-muted"><?= Yii::$app->formatter->asCurrency($model->fix_charge) ?? 'N/A' ?></div>
+            <div class="col-6"><strong><i class="fas fa-dollar-sign mr-1"></i> Fix Charge</strong></div>
+            <div class="col-6 text-muted"><?= Yii::$app->formatter->asCurrency($model->fix_charge) ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
-            <div class="col-4"><strong><i class="fas fa-dollar-sign mr-1"></i> Per PT</strong></div>
-            <div class="col-8 text-muted"><?= Yii::$app->formatter->asCurrency($model->per_pt) ?? 'N/A' ?></div>
+            <div class="col-6"><strong><i class="fas fa-dollar-sign mr-1"></i> Per PT</strong></div>
+            <div class="col-6 text-muted"><?= Yii::$app->formatter->asCurrency($model->per_pt) ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
-            <div class="col-4"><strong><i class="fas fa-phone mr-1"></i> Phone</strong></div>
-            <div class="col-8 text-muted"><?= $model->phone ?? 'N/A' ?></div>
+            <div class="col-6"><strong><i class="fas fa-phone mr-1"></i> Phone</strong></div>
+            <div class="col-6 text-muted"><?= $model->phone ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
-            <div class="col-4"><strong><i class="fas fa-fax mr-1"></i> Fax</strong></div>
-            <div class="col-8 text-muted"><?= $model->fax ?? 'N/A' ?></div>
+            <div class="col-6"><strong><i class="fas fa-fax mr-1"></i> Fax</strong></div>
+            <div class="col-6 text-muted"><?= $model->fax ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
-            <div class="col-4"><strong><i class="fas fa-map-marker-alt mr-1"></i> City</strong></div>
-            <div class="col-8 text-muted"><?= $model->city ?? 'N/A' ?></div>
+            <div class="col-6"><strong><i class="fas fa-map-marker-alt mr-1"></i> City</strong></div>
+            <div class="col-6 text-muted"><?= $model->city ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
-            <div class="col-4"><strong><i class="fas fa-mail-bulk mr-1"></i> Postal Code</strong></div>
-            <div class="col-8 text-muted"><?= $model->postal_code ?? 'N/A' ?></div>
+            <div class="col-6"><strong><i class="fas fa-mail-bulk mr-1"></i> Postal Code</strong></div>
+            <div class="col-6 text-muted"><?= $model->postal_code ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
-            <div class="col-4"><strong><i class="fas fa-map-marker-alt mr-1"></i> County</strong></div>
-            <div class="col-8 text-muted"><?= $model->county ?? 'N/A' ?></div>
+            <div class="col-6"><strong><i class="fas fa-map-marker-alt mr-1"></i> County</strong></div>
+            <div class="col-6 text-muted"><?= $model->county ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
-            <div class="col-4"><strong><i class="fas fa-globe mr-1"></i> Website</strong></div>
-            <div class="col-8 text-muted">
+            <div class="col-6"><strong><i class="fas fa-globe mr-1"></i> Website</strong></div>
+            <div class="col-6 text-muted">
                 <?php if ($model->website): ?>
                     <a href="<?= $model->website ?>" target="_blank"><?= $model->website ?></a>
                 <?php else: ?>
@@ -132,13 +132,13 @@ $this->params['breadcrumbs'][] = $this->title;
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
-            <div class="col-4"><strong><i class="fas fa-map-marked-alt mr-1"></i> Address</strong></div>
-            <div class="col-8 text-muted"><?= $model->address ?? 'N/A' ?></div>
+            <div class="col-6"><strong><i class="fas fa-map-marked-alt mr-1"></i> Address</strong></div>
+            <div class="col-6 text-muted"><?= $model->address ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
-            <div class="col-4"><strong><i class="fas fa-map-pin mr-1"></i> State</strong></div>
-            <div class="col-8 text-muted">
+            <div class="col-6"><strong><i class="fas fa-map-pin mr-1"></i> State</strong></div>
+            <div class="col-6 text-muted">
                 <?php 
                 if ($model->state_id) {
                     $state = State::findOne($model->state_id);
@@ -152,82 +152,82 @@ $this->params['breadcrumbs'][] = $this->title;
 
         <div class="row border-bottom pb-2 mb-2">
             <div class="col-5"><strong><i class="fas fa-tags mr-1"></i> Type</strong></div>
-            <div class="col-8 text-muted"><?= $model->type ?? 'N/A' ?></div>
+            <div class="col-6 text-muted"><?= $model->type ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
             <div class="col-5"><strong><i class="fas fa-clipboard-check mr-1"></i> DMH Level</strong></div>
-            <div class="col-8 text-muted"><?= $model->dmh_level ?? 'N/A' ?></div>
+            <div class="col-6 text-muted"><?= $model->dmh_level ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
-            <div class="col-5"><strong><i class="fas fa-file-medical mr-1"></i> Clinic License</strong></div>
-            <div class="col-8 text-muted"><?= $model->clinic_license ?? 'N/A' ?></div>
+            <div class="col-6"><strong><i class="fas fa-file-medical mr-1"></i> Clinic License</strong></div>
+            <div class="col-6 text-muted"><?= $model->clinic_license ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
             <div class="col-5"><strong><i class="fas fa-prescription-bottle-alt mr-1"></i> DEA Status</strong></div>
-            <div class="col-8 text-muted"><?= $model->dea_status ?? 'N/A' ?></div>
+            <div class="col-6 text-muted"><?= $model->dea_status ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
-            <div class="col-5"><strong><i class="fas fa-tablets mr-1"></i> Schedule II-IV</strong></div>
-            <div class="col-8 text-muted"><?= $model->schedule_II_IV ?? 'N/A' ?></div>
+            <div class="col-8"><strong><i class="fas fa-tablets mr-1"></i> Schedule II-IV</strong></div>
+            <div class="col-4 text-muted"><?= $model->schedule_II_IV ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
-            <div class="col-4"><strong><i class="fas fa-laptop-medical mr-1"></i> EMR</strong></div>
-            <div class="col-8 text-muted"><?= $model->emr ?? 'N/A' ?></div>
+            <div class="col-6"><strong><i class="fas fa-laptop-medical mr-1"></i> EMR</strong></div>
+            <div class="col-6 text-muted"><?= $model->emr ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
-            <div class="col-4"><strong><i class="fas fa-user-md mr-1"></i> EMR Staff ID</strong></div>
-            <div class="col-8 text-muted"><?= $model->emr_staff_id ?? 'N/A' ?></div>
+            <div class="col-6"><strong><i class="fas fa-user-md mr-1"></i> EMR Staff ID</strong></div>
+            <div class="col-6 text-muted"><?= $model->emr_staff_id ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
-            <div class="col-4"><strong><i class="fas fa-camera mr-1"></i> Camera Ext</strong></div>
-            <div class="col-8 text-muted"><?= $model->camera_ext ?? 'N/A' ?></div>
+            <div class="col-6"><strong><i class="fas fa-camera mr-1"></i> Camera Ext</strong></div>
+            <div class="col-6 text-muted"><?= $model->camera_ext ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
-            <div class="col-4"><strong><i class="fas fa-network-wired mr-1"></i> Polycom IP Address</strong></div>
-            <div class="col-8 text-muted"><?= $model->polycom_ip_address ?? 'N/A' ?></div>
+            <div class="col-8"><strong><i class="fas fa-network-wired mr-1"></i> Polycom IP Address</strong></div>
+            <div class="col-4 text-muted"><?= $model->polycom_ip_address ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
-            <div class="col-4"><strong><i class="fas fa-user-tag mr-1"></i> MA User ID</strong></div>
-            <div class="col-8 text-muted"><?= $model->ma_user_id ?? 'N/A' ?></div>
+            <div class="col-6"><strong><i class="fas fa-user-tag mr-1"></i> MA User ID</strong></div>
+            <div class="col-6 text-muted"><?= $model->ma_user_id ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
-            <div class="col-4"><strong><i class="fas fa-user-tag mr-1"></i> Client User ID</strong></div>
-            <div class="col-8 text-muted"><?= $model->client_user_id ?? 'N/A' ?></div>
+            <div class="col-6"><strong><i class="fas fa-user-tag mr-1"></i> Client User ID</strong></div>
+            <div class="col-6 text-muted"><?= $model->client_user_id ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
-            <div class="col-4"><strong><i class="fas fa-check-circle mr-1"></i> Status</strong></div>
-            <div class="col-8 text-muted"> <?= Yii::$app->formatter->asStatuslabel($model->status) ?></div>
+            <div class="col-6"><strong><i class="fas fa-check-circle mr-1"></i> Status</strong></div>
+            <div class="col-6 text-muted"> <?= Yii::$app->formatter->asStatuslabel($model->status) ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
-            <div class="col-4"><strong><i class="fas fa-user-plus mr-1"></i> Created By</strong></div>
-            <div class="col-8 text-muted"><?= $model->created_by ?? 'N/A' ?></div>
+            <div class="col-6"><strong><i class="fas fa-user-plus mr-1"></i> Created By</strong></div>
+            <div class="col-6 text-muted"><?= $model->created_by ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
-            <div class="col-4"><strong><i class="fas fa-user-edit mr-1"></i> Updated By</strong></div>
-            <div class="col-8 text-muted"><?= $model->updated_by ?? 'N/A' ?></div>
+            <div class="col-6"><strong><i class="fas fa-user-edit mr-1"></i> Updated By</strong></div>
+            <div class="col-6 text-muted"><?= $model->updated_by ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
-            <div class="col-4"><strong><i class="fas fa-calendar-plus mr-1"></i> Created At</strong></div>
-            <div class="col-8 text-muted"><?= Yii::$app->formatter->asDate($model->created_at) ?? 'N/A' ?></div>
+            <div class="col-6"><strong><i class="fas fa-calendar-plus mr-1"></i> Created At</strong></div>
+            <div class="col-6 text-muted"><?= Yii::$app->formatter->asDate($model->created_at) ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
-            <div class="col-4"><strong><i class="fas fa-calendar-check mr-1"></i> Updated At</strong></div>
-            <div class="col-8 text-muted"><?= Yii::$app->formatter->asDate($model->updated_at) ?? 'N/A' ?></div>
+            <div class="col-6"><strong><i class="fas fa-calendar-check mr-1"></i> Updated At</strong></div>
+            <div class="col-6 text-muted"><?= Yii::$app->formatter->asDate($model->updated_at) ?? 'N/A' ?></div>
 
         </div>
     </div>
@@ -247,7 +247,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                     <ul class="nav nav-pills">
                                         <li class="nav-item"><a class="nav-link active" href="#schedules" data-toggle="tab">Schedules</a></li>
                                         <li class="nav-item"><a class="nav-link" href="#contracts" data-toggle="tab">Contracts</a></li>
-                                        <li class="nav-item"><a class="nav-link" href="#locations" data-toggle="tab">Locations</a></li>
+                                        <li class="nav-item"><a class="nav-link" href="#locations" data-toggle="tab">Sites/Locations</a></li>
                                         <li class="nav-item"><a class="nav-link" href="#invoices" data-toggle="tab">Invoices</a></li>
                                     </ul>
                                 </div>

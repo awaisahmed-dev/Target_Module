@@ -258,6 +258,17 @@ public function getState()
         ;
     }
 
+    public function getRateSum()
+    {
+        //return $this->activeHours*$this->provider_fee;
+        return TimeEntry::find()
+        ->where(['client_id' => $this->id])
+        ->andWhere(['status' => 1, 'is_locked'=>0])
+        ->sum('rate')
+        ;
+
+    }
+
 
     /**
      * Gets query for [[User]].
