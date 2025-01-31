@@ -84,6 +84,82 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
             </div>
         </div>
     </div>
+
+    <div class="col-lg-4">
+        <div class="small-box bg-info">
+            <div class="inner">
+                <h3><?= $totalSubmittedTimesheets ?></h3>
+                <p>Total Submitted Timesheets</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-file-alt"></i>
+            </div>
+            <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+
+    <!-- <div class="col-lg-4">
+        <div class="small-box bg-success">
+            <div class="inner">
+                <h3><?= $totalActiveProvidersTimesheets ?></h3>
+                <p>Total Active Providers' Timesheets</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-user-check"></i>
+            </div>
+            <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div> -->
+
+    <div class="col-lg-4">
+        <div class="small-box bg-warning">
+            <div class="inner">
+                <h3><?= $pendingTimesheetsCount ?></h3>
+                <p>Pending Timesheets (Last 30 Days)</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-exclamation-circle"></i>
+            </div>
+            <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-primary">
+        <h3 class="card-title">Pending Providers' Timesheet Data</h3>
+    </div>
+    <div class="card-body">
+        <?= GridView::widget([
+            'dataProvider' => $dataProvider,
+            'columns' => [
+                ['class' => 'yii\grid\SerialColumn'],
+                [
+                    'attribute' => 'provider_name',
+                    'label' => 'Provider Name',
+                    'format' => 'text',
+                ],
+                [
+                    'attribute' => 'date',
+                    'label' => 'Date',
+                    'format' => 'text',
+                ],
+                [
+                    'attribute' => 'hours',
+                    'label' => 'Hours',
+                    'format' => 'text',
+                ],
+                [
+                    'attribute' => 'is_approved',
+                    'label' => 'Approval Status',
+                    'format' => 'raw',
+                    'value' => function ($model) {
+                        return Html::tag('span', 'Pending', ['class' => 'badge bg-warning']);
+                    },
+                ],
+            ],
+        ]); ?>
+    </div>
 </div>
 
 <?php \yii\widgets\Pjax::end() ?>

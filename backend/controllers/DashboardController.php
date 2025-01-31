@@ -99,6 +99,20 @@ class DashboardController extends AdminDefaultController
             ->groupBy('up.surname')
             ->all();
 
+            $totalSubmittedTimesheets = TimeEntry::find()->count();
+
+            // Total active providers' timesheets (only from active providers)
+            // $totalActiveProvidersTimesheets = TimeEntry::find()
+            // ->where(['exists', 
+            //     TimeEntry::find()
+            //         ->select(new Expression('1'))  // Check for the existence of time entries
+            //         ->where('time_entry.provider_id = provider.id')  // Join condition between time_entry and provider
+            //         ->andWhere(['>=', 'time_entry.created_at', $last30Days])  // Filter by the last 30 days
+            // ])
+            // ->innerJoin('provider', 'time_entry.provider_id = provider.id')  // Inner join with provider
+            // ->andWhere(['provider.status' => 1])  // Only consider active providers
+            // ->count();
+        
 
             $pendingTimesheetsCount = TimeEntry::find()
             ->where(['is_approved' => 0]) // Pending timesheets
@@ -106,7 +120,7 @@ class DashboardController extends AdminDefaultController
             ->count();
             $pendingTimesheets = TimeEntry::find()
             ->alias('t')
-            ->select(['t.id', 'p.name as provider_name', 't.date', 't.hours', 't.is_approved'])
+            ->select(['t.id', 'p.title as provider_name', 't.date', 't.hours', 't.is_approved'])
             ->leftJoin('provider p', 't.provider_id = p.id')
             ->where(['t.is_approved' => 0])
             ->andWhere(['>=', 't.created_at', $last30Days])
@@ -126,6 +140,11 @@ class DashboardController extends AdminDefaultController
             'totalLocations' => $totalLocations,
             'providersByState' => $providersByState,
             'providersByTitle' => $providersByTitle,
+            'pendingTimesheetsCount'=>$pendingTimesheetsCount,
+            'pendingTimesheets'=> $pendingTimesheets,
+            'totalSubmittedTimesheets' => $totalSubmittedTimesheets,
+            'totalActiveProvidersTimesheets' => $totalActiveProvidersTimesheets,
+            
         ]);
     }
 
