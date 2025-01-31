@@ -100,7 +100,19 @@ class DashboardController extends AdminDefaultController
             ->all();
 
 
-
+            $pendingTimesheetsCount = TimeEntry::find()
+            ->where(['is_approved' => 0]) // Pending timesheets
+            ->andWhere(['>=', 'time_entry.created_at', $last30Days])
+            ->count();
+            $pendingTimesheets = TimeEntry::find()
+            ->alias('t')
+            ->select(['t.id', 'p.name as provider_name', 't.date', 't.hours', 't.is_approved'])
+            ->leftJoin('provider p', 't.provider_id = p.id')
+            ->where(['t.is_approved' => 0])
+            ->andWhere(['>=', 't.created_at', $last30Days])
+            ->asArray()
+            ->all();
+                
 
 
         return $this->render('index', [
