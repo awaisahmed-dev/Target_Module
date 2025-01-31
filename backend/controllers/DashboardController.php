@@ -120,7 +120,7 @@ class DashboardController extends AdminDefaultController
             ->count();
             $pendingTimesheets = TimeEntry::find()
             ->alias('t')
-            ->select(['t.id', 'p.title as provider_name', 't.date', 't.hours', 't.is_approved'])
+            ->select(['t.id', 'p.title as provider_name',  't.is_approved'])
             ->leftJoin('provider p', 't.provider_id = p.id')
             ->where(['t.is_approved' => 0])
             ->andWhere(['>=', 't.created_at', $last30Days])
