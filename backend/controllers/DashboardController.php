@@ -1,6 +1,7 @@
 <?php
 namespace backend\controllers;
 use yii\db\Query;
+use yii\data\ArrayDataProvider;
 use backend\models\search\TimelineEventSearch;
 use webvimark\components\AdminDefaultController;
 use Yii;
@@ -28,8 +29,7 @@ class DashboardController extends AdminDefaultController
         $searchModel = new TimelineEventSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $last30Days = (new \DateTime('-30 days'))->format('Y-m-d');
-        // Count active clients with time entries
-        // Get the count of active clients with time entries in the last 30 days
+        
         $activeClinicGroupCount = \backend\modules\timetrack\models\Client::find()
             ->where(['client.status' => 1])
             ->andWhere([
@@ -99,11 +99,11 @@ class DashboardController extends AdminDefaultController
             ->groupBy('up.surname')
             ->all();
 
-            $totalSubmittedTimesheets = TimeEntry::find()->count();
+        $totalSubmittedTimesheets = TimeEntry::find()->count();
 
-            // Total active providers' timesheets (only from active providers)
-            $totalActiveProvidersTimesheets = Provider::find()
-            ->where(['provider.status' => 1]) // Active providers only
+        // Total active providers' timesheets (only from active providers)
+        $totalActiveProvidersTimesheets = Provider::find()
+            ->where(['provider.status' => 1]) 
             ->andWhere([
                 'exists',
                 TimeEntry::find()
@@ -112,29 +112,37 @@ class DashboardController extends AdminDefaultController
                     ->andWhere(['>=', 'time_entry.created_at', $last30Days])
             ])
             ->count();
-        
 
 
-        
 
-            $pendingTimesheetsCount = TimeEntry::find()
+
+
+        $pendingTimesheetsCount = TimeEntry::find()
             ->where(['is_approved' => 0]) // Pending timesheets
             ->andWhere(['>=', 'time_entry.created_at', $last30Days])
             ->count();
-            $pendingTimesheets = (new Query()) // Using Query() like in your working query
-    ->select([
-        't.id', 
-        'p.title AS provider_name',  
-        't.is_approved'
-    ])
-    ->from(['t' => 'time_entry']) // Defining alias for time_entry
-    ->leftJoin(['p' => 'provider'], 't.provider_id = p.id') // Left join with provider
-    ->where(['t.is_approved' => 0]) // Pending timesheets
-    ->andWhere(['>=', 't.created_at', $last30Days]) // Last 30 days
-    ->all();
 
-        
-                
+
+        $pendingTimesheets = (new Query()) 
+            ->select([
+                't.id',
+                'p.title AS provider_name',
+                't.is_approved'
+            ])
+            ->from(['t' => 'time_entry']) 
+            ->leftJoin(['p' => 'provider'], 't.provider_id = p.id') 
+            ->where(['t.is_approved' => 0]) 
+            ->andWhere(['>=', 't.created_at', $last30Days]) 
+            ->all();
+
+        $pendingTimesheetsDataProvider = new ArrayDataProvider([
+            'allModels' => $pendingTimesheets, 
+            'pagination' => [
+                'pageSize' => 20, 
+            ],
+        ]);
+
+
 
 
         return $this->render('index', [
@@ -148,11 +156,11 @@ class DashboardController extends AdminDefaultController
             'totalLocations' => $totalLocations,
             'providersByState' => $providersByState,
             'providersByTitle' => $providersByTitle,
-            'pendingTimesheetsCount'=>$pendingTimesheetsCount,
-            'pendingTimesheets'=> $pendingTimesheets,
+            'pendingTimesheetsCount' => $pendingTimesheetsCount,
+            'pendingTimesheets' => $pendingTimesheetsDataProvider,
             'totalSubmittedTimesheets' => $totalSubmittedTimesheets,
             'totalActiveProvidersTimesheets' => $totalActiveProvidersTimesheets,
-            
+
         ]);
     }
 

@@ -48,7 +48,7 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
     <div class="col-lg-4">
         <div class="small-box bg-secondary">
             <div class="inner">
-                <h3><?= $activeLocationCount ?> / <?= $totalLocations?></h3>
+                <h3><?= $activeLocationCount ?> / <?= $totalLocations ?></h3>
                 <p>Active Locations/Sites</p>
             </div>
             <div class="icon">
@@ -68,7 +68,8 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
                 <h3 class="card-title text-white">Providers by State</h3>
             </div>
             <div class="card-body">
-                <canvas id="barChart" style="min-height: 300px; height: 300px; max-height: 300px; max-width: 100%;"></canvas>
+                <canvas id="barChart"
+                    style="min-height: 300px; height: 300px; max-height: 300px; max-width: 100%;"></canvas>
             </div>
         </div>
     </div>
@@ -80,7 +81,8 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
                 <h3 class="card-title text-white">Providers by Title</h3>
             </div>
             <div class="card-body">
-                <canvas id="pieChart" style="min-height: 300px; height: 300px; max-height: 300px; max-width: 100%;"></canvas>
+                <canvas id="pieChart"
+                    style="min-height: 300px; height: 300px; max-height: 300px; max-width: 100%;"></canvas>
             </div>
         </div>
     </div>
@@ -154,8 +156,8 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
                     'label' => 'Approval Status',
                     'format' => 'raw',
                     'value' => function ($model) {
-                        return Html::tag('span', 'Pending', ['class' => 'badge bg-warning']);
-                    },
+                                return Html::tag('span', 'Pending', ['class' => 'badge bg-warning']);
+                            },
                 ],
             ],
         ]); ?>
