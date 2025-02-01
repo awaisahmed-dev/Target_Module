@@ -102,30 +102,38 @@ class DashboardController extends AdminDefaultController
             $totalSubmittedTimesheets = TimeEntry::find()->count();
 
             // Total active providers' timesheets (only from active providers)
-            // $totalActiveProvidersTimesheets = TimeEntry::find()
-            // ->where(['exists', 
-            //     TimeEntry::find()
-            //         ->select(new Expression('1'))  // Check for the existence of time entries
-            //         ->where('time_entry.provider_id = provider.id')  // Join condition between time_entry and provider
-            //         ->andWhere(['>=', 'time_entry.created_at', $last30Days])  // Filter by the last 30 days
-            // ])
-            // ->innerJoin('provider', 'time_entry.provider_id = provider.id')  // Inner join with provider
-            // ->andWhere(['provider.status' => 1])  // Only consider active providers
-            // ->count();
+            $totalActiveProvidersTimesheets = Provider::find()
+            ->where(['provider.status' => 1]) // Active providers only
+            ->andWhere([
+                'exists',
+                TimeEntry::find()
+                    ->select(new Expression('1'))
+                    ->where('time_entry.provider_id = provider.id')
+                    ->andWhere(['>=', 'time_entry.created_at', $last30Days])
+            ])
+            ->count();
+        
+
+
         
 
             $pendingTimesheetsCount = TimeEntry::find()
             ->where(['is_approved' => 0]) // Pending timesheets
             ->andWhere(['>=', 'time_entry.created_at', $last30Days])
             ->count();
-            $pendingTimesheets = TimeEntry::find()
-            ->alias('t')
-            ->select(['t.id', 'p.title as provider_name',  't.is_approved'])
-            ->leftJoin('provider p', 't.provider_id = p.id')
-            ->where(['t.is_approved' => 0])
-            ->andWhere(['>=', 't.created_at', $last30Days])
-            ->asArray()
-            ->all();
+            $pendingTimesheets = (new Query()) // Using Query() like in your working query
+    ->select([
+        't.id', 
+        'p.title AS provider_name',  
+        't.is_approved'
+    ])
+    ->from(['t' => 'time_entry']) // Defining alias for time_entry
+    ->leftJoin(['p' => 'provider'], 't.provider_id = p.id') // Left join with provider
+    ->where(['t.is_approved' => 0]) // Pending timesheets
+    ->andWhere(['>=', 't.created_at', $last30Days]) // Last 30 days
+    ->all();
+
+        
                 
 
 

@@ -98,7 +98,7 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
         </div>
     </div>
 
-    <!-- <div class="col-lg-4">
+    <div class="col-lg-4">
         <div class="small-box bg-success">
             <div class="inner">
                 <h3><?= $totalActiveProvidersTimesheets ?></h3>
@@ -109,7 +109,7 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
             </div>
             <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
         </div>
-    </div> -->
+    </div>
 
     <div class="col-lg-4">
         <div class="small-box bg-warning">
@@ -131,7 +131,7 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
     </div>
     <div class="card-body">
         <?= GridView::widget([
-            'dataProvider' => $dataProvider,
+            'dataProvider' => $pendingTimesheets,
             'columns' => [
                 ['class' => 'yii\grid\SerialColumn'],
                 [
