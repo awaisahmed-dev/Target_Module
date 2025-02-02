@@ -141,16 +141,7 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
                     'label' => 'Provider Name',
                     'format' => 'text',
                 ],
-                [
-                    'attribute' => 'date',
-                    'label' => 'Date',
-                    'format' => 'text',
-                ],
-                [
-                    'attribute' => 'hours',
-                    'label' => 'Hours',
-                    'format' => 'text',
-                ],
+               
                 [
                     'attribute' => 'is_approved',
                     'label' => 'Approval Status',
