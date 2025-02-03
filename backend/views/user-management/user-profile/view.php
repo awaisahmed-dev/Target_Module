@@ -26,14 +26,7 @@ $this->params['breadcrumbs'][] = $this->title;
     
     <p>
     <?= GhostHtml::a(UserManagementModule::t('back', 'Update Profile'), ['/user-management/user-profile/update', 'user_id' => $model->user_id], ['class' => 'btn btn-sm btn-primary pull-right']) ?>
-          <?php
-              Html::a('Delete', ['delete', 'user_id' => $model->user_id], [
-            'class' => 'btn btn-danger',
-            'data' => [
-                'confirm' => 'Are you sure you want to delete this item?',
-                'method' => 'post',
-            ],
-        ]);  ?>
+          
     </p>
     <!-- <div class=""> 
         <img src="<?= $model->avatar_base_url."/".$model->avatar_path;?>" width="250px">
