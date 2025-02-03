@@ -20,7 +20,7 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
     <div class="col-lg-4">
         <div class="small-box bg-success">
             <div class="inner">
-                <h3><?= $totalActiveProviders ?></h3>
+                <h3><?= $totalActiveProviders ?> / <?= $totalProviders ?></h3>
                 <p>Active Providers</p>
             </div>
             <div class="icon">
@@ -34,7 +34,7 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
     <div class="col-lg-4">
         <div class="small-box bg-primary">
             <div class="inner">
-                <h3><?= $activeClinicGroupCount ?></h3>
+                <h3><?= $activeClinicGroupCount ?> / <?= $totalClients ?></h3>
                 <p>Active Clinic Groups</p>
             </div>
             <div class="icon">
@@ -48,7 +48,7 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
     <div class="col-lg-4">
         <div class="small-box bg-secondary">
             <div class="inner">
-                <h3><?= $activeLocationCount ?></h3>
+                <h3><?= $activeLocationCount ?> / <?= $totalLocations ?></h3>
                 <p>Active Locations/Sites</p>
             </div>
             <div class="icon">
@@ -68,7 +68,8 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
                 <h3 class="card-title text-white">Providers by State</h3>
             </div>
             <div class="card-body">
-                <canvas id="barChart" style="min-height: 300px; height: 300px; max-height: 300px; max-width: 100%;"></canvas>
+                <canvas id="barChart"
+                    style="min-height: 300px; height: 300px; max-height: 300px; max-width: 100%;"></canvas>
             </div>
         </div>
     </div>
@@ -80,9 +81,77 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
                 <h3 class="card-title text-white">Providers by Title</h3>
             </div>
             <div class="card-body">
-                <canvas id="pieChart" style="min-height: 300px; height: 300px; max-height: 300px; max-width: 100%;"></canvas>
+                <canvas id="pieChart"
+                    style="min-height: 300px; height: 300px; max-height: 300px; max-width: 100%;"></canvas>
             </div>
         </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="small-box bg-info">
+            <div class="inner">
+                <h3><?= $totalSubmittedTimesheets ?></h3>
+                <p>Total Submitted Timesheets</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-file-alt"></i>
+            </div>
+            <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="small-box bg-success">
+            <div class="inner">
+                <h3><?= $totalActiveProvidersTimesheets ?></h3>
+                <p>Total Active Providers' Timesheets</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-user-check"></i>
+            </div>
+            <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="small-box bg-warning">
+            <div class="inner">
+                <h3><?= $pendingTimesheetsCount ?></h3>
+                <p>Pending Timesheets (Last 30 Days)</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-exclamation-circle"></i>
+            </div>
+            <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-primary">
+        <h3 class="card-title">Pending Providers' Timesheet Data</h3>
+    </div>
+    <div class="card-body">
+        <?= GridView::widget([
+            'dataProvider' => $pendingTimesheets,
+            'columns' => [
+                ['class' => 'yii\grid\SerialColumn'],
+                [
+                    'attribute' => 'provider_name',
+                    'label' => 'Provider Name',
+                    'format' => 'text',
+                ],
+               
+                [
+                    'attribute' => 'is_approved',
+                    'label' => 'Approval Status',
+                    'format' => 'raw',
+                    'value' => function ($model) {
+                                return Html::tag('span', 'Pending', ['class' => 'badge bg-warning']);
+                            },
+                ],
+            ],
+        ]); ?>
     </div>
 </div>
 
@@ -94,7 +163,7 @@ $this->registerJsFile('https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.mi
 // Pass chart data to JS
 $stateData = json_encode(array_column($providersByState, 'state'));
 $stateCounts = json_encode(array_column($providersByState, 'count'));
-$titleData = json_encode(array_column($providersByTitle, 'title'));
+$titleData = json_encode(array_column($providersByTitle, 'surname'));
 $titleCounts = json_encode(array_column($providersByTitle, 'count'));
 
 $this->registerJs("window.chartData = {stateData: $stateData, stateCounts: $stateCounts, titleData: $titleData, titleCounts: $titleCounts};", \yii\web\View::POS_HEAD);

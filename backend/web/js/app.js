@@ -3,6 +3,8 @@ $(function() {
         
     /** Print */
     var cdate ;
+
+    
     var currentdate = new Date(); 
     var datetime = "Now: " + currentdate.getDate() + "/"
                 + (currentdate.getMonth()+1)  + "/" 
