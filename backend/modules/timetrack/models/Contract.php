@@ -72,6 +72,17 @@ class Contract extends \yii\db\ActiveRecord
             [['details'], 'string'],
             [['provider_fee', 'additional_fee', 'client_charges', 'threshold', 'per_occurence_initial_fee'], 'number'],
             [['start_date', 'end_date'], 'safe'],
+        ['end_date', 'required', 'when' => function ($model) {
+            return !empty($model->start_date);
+        }, 'whenClient' => "function (attribute, value) {
+            return $('#startDate').val() !== '';
+        }"],
+        ['end_date', 'compare', 
+            'compareAttribute' => 'start_date', 
+            'operator' => '>=',
+            'message' => 'End date must be greater than or equal to start date.'
+        ],
+        
             [['title', 'additional_fee_label'], 'string', 'max' => 255],
             [['client_id'], 'exist', 'skipOnError' => true, 'targetClass' => Client::className(), 'targetAttribute' => ['client_id' => 'id']],
             [['organization_id'], 'exist', 'skipOnError' => true, 'targetClass' => Organization::className(), 'targetAttribute' => ['organization_id' => 'id']],
