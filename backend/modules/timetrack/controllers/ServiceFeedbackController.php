@@ -3,7 +3,6 @@
 namespace backend\modules\timetrack\controllers;
 
 use Yii;
-
 use backend\modules\timetrack\models\MultipleScheduleTrait;
 use backend\modules\timetrack\models\Provider;
 use backend\modules\timetrack\models\Contract;
@@ -16,7 +15,6 @@ use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
 
-
 /**
  * ServiceFeedbackController implements the CRUD actions for ServiceFeedback model.
  */
@@ -25,6 +23,7 @@ class ServiceFeedbackController extends Controller
     use MultipleScheduleTrait;
     public $thisSchedules;
     public $freeAccessActions = ['create-multiple', 'report'];
+
     /** @inheritdoc */
     public function behaviors()
     {
@@ -43,15 +42,37 @@ class ServiceFeedbackController extends Controller
      * @return mixed
      */
     public function actionIndex()
-    {
-        $searchModel = new ServiceFeedbackSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
-
-        return $this->render('index', [
-            'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
-        ]);
+{
+    $searchModel = new ServiceFeedbackSearch();  // Initialize the search model
+    $query = ServiceFeedback::find();
+    
+    $month = Yii::$app->request->get('_month');
+    $year = Yii::$app->request->get('_year');
+    
+    if (!empty($month) && !empty($year)) {
+        $startDate = $year . '-' . str_pad($month, 2, '0', STR_PAD_LEFT) . '-01';
+        $endDate = date('Y-m-t', strtotime($startDate)); // Last day of the month
+        $query->andWhere(['between', 'time_entry_date', $startDate, $endDate]);
     }
+
+    // Log the generated SQL query
+    Yii::info($query->createCommand()->getRawSql(), 'application');
+
+    // Now assign the search model to the data provider
+    $dataProvider = new \yii\data\ActiveDataProvider([
+        'query' => $query,
+        'pagination' => [
+            'pageSize' => 10, // Adjust as needed
+        ],
+    ]);
+    
+    // Render the index view with both the search model and data provider
+    return $this->render('index', [
+        'dataProvider' => $dataProvider,
+        'searchModel' => $searchModel,  // Pass the search model to the view
+    ]);
+}
+    
 
     /**
      * Displays a single ServiceFeedback model.
@@ -87,46 +108,41 @@ class ServiceFeedbackController extends Controller
     {
         $model = new ServiceFeedback();
 
-        if ($model->load(Yii::$app->request->post()) ) {
-           
+        if ($model->load(Yii::$app->request->post())) {
             $modelsFeedcacks = Model::createMultiple(ServiceFeedback::classname());
-        
             Model::loadMultiple($modelsFeedcacks, Yii::$app->request->post());
 
-            // validate all models
+            // Validate all models
             $valid = Model::validateMultiple($modelsFeedcacks);
             
             if ($valid) { 
                 $transaction = \Yii::$app->db->beginTransaction();
-                try { $successCount = 0;
-//                    if ($flag = $model->save(false)) {
-                        foreach ($modelsFeedcacks as $key => $thisModel) {
-                            // $thisModel->provider_id = Yii::$app->user->id;
-                            if($thisModel->scheduled_patients > 0 and $thisModel->follow_up > 0){
-                                $successCount++;
-                                if (! ($flag = $thisModel->save(false))) {
-                                        
-                                        $transaction->rollBack();
-                                        break;
-                                    }
+                try {
+                    $successCount = 0;
+                    foreach ($modelsFeedcacks as $key => $thisModel) {
+                        if ($thisModel->scheduled_patients > 0 && $thisModel->follow_up > 0) {
+                            $successCount++;
+                            if (!($flag = $thisModel->save(false))) {
+                                $transaction->rollBack();
+                                break;
                             }
                         }
-//                    }
+                    }
+
                     if ($flag) {
                         $transaction->commit();   
-                        // Set flash message
                         Yii::$app->session->setFlash('success', $successCount.' Feedback(s) created successfully.');
                         return $this->redirect(['create-multiple']);
                     }
-                } catch (Exception $e) {
+                } catch (\Exception $e) {
                     $transaction->rollBack();
                     Yii::$app->session->setFlash('warning', 'There are some errors in your form. Please correct them and try again.');
                 }
             } 
-           
-            
         }
-        $this->loadMultipleSchedules(Yii::$app->request->get('schedule_month'), Yii::$app->request->get('schedule_year')); // This will load schedules in thisSchedules
+
+        $this->loadMultipleSchedules(Yii::$app->request->get('schedule_month'), Yii::$app->request->get('schedule_year'));
+
         return $this->render('create-multiple', [
             'model' => $model,
             'contracts' => Contract::find()->getContractsList()->all(),
@@ -138,7 +154,6 @@ class ServiceFeedbackController extends Controller
 
     /**
      * Updates an existing ServiceFeedback model.
-     * If update is successful, the browser will be redirected to the 'view' page.
      * @param integer $id
      * @return mixed
      */
@@ -157,20 +172,17 @@ class ServiceFeedbackController extends Controller
 
     /**
      * Deletes an existing ServiceFeedback model.
-     * If deletion is successful, the browser will be redirected to the 'index' page.
      * @param integer $id
      * @return mixed
      */
     public function actionDelete($id)
     {
         $this->findModel($id)->delete();
-
         return $this->redirect(['index']);
     }
 
     /**
      * Finds the ServiceFeedback model based on its primary key value.
-     * If the model is not found, a 404 HTTP exception will be thrown.
      * @param integer $id
      * @return ServiceFeedback the loaded model
      * @throws NotFoundHttpException if the model cannot be found

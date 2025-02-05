@@ -12,23 +12,22 @@ use yii\bootstrap4\ActiveForm;
 
 <div class="service-feedback-search">
 
-<div id="collapseIssueSearch" class="collapse collapse show card card-body">
-    
+    <div id="collapseIssueSearch" class="collapse collapse show card card-body">
+        
+        <?php $form = ActiveForm::begin([ 
+            'action' => ['index'], 
+            'method' => 'get',
+        ]); ?>
 
-    <?php $form = ActiveForm::begin([
-        'action' => ['index'],
-        'method' => 'get',
-    ]); ?>
-    
-    <div class="card">
+        <div class="card">
             <div class="card-header">
-                <h1 class="card-title">Filter Feedback</h1>
+                <h1 class="card-title">Filter Feedbacks</h1>
             </div>
 
             <div class="card-body">
-                
+                <div class="row">
                     <!-- Month Dropdown -->
-                    
+                    <div class="col-md-6">
                         <div class="form-group">
                             <?php echo Html::label("Month", null, ['class' => 'form-label']); ?>
                             <?php echo Html::dropDownList('_month', Yii::$app->request->get('_month') ?: date('m'), Yii::$app->params['_months'], [
@@ -36,41 +35,32 @@ use yii\bootstrap4\ActiveForm;
                                 'class' => 'form-control'
                             ]); ?>
                         </div>
-                    
+                    </div>
 
-                    
-                    <!-- <div class="col-md-4">
-                        <?php echo $form->field($model, 'status')->dropDownList(
-                            [
-                                0 => 'Pending',
-                                1 => 'Active',
-                                2 => 'Inactive',
-                            ],
-                            [
-                                'prompt' => 'Select Status',
+                    <!-- Year Dropdown -->
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <?php echo Html::label("Year", null, ['class' => 'form-label']); ?>
+                            <?php 
+                                // Define the range of years
+                                $years = range(2022, 2025);
+                            ?>
+                            <?php echo Html::dropDownList('_year', Yii::$app->request->get('_year') ? Yii::$app->request->get('_year') : date('Y'), array_combine($years, $years), [
+                                'prompt' => 'Select Year',
                                 'class' => 'form-control'
-                            ]
-                        )->label("Status", ['class' => 'form-label']); ?>
-                    </div> -->
-                
-            
+                            ]); ?>
+                        </div>
+                    </div>
+                </div> <!-- End row -->
 
-    
-    <?php // echo $form->field($model, 'date_created') ?>
-    <?php // echo $form->field($model, 'date_requested_by') ?>
-    <?php // echo $form->field($model, 'assigned_to') ?>
-    <?php // echo $form->field($model, 'resolution') ?>
-    <?php // echo $form->field($model, 'testing_steps') ?>
+                <div class="form-group">
+                    <?php echo Html::submitButton(Yii::t('backend', 'Filter'), ['class' => 'btn btn-primary']) ?>
+                    <?php echo Html::a('Reset', ['index'], ['class' => 'btn btn-secondary']); ?>
+                </div>
+            </div> <!-- End card-body -->
+        </div> <!-- End card -->
 
+        <?php ActiveForm::end(); ?>
 
-    <div class="form-group">
-        <?php echo Html::submitButton(Yii::t('backend', 'Search'), ['class' => 'btn btn-primary']) ?>
-        <?php echo Html::a('Reset', ['index'], ['class' => 'btn btn-secondary']); ?>
-    </div>
-
-    <?php ActiveForm::end(); ?>
-
-    </div>
-
-
-</div>
+    </div> <!-- End collapse -->
+</div> <!-- End service-feedback-search -->
