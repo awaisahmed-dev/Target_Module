@@ -157,65 +157,60 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
 </div>
 <!-- Widgets Row -->
 <div class="row">
-        <!-- Timesheet Total Amount Submitted -->
-        <div class="col-lg-3 col-md-6">
-            <div class="small-box bg-info">
-                <div class="inner">
-                    <h3>$<?= number_format($totalAmountSubmitted, 2) ?></h3>
-                    <p>Timesheet Total Amount Submitted</p>
-                    <p><small><?= $startDate ?> to <?= $endDate ?></small></p>
-                </div>
-                <div class="icon">
-                    <i class="fa fa-dollar"></i>
-                </div>
+    <!-- Timesheet Total Amount Submitted -->
+    <div class="col-lg-3 col-md-6">
+        <div class="small-box bg-info">
+            <div class="inner">
+                <h3>$<?= number_format($totalAmountSubmitted, 2) ?></h3>
+                <p> Total Amount Submitted to client</p>
             </div>
-        </div>
-
-        <!-- Target Achievement Widget -->
-        <div class="col-lg-3 col-md-6">
-            <div class="small-box bg-success">
-                <div class="inner">
-                    <?php 
-                        $achievementPercentage = $target > 0 ? ($totalAmountSubmitted / $target) * 100 : 0;
-                    ?>
-                    <h3><?= number_format($achievementPercentage, 2) ?><sup style="font-size: 20px">%</sup></h3>
-                    <p>Target Achievement</p>
-                    <p><small>$<?= number_format($totalAmountSubmitted, 2) ?> / $<?= number_format($target, 2) ?></small></p>
-                </div>
-                <div class="icon">
-                    <i class="fa fa-chart-line"></i>
-                </div>
+            <div class="icon">
+                <i class="fa fa-dollar"></i>
             </div>
         </div>
     </div>
+</div> 
 
-    <!-- Bar Chart Row -->
-    <div class="row">
-        <div class="col-lg-12">
-            <div class="card">
-                <div class="card-header bg-primary">
-                    <h3 class="card-title text-white">Total Amount by Month for Last 12 Months</h3>
-                </div>
-                <div class="card-body">
-                    <canvas id="invoiceBarChart" style="min-height: 300px; height: 300px;"></canvas>
-                </div>
+<!-- Bar Chart Row -->
+<div class="row mt-4"> 
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header bg-primary">
+                <h3 class="card-title text-white">Total Amount by Month for Last 12 Months</h3>
+            </div>
+            <div class="card-body">
+                <canvas id="invoiceBarChart" style="min-height: 300px; height: 300px;"></canvas>
             </div>
         </div>
     </div>
 </div>
+
 
 <?php \yii\widgets\Pjax::end() ?>
 
 <?php
 $this->registerJsFile('https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.js', ['position' => \yii\web\View::POS_HEAD]);
 
-// Pass chart data to JS
+
 $stateData = json_encode(array_column($providersByState, 'state'));
 $stateCounts = json_encode(array_column($providersByState, 'count'));
 $titleData = json_encode(array_column($providersByTitle, 'surname'));
 $titleCounts = json_encode(array_column($providersByTitle, 'count'));
-$barChartDataJson = json_encode($barChartData);
-$barChartLabelsJson = json_encode($barChartLabels);
 
-$this->registerJs("window.chartData = {stateData: $stateData, stateCounts: $stateCounts, titleData: $titleData, titleCounts: $titleCounts};", \yii\web\View::POS_HEAD);
+
+$this->registerJs("
+    window.chartData = {
+        stateData: $stateData, 
+        stateCounts: $stateCounts, 
+        titleData: $titleData, 
+        titleCounts: $titleCounts
+    };
+
+    window.invoiceChartData = {
+        data: $barChartData,
+        labels: $barChartLabels
+    };
+", \yii\web\View::POS_HEAD);
+
 ?>
+

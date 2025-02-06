@@ -147,89 +147,32 @@ class DashboardController extends AdminDefaultController
         ]);
 
 
-        $period = $request->get('period', 'this_year');
-        $clinic = $request->get('clinic', null);
+        $totalAmountSubmitted = Invoice::find()
+    ->sum('total_amount');
 
-        // Determine date range based on period filter
-        switch ($period) {
-            case 'last_month':
-                $start = new DateTime(date('Y-m-01', strtotime("first day of last month")));
-                $end   = new DateTime(date('Y-m-t', strtotime("last month")));
-                break;
-            case 'prior_month':
-                $start = new DateTime(date('Y-m-01', strtotime("first day of -2 month")));
-                $end   = new DateTime(date('Y-m-t', strtotime(" -2 month")));
-                break;
-            case 'this_quarter':
-                $currentMonth = date('n');
-                $quarter = ceil($currentMonth / 3);
-                $startMonth = ($quarter - 1) * 3 + 1;
-                $start = new DateTime(date('Y') . "-" . str_pad($startMonth, 2, '0', STR_PAD_LEFT) . "-01");
-                $end = clone $start;
-                $end->modify('+3 months -1 day');
-                break;
-            case 'last_quarter':
-                $currentMonth = date('n');
-                $quarter = ceil($currentMonth / 3);
-                $lastQuarter = $quarter - 1;
-                if ($lastQuarter < 1) {
-                    $lastQuarter = 4;
-                    $year = date('Y') - 1;
-                } else {
-                    $year = date('Y');
-                }
-                $startMonth = ($lastQuarter - 1) * 3 + 1;
-                $start = new DateTime($year . "-" . str_pad($startMonth, 2, '0', STR_PAD_LEFT) . "-01");
-                $end = clone $start;
-                $end->modify('+3 months -1 day');
-                break;
-            case 'this_year':
-                $start = new DateTime(date('Y') . "-01-01");
-                $end   = new DateTime(date('Y') . "-12-31");
-                break;
-            case 'last_year':
-                $year = date('Y') - 1;
-                $start = new DateTime($year . "-01-01");
-                $end   = new DateTime($year . "-12-31");
-                break;
-            default:
-                $start = new DateTime(date('Y') . "-01-01");
-                $end   = new DateTime(date('Y') . "-12-31");
-                break;
-        }
+$totalAmountSubmitted = $totalAmountSubmitted ? (float) $totalAmountSubmitted : 0;
 
-        // Query for total amount submitted within the period
-        $invoiceQuery = Invoice::find();
-        if ($clinic) {
-            $invoiceQuery->andWhere(['client_id' => $clinic]);
-        }
-        $invoiceQuery->andWhere(['between', 'created_at', $start->format('Y-m-d'), $end->format('Y-m-d')]);
-        $totalAmountSubmitted = $invoiceQuery->sum('total_amount');
-        $totalAmountSubmitted = $totalAmountSubmitted ? $totalAmountSubmitted : 0;
 
-        // Build data for the bar chart: Total Amount by Month for last 12 months
-        $barChartData = [];
-        $labels = [];
+
+$barChartData = [];
+        $barChartLabels = [];
+
+        // Loop through the last 12 months
         for ($i = 11; $i >= 0; $i--) {
             $month = date('Y-m', strtotime("-$i month"));
             $monthStart = $month . "-01";
             $monthEnd = date("Y-m-t", strtotime($monthStart));
 
-            $query = Invoice::find();
-            if ($clinic) {
-                $query->andWhere(['client_id' => $clinic]);
-            }
-            $query->andWhere(['between', 'created_at', $monthStart, $monthEnd]);
-            $amount = $query->sum('total_amount');
-            $barChartData[] = $amount ? (float) $amount : 0;
-            $labels[] = date('M Y', strtotime($monthStart)); // e.g. "Jan 2025"
-        }
+            // Fetch total invoice amount for this month
+            $totalAmount = Invoice::find()
+                ->where(['between', 'date', $monthStart, $monthEnd])
+                ->sum('total_amount');
 
-        // Set a target value for demonstration (adjust as needed)
-        $target = 100000;
+            $barChartData[] = $totalAmount ? floatval($totalAmount) : 0;
+            $barChartLabels[] = date('M Y', strtotime($monthStart)); 
+}
 
-       
-    
+
 
         return $this->render('index', [
             'searchModel' => $searchModel,
@@ -247,13 +190,13 @@ class DashboardController extends AdminDefaultController
             'totalSubmittedTimesheets' => $totalSubmittedTimesheets,
             'totalActiveProvidersTimesheets' => $totalActiveProvidersTimesheets,
             'totalAmountSubmitted' => $totalAmountSubmitted,
-            'target'               => $target,
-            'barChartData'         => $barChartData,
-            'barChartLabels'       => $labels,
-            'period'               => $period,
-            'clinic'               => $clinic,
-            'startDate'            => $start->format('Y-m-d'),
-            'endDate'              => $end->format('Y-m-d'),
+            // 'target'               => $target,
+            'barChartData' => json_encode($barChartData),
+            'barChartLabels' => json_encode($barChartLabels),
+            // 'period'               => $period,
+            // 'clinic'               => $clinic,
+            // 'startDate'            => $start->format('Y-m-d'),
+            // 'endDate'              => $end->format('Y-m-d'),
 
         ]);
     }
