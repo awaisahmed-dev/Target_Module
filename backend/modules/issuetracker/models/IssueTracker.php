@@ -9,6 +9,7 @@ use yii\behaviors\TimestampBehavior;
 use common\behaviors\LogTimeLineBehavior;
 use common\components\StatusTrait;
 use backend\modules\timetrack\models\Organization;
+use common\models\TimelineEvent;
 
 /**
  * This is the model class for table "issue_tracker".
@@ -135,7 +136,16 @@ public static function getPriorityOptions()
         return self::getStatusOptions()[$this->status] ?? 'Unknown';
     }
 
+    public function getTimelineEvents()
+{
+    return TimelineEvent::find()
+        ->where(['category' => 'issuetracker', 'event' => 'ticket-updated']) 
+        ->andWhere(['like', 'data', '"id":' . $this->id]) 
+        ->orderBy(['created_at' => SORT_DESC])
+        ->all();
+}
 
+    
     public function getLoggedBy()
     {
         return $this->hasOne(User::class, ['id' => 'logged_by']);

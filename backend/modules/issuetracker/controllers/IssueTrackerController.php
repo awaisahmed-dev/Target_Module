@@ -4,6 +4,7 @@ namespace backend\modules\issuetracker\controllers;
 
 use Yii;
 use backend\modules\issuetracker\models\IssueTracker;
+use backend\modules\issuetracker\models\TimelineEvent;  // Add this line to import the TimelineEvent model
 use backend\modules\issuetracker\models\search\IssueTrackerSearch;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
@@ -42,24 +43,35 @@ class IssueTrackerController extends Controller
             'dataProvider' => $dataProvider,
         ]);
     }
-
+   
     /**
      * Displays a single IssueTracker model.
      * @param integer $id
      * @return mixed
      */
-    public function actionView($id)
-    {
-        return $this->render('view', [
-            'model' => $this->findModel($id),
-        ]);
-    }
+  
 
     /**
      * Creates a new IssueTracker model.
      * If creation is successful, the browser will be redirected to the 'view' page.
      * @return mixed
      */
+
+
+     public function actionView($id)
+{
+    $model = IssueTracker::findOne($id);
+    if (!$model) {
+        throw new NotFoundHttpException('The requested issue does not exist.');
+    }
+
+    $timelineEvents = $model->getTimelineEvents(); // Fetch related timeline events
+
+    return $this->render('view', [
+        'model' => $model,
+        'timelineEvents' => $timelineEvents,
+    ]);
+}   
     public function actionCreate()
     {
         $model = new IssueTracker();
@@ -124,4 +136,44 @@ class IssueTrackerController extends Controller
         }
         throw new NotFoundHttpException('The requested page does not exist.');
     }
+
+    /**
+     * Creates a new TimelineEvent for a specific IssueTracker.
+     * @param integer $issueId
+     * @return mixed
+     */
+    // Assuming you are in the IssueTrackerController
+
+    /*
+public function actionCreateTimelineEvent($issueId)
+{
+    $model = new TimelineEvent();
+    $model->issue_id = $issueId;  // Link the event to the specific issue
+    $model->details = 'This is a new timeline event';  // Example event details
+    $model->created_at = time();  // Set the event creation time
+
+    if ($model->save()) {
+        Yii::$app->session->setFlash('success', 'Timeline event created successfully.');
+    } else {
+        Yii::$app->session->setFlash('error', 'Failed to create timeline event.');
+    }
+
+    // Redirect to the issue detail page after saving the event
+    return $this->redirect(['view', 'id' => $issueId]);
+}
+*/
+protected function addTimelineEvent($issueId, $event, $details)
+{
+    $timelineEvent = new TimelineEvent();
+    $timelineEvent->issue_id = $issueId;
+    $timelineEvent->event = $event;
+    $event->ticket_id = $ticketId;
+    
+    $timelineEvent->details = $details;
+    $timelineEvent->category = 'issue';
+    $timelineEvent->application = 'backend';
+    $timelineEvent->created_by = Yii::$app->user->id;
+    return $timelineEvent->save();
+}
+
 }
