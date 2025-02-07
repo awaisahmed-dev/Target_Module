@@ -670,6 +670,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 });
+
 document.addEventListener("DOMContentLoaded", function () {
     if (!window.invoiceChartData || !window.invoiceChartData.data || !window.invoiceChartData.labels) {
         console.error("No data found for chart!");

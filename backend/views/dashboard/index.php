@@ -162,7 +162,7 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
         <div class="small-box bg-info">
             <div class="inner">
                 <h3>$<?= number_format($totalAmountSubmitted, 2) ?></h3>
-                <p> Total Amount Submitted to client</p>
+                <p> Total Amount Submitted/Invoiced to client</p>
             </div>
             <div class="icon">
                 <i class="fa fa-dollar"></i>
