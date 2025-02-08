@@ -1,5 +1,4 @@
 <?php
-
 use yii\helpers\Html;
 use yii\bootstrap4\ActiveForm;
 
@@ -12,8 +11,8 @@ use yii\bootstrap4\ActiveForm;
 
 <div class="service-feedback-search">
 
-    <div id="collapseIssueSearch" class="collapse collapse show card card-body">
-        
+    <div id="collapseIssueSearch" class="collapse show card card-body">
+
         <?php $form = ActiveForm::begin([ 
             'action' => ['index'], 
             'method' => 'get',
@@ -63,4 +62,5 @@ use yii\bootstrap4\ActiveForm;
         <?php ActiveForm::end(); ?>
 
     </div> <!-- End collapse -->
+
 </div> <!-- End service-feedback-search -->
