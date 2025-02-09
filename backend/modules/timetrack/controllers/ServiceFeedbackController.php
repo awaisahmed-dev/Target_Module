@@ -45,16 +45,20 @@ class ServiceFeedbackController extends Controller
 {
     $searchModel = new ServiceFeedbackSearch();  // Initialize the search model
     $query = ServiceFeedback::find();
-    
     $month = Yii::$app->request->get('_month');
     $year = Yii::$app->request->get('_year');
     
     if (!empty($month) && !empty($year)) {
-        $startDate = $year . '-' . str_pad($month, 2, '0', STR_PAD_LEFT) . '-01';
-        $endDate = date('Y-m-t', strtotime($startDate)); // Last day of the month
+        $startDate = "$year-" . str_pad($month, 2, '0', STR_PAD_LEFT) . "-01";
+        $endDate = date('Y-m-t', strtotime($startDate));
         $query->andWhere(['between', 'time_entry_date', $startDate, $endDate]);
+    } elseif (!empty($month)) {
+      
+        $query->andWhere(['MONTH(time_entry_date)' => $month]);
+    } elseif (!empty($year)) {
+      
+        $query->andWhere(['YEAR(time_entry_date)' => $year]);
     }
-
     // Log the generated SQL query
     Yii::info($query->createCommand()->getRawSql(), 'application');
 

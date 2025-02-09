@@ -25,30 +25,34 @@ use yii\bootstrap4\ActiveForm;
 
             <div class="card-body">
                 <div class="row">
-                    <!-- Month Dropdown -->
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <?php echo Html::label("Month", null, ['class' => 'form-label']); ?>
-                            <?php echo Html::dropDownList('_month', Yii::$app->request->get('_month') ?: date('m'), Yii::$app->params['_months'], [
-                                'prompt' => 'Select Month',
-                                'class' => 'form-control'
-                            ]); ?>
-                        </div>
-                    </div>
+                   <!-- Month Dropdown -->
+<div class="col-md-6">
+    <div class="form-group">
+        <?php echo Html::label("Month", null, ['class' => 'form-label']); ?>
+        <?php echo Html::dropDownList('_month', Yii::$app->request->get('_month'), Yii::$app->params['_months'], [
+            'prompt' => 'Select Month',
+            'class' => 'form-control',
+            'id' => 'month'
+        ]); ?>
+    </div>
+</div>
 
-                    <!-- Year Dropdown -->
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <?php echo Html::label("Year", null, ['class' => 'form-label']); ?>
-                            <?php 
-                                // Define the range of years
-                                $years = range(2022, 2025);
-                            ?>
-                            <?php echo Html::dropDownList('_year', Yii::$app->request->get('_year') ? Yii::$app->request->get('_year') : date('Y'), array_combine($years, $years), [
-                                'prompt' => 'Select Year',
-                                'class' => 'form-control'
-                            ]); ?>
-                        </div>
+<!-- Year Dropdown -->
+<div class="col-md-6">
+    <div class="form-group">
+        <?php echo Html::label("Year", null, ['class' => 'form-label']); ?>
+        <?php 
+            $selectedYear = Yii::$app->request->get('_year');
+            $years = range(2022, 2025);
+        ?>
+        <?php echo Html::dropDownList('_year', $selectedYear ?: '', array_combine($years, $years), [
+            'prompt' => 'Select Year',
+            'class' => 'form-control',
+            'id' => 'year'
+        ]); ?>
+    </div>
+</div>
+
                     </div>
                 </div> <!-- End row -->
 
