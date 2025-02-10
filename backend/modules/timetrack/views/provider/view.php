@@ -514,7 +514,7 @@ $this->params['breadcrumbs'][] = $this->title;
     </div>
 </div>
 
-    <!-- Credentials Section (Kept from original view) -->
+   
     <!-- Credentials Section -->
     <?php if($model->credentials):?>
         <div class="card card-secondary">

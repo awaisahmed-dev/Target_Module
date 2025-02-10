@@ -5,8 +5,10 @@ use yii\data\ArrayDataProvider;
 use backend\models\search\TimelineEventSearch;
 use webvimark\components\AdminDefaultController;
 use Yii;
+use DateTime;
 use yii\web\Controller;
 use \backend\modules\timetrack\models\Provider;
+use \backend\modules\timetrack\models\Invoice;
 use \backend\modules\timetrack\models\TimeEntry;
 use yii\db\Expression;
 
@@ -27,6 +29,8 @@ class DashboardController extends AdminDefaultController
     public function actionIndex()
     {
         $searchModel = new TimelineEventSearch();
+        $request = Yii::$app->request;
+
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $last30Days = (new \DateTime('-30 days'))->format('Y-m-d');
         
@@ -143,6 +147,31 @@ class DashboardController extends AdminDefaultController
         ]);
 
 
+        $totalAmountSubmitted = Invoice::find()
+    ->sum('total_amount');
+
+$totalAmountSubmitted = $totalAmountSubmitted ? (float) $totalAmountSubmitted : 0;
+
+
+
+$barChartData = [];
+        $barChartLabels = [];
+
+        // Loop through the last 12 months
+        for ($i = 11; $i >= 0; $i--) {
+            $month = date('Y-m', strtotime("-$i month"));
+            $monthStart = $month . "-01";
+            $monthEnd = date("Y-m-t", strtotime($monthStart));
+
+            // Fetch total invoice amount for this month
+            $totalAmount = Invoice::find()
+                ->where(['between', 'date', $monthStart, $monthEnd])
+                ->sum('total_amount');
+
+            $barChartData[] = $totalAmount ? floatval($totalAmount) : 0;
+            $barChartLabels[] = date('M Y', strtotime($monthStart)); 
+}
+
 
 
         return $this->render('index', [
@@ -160,6 +189,14 @@ class DashboardController extends AdminDefaultController
             'pendingTimesheets' => $pendingTimesheetsDataProvider,
             'totalSubmittedTimesheets' => $totalSubmittedTimesheets,
             'totalActiveProvidersTimesheets' => $totalActiveProvidersTimesheets,
+            'totalAmountSubmitted' => $totalAmountSubmitted,
+            // 'target'               => $target,
+            'barChartData' => json_encode($barChartData),
+            'barChartLabels' => json_encode($barChartLabels),
+            // 'period'               => $period,
+            // 'clinic'               => $clinic,
+            // 'startDate'            => $start->format('Y-m-d'),
+            // 'endDate'              => $end->format('Y-m-d'),
 
         ]);
     }

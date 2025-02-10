@@ -670,3 +670,44 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 });
+
+document.addEventListener("DOMContentLoaded", function () {
+    if (!window.invoiceChartData || !window.invoiceChartData.data || !window.invoiceChartData.labels) {
+        console.error("No data found for chart!");
+        return;
+    }
+
+    var ctx = document.getElementById("invoiceBarChart").getContext("2d");
+
+    new Chart(ctx, {
+        type: "bar",
+        data: {
+            labels: window.invoiceChartData.labels, // Months
+            datasets: [
+                {
+                    label: "Total Amount Submitted",
+                    data: window.invoiceChartData.data, // Invoice totals
+                    backgroundColor: "rgba(54, 162, 235, 0.7)", // Blue bars
+                    borderColor: "rgba(54, 162, 235, 1)",
+                    borderWidth: 1,
+                },
+            ],
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                },
+            },
+            plugins: {
+                legend: {
+                    display: true,
+                    position: "top",
+                },
+            },
+        },
+    });
+});
+
