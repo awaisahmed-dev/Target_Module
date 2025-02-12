@@ -4,6 +4,7 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use backend\modules\timetrack\models\Provider;
 use yii\helpers\ArrayHelper;
+
 /**
  * @var yii\web\View $this
  * @var backend\modules\timetrack\models\search\ServiceFeedbackSearch $searchModel
@@ -20,9 +21,12 @@ $this->params['breadcrumbs'][] = $this->title;
             <?php echo Html::a('Create Multiple Service Feedbacks', ['create-multiple'], ['class' => 'btn btn-primary']) ?>
         </div>
 
+
+
+
         <div class="card-body p-0">
-            <?php  echo $this->render('_search', ['model' => $searchModel]); ?>
-    
+            <?php echo $this->render('_search', ['model' => $searchModel]); ?>
+
             <?php echo GridView::widget([
                 'layout' => "{items}\n{pager}",
                 'options' => [
@@ -35,57 +39,78 @@ $this->params['breadcrumbs'][] = $this->title;
                 'filterModel' => $searchModel,
                 'columns' => [
                     ['class' => 'yii\grid\SerialColumn'],
-
                     'id',
-                    // 'organization_id',
-                    ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }, 'visible'=> Yii::$app->user->role != "provider"
-                    ,'filter' => ArrayHelper::map(Provider::find()->all(), 'id', 'title'),],
-                    // 'time_entry_id',
+                    [
+                        'attribute' => 'provider_id',
+                        'value' => function($model) { return $model->provider->title; },
+                        'visible'=> Yii::$app->user->role != "provider",
+                        'filter' => ArrayHelper::map(Provider::find()->all(), 'id', 'title'),
+                    ],
                     'time_entry_date:datetime',
                     'scheduled_patients',
                     'new_patients',
                     'follow_up',
-                    ['attribute'=> 'no_show', 'value' => function($model) { return $model->no_show
-                        . " (" .round($model->no_show*100 / $model->scheduled_patients, 2)."%)"; }],
-                    ['attribute'=> 'canceled_patients', 'value' => function($model) { return $model->canceled_patients
-                        . " (" .round($model->canceled_patients*100 / $model->scheduled_patients,2)."%)"; }],
-                    ['label'=>'Confirmed', 'value' => function($model){ return $model->new_patients+$model->follow_up;}     ],
+                    [
+                        'attribute'=> 'no_show', 
+                        'value' => function($model) { 
+                            if ($model->scheduled_patients > 0) {
+                                return $model->no_show . " (" . round($model->no_show * 100 / $model->scheduled_patients, 2) . "%)";
+                            }
+                            return $model->no_show . " (N/A)";
+                        }
+                    ],
+                    [
+                        'attribute'=> 'canceled_patients', 
+                        'value' => function($model) { 
+                            if ($model->scheduled_patients > 0) {
+                                return $model->canceled_patients . " (" . round($model->canceled_patients * 100 / $model->scheduled_patients, 2) . "%)";
+                            }
+                            return $model->canceled_patients . " (N/A)";
+                        }
+                    ],
+                    [
+                        'label' => 'Confirmed',
+                        'value' => function($model) { return $model->new_patients + $model->follow_up; },
+                    ],
                     'unutilized_time',
-                    // 'details:ntext',
-                    // 'is_private',
                     [
                         'attribute' => 'status',
-                        
                         'filter' => [
                             1 => 'Active',
-                            0 => 'Inactive'
+                            0 => 'Inactive',
                         ],
                         'format' => 'statuslabel', 
                     ],
                     [
                         'attribute' => 'updated_by',
-                        
                         'label' => 'Updated By',
-                        'format'=>'userlabel',
-                        'filter' => \yii\helpers\Html::activeDropDownList($searchModel, 'updated_by', $searchModel->getUserList(), [
-                            'prompt' => 'Select User',
-                            'class' => 'form-control',
-                        ]),
+                        'format' => 'userlabel',
+                        'filter' => \yii\helpers\Html::activeDropDownList(
+                            $searchModel, 
+                            'updated_by', 
+                            $searchModel->getUserList() ?: [], 
+                            [
+                                'prompt' => 'Select User',
+                                'class' => 'form-control',
+                            ]
+                        ),
                     ],
                     [
                         'attribute' => 'created_by',
-                        
                         'label' => 'Created By',
-                        'format'=>'userlabel',
-                        'filter' => \yii\helpers\Html::activeDropDownList($searchModel, 'created_by', $searchModel->getUserList(), [
-                            'prompt' => 'Select User',
-                            'class' => 'form-control',
-                        ]),
+                        'format' => 'userlabel',
+                        'filter' => \yii\helpers\Html::activeDropDownList(
+                            $searchModel, 
+                            'created_by', 
+                            $searchModel->getUserList() ?: [], 
+                            [
+                                'prompt' => 'Select User',
+                                'class' => 'form-control',
+                            ]
+                        ),
                     ],
-                    //'updated_by:userlabel',
                     [
                         'attribute' => 'updated_at',
-                        
                         'format' => 'datetime',
                         'filter' => \common\widgets\DateRangePicker::widget([
                             'model' => $searchModel,
@@ -94,23 +119,18 @@ $this->params['breadcrumbs'][] = $this->title;
                     ],
                     [
                         'attribute' => 'created_at',
-                        
                         'format' => 'datetime',
                         'filter' => \common\widgets\DateRangePicker::widget([
                             'model' => $searchModel,
                             'attribute' => 'created_at',
                         ]),
                     ],
-                    // 'updated_at',
-                    
                     ['class' => \common\widgets\ActionColumn::class],
                 ],
             ]); ?>
-    
         </div>
         <div class="card-footer">
             <?php echo getDataProviderSummary($dataProvider) ?>
         </div>
     </div>
-
 </div>
