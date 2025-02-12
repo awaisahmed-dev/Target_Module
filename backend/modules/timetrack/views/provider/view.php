@@ -24,7 +24,27 @@ $this->params['breadcrumbs'][] = $this->title;
                 <div class="card-header">
                 <div class="text-left">
                         <?= Html::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
-                        
+                        <div class="btn-group float-right ml-2">
+            <button type="button" class="btn btn-primary dropdown-toggle float-right" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            Credentials
+            </button>
+            <div class="dropdown-menu">
+                <?php if(is_array($model->credentials)):
+                    foreach($model->credentials as $credential):
+                    ?>
+                <?php 
+$stateName = isset(State::getStateList()[$credential->state]) ? State::getStateList()[$credential->state] : 'Unknown State';
+echo Html::a( $stateName ."/". $credential->medical_license, 
+['credentials/view', 'id' => $credential->id], ['class' => 'dropdown-item']) 
+?>
+
+                    
+                <?php endforeach; endif;?>    
+                <div class="dropdown-divider"></div>
+               <?php echo Html::a( "<i class='fas fa-plus'></i> Credentials", 
+        ['credentials/create', 'provider_id' => $model->id], ['class' => 'btn btn-success  ml-2']) ; ?>
+            </div>
+        </div>
                     </div>
                     
                     
