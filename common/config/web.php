@@ -49,13 +49,13 @@ if (YII_DEBUG) {
     $config['bootstrap'][] = 'debug';
     $config['modules']['debug'] = [
         'class' => yii\debug\Module::class,
-        'allowedIPs' => ['*'],
+        'allowedIPs' => ['1.2.3.4', '127.0.0.1', '::1']
     ];
 }
 
 if (YII_ENV_DEV) {
     $config['modules']['gii'] = [
-        'allowedIPs' => ['*'],
+        'allowedIPs' => ['1.2.3.4', '127.0.0.1', '::1']
     ];
 }
 
