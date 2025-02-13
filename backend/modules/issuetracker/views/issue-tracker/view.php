@@ -55,23 +55,36 @@ $this->params['breadcrumbs'][] = $this->title;
                             }
 
                             $html = "<table class='table table-bordered'>";
-                            $html .= "<tr><th>Date</th><th>Event Name</th><th>Title</th><th>Priority</th><th>Status</th><th>Content</th></tr>";  
+                            $html .= "<tr><th>Date</th><th>Event Name</th><th>Title</th><th>Priority</th><th>Status</th><th>Content</th><th>Action Performed By</th></tr>";
 
                             foreach ($timelineEvents as $event) {
+                                $data = $event->data; // Extract data for easy reference
+                        
                                 $html .= "<tr>";
                                 $html .= "<td>" . Yii::$app->formatter->asDatetime($event->created_at) . "</td>";
-                                $html .= "<td>" . Html::encode($event->getFullEventName() ?? 'N/A') . "</td>";  
-                                $html .= "<td>" . Html::encode($event->data['title'] ?? 'N/A') . "</td>";
-                                $html .= "<td>" . Yii::$app->formatter->asPrioritylabel($event->data['priority'] ?? 'N/A') . "</td>";  
-    $html .= "<td>" . Yii::$app->formatter->asIssuestatuslabel($event->data['status'] ?? 'N/A') . "</td>";
-                                $html .= "<td>" . Html::encode($event->data['content'] ?? 'N/A') . "</td>";
+                                $html .= "<td>" . Html::encode($event->getFullEventName() ?? 'N/A') . "</td>";
+                                $html .= "<td>" . Html::encode($data['title'] ?? 'N/A') . "</td>";
+                                $html .= "<td>" . Yii::$app->formatter->asPrioritylabel($data['priority'] ?? 'N/A') . "</td>";
+                                $html .= "<td>" . Yii::$app->formatter->asIssuestatuslabel($data['status'] ?? 'N/A') . "</td>";
+                                $html .= "<td>" . Html::encode($data['content'] ?? 'N/A') . "</td>";
+
                                
+                                $createdBy = $data['created_by'] ?? ($data['updated_by'] ?? null);
+
+                                
+                                if (!$createdBy && isset($data['content'])) {
+                                    preg_match('/by:([\w@.]+)/', $data['content'], $matches);
+                                    $createdBy = $matches[1] ?? 'N/A';
+                                }
+
+                                $html .= "<td>" . Html::encode($createdBy) . "</td>";
                                 $html .= "</tr>";
                             }
 
                             $html .= "</table>";
                             return $html;
                         }
+
                     ],
                 ],
             ]) ?>
