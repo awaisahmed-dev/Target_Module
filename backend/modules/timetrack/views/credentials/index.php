@@ -14,7 +14,9 @@ use yii\helpers\ArrayHelper;
 
 $this->title = Yii::t('backend', 'Credentials');
 $this->params['breadcrumbs'][] = $this->title;
+
 ?>
+
 <div class="credentials-index">
     <div class="card">
         <div class="card-header">
@@ -35,6 +37,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'class' => ['table', 'text-nowrap', 'table-striped', 'table-bordered', 'mb-0'],
                 ],
                 'dataProvider' => $dataProvider,
+                
                 'filterModel' => $searchModel,
                 'columns' => [
                     ['class' => 'yii\grid\SerialColumn'],
@@ -44,6 +47,18 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }, 'visible'=> Yii::$app->user->role != "provider"
                     ,'filter' => ArrayHelper::map(Provider::find()->all(), 'id', 'title'),],
                     'state',
+                    
+                    [
+                        'attribute' => 'state',
+                        'value' => function($model) {
+                            return $model->state ? $model->state->state_name : '(Not Set)';
+                        },
+                        'filter' => ArrayHelper::map(\app\models\State::find()->all(), 'id', 'state_name'),
+                    ],
+                    
+                    
+                    
+                    
                     'medical_license',
                     'medical_license_expiration_date:date',
                     // 'medical_license_issuance_date',

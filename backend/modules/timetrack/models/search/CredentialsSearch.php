@@ -42,7 +42,7 @@ class CredentialsSearch extends Credentials
     public function search($params)
     {
         $query = Credentials::find();
-
+        $query = Credentials::find()->joinWith('state');
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort'=>['defaultOrder'=>['id'=>SORT_DESC,],]
@@ -61,6 +61,7 @@ class CredentialsSearch extends Credentials
             'dea_expiration_date' => $this->dea_expiration_date,
             'malpractice_expiration_date' => $this->malpractice_expiration_date,
             'status' => $this->status,
+            'state' => $this->state,
         ]);
 
         $query->andFilterWhere(['like', 'medical_license', $this->medical_license])

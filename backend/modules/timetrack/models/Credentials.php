@@ -46,7 +46,7 @@ class Credentials extends \yii\db\ActiveRecord
             [['provider_id', 'state', 'medical_license'], 'required'],
             [['organization_id', 'provider_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['medical_license_expiration_date', 'medical_license_issuance_date', 'dea_expiration_date', 'malpractice_expiration_date'], 'safe'],
-            [['state', 'medical_license', 'dea_number', 'malpractice_insurance', 'credentialing', 'pave_username', 'pave_password'], 'string', 'max' => 255],
+            [[ 'medical_license', 'dea_number', 'malpractice_insurance', 'credentialing', 'pave_username', 'pave_password'], 'string', 'max' => 255],
             [['organization_id'], 'exist', 'skipOnError' => true, 'targetClass' => Organization::className(), 'targetAttribute' => ['organization_id' => 'id']],
             [['provider_id'], 'exist', 'skipOnError' => true, 'targetClass' => Provider::className(), 'targetAttribute' => ['provider_id' => 'id']],
         ];
@@ -108,7 +108,7 @@ class Credentials extends \yii\db\ActiveRecord
 }
 public function getState()
 {
-    return $this->hasOne(State::class, ['id' => 'state_id']);
+    return $this->hasOne(State::className(), ['id' => 'state']);
 }
 
     /**
