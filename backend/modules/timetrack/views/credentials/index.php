@@ -54,7 +54,15 @@ $this->params['breadcrumbs'][] = $this->title;
                     // 'credentialing',
                     // 'pave_username',
                     // 'pave_password',
-                    'status:statuslabel',
+                    [
+                        'attribute' => 'status',
+                        
+                        'filter' => [
+                            1 => 'Active',
+                            0 => 'Inactive'
+                        ],
+                        'format' => 'statuslabel', 
+                    ],
                     
                     ['class' => \common\widgets\ActionColumn::class],
                 ],
