@@ -45,7 +45,7 @@ $config = [
     ],
 ];
 
-if (YII_DEBUG) {
+if (YII_DEBUG and Yii::$app->user->isSuperamdin) {
     $config['bootstrap'][] = 'debug';
     $config['modules']['debug'] = [
         'class' => yii\debug\Module::class,
@@ -53,7 +53,7 @@ if (YII_DEBUG) {
     ];
 }
 
-if (YII_ENV_DEV) {
+if (YII_ENV_DEV and Yii::$app->user->isSuperamdin) {
     $config['modules']['gii'] = [
         'allowedIPs' => ['1.2.3.4', '127.0.0.1', '::1']
     ];
