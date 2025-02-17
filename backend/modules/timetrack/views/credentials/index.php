@@ -4,7 +4,9 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use backend\modules\timetrack\models\Client;
 use backend\modules\timetrack\models\Provider;
+use app\models\State;
 use yii\helpers\ArrayHelper;
+
 
 /**
  * @var yii\web\View $this
@@ -46,19 +48,14 @@ $this->params['breadcrumbs'][] = $this->title;
                     // 'organization_id',
                     ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }, 'visible'=> Yii::$app->user->role != "provider"
                     ,'filter' => ArrayHelper::map(Provider::find()->all(), 'id', 'title'),],
-                    'state',
                     
                     [
                         'attribute' => 'state',
-                        'value' => function($model) {
-                            return $model->state ? $model->state->state_name : '(Not Set)';
+                        'value' => function ($model) {
+                            return $model->stateName;  
                         },
-                        'filter' => ArrayHelper::map(\app\models\State::find()->all(), 'id', 'state_name'),
-                    ],
-                    
-                    
-                    
-                    
+                        'filter' => ArrayHelper::map(State::find()->all(), 'id', 'state_name'),],
+
                     'medical_license',
                     'medical_license_expiration_date:date',
                     // 'medical_license_issuance_date',

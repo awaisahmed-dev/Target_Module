@@ -108,8 +108,13 @@ class Credentials extends \yii\db\ActiveRecord
 }
 public function getState()
 {
-    return $this->hasOne(State::className(), ['id' => 'state']);
+    return $this->hasOne(State::class, ['id' => 'state']);
 }
+public function getStateName()
+    {
+        $state = State::findOne($this->state); // Assuming `state` holds the state_id
+        return $state ? $state->state_name : '(Not Set)';
+    }
 
     /**
      * {@inheritdoc}

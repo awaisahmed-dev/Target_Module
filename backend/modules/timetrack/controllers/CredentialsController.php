@@ -9,6 +9,8 @@ use backend\modules\timetrack\models\search\CredentialsSearch;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
+use app\models\State;
+use yii\helpers\Html;
 
 /**
  * CredentialsController implements the CRUD actions for Credentials model.
@@ -34,15 +36,19 @@ class CredentialsController extends Controller
      * @return mixed
      */
     public function actionIndex()
-    {
-        $searchModel = new CredentialsSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+{
+    $searchModel = new CredentialsSearch();
+    $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
-        return $this->render('index', [
-            'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
-        ]);
-    }
+    
+    
+
+    return $this->render('index', [
+        'searchModel' => $searchModel,
+        'dataProvider' => $dataProvider,
+    ]);
+}
+
 
     /**
      * Displays a single Credentials model.
@@ -123,4 +129,6 @@ class CredentialsController extends Controller
         }
         throw new NotFoundHttpException('The requested page does not exist.');
     }
+
+    
 }

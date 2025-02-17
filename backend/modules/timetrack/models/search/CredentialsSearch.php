@@ -43,11 +43,12 @@ class CredentialsSearch extends Credentials
     {
         $query = Credentials::find();
         $query = Credentials::find()->joinWith('state');
+        
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort'=>['defaultOrder'=>['id'=>SORT_DESC,],]
         ]);
-
+        $dataProvider->query->with('state');
         if (!($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
