@@ -90,7 +90,7 @@ $(function() {
 //         +ifbootstrap(gridData)
          +'<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"> '  
          +'<style type="text/css"> @media all { body{font-family: Source Sans Pro,Helvetica Neue ,Helvetica,Arial,sans-serif;'
-         +' } table, th, td{ font-size: 16px; border-collapse:collapse;          border: 2px solid black;  padding:'+tblPadding+';'
+         +' } table, th, td{ font-size: 12px; border-collapse:collapse;          border: 2px solid black;  padding:'+tblPadding+';'
           +'text-align:left;        } a {text-decoration:none; color:black}}  </style>';
 // var divHead = '<div style="width:11in">'
 
