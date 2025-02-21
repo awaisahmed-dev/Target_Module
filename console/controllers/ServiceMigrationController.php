@@ -84,7 +84,7 @@ class ServiceMigrationController extends Controller
             $timestamp = new Expression('UNIX_TIMESTAMP()');
 
             foreach ($services as $service) {
-                // 🔹 Check if the same service already exists in the destination organization
+                // Check if the same service already exists in the destination organization
                 $exists = Yii::$app->db->createCommand('
                     SELECT COUNT(*) FROM service 
                     WHERE organization_id = :destinationId 
@@ -96,65 +96,67 @@ class ServiceMigrationController extends Controller
                 ])->queryScalar();
 
                 if (!$exists) {
-                    // 🔹 Ensure the `type_id` exists for the destination organization
-                    $newTypeId = Yii::$app->db->createCommand('
-                        SELECT id FROM service_type WHERE id = :typeId AND organization_id = :destinationOrgId
-                    ', [
-                        ':typeId' => $service['type_id'],
-                        ':destinationOrgId' => $destinationOrganizationId
-                    ])->queryScalar();
+                    // Ensure the `type_id` exists for the destination organization
+                    // Ensure the `type_id` exists for the destination organization
+$newTypeId = Yii::$app->db->createCommand('
+SELECT id FROM service_type WHERE name = :name AND organization_id = :destinationOrgId
+', [
+':name' => Yii::$app->db->createCommand('SELECT name FROM service_type WHERE id = :id', [':id' => $service['type_id']])->queryScalar(),
+':destinationOrgId' => $destinationOrganizationId
+])->queryScalar();
 
-                    if (!$newTypeId) {
-                        // 🔹 Copy the `service_type` from the source to the destination organization
-                        $existingType = Yii::$app->db->createCommand('
-                            SELECT * FROM service_type WHERE id = :typeId
-                        ', [':typeId' => $service['type_id']])->queryOne();
+if (!$newTypeId && $service['type_id']) {
+// Copy the `service_type` from the source to the destination organization
+$existingType = Yii::$app->db->createCommand('
+    SELECT * FROM service_type WHERE id = :typeId
+', [':typeId' => $service['type_id']])->queryOne();
 
-                        if ($existingType) {
-                            Yii::$app->db->createCommand()->insert('service_type', [
-                                'name' => $existingType['name'],
-                                'organization_id' => $destinationOrganizationId,
-                                'details' => $existingType['details'], // Copy description if exists
-                                'created_by' => $existingType['created_by'],
-                                'updated_by' => 1, // Default updated user
-                                'created_at' => $timestamp,
-                                'updated_at' => $timestamp,
-                            ])->execute();
+if ($existingType) {
+    Yii::$app->db->createCommand()->insert('service_type', [
+        'name' => $existingType['name'],
+        'organization_id' => $destinationOrganizationId,
+        'details' => $existingType['details'],
+        'created_by' => $existingType['created_by'],
+        'updated_by' => 1, 
+        'created_at' => $timestamp,
+        'updated_at' => $timestamp,
+    ])->execute();
 
-                            $newTypeId = Yii::$app->db->getLastInsertID();
-                        }
-                    }
+    $newTypeId = Yii::$app->db->getLastInsertID();
+}
+}
 
-                    // 🔹 Ensure the `category_id` exists for the destination organization
-                    $newCategoryId = Yii::$app->db->createCommand('
-                        SELECT id FROM category WHERE id = :categoryId AND organization_id = :destinationOrgId
-                    ', [
-                        ':categoryId' => $service['category_id'],
-                        ':destinationOrgId' => $destinationOrganizationId
-                    ])->queryScalar();
+// Ensure the `category_id` exists for the destination organization
+$newCategoryId = Yii::$app->db->createCommand('
+SELECT id FROM category WHERE name = :name AND organization_id = :destinationOrgId
+', [
+':name' => Yii::$app->db->createCommand('SELECT name FROM category WHERE id = :id', [':id' => $service['category_id']])->queryScalar(),
+':destinationOrgId' => $destinationOrganizationId
+])->queryScalar();
 
-                    if (!$newCategoryId) {
-                        // 🔹 Copy the `service_category` from the source to the destination organization
-                        $existingCategory = Yii::$app->db->createCommand('
-                            SELECT * FROM category WHERE id = :categoryId
-                        ', [':categoryId' => $service['category_id']])->queryOne();
+if (!$newCategoryId && $service['category_id']) {
+// Copy the `category` from the source to the destination organization
+$existingCategory = Yii::$app->db->createCommand('
+    SELECT * FROM category WHERE id = :categoryId
+', [':categoryId' => $service['category_id']])->queryOne();
 
-                        if ($existingCategory) {
-                            Yii::$app->db->createCommand()->insert('category', [
-                                'name' => $existingCategory['name'],
-                                'organization_id' => $destinationOrganizationId,
-                                'details' => $existingCategory['details'], // Copy description if exists
-                                'created_by' => $existingCategory['created_by'],
-                                'updated_by' => 1, // Default updated user
-                                'created_at' => $timestamp,
-                                'updated_at' => $timestamp,
-                            ])->execute();
+if ($existingCategory) {
+    Yii::$app->db->createCommand()->insert('category', [
+        'name' => $existingCategory['name'],
+        'organization_id' => $destinationOrganizationId,
+        'details' => $existingCategory['details'],
+        'created_by' => $existingCategory['created_by'],
+        'updated_by' => 1, 
+        'created_at' => $timestamp,
+        'updated_at' => $timestamp,
+    ])->execute();
 
-                            $newCategoryId = Yii::$app->db->getLastInsertID();
-                        }
-                    }
+    $newCategoryId = Yii::$app->db->getLastInsertID();
+}
+}
 
-                    // 🔹 Insert the service into the destination organization
+
+                    // Insert the service into the destination organization
                     Yii::$app->db->createCommand()
                         ->insert('service', [
                             'organization_id' => $destinationOrganizationId,
@@ -165,7 +167,7 @@ class ServiceMigrationController extends Controller
                             'basic_fee' => $service['basic_fee'],
                             'status' => $service['status'],
                             'created_by' => $service['created_by'],
-                            'updated_by' => 1, // Default updated user
+                            'updated_by' => 1, 
                             'created_at' => $timestamp,
                             'updated_at' => $timestamp,
                         ])
