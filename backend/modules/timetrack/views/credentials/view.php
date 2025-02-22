@@ -43,10 +43,10 @@ $this->params['breadcrumbs'][] = $this->title;
                     'pave_username',
                     'pave_password',
                     [
-                        'attribute' => 'state_id',
-                        'label' => 'State',
-                        'value' => function($model) {
-                            return $model->state ? $model->state->state_name : 'Unknown State';
+                        'attribute' => 'state',
+                        'label' => 'State',  
+                        'value' => function ($model) {
+                            return $model->stateName;  
                         },
                     ],
                     'status:statuslabel',

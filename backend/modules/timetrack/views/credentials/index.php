@@ -4,7 +4,9 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use backend\modules\timetrack\models\Client;
 use backend\modules\timetrack\models\Provider;
+use app\models\State;
 use yii\helpers\ArrayHelper;
+
 
 /**
  * @var yii\web\View $this
@@ -14,7 +16,9 @@ use yii\helpers\ArrayHelper;
 
 $this->title = Yii::t('backend', 'Credentials');
 $this->params['breadcrumbs'][] = $this->title;
+
 ?>
+
 <div class="credentials-index">
     <div class="card">
         <div class="card-header">
@@ -35,6 +39,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'class' => ['table', 'text-nowrap', 'table-striped', 'table-bordered', 'mb-0'],
                 ],
                 'dataProvider' => $dataProvider,
+                
                 'filterModel' => $searchModel,
                 'columns' => [
                     ['class' => 'yii\grid\SerialColumn'],
@@ -43,7 +48,14 @@ $this->params['breadcrumbs'][] = $this->title;
                     // 'organization_id',
                     ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }, 'visible'=> Yii::$app->user->role != "provider"
                     ,'filter' => ArrayHelper::map(Provider::find()->all(), 'id', 'title'),],
-                    'state',
+                    
+                    [
+                        'attribute' => 'state',
+                        'value' => function ($model) {
+                            return $model->stateName;  
+                        },
+                        'filter' => ArrayHelper::map(State::find()->all(), 'id', 'state_name'),],
+
                     'medical_license',
                     'medical_license_expiration_date:date',
                     // 'medical_license_issuance_date',
@@ -54,7 +66,15 @@ $this->params['breadcrumbs'][] = $this->title;
                     // 'credentialing',
                     // 'pave_username',
                     // 'pave_password',
-                    'status:statuslabel',
+                    [
+                        'attribute' => 'status',
+                        
+                        'filter' => [
+                            1 => 'Active',
+                            0 => 'Inactive'
+                        ],
+                        'format' => 'statuslabel', 
+                    ],
                     
                     ['class' => \common\widgets\ActionColumn::class],
                 ],
