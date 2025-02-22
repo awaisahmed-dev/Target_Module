@@ -127,6 +127,8 @@ $this->params['breadcrumbs'][] = $this->title;
                             $modelsEntries[$key]->duration = $modelSchedule['duration'];//$modelsEntries[$key]->getDifferenceHours($schedule_start, $schedule_end)[0];
                             $modelsEntries[$key]->reason_for_change = $modelSchedule['reason_for_change'];
                             $modelsEntries[$key]->in_person = $modelSchedule['in_person'];
+                            $modelsEntries[$key]->initial_count = $modelSchedule['initial_count'];
+                            $modelsEntries[$key]->count = $modelSchedule['count'];
                         }
                         $modelsEntries[$key]->status = 1;
                         
@@ -169,14 +171,14 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <div class="col-md-2">  <?php if($modelSchedule["is_time_off"] == 1) echo "Time Off"; else {echo $modelsEntries[$key]->duration?> / <?php echo $modelSchedule['schedule']->hours; ?> Hours <?php }?></div>
                             <?php endif;?>
                             <?php if($modelSchedule['schedule']->contract->type == 1):  ?>
-                                <div class="col-md-1"> -- </div>
-                                <div class="col-md-1"> -- </div>
+                                <div class="col-md-1"> <?php echo $modelsEntries[$key]->initial_count;?> </div>
+                                <div class="col-md-1"> <?php echo $modelsEntries[$key]->count;?> </div>
                             <?php endif;?>
                             <div class="col-md-2">
                             <?php echo $modelsEntries[$key]->reasons[$modelsEntries[$key]->reason_for_change]?>
                             </div>
                             <div class="col-md-2">
-                            <?php if($modelSchedule["is_exists"] == 1): echo ($modelsEntries[$key]->in_person == 1)? "<i class='fa fa-check text-success'></i>" : "<i class='fa fa-exclamation'></i>";
+                            <?php if($modelSchedule["is_exists"] == 1): echo ($modelsEntries[$key]->in_person == 1)? "<i class='fa fa-check '></i>" : "<i class='fa fa-exclamation'></i>";
                                   elseif($modelSchedule["is_time_off"] != 1): echo $form->field($modelsEntries[$key], "[{$key}]in_person")->checkbox(); endif ?>
                             </div>
                     </div>
@@ -189,7 +191,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         
                         <div class="col-md-2">      
                             <?php echo date("m-d-Y, H:i", strtotime($modelsEntries[$key]->start_time)) ?>
-                            <?php if($modelSchedule["is_exists"] == 1):?> <i class="fa fa-check text-success"></i>
+                            <?php if($modelSchedule["is_exists"] == 1):?> <i class="fa fa-check "></i>
                                 <?php else: ?> <i class="fa fa-exclamation text-warning"></i>
                                 <?php endif; ?>
                             </div>
@@ -201,6 +203,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <?php echo $form->field($modelsEntries[$key], "[{$key}]duration")->textInput(['maxlength' => true, 'class'=>'form-control is-valid durationclass'])->label(false)->hint('Scheduled: '.$modelsEntries[$key]->duration.' Hours') ?></div>
                             <?php endif;?>
                             <?php if($modelSchedule['schedule']->contract->type == 1):  ?>
+                                <?php echo $form->field($modelsEntries[$key], "[{$key}]duration")->hiddenInput()->label(false)?>
                                 <div class="col-md-1"> <?php echo  $form->field($modelsEntries[$key], "[{$key}]initial_count")->textInput(['maxlength' => true])->label(false)?></div>
                                 <div class="col-md-1"> <?php echo  $form->field($modelsEntries[$key], "[{$key}]count")->textInput(['maxlength' => true])->label(false)?></div>
                             <?php endif;?>
