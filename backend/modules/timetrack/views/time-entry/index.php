@@ -78,7 +78,38 @@ $this->params['breadcrumbs'][] = $this->title;
 
                     'id',
                     // 'organization_id',
-                    ['attribute' => 'contract_id', 'value' => function($model) { return $model->contract->title; }, 'filter' => ArrayHelper::map(Contract::find()->getContractsList()->all(), 'id', 'title'),],
+                    [
+                        'attribute' => 'start_time',
+                        
+                        'format' => 'timelabel',
+                        'filter' => DateTimePicker::widget([
+                            'model' => $searchModel,
+                            'attribute' => 'start_time',
+                        ]),
+                    ],
+                    [
+                        'attribute' => 'end_time',
+                        
+                        'format' => 'timelabel',
+                        'filter' => DateTimePicker::widget([
+                            'model' => $searchModel,
+                            'attribute' => 'end_time',
+                        ]),
+                    ],
+                    'schedule.hours',
+                    ['label'=>'Type(Contract)', 'value' => function($model){return Contract::TYPES[$model->contract->type];}],
+                    ['attribute' => 'location_id', 'value' => function($model) { return $model->location->name; }, 'filter' => ArrayHelper::map(Location::find()->orderBy(['name' => SORT_ASC])->all(), 'id', 'name'), 'visible'=> Yii::$app->user->role != "client"],
+                    ['attribute' =>'duration', 'format'=>'html', 'value'=> function($model) {  $inPerson = $model->in_person? ' <i class="fa-fw fas fa-user text-success" title="in person"></i>': ""; return $model->duration. $inPerson ; }, 'visible'=> Yii::$app->request->get('TimeEntrySearch')['contract_id'] == null || Contract::findOne(Yii::$app->request->get('TimeEntrySearch')['contract_id'])->type ==0,
+                        'footer' => (Yii::$app->request->get('TimeEntrySearch')['provider_id'] or Yii::$app->request->get('TimeEntrySearch')['client_id'])?
+                            TimeEntry::getTotal($dataProvider->models, 'duration')
+                            :""
+                    ],
+                    ['attribute'=>'reason_for_change',
+                        'value'=> function($model) {  return $model->reasons[$model->reason_for_change]; }, 
+                        'contentOptions' => ['class' => 'client-non-print'],  'headerOptions' => ['class' => 'client-non-print'] ,  'footerOptions' => ['class' => 'client-non-print'],
+                        'visible'=> ( Yii::$app->request->get('TimeEntrySearch')['provider_id'] != null)
+                    ],
+                    ['attribute' => 'contract_id', 'value' => function($model) { return $model->contract->title; }, 'filter' => ArrayHelper::map(Contract::find()->getContractsList()->all(), 'id', 'title'), 'contentOptions' => ['class' => 'non-print'],  'headerOptions' => ['class' => 'non-print'] ,  'footerOptions' => ['class' => 'non-print'],],
                     ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; },'filter' => ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'), 'visible'=> (Yii::$app->user->role != "provider" && Yii::$app->request->get('TimeEntrySearch')['provider_id'] == null),
                     'footer' => Yii::$app->request->get('TimeEntrySearch')['provider_id']?
                     'Provider Total'
@@ -87,7 +118,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'filter' => ArrayHelper::map(Client::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'), 'visible'=> Yii::$app->user->role != "client" && Yii::$app->request->get('TimeEntrySearch')['client_id'] == null,
                     'contentOptions' => ['class' => 'provider-non-print'],  'headerOptions' => ['class' => 'provider-non-print'] ,  'footerOptions' => ['class' => 'provider-non-print'],
                     ],
-                    ['attribute' => 'location_id', 'value' => function($model) { return $model->location->name; }, 'filter' => ArrayHelper::map(Location::find()->orderBy(['name' => SORT_ASC])->all(), 'id', 'name'), 'visible'=> Yii::$app->user->role != "client"],
+                    
                    [ 'attribute' => 'title', 
                     'contentOptions' => ['class' => 'non-print'],  'headerOptions' => ['class' => 'non-print'] ,  'footerOptions' => ['class' => 'non-print'],
                    ],
@@ -95,18 +126,10 @@ $this->params['breadcrumbs'][] = $this->title;
                     
                     // ['attribute'=> 'provider_fee', 'visible'=> Yii::$app->user->role != "client"],
                     // ['attribute' =>'client_charge',  'visible'=> Yii::$app->user->role != "provider"],
-                    ['attribute' =>'duration', 'format'=>'html', 'value'=> function($model) {  $inPerson = $model->in_person? ' <i class="fa-fw fas fa-user text-success" title="in person"></i>': ""; return $model->duration. $inPerson ; }, 'visible'=> Yii::$app->request->get('TimeEntrySearch')['contract_id'] == null || Contract::findOne(Yii::$app->request->get('TimeEntrySearch')['contract_id'])->type ==0,
-                        'footer' => (Yii::$app->request->get('TimeEntrySearch')['provider_id'] or Yii::$app->request->get('TimeEntrySearch')['client_id'])?
-                            TimeEntry::getTotal($dataProvider->models, 'duration')
-                            :""
-                    ],
+                    
                     ['attribute' =>'count', 'visible'=> Yii::$app->request->get('TimeEntrySearch')['contract_id'] == null || Contract::findOne(Yii::$app->request->get('TimeEntrySearch')['contract_id'])->type ==1],
                     
-                    ['attribute'=>'reason_for_change',
-                        'value'=> function($model) {  return $model->reasons[$model->reason_for_change]; }, 
-                        'contentOptions' => ['class' => 'client-non-print'],  'headerOptions' => ['class' => 'client-non-print'] ,  'footerOptions' => ['class' => 'client-non-print'],
-                        'visible'=> ( Yii::$app->request->get('TimeEntrySearch')['provider_id'] != null)
-                    ],    
+                        
                     ['attribute'=>'type',
                         'value'=> function($model) {  return $model->type> 0 ? Yii::$app->params['time-entry-types'][$model->type]: ""; }, 
                         'contentOptions' => ['class' => 'client-non-print'],  'headerOptions' => ['class' => 'client-non-print'] ,  'footerOptions' => ['class' => 'client-non-print'],
@@ -134,24 +157,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         Yii::$app->formatter->asCurrency( TimeEntry::getTotal($dataProvider->models, 'rate'))
                         :""
                     ],
-                    [
-                        'attribute' => 'start_time',
-                        
-                        'format' => 'timelabel',
-                        'filter' => DateTimePicker::widget([
-                            'model' => $searchModel,
-                            'attribute' => 'start_time',
-                        ]),
-                    ],
-                    [
-                        'attribute' => 'end_time',
-                        
-                        'format' => 'timelabel',
-                        'filter' => DateTimePicker::widget([
-                            'model' => $searchModel,
-                            'attribute' => 'end_time',
-                        ]),
-                    ],
+                    
                     // 'start_time:timelabel',
                     // 'end_time:timelabel',
                    
@@ -174,6 +180,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             0 => 'Inactive'
                         ],
                         'format' => 'statuslabel', 
+                        'contentOptions' => ['class' => 'non-print'],  'headerOptions' => ['class' => 'non-print'] ,  'footerOptions' => ['class' => 'non-print'],
                     ],
                     // 'created_by',
                     // 'updated_by',

@@ -32,8 +32,9 @@ trait PaymentCalculation
     } 
     public function process($provider= null, $client = null){
 
-        $this->processProviders($provider);
         $this->processClients($client);
+        // $this->processProviders($provider);
+        
        
     }    
     public function processProviders($provider){
@@ -43,7 +44,7 @@ trait PaymentCalculation
 
          foreach($providersData as $provider){
         
-            $this->thisProvider = $provider;
+            $this->thisProvider = $provider; print count($this->thisProvider->newTimeEntries );
             
             if(count($this->thisProvider->newTimeEntries )>0){
                 $this->thisProvider = $provider;
@@ -69,8 +70,9 @@ trait PaymentCalculation
 
     public function processContract($contract)
     {      
-        $this->genareteDuePayments($contract);
+        
         $this->generateInvoices($contract);
+        $this->genareteDuePayments($contract);
         // $this->lockTimeEntries($contract);
     }
 
@@ -171,8 +173,8 @@ trait PaymentCalculation
     }
     public function lockTimeEntries()
     {
-        $lastMonth = ( date('m', strtotime('-1 month') ) );
-        $monthYear = ( date('Y', strtotime('-1 month') ) );
-        TimeEntry::updateAll(['is_locked' => $this->paymentRecord->id], ['Month(start_time)' => $lastMonth, 'Year(start_time)' => $monthYear, 'provider_id' => $this->thisProvider->id]);
+        $lastMonth = ( date('m', strtotime('-1 month') ) );        $monthYear = ( date('Y', strtotime('-1 month') ) );
+        $thisMonth = ( date('m', strtotime('this month') ) );        $thisYear = ( date('Y', strtotime('this month') ) );
+        TimeEntry::updateAll(['is_locked' => $this->paymentRecord->id], ['Month(start_time)' => $thisMonth, 'Year(start_time)' => $thisYear, 'provider_id' => $this->thisProvider->id]);
     }
 }
