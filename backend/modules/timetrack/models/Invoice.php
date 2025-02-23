@@ -118,6 +118,16 @@ class Invoice extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[TimeEntry]].
+     *
+     * @return \yii\db\ActiveQuery|\backend\modules\timetrack\models\query\ProviderQuery
+     */
+    public function getTimeEntries()
+    {
+        return $this->hasMany(TimeEntry::className(), ['invoice_locked' => 'id']);
+    }
+
+    /**
      * {@inheritdoc}
      * @return \backend\modules\timetrack\models\query\InvoiceQuery the active query used by this AR class.
      */
