@@ -176,7 +176,7 @@ trait PaymentCalculation
     {
         $lastMonth = ( date('m', strtotime('-1 month') ) );        $monthYear = ( date('Y', strtotime('-1 month') ) );
         $thisMonth = ( date('m', strtotime('this month') ) );        $thisYear = ( date('Y', strtotime('this month') ) );
-        TimeEntry::updateAll(['is_locked' => $this->paymentRecord->id], ['is_locked'=>1, 'Month(start_time)' => $thisMonth, 'Year(start_time)' => $thisYear, 'provider_id' => $this->thisProvider->id]);
+        TimeEntry::updateAll(['is_locked' => $this->paymentRecord->id], ['is_locked'=>0, 'Month(start_time)' => $thisMonth, 'Year(start_time)' => $thisYear, 'provider_id' => $this->thisProvider->id]);
     }
     public function lockInvoiceTimeEntries()
     {
