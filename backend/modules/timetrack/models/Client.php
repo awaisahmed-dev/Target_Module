@@ -233,7 +233,7 @@ public function getState()
     public function getNewTimeEntries($isLocked = 0)
     {   $lastMonth = ( date('m', strtotime('-1 month') ) );        $monthYear = ( date('Y', strtotime('-1 month') ) );
         $thisMonth = ( date('m', strtotime('this month') ) );        $thisYear = ( date('Y', strtotime('this month') ) );
-        return $this->hasMany(TimeEntry::className(), ['client_id' => 'id'])->where(['status' => 1, 'is_locked'=>$isLocked])
+        return $this->hasMany(TimeEntry::className(), ['client_id' => 'id'])->where(['status' => 1, 'invoice_locked'=>$isLocked])
         ->andWhere(['Month(start_time)' => $thisMonth, 'Year(start_time)' => $thisYear])
         ;
     }
