@@ -39,7 +39,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'id',
                     // 'organization_id',
                     ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'visible'=> Yii::$app->user->role != "client"],
-                    ['attribute' => 'contract_id', 'value' => function($model) { return $model->contract->title; }, 'filter' => ArrayHelper::map(Contract::find()->getContractsList()->all(), 'id', 'title'),],
+                    // ['attribute' => 'contract_id', 'value' => function($model) { return $model->contract->title; }, 'filter' => ArrayHelper::map(Contract::find()->getContractsList()->all(), 'id', 'title'),],
                     'total_amount:currency',
                     'title',
                     // 'details:ntext',

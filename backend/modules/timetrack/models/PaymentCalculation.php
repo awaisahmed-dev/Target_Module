@@ -44,7 +44,7 @@ trait PaymentCalculation
 
          foreach($providersData as $provider){
         
-            $this->thisProvider = $provider; print count($this->thisProvider->newTimeEntries );
+            $this->thisProvider = $provider; 
             
             if(count($this->thisProvider->newTimeEntries )>0){
                 $this->thisProvider = $provider;
