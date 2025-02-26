@@ -15,7 +15,10 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="schedule-index">
     <div class="card">
         <div class="card-header">
+        <?php if (Yii::$app->user->role != "provider"): ?>
+             <!-- Hide Create Button  -->
             <?php echo Html::a('Create Schedule', ['contract/index?selectcontract=1'], ['class' => 'btn btn-success']) ?>
+            <?php endif; ?>
             <?php echo Html::a('Search', '#scheduleSearch', ['class' => 'btn btn-primary float-right', 'data-toggle'=>"collapse", 'role'=>"button"]) ?>
         </div>
 

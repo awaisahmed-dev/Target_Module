@@ -25,7 +25,10 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="contract-index">
     <div class="card">
         <div class="card-header">
-            <?php echo Html::a('Create Contract', ['create'], ['class' => 'btn btn-success']) ?>
+            <!-- Hide Create Button  -->
+        <?php if (Yii::$app->user->role != "provider"): ?>
+        <?php echo Html::a('Create Contract', ['create'], ['class' => 'btn btn-success']) ?>
+    <?php endif; ?>
             <?php //echo Html::a('Process Payments', ['index?process=1'], ['class' => 'btn btn-primary float-right']) ?>
         </div>
 
