@@ -15,7 +15,7 @@ trait PaymentCalculation
     
     public $thisContract; 
     public $thisProvider; 
-    public $thisClient; public $paymentRecord;
+    public $thisClient; public $paymentRecord; public $invoiceRecord;
     public function processContracts(){
 
         $contractsData = Contract::find()->active()->all();
@@ -33,7 +33,7 @@ trait PaymentCalculation
     public function process($provider= null, $client = null){
 
         $this->processClients($client);
-        // $this->processProviders($provider);
+        $this->processProviders($provider);
         
        
     }    
@@ -44,7 +44,7 @@ trait PaymentCalculation
 
          foreach($providersData as $provider){
         
-            $this->thisProvider = $provider; print count($this->thisProvider->newTimeEntries );
+            $this->thisProvider = $provider; 
             
             if(count($this->thisProvider->newTimeEntries )>0){
                 $this->thisProvider = $provider;
@@ -84,6 +84,7 @@ trait PaymentCalculation
     public function processClient($client)
     {      
         $this->generateInvoices($client);
+        $this->lockInvoiceTimeEntries(); 
     }
 
     public function doHourlyDifferenceCalculation()
@@ -162,7 +163,7 @@ trait PaymentCalculation
         $invoice->payment_status = 1;
         $invoice->status = 1;
         $invoice->save();
-        // return $this->thisContract->getInvoiceAmount();
+        $this->invoiceRecord =  $invoice;
     }
 
     public function lockContractTimeEntries()
@@ -175,6 +176,12 @@ trait PaymentCalculation
     {
         $lastMonth = ( date('m', strtotime('-1 month') ) );        $monthYear = ( date('Y', strtotime('-1 month') ) );
         $thisMonth = ( date('m', strtotime('this month') ) );        $thisYear = ( date('Y', strtotime('this month') ) );
-        TimeEntry::updateAll(['is_locked' => $this->paymentRecord->id], ['Month(start_time)' => $thisMonth, 'Year(start_time)' => $thisYear, 'provider_id' => $this->thisProvider->id]);
+        TimeEntry::updateAll(['is_locked' => $this->paymentRecord->id], ['is_locked'=>0, 'Month(start_time)' => $thisMonth, 'Year(start_time)' => $thisYear, 'provider_id' => $this->thisProvider->id]);
+    }
+    public function lockInvoiceTimeEntries()
+    {
+        $lastMonth = ( date('m', strtotime('-1 month') ) );        $monthYear = ( date('Y', strtotime('-1 month') ) );
+        $thisMonth = ( date('m', strtotime('this month') ) );        $thisYear = ( date('Y', strtotime('this month') ) );
+        TimeEntry::updateAll(['invoice_locked' => $this->invoiceRecord->id], [ 'invoice_locked' =>0, 'Month(start_time)' => $thisMonth, 'Year(start_time)' => $thisYear, 'client_id' => $this->thisClient->id]);
     }
 }

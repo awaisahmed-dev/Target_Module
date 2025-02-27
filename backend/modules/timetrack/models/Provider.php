@@ -222,7 +222,8 @@ public function getSupervisor()
         return TimeEntry::find()
         ->where(['provider_id' => $this->id])
         ->andWhere(['status' => 1, 'is_locked'=>0])
-        ->sum('((UNIX_TIMESTAMP(end_time)-UNIX_TIMESTAMP(start_time))/3600)*provider_fee')
+        ->sum('total_fee+addon_sum')
+        // ->sum('((UNIX_TIMESTAMP(end_time)-UNIX_TIMESTAMP(start_time))/3600)*provider_fee')
         ;
 
     }

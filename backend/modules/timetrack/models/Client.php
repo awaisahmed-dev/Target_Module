@@ -233,7 +233,7 @@ public function getState()
     public function getNewTimeEntries($isLocked = 0)
     {   $lastMonth = ( date('m', strtotime('-1 month') ) );        $monthYear = ( date('Y', strtotime('-1 month') ) );
         $thisMonth = ( date('m', strtotime('this month') ) );        $thisYear = ( date('Y', strtotime('this month') ) );
-        return $this->hasMany(TimeEntry::className(), ['client_id' => 'id'])->where(['status' => 1, 'is_locked'=>$isLocked])
+        return $this->hasMany(TimeEntry::className(), ['client_id' => 'id'])->where(['status' => 1, 'invoice_locked'=>$isLocked])
         ->andWhere(['Month(start_time)' => $thisMonth, 'Year(start_time)' => $thisYear])
         ;
     }
@@ -243,7 +243,7 @@ public function getState()
         // return $this->timeEntries->sum('(UNIX_TIMESTAMP(end_time)-UNIX_TIMESTAMP(start_time))/3600')->where(['status' => 1, 'is_locked'=>0]);
         return TimeEntry::find()
         ->where(['client_id' => $this->id])
-        ->andWhere(['status' => 1, 'is_locked'=>NULL])
+        ->andWhere(['status' => 1, 'invoice_locked'=>0])
         ->sum('(UNIX_TIMESTAMP(end_time)-UNIX_TIMESTAMP(start_time))/3600')
         ;
     }
@@ -253,8 +253,9 @@ public function getState()
         // return $this->activeHours*$this->client_charges;
         return TimeEntry::find()
         ->where(['client_id' => $this->id])
-        ->andWhere(['status' => 1, 'is_locked'=>NULL])
-        ->sum('((UNIX_TIMESTAMP(end_time)-UNIX_TIMESTAMP(start_time))/3600)*client_charge')
+        ->andWhere(['status' => 1, 'invoice_locked'=>0])
+        ->sum('total_fee+addon_sum')
+        // ->sum('((UNIX_TIMESTAMP(end_time)-UNIX_TIMESTAMP(start_time))/3600)*client_charge')
         ;
     }
 
@@ -263,7 +264,7 @@ public function getState()
         //return $this->activeHours*$this->provider_fee;
         return TimeEntry::find()
         ->where(['client_id' => $this->id])
-        ->andWhere(['status' => 1, 'is_locked'=>0])
+        ->andWhere(['status' => 1, 'invoice_locked'=>0])
         ->sum('rate')
         ;
 

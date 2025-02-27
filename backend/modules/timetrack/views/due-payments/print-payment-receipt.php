@@ -45,6 +45,7 @@ $this->params['breadcrumbs'][] = $this->title;
             .font8 {font-size: 10px;}            .font10 {font-size: 10px;} .font12 {font-size: 12px;}
             .school-titlle{text-align: center; padding: 15px 0 0 0}
             .textright{ text-align: right;}
+            .titles{margin-left: 5%;}
             
             #container { position: relative;   /*width: 3in;*/   }
 
@@ -89,50 +90,66 @@ $this->params['breadcrumbs'][] = $this->title;
 		</script>
 <div class="due-payments-view">
     <div class="card">
+        
                 <div class="card-body">
                 <h3 class="school-titlle">PSYCHIATRIC MEDICAL PRACTITIONERS, INC</h3>
                 <h5 class="school-titlle">Confidential Service Invoice</h5>
-                    <p>
-                    <?php //echo $model->provider->title;?>
-                    Provide: <?php echo $model->provider->user->profile->surname;?>
-                    <?php echo $model->provider->user->profile->firstname;?>
-                    <?php echo $model->provider->user->profile->lastname;?><br />
-                    DBA: <?php echo $model->provider->user->profile->work_at;?><br />
-                    Phone: <?php echo $model->provider->user->profile->cell_number;?><br />
-                    Address: <?php echo $model->provider->user->profile->address;?>
-                    </p>
+                    <div class=" titles"><p>
+                        <?php //echo $model->provider->title;?>
+                        Provide: <?php echo $model->provider->user->profile->surname;?>
+                        <?php echo $model->provider->user->profile->firstname;?>
+                        <?php echo $model->provider->user->profile->lastname;?><br />
+                        DBA: <?php echo $model->provider->user->profile->work_at;?><br />
+                        Phone: <?php echo $model->provider->user->profile->cell_number;?><br />
+                        Address: <?php echo $model->provider->user->profile->address;?>
+                        </p>
 
-                    <p>Invoice Month: <?php echo date('F', strtotime($model->date));?></p>
-                    <p>Invoice Year: <?php echo date('Y', strtotime($model->date));?></p>
-                    <p>Invoice date: <?php echo Yii::$app->formatter->asDate($model->date);?></p>
-                    
+                        <p>Invoice Month: <?php echo date('F', strtotime($model->date));?></p>
+                        <p>Invoice Year: <?php echo date('Y', strtotime($model->date));?></p>
+                        <p>Invoice date: <?php echo Yii::$app->formatter->asDate($model->date);?></p>
+                    </div>
                     <table class="voucher">
                         <tr>
                             
                             <td>Start Time</td>
                             <td>End Time</td>
                             <td>Scheduled Hours</td>
-                            <td>Site Name</td>
-                            <td>Hours</td>
+                            <td>Site/Location</td>
+                            <td>Billed Hours</td>
+                            <td>Initial</td>
+                            <td>Follow up</td>
                             <td>Reason</td>
+                            <td>Add-ons</td>
                             <td>Total</td>
                         </tr>           
                     <?php foreach($model->timeEntries as $entry):?>
                         <tr>
-                            
+                            <?php $ascheduleTotal +=$entry->hours ?><?php $abilledTotal +=$entry->schedule->hours ?>
+                            <?php $addonTotal += $entry->addon_sum ?><?php $apatientTotal += $entry->count ?><?php $ainitail += $entry->initial_count ?>
                             <td><?php echo Yii::$app->formatter->asTimelabel($entry->start_time);?></td>
                             <td><?php echo Yii::$app->formatter->asTimelabel($entry->end_time);?></td>
                             <td><?php echo $entry->schedule->hours;?></td>
                             <td><?php echo $entry->location->name;?></td>
                             
                             <td><?php echo $entry->hours;?><?php if($entry->in_person) echo " (In Person)";?></td>
+                            <td><?php echo $entry->count;?></td>
+                            <td><?php echo $entry->initial_count;?></td>
                             <td><?php echo $entry->reasons[$entry->reason_for_change];?></td>
+                            <td><?php echo $entry->addon_sum? Yii::$app->formatter->asCurrency($entry->addon_sum): '--';?></td>
                             <td><?php echo Yii::$app->formatter->asCurrency($entry->total_fee);?></td>
                         </tr>
                     <?php endforeach;?>    
                     <tr>
-                        <td>Total Amount </td>
-                        <td colspan="6" class="no-bottom-border"><strong><?php echo Yii::$app->formatter->asCurrency($model->total_amount);?></strong></td>
+                        <td>Total  </td>
+                        <td> </td>
+                        <td><?php echo Yii::$app->formatter->asDecimal($ascheduleTotal);?> </td>
+                        <td> </td>
+                        <td><?php echo Yii::$app->formatter->asDecimal($abilledTotal);?> </td>
+                        <td><?php echo Yii::$app->formatter->asDecimal($apatientTotal);?> </td>
+                        <td><?php echo Yii::$app->formatter->asDecimal($ainitail);?> </td>
+                        <td> </td>
+                        <td><?php echo Yii::$app->formatter->asCurrency($addonTotal);?> </td>
+                        <td colspan="6" class="no-bottom-border float-right"><strong><?php echo Yii::$app->formatter->asCurrency($model->total_amount);?></strong></td>
                     </tr>
                 </table>
 

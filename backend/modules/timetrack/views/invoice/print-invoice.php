@@ -1,0 +1,164 @@
+<?php
+
+use yii\helpers\Html;
+use yii\widgets\DetailView;
+
+/**
+ * @var yii\web\View $this
+ * @var backend\modules\timetrack\models\Invoice $model
+ */
+
+$this->title = $model->title;
+$this->params['breadcrumbs'][] = ['label' => 'Invoice', 'url' => ['index']];
+$this->params['breadcrumbs'][] = $this->title;
+?>
+<html>
+    <head>
+        <style type="text/css">
+            @page {
+          size: A4 landscape;
+          margin: 1cm;          
+        }
+        @media print {
+            -webkit-print-color-adjust: exact;
+        }
+        body{ margin: 0;  -webkit-print-color-adjust: exact;}
+        table { font-size: 14px;page-break-inside:auto; width: 100%; }
+        table .no-bottom-border tr:last-child td{border-bottom: none !important;}
+         td .no-bottom-border {border-bottom: none !important;}
+            tr    { page-break-inside:avoid; page-break-after:auto }
+            thead { display:table-header-group }
+            td {min-height: 15px;}
+            td .sp1{width: 0.7in !important}
+            td .sp3{width: 1.8in !important}
+            tfoot { display:table-footer-group }
+            div.voucher { background: url("/img/hira-logo-marker.png") center  no-repeat !important;
+             -webkit-print-color-adjust: exact; opacity: 0.2; height: 1in; z-index: -6; position: fixed}
+            table.voucher  {    border: 1px solid black; margin: 10px 10px 0 10px;  }
+            table.voucher-mid  {  margin: 0 25px}
+            table.voucher-left  {  margin-left: 15px} table.voucher-right  {  margin-right: 15px}
+            table.voucher  tr{ }
+            table.voucher  td{ min-height: 18px;  border-bottom:  1px solid black;}
+            table.voucher_inner   {   border: 1px solid gray; text-align: right; 
+                                  font-size: 16px; font-weight:bolder; }
+            table.voucher_inner td:first-child  {text-align: left}
+            .font8 {font-size: 10px;}            .font10 {font-size: 10px;} .font12 {font-size: 12px;}
+            .school-titlle{text-align: center; padding: 15px 0 0 0}
+            .textright{ text-align: right;}
+            .titles{margin-left: 5%;}
+            
+            #container { position: relative;   /*width: 3in;*/   }
+
+        div#background-logo {
+           position: absolute;
+          
+           top: 25%;
+           left: 8%;
+           bottom: 10%;
+           right: 10%;
+           z-index: -5;
+           overflow: hidden;
+           font-size: 35px;
+           opacity: 0.2;
+        }
+        tr.single #container, div#background-logo{
+             width: 2.4in;
+        }
+        #background {
+           position: absolute;
+           top: 0;
+           /*left: 0;*/
+           bottom: 0;
+           right: 0;
+           z-index: -5;
+           overflow: hidden;
+           font-size: 35px;
+           opacity: 0.1;
+        }
+
+        </style>
+    </head>
+
+    <body>
+    <script type="text/javascript"> window.print(); 
+		window.onafterprint = function(){ 
+		  window.onfocus = function(){  
+			window.close();
+		  }
+		};
+		//setTimeout( 'window.close()', 29500) 
+		</script>
+<div class="due-payments-view">
+    <div class="card">
+                <div class="card-body">
+                <h3 class="school-titlle">PSYCHIATRIC MEDICAL PRACTITIONERS, INC</h3>
+                <h5 class="school-titlle">Confidential Service Invoice</h5>
+                <div class=" titles"><p>
+                    <?php //echo $model->provider->title;?>
+                    Client: <?php echo $model->client->title;?><br />
+                    
+                    Phone: <?php echo $model->client->phone;?><br />
+                    Address: <?php echo $model->client->address;?>
+                    </p>
+
+                    <p>Invoice Month: <?php echo date('F', strtotime($model->date));?></p>
+                    <p>Invoice Year: <?php echo date('Y', strtotime($model->date));?></p>
+                    <p>Invoice date: <?php echo Yii::$app->formatter->asDate($model->date);?></p>
+                </div>    
+                    <table class="voucher">
+                        <tr>
+                            
+                            <td>Start Time</td>
+                            <td>End Time</td>
+                            <td>Scheduled Hours</td>
+                            <td>Provider</td>
+                            <td>Hours</td>
+                            <td>Reason</td>
+                            <td>Total</td>
+                        </tr>           
+                    <?php foreach($model->timeEntries as $entry):?>
+                        <tr>
+                            
+                            <td><?php echo Yii::$app->formatter->asTimelabel($entry->start_time);?></td>
+                            <td><?php echo Yii::$app->formatter->asTimelabel($entry->end_time);?></td>
+                            <td><?php echo $entry->schedule->hours;?></td>
+                            <td><?php echo $entry->provider->title;?></td>
+                            
+                            <td><?php echo $entry->hours;?><?php if($entry->in_person) echo " (In Person)";?></td>
+                            <td><?php echo $entry->reasons[$entry->reason_for_change];?></td>
+                            <td><?php echo Yii::$app->formatter->asCurrency($entry->total_fee);?></td>
+                        </tr>
+                    <?php endforeach;?>    
+                    <tr>
+                        <td>Total Amount </td>
+                        <td colspan="6" class="no-bottom-border"><strong><?php echo Yii::$app->formatter->asCurrency($model->total_amount);?></strong></td>
+                    </tr>
+                </table>
+
+
+            <?php  DetailView::widget([
+                'model' => $model,
+                'attributes' => [
+                    'id',
+                    'organization_id',
+                    'provider_id',
+                    'title',
+                    'details:ntext',
+                    'date',
+                    'total_amount',
+                    'payment_status',
+                    'status',
+                    'created_by',
+                    'updated_by',
+                    'created_at',
+                    'updated_at',
+                    'contract_id',
+                    
+                ],
+            ]) ?>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
