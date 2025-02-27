@@ -16,8 +16,9 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="contract-view">
     <div class="card">
         <div class="card-header">
+        <?php if (Yii::$app->user->role != "provider"): ?>
             <?php echo Html::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
-            
+            <?php endif; ?>
         </div>
         <div class="card-body">
             <?php echo DetailView::widget([
