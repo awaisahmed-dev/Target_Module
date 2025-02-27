@@ -45,6 +45,7 @@ $this->params['breadcrumbs'][] = $this->title;
             .font8 {font-size: 10px;}            .font10 {font-size: 10px;} .font12 {font-size: 12px;}
             .school-titlle{text-align: center; padding: 15px 0 0 0}
             .textright{ text-align: right;}
+            .titles{margin-left: 5%;}
             
             #container { position: relative;   /*width: 3in;*/   }
 
@@ -92,9 +93,9 @@ $this->params['breadcrumbs'][] = $this->title;
                 <div class="card-body">
                 <h3 class="school-titlle">PSYCHIATRIC MEDICAL PRACTITIONERS, INC</h3>
                 <h5 class="school-titlle">Confidential Service Invoice</h5>
-                    <p>
+                <div class=" titles"><p>
                     <?php //echo $model->provider->title;?>
-                    Client: <?php echo $model->client->title;?>
+                    Client: <?php echo $model->client->title;?><br />
                     
                     Phone: <?php echo $model->client->phone;?><br />
                     Address: <?php echo $model->client->address;?>
@@ -103,14 +104,14 @@ $this->params['breadcrumbs'][] = $this->title;
                     <p>Invoice Month: <?php echo date('F', strtotime($model->date));?></p>
                     <p>Invoice Year: <?php echo date('Y', strtotime($model->date));?></p>
                     <p>Invoice date: <?php echo Yii::$app->formatter->asDate($model->date);?></p>
-                    
+                </div>    
                     <table class="voucher">
                         <tr>
                             
                             <td>Start Time</td>
                             <td>End Time</td>
                             <td>Scheduled Hours</td>
-                            <td>Site Name</td>
+                            <td>Provider</td>
                             <td>Hours</td>
                             <td>Reason</td>
                             <td>Total</td>
@@ -121,7 +122,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             <td><?php echo Yii::$app->formatter->asTimelabel($entry->start_time);?></td>
                             <td><?php echo Yii::$app->formatter->asTimelabel($entry->end_time);?></td>
                             <td><?php echo $entry->schedule->hours;?></td>
-                            <td><?php echo $entry->location->name;?></td>
+                            <td><?php echo $entry->provider->title;?></td>
                             
                             <td><?php echo $entry->hours;?><?php if($entry->in_person) echo " (In Person)";?></td>
                             <td><?php echo $entry->reasons[$entry->reason_for_change];?></td>

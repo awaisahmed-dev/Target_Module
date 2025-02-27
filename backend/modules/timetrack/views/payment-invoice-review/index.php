@@ -1,7 +1,10 @@
 <?php
 use yii\grid\GridView;
+use yii\helpers\Url;
+use yii\helpers\Html;
+
 ?>
-<h1>payment-invoice-review/index</h1>
+<h1>Provider Payment-review</h1>
 
 <?php 
 echo GridView::widget([
@@ -30,13 +33,41 @@ echo GridView::widget([
             },
         ],
         [
-            'label'=>'Active Hours',
+            'label'=>'Hours',
             'class' => 'yii\grid\DataColumn', // can be omitted, as it is the default
             'format'=>'decimal',
             'value' => function ($data) {
                 return $data->ActiveHours; // $data['name'] for array data, e.g. using SqlDataProvider.
             },
         ],
+        [
+            'label'=>'Patients',
+            'class' => 'yii\grid\DataColumn', // can be omitted, as it is the default
+            'format'=>'decimal',
+            'value' => function ($data) {
+                return $data->getNewTimeEntries()->sum('count'); 
+            },
+        ],
+        [
+            'label'=>'Initial',
+            'class' => 'yii\grid\DataColumn', // can be omitted, as it is the default
+            'format'=>'decimal',
+            'value' => function ($data) {
+                return $data->getNewTimeEntries()->sum('initial_count'); 
+            },
+        ],
+        ['class' => \common\widgets\ActionColumn::class,
+           
+       'template' => '{view-entries}&nbsp;&nbsp; ',  
+       'buttons'=>[                
+           'view-entries' => function ($a, $data)  {
+                   $url = Url::to(['/time-track/time-entry/index?_month=2&_year=2025&TimeEntrySearch[provider_id]='.$data->id]);
+                   
+               return Html::a('<span class="fas fa-list"></span> Time Entries', $url, [
+                         'target'=>'_blank',  'title' => Yii::t('app', 'List Time Entries') , 'class'=>'btn btn-success btn-xs  text-white', 'data-pjax' => 0
+               ]);
+           },],
+        ]
     ],
 ]);
 ?>
