@@ -95,8 +95,7 @@ $(function() {
 // var divHead = '<div style="width:11in">'
 
  var divHead = '<div >';//+'<img src="/img/'+logoImage+'.png" alt="LOGO"  width="120pt" align="center" style="padding:0 15px;" >'
-                +'<div style ="font-size:25px; font-weight:bold;text-align: center;" >'
-   +mainTitle+' </div>';
+            divHead='<div style ="font-size:25px; font-weight:bold;text-align: center;" >'+mainTitle+' </div></div>';
 
 //   divHead+='<div style="'+subTitleFloat+'; margin:10px"><span style="text-align:left; float:'+subTitleFloat+'; font-size:22px;"><span>'+subTitle +" "+selectedSection
 //           +',</span> <span style="font-size:14px;">Date:'+cdate+'</span></span>'
@@ -122,7 +121,7 @@ $(function() {
                         +'</div>';
             divHead+='<div style="margin:2px 15px;"> <span style="font-size:14px;">Date:'+cdate+'</span></div>';
         }
-        divHead+='<div style="margin:2px 15px;">'
+        // divHead+='<div style="margin:2px 15px;">'
     // console.log('<html><head>'+stylesheet+'</head><body>'+divHead+"<div style='float:left'>"+divToPrint.innerHTML+'</div></body></html>');
   newWin.document.write('<html><head>'+stylesheet+'</head><body>'+divHead+"<div style='float:left'>"+divToPrint.innerHTML+'</div></body></html>');
 
