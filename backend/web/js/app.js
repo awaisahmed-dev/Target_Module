@@ -114,24 +114,13 @@ $(function() {
         }
         if(printType == "provider-print" && providerName != null){
             divHead+='<h2>Confidential Service Invoice </h2>';     
-            divHead+='<div style="margin:2px 15px;">'+ 
-            '<span style="font-size:14px;">Provider:'+providerName+'</span>,'
+            divHead+='<div style="margin:2px 15px;"><span style="font-size:14px;">Provider:'+providerName+'</span></div>';
+            divHead+='<div style="margin:2px 15px;"><span style="font-size:14px;">DBA:'+providerDBA+'</span></div>';
+            divHead+='<div style="margin:2px 15px;"><span style="font-size:14px;">Provider Phone:'+providerPhone+'</span>,</div>';
+            divHead+='<div style="margin:2px 15px;"><span style="font-size:14px;">Provider Address:'+providerAddress+'</span></div>';
+            divHead+='<div style="margin:2px 15px;"><span style="font-size:14px;">Month:'+thisMonth+'</span>, <span style="font-size:14px;">Year:'+thisYear+'</span>'
                         +'</div>';
-            divHead+='<div style="margin:2px 15px;">'+ 
-            '<span style="font-size:14px;">DBA:'+providerDBA+'</span>  '
-                        +'</div>';
-            divHead+='<div style="margin:2px 15px;"><span style="text-align:left; font-size:22px;">' 
-            '<span style="font-size:14px;">Provider Phone:'+providerPhone+'</span>,'
-            +'</div>';
-            divHead+='<div style="margin:2px 15px;"><span style="text-align:left; font-size:22px;">'+ 
-            ' <span style="font-size:14px;">Provider Address:'+providerAddress+'</span>'
-                        +'</div>';
-            divHead+='<div style="margin:2px 15px;"><span style="text-align:left; font-size:22px;">'+ 
-            '<span style="font-size:14px;">Month:'+thisMonth+'</span>, <span style="font-size:14px;">Year:'+thisYear+'</span>'
-                        +'</div>';
-            divHead+='<div style="margin:2px 15px;"><span style="text-align:left; font-size:22px;">'+ 
-            ' <span style="font-size:14px;">Date:'+cdate+'</span>'
-                        +'</div>';
+            divHead+='<div style="margin:2px 15px;"> <span style="font-size:14px;">Date:'+cdate+'</span></div>';
         }
         divHead+='<div style="margin:2px 15px;">'
     // console.log('<html><head>'+stylesheet+'</head><body>'+divHead+"<div style='float:left'>"+divToPrint.innerHTML+'</div></body></html>');
