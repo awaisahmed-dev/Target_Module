@@ -94,7 +94,7 @@ $(function() {
           +'text-align:left;        } a {text-decoration:none; color:black}}  </style>';
 // var divHead = '<div style="width:11in">'
 
- var divHead = '<div >'+'<img src="/img/'+logoImage+'.png" alt="LOGO"  width="120pt" align="center" style="padding:0 15px;" >'
+ var divHead = '<div >';//+'<img src="/img/'+logoImage+'.png" alt="LOGO"  width="120pt" align="center" style="padding:0 15px;" >'
                 +'<div style ="font-size:25px; font-weight:bold;text-align: center;" >'
    +mainTitle+' </div>';
 
@@ -102,30 +102,38 @@ $(function() {
 //           +',</span> <span style="font-size:14px;">Date:'+cdate+'</span></span>'
 //             +'</div></div>';
   
-            +'</div></div>';
+           
         if(printType == "client-print" && clientName != null){
             divHead+='<h2>Confidential Service Invoice </h2>';     
             divHead+='<div style="margin:2px 15px;"><span style="text-align:left; font-size:22px;">'+ 
             '<span style="font-size:14px;">Client:'+clientName+'</span>,  </span>'
-                        +'</div></div>';
+                        +'</div>';
             divHead+='<div style="margin:2px 15px;"><span style="text-align:left; font-size:22px;">'+ 
             '<span style="font-size:14px;">Client Phone:'+clientPhone+'</span>, <span style="font-size:14px;">Client Address:'+clientAddress+'</span></span>'
-                        +'</div></div>';
+                        +'</div>';
         }
         if(printType == "provider-print" && providerName != null){
             divHead+='<h2>Confidential Service Invoice </h2>';     
+            divHead+='<div style="margin:2px 15px;">'+ 
+            '<span style="font-size:14px;">Provider:'+providerName+'</span>,'
+                        +'</div>';
+            divHead+='<div style="margin:2px 15px;">'+ 
+            '<span style="font-size:14px;">DBA:'+providerDBA+'</span>  '
+                        +'</div>';
+            divHead+='<div style="margin:2px 15px;"><span style="text-align:left; font-size:22px;">' 
+            '<span style="font-size:14px;">Provider Phone:'+providerPhone+'</span>,'
+            +'</div>';
             divHead+='<div style="margin:2px 15px;"><span style="text-align:left; font-size:22px;">'+ 
-            '<span style="font-size:14px;">Provider:'+providerName+'</span>, <span style="font-size:14px;">DBA:'+providerDBA+'</span>  </span>'
-                        +'</div></div>';
+            ' <span style="font-size:14px;">Provider Address:'+providerAddress+'</span>'
+                        +'</div>';
             divHead+='<div style="margin:2px 15px;"><span style="text-align:left; font-size:22px;">'+ 
-            '<span style="font-size:14px;">Provider Phone:'+providerPhone+'</span>, <span style="font-size:14px;">Provider Address:'+providerAddress+'</span></span>'
-                        +'</div></div>';
+            '<span style="font-size:14px;">Month:'+thisMonth+'</span>, <span style="font-size:14px;">Year:'+thisYear+'</span>'
+                        +'</div>';
             divHead+='<div style="margin:2px 15px;"><span style="text-align:left; font-size:22px;">'+ 
-            '<span style="font-size:14px;">Month:'+thisMonth+'</span>, <span style="font-size:14px;">Year:'+thisYear+'</span></span>'
-                        +'</div></div>';
+            ' <span style="font-size:14px;">Date:'+cdate+'</span>'
+                        +'</div>';
         }
-        divHead+='<div style="margin:2px 15px;"><span style="text-align:right; font-size:22px;">'+ 
-  '<span style="font-size:14px;">Date:'+cdate+'</span> </span>'
+        divHead+='<div style="margin:2px 15px;">'
     // console.log('<html><head>'+stylesheet+'</head><body>'+divHead+"<div style='float:left'>"+divToPrint.innerHTML+'</div></body></html>');
   newWin.document.write('<html><head>'+stylesheet+'</head><body>'+divHead+"<div style='float:left'>"+divToPrint.innerHTML+'</div></body></html>');
 
