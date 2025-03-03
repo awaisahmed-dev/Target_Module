@@ -2,6 +2,7 @@
 use yii\helpers\Url;
 
 use yii\helpers\Html;
+use webvimark\modules\UserManagement\components\GhostHtml;
 use yii\grid\GridView;
 use yii\helpers\ArrayHelper;
 use backend\modules\timetrack\models\Contract;
@@ -19,9 +20,9 @@ $this->params['breadcrumbs'][] = $this->title;
     <div class="card">
         <div class="card-header">
             <!-- Hide Create Button  -->
-        <?php if (Yii::$app->user->role != "provider"): ?>
-            <?php echo Html::a('Create Due Payments', ['create'], ['class' => 'btn btn-success']) ?>
-            <?php endif; ?>
+        <?php //if (Yii::$app->user->role != "provider"): ?>
+            <?php echo GhostHtml::a('Create Due Payments', ['create'], ['class' => 'btn btn-success']) ?>
+            <?php //endif; ?>
         </div>
 
         <div class="card-body p-0">

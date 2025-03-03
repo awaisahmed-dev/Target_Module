@@ -3,7 +3,7 @@
 use yii\helpers\Html;
 use yii\grid\GridView;
 use yii\helpers\Url;
-
+use webvimark\modules\UserManagement\components\GhostHtml;
 /**
  * @var yii\web\View $this
  * @var backend\modules\timetrack\models\search\ScheduleSearch $searchModel
@@ -16,8 +16,8 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="schedule-index">
     <div class="card">
         <div class="card-header">
-            <?php if (!empty(Yii::$app->user->role) && Yii::$app->user->role != "provider"): ?>
-                <?php echo Html::a('Create Schedule', ['contract/index', 'selectcontract' => 1], ['class' => 'btn btn-success']) ?>
+            <?php if (Yii::$app->user->role != "provider"): ?>
+                <?php echo GhostHtml::a('Create Schedule', ['contract/index', 'selectcontract' => 1], ['class' => 'btn btn-success']) ?>
             <?php endif; ?>
             <?php echo Html::a('Search', '#scheduleSearch', ['class' => 'btn btn-primary float-right', 'data-toggle'=>"collapse", 'role'=>"button"]) ?>
         </div>

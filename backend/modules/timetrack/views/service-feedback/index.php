@@ -1,6 +1,7 @@
 <?php
 
 use yii\helpers\Html;
+use webvimark\modules\UserManagement\components\GhostHtml;
 use yii\grid\GridView;
 use backend\modules\timetrack\models\Provider;
 use yii\helpers\ArrayHelper;
@@ -17,8 +18,10 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="service-feedback-index">
     <div class="card">
         <div class="card-header">
-            <?php echo Html::a('Create Service Feedback', ['create'], ['class' => 'btn btn-success']) ?>
-            <?php echo Html::a('Create Multiple Service Feedbacks', ['create-multiple'], ['class' => 'btn btn-primary']) ?>
+        <?php if (Yii::$app->user->role != "provider"): ?>
+            <?php echo GhostHtml::a('Create Service Feedback', ['create'], ['class' => 'btn btn-success']) ?>
+            <?php echo GhostHtml::a('Create Multiple Service Feedbacks', ['create-multiple'], ['class' => 'btn btn-primary']) ?>
+            <?php endif; ?>
         </div>
 
 
