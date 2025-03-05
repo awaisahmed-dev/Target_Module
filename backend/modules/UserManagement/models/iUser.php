@@ -41,7 +41,15 @@ class iUser
     {
         return $this->hasOne(UserProfile::className(), ['user_id' => 'id']);
     }
+	//
+	public function getRoleName()
+	{
+		$roles = Yii::$app->authManager->getRolesByUser($this->id);
+		return !empty($roles) ? array_keys($roles)[0] : null;
+	}
 	
+
+	//
 	public function beforeSave($insert) {
         
         if (parent::beforeSave($insert)) {

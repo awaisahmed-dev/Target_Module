@@ -1,6 +1,7 @@
 <?php
 
 use yii\helpers\Html;
+use webvimark\modules\UserManagement\components\GhostHtml;
 use yii\widgets\DetailView;
 use backend\modules\timetrack\models\Contract;
 
@@ -16,8 +17,9 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="contract-view">
     <div class="card">
         <div class="card-header">
-            <?php echo Html::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
-            
+        <?php //if (Yii::$app->user->role != "provider"): ?>
+            <?php echo GhostHtml::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
+            <?php// endif; ?>
         </div>
         <div class="card-body">
             <?php echo DetailView::widget([

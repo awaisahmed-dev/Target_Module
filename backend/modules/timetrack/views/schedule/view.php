@@ -15,7 +15,14 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="schedule-view">
     <div class="card">
         <div class="card-header">
-            <?php echo Html::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
+
+        
+        
+    <?php echo Html::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
+
+
+
+
             
         </div>
         <div class="card-body">

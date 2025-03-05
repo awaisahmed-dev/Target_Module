@@ -7,6 +7,7 @@ use kartik\date\DatePicker;
 use yii\grid\GridView;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
+use webvimark\modules\UserManagement\components\GhostHtml;
 use rmrevin\yii\fontawesome\FAS;
 
 /**
@@ -21,9 +22,11 @@ $this->params['breadcrumbs'][] = $this->title;
 
 <div class="card">
     <div class="card-header">
-        <?php echo Html::a(FAS::icon('user-plus').' '.Yii::t('backend', 'Add New {modelClass}', [
+    <?php if (!empty(Yii::$app->user->role) && Yii::$app->user->role != "provider"): ?>
+        <?php echo GhostHtml::a(FAS::icon('user-plus').' '.Yii::t('backend', 'Add New {modelClass}', [
             'modelClass' => 'Article',
         ]), ['create'], ['class' => 'btn btn-success']) ?>
+           <?php endif; ?>
     </div>
 
     <div class="card-body p-0">
@@ -110,7 +113,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 [
                     'class' => \common\widgets\ActionColumn::class,
                     'options' => ['style' => 'width: 5%'],
-                    'template' => '{update} {delete}',
+                    'template' => Yii::$app->user->role == "provider" ? '{delete}' : '{update} {delete}',
                 ],
             ],
         ]); ?>
