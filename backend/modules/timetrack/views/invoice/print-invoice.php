@@ -105,6 +105,22 @@ $this->params['breadcrumbs'][] = $this->title;
                     <p>Invoice Year: <?php echo date('Y', strtotime($model->date));?></p>
                     <p>Invoice date: <?php echo Yii::$app->formatter->asDate($model->date);?></p>
 
+
+                    <table class="voucher">
+                        <tr>
+                            <td>Site Name</td>
+                            <td>Billed Hours</td>
+                            <td>Total</td>
+                            
+                        </tr>    
+                    <?php foreach($model->client->locations as $site):?>
+                            <td><?php echo $site->name;?></td>
+                            <td><?php echo $model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->sum('duration');?></td>
+                            <td><?php echo Yii::$app->formatter->asCurrency($model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->sum('addon_sum+total_fee'));?>  </td>
+                            
+                    <?php endforeach;?> 
+                    </table>   
+
                     <?php foreach($model->client->locations as $site):?>
                     <p>Site: <?php echo $site->name;?></p>
                     <?php $providers = $model->getTimeEntries()->select('provider_id')->distinct()->all(); ?>
