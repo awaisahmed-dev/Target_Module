@@ -734,3 +734,31 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 });
+
+document.addEventListener("DOMContentLoaded", function() {
+    if (window.hoursInvoicedChartData) {
+        var ctx = document.getElementById("hoursInvoicedBarChart").getContext("2d");
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: window.hoursInvoicedChartData.labels,
+                datasets: [{
+                    label: 'Total Hours Invoiced',
+                    backgroundColor: 'rgba(40, 167, 69, 0.6)',
+                    borderColor: 'rgba(40, 167, 69, 1)',
+                    borderWidth: 1,
+                    data: window.hoursInvoicedChartData.data
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    }
+});

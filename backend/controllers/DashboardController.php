@@ -201,6 +201,31 @@ $priorMonth = date('Y-m', strtotime('-1 month'));
         $duePaymentsChartLabels[] = date('M Y', strtotime($monthStart));
     }
 
+    $totalHoursInvoicedPriorMonth = TimeEntry::find()
+    ->where(['between', 'created_at', $priorMonthStart, $priorMonthEnd])
+    ->sum('duration');
+
+$totalHoursInvoicedPriorMonth = $totalHoursInvoicedPriorMonth ? (float) $totalHoursInvoicedPriorMonth : 0;
+
+// Prepare bar chart data for hours invoiced
+$hoursInvoicedChartData = [];
+$hoursInvoicedChartLabels = [];
+
+for ($i = 11; $i >= 0; $i--) {
+    $month = date('Y-m', strtotime("-$i month"));
+    $monthStart = $month . "-01";
+    $monthEnd = date("Y-m-t", strtotime($monthStart));
+
+    // Fetch total hours invoiced for this month
+    $totalHours = TimeEntry::find()
+        ->where(['between', 'created_at', $monthStart, $monthEnd])
+        ->sum('duration');
+
+    $hoursInvoicedChartData[] = $totalHours ? floatval($totalHours) : 0;
+    $hoursInvoicedChartLabels[] = date('M Y', strtotime($monthStart));
+}
+
+
 
         return $this->render('index', [
             'searchModel' => $searchModel,
@@ -224,11 +249,14 @@ $priorMonth = date('Y-m', strtotime('-1 month'));
 
             'totalAmountDuePriorMonth' => $totalAmountDuePriorMonth,
         'duePaymentsChartLabels' => $duePaymentsChartLabels,
-        'duePaymentsChartData' => $duePaymentsChartData
+        'duePaymentsChartData' => $duePaymentsChartData,
             // 'period'               => $period,
             // 'clinic'               => $clinic,
             // 'startDate'            => $start->format('Y-m-d'),
             // 'endDate'              => $end->format('Y-m-d'),
+            'totalHoursInvoicedPriorMonth' => $totalHoursInvoicedPriorMonth,
+    'hoursInvoicedChartLabels' => $hoursInvoicedChartLabels,
+    'hoursInvoicedChartData' => $hoursInvoicedChartData,
 
         ]);
     }

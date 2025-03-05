@@ -212,6 +212,34 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
         </div>
     </div>
 </div>
+<div class="row">
+    <!-- Hours Invoiced to Clinic/Client Prior Month -->
+    <div class="col-lg-3 col-md-6">
+        <div class="small-box bg-info">
+            <div class="inner">
+                <h3><?= number_format($totalHoursInvoicedPriorMonth, 2) ?> hrs</h3>
+                <p>Hours Invoiced (Prior Month)</p>
+            </div>
+            <div class="icon">
+                <i class="fa fa-clock-o"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bar Chart Row -->
+<div class="row mt-4">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header bg-success">
+                <h3 class="card-title text-white">Hours Invoiced - Last 12 Months</h3>
+            </div>
+            <div class="card-body">
+                <canvas id="hoursInvoicedBarChart" style="min-height: 300px; height: 300px;"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
 
 <?php \yii\widgets\Pjax::end() ?>
 
@@ -242,6 +270,10 @@ $this->registerJs("
     window.duePaymentsChartData = {
         data: $duePaymentsChartData,
         labels: $duePaymentsChartLabels
+    };
+     window.hoursInvoicedChartData = {
+        data: " . json_encode($hoursInvoicedChartData) . ",
+        labels: " . json_encode($hoursInvoicedChartLabels) . "
     };
 ", \yii\web\View::POS_HEAD);
 
