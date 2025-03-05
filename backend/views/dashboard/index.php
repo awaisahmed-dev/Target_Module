@@ -184,7 +184,34 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
         </div>
     </div>
 </div>
+<div class="row">
+    <!-- Amount Due to Providers Prior Month -->
+    <div class="col-lg-3 col-md-6">
+        <div class="small-box bg-warning">
+            <div class="inner">
+                <h3>$<?= number_format($totalAmountDuePriorMonth, 2) ?></h3>
+                <p>Amount Due to Providers (Prior Month)</p>
+            </div>
+            <div class="icon">
+                <i class="fa fa-money"></i>
+            </div>
+        </div>
+    </div>
+</div>
 
+<!-- Bar Chart Row -->
+<div class="row mt-4"> 
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header bg-primary">
+                <h3 class="card-title text-white">Amount Due to Providers - Last 12 Months</h3>
+            </div>
+            <div class="card-body">
+                <canvas id="duePaymentsBarChart" style="min-height: 300px; height: 300px;"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
 
 <?php \yii\widgets\Pjax::end() ?>
 
@@ -196,6 +223,8 @@ $stateData = json_encode(array_column($providersByState, 'state'));
 $stateCounts = json_encode(array_column($providersByState, 'count'));
 $titleData = json_encode(array_column($providersByTitle, 'surname'));
 $titleCounts = json_encode(array_column($providersByTitle, 'count'));
+$duePaymentsChartLabels = json_encode($duePaymentsChartLabels);
+$duePaymentsChartData = json_encode($duePaymentsChartData);
 
 
 $this->registerJs("
@@ -209,6 +238,10 @@ $this->registerJs("
     window.invoiceChartData = {
         data: $barChartData,
         labels: $barChartLabels
+    };
+    window.duePaymentsChartData = {
+        data: $duePaymentsChartData,
+        labels: $duePaymentsChartLabels
     };
 ", \yii\web\View::POS_HEAD);
 

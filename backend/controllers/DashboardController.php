@@ -10,6 +10,7 @@ use yii\web\Controller;
 use \backend\modules\timetrack\models\Provider;
 use \backend\modules\timetrack\models\Invoice;
 use \backend\modules\timetrack\models\TimeEntry;
+use \backend\modules\timetrack\models\DuePayments;
 use yii\db\Expression;
 
 /**
@@ -171,7 +172,34 @@ $barChartData = [];
             $barChartData[] = $totalAmount ? floatval($totalAmount) : 0;
             $barChartLabels[] = date('M Y', strtotime($monthStart)); 
 }
+$priorMonth = date('Y-m', strtotime('-1 month'));
+    $priorMonthStart = $priorMonth . "-01";
+    $priorMonthEnd = date("Y-m-t", strtotime($priorMonthStart));
 
+    // Fetch total amount due for the prior month
+    $totalAmountDuePriorMonth = DuePayments::find()
+        ->where(['between', 'date', $priorMonthStart, $priorMonthEnd])
+        ->sum('total_amount');
+
+    $totalAmountDuePriorMonth = $totalAmountDuePriorMonth ? (float) $totalAmountDuePriorMonth : 0;
+
+    // Prepare bar chart data for due payments
+    $duePaymentsChartData = [];
+    $duePaymentsChartLabels = [];
+
+    for ($i = 11; $i >= 0; $i--) {
+        $month = date('Y-m', strtotime("-$i month"));
+        $monthStart = $month . "-01";
+        $monthEnd = date("Y-m-t", strtotime($monthStart));
+
+        // Fetch total amount due for this month
+        $totalAmount = DuePayments::find()
+            ->where(['between', 'date', $monthStart, $monthEnd])
+            ->sum('total_amount');
+
+        $duePaymentsChartData[] = $totalAmount ? floatval($totalAmount) : 0;
+        $duePaymentsChartLabels[] = date('M Y', strtotime($monthStart));
+    }
 
 
         return $this->render('index', [
@@ -193,6 +221,10 @@ $barChartData = [];
             // 'target'               => $target,
             'barChartData' => json_encode($barChartData),
             'barChartLabels' => json_encode($barChartLabels),
+
+            'totalAmountDuePriorMonth' => $totalAmountDuePriorMonth,
+        'duePaymentsChartLabels' => $duePaymentsChartLabels,
+        'duePaymentsChartData' => $duePaymentsChartData
             // 'period'               => $period,
             // 'clinic'               => $clinic,
             // 'startDate'            => $start->format('Y-m-d'),
