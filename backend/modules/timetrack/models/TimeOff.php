@@ -42,7 +42,7 @@ class TimeOff extends \yii\db\ActiveRecord
         return [
             TimestampBehavior::class,
             BlameableBehavior::class,
-        ];    
+        ];
     }
 
     /**
@@ -51,11 +51,17 @@ class TimeOff extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [[ 'provider_id','start_time','end_time'], 'required'],
-            [['organization_id', 'isApproved',  'provider_id', 'status', 'approved_by', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['provider_id', 'start_time', 'end_time'], 'required'],
+            [['organization_id', 'isApproved', 'provider_id', 'status', 'approved_by', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['details'], 'string'],
             [['start_date', 'end_date', 'approved_at'], 'safe'],
-            [['start_time', 'end_time'], 'string', 'max' => 255, 'min' => 5, 'tooShort'=>'Time Should be like HH:MM. (Two digits for Hours)', 'message' => 'Time Should be like HH:MM. (Two digits for Hours)'],
+
+            [['start_time', 'end_time'], 'match', 'pattern' => '/^\d{2}:\d{2}(:\d{2})?$/', 'message' => 'Time should be in HH:MM format.'],
+            ['end_time', function ($attribute, $params) {
+                if (strtotime($this->$attribute) > time()) {
+                    $this->addError($attribute, 'End time cannot be in the future.');
+                }
+            }],           
             [['shift'], 'string', 'max' => 255],
             [['organization_id'], 'exist', 'skipOnError' => true, 'targetClass' => Organization::className(), 'targetAttribute' => ['organization_id' => 'id']],
             [['provider_id'], 'exist', 'skipOnError' => true, 'targetClass' => Provider::className(), 'targetAttribute' => ['provider_id' => 'id']],
@@ -74,7 +80,7 @@ class TimeOff extends \yii\db\ActiveRecord
             'details' => 'Details',
             'start_date' => 'Start Date',
             'start_time' => 'Start Date/Time',
-            'end_time'=>'End Date/Time',
+            'end_time' => 'End Date/Time',
             'end_date' => 'End Date',
             'shift' => 'Shift',
             'approved_at' => 'Approved At',
@@ -116,22 +122,23 @@ class TimeOff extends \yii\db\ActiveRecord
         return new \backend\modules\timetrack\models\query\TimeOffQuery(get_called_class());
     }
 
-    public function beforeSave($insert) {
-        
+    public function beforeSave($insert)
+    {
+
         if (parent::beforeSave($insert)) {
-            
-            if(!isset($this->organization_id) && $insert)
-              $this->organization_id = Yii::$app->user->organization->id;
-            
+
+            if (!isset($this->organization_id) && $insert)
+                $this->organization_id = Yii::$app->user->organization->id;
+
         }
-       
-              if( ($this->isApproved == 1 && $this->approved_by ==null)){
-                  $this->approved_at = date('Y-m-d H:i:s');
-                  $this->approved_by = Yii::$app->user->id;
-              }  else if($this->isApproved == 0){
-                $this->approved_at = null;
-                $this->approved_by = null;
-              }
+
+        if (($this->isApproved == 1 && $this->approved_by == null)) {
+            $this->approved_at = date('Y-m-d H:i:s');
+            $this->approved_by = Yii::$app->user->id;
+        } else if ($this->isApproved == 0) {
+            $this->approved_at = null;
+            $this->approved_by = null;
+        }
 
         return parent::beforeSave($insert);
     }
