@@ -762,3 +762,31 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 });
+
+document.addEventListener("DOMContentLoaded", function() {
+    if (window.expiryChartData) {
+        var ctx = document.getElementById("credentialExpiryBarChart").getContext("2d");
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: window.expiryChartLabels,
+                datasets: [{
+                    label: 'Providers with Expiring Credentials',
+                    backgroundColor: window.expiryColors,
+                    borderColor: '#000',
+                    borderWidth: 1,
+                    data: window.expiryChartData
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    }
+});

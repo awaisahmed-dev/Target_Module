@@ -11,6 +11,7 @@ use \backend\modules\timetrack\models\Provider;
 use \backend\modules\timetrack\models\Invoice;
 use \backend\modules\timetrack\models\TimeEntry;
 use \backend\modules\timetrack\models\DuePayments;
+use \backend\modules\timetrack\models\Credentials;
 use yii\db\Expression;
 
 /**
@@ -225,6 +226,49 @@ for ($i = 11; $i >= 0; $i--) {
     $hoursInvoicedChartLabels[] = date('M Y', strtotime($monthStart));
 }
 
+$expiryChartData = [
+    '30_days' => 0,
+    '60_days' => 0,
+    '90_days' => 0
+];
+$expiryChartLabels = ['30 Days', '60 Days', '90 Days'];
+$expiryColors = ['rgba(255, 0, 0, 0.6)', 'rgba(255, 165, 0, 0.6)', 'rgba(255, 255, 0, 0.6)'];
+
+$expiryDetails = [];
+
+$currentDate = date('Y-m-d');
+$thirtyDays = date('Y-m-d', strtotime('+30 days'));
+$sixtyDays = date('Y-m-d', strtotime('+60 days'));
+$ninetyDays = date('Y-m-d', strtotime('+90 days'));
+
+$providers = Credentials::find()->all();
+
+foreach ($providers as $provider) {
+    $expiryDate = $provider->medical_license_expiration_date;
+
+    if ($expiryDate <= $thirtyDays && $expiryDate >= $currentDate) {
+        $expiryChartData['30_days']++;
+        $expiryDetails[] = [
+            'name' => $provider->name,
+            'expiry_date' => $expiryDate,
+            'category' => '30 Days'
+        ];
+    } elseif ($expiryDate <= $sixtyDays && $expiryDate > $thirtyDays) {
+        $expiryChartData['60_days']++;
+        $expiryDetails[] = [
+            'name' => $provider->name,
+            'expiry_date' => $expiryDate,
+            'category' => '60 Days'
+        ];
+    } elseif ($expiryDate <= $ninetyDays && $expiryDate > $sixtyDays) {
+        $expiryChartData['90_days']++;
+        $expiryDetails[] = [
+            'name' => $provider->name,
+            'expiry_date' => $expiryDate,
+            'category' => '90 Days'
+        ];
+    }
+}
 
 
         return $this->render('index', [
@@ -257,6 +301,10 @@ for ($i = 11; $i >= 0; $i--) {
             'totalHoursInvoicedPriorMonth' => $totalHoursInvoicedPriorMonth,
     'hoursInvoicedChartLabels' => $hoursInvoicedChartLabels,
     'hoursInvoicedChartData' => $hoursInvoicedChartData,
+    'expiryChartData' => array_values($expiryChartData), 
+    'expiryChartLabels' => $expiryChartLabels, 
+    'expiryColors' => $expiryColors, 
+    'expiryDetails' => $expiryDetails
 
         ]);
     }

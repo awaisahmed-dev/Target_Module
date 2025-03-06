@@ -243,6 +243,45 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
     </div>
 </div>
 
+<div class="col-lg-6">
+    <div class="card">
+        <div class="card-header bg-danger">
+            <h3 class="card-title text-white">Credential Expiry in 30/60/90 Days</h3>
+        </div>
+        <div class="card-body">
+            <canvas id="credentialExpiryBarChart" style="min-height: 300px; height: 300px;"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-12">
+    <div class="card">
+        <div class="card-header bg-primary">
+            <h3 class="card-title text-white">Credential Expiry Details</h3>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Provider Name</th>
+                        <th>Expiry Date</th>
+                        <th>Category</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($expiryDetails as $detail): ?>
+                        <tr>
+                            <td><?= htmlspecialchars($detail['name']) ?></td>
+                            <td><?= htmlspecialchars($detail['expiry_date']) ?></td>
+                            <td><?= htmlspecialchars($detail['category']) ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
 <?php \yii\widgets\Pjax::end() ?>
 
 <?php
@@ -276,6 +315,11 @@ $this->registerJs("
      window.hoursInvoicedChartData = {
         data: " . json_encode($hoursInvoicedChartData) . ",
         labels: " . json_encode($hoursInvoicedChartLabels) . "
+    };
+   window.expiryChartData = {
+        data: " . json_encode(array_values($expiryChartData)) . ",
+        labels: " . json_encode($expiryChartLabels) . ",
+        colors: " . json_encode($expiryColors) . "
     };
 ", \yii\web\View::POS_HEAD);
 
