@@ -16,10 +16,8 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="schedule-index">
     <div class="card">
         <div class="card-header">
-            <?php if (Yii::$app->user->role != "provider"): ?>
-                <?php echo Html::a('Create Schedule', ['contract/index', 'selectcontract' => 1], ['class' => 'btn btn-success']) ?>
-            <?php endif; ?>
-            <?php echo GhostHtml::a('Search', '#scheduleSearch', ['class' => 'btn btn-primary float-right', 'data-toggle'=>"collapse", 'role'=>"button"]) ?>
+            <?php echo GhostHtml::a('Create Schedule', ['contract/index', 'selectcontract' => 1], ['class' => 'btn btn-success']) ?>
+            <?php echo Html::a('Search', '#scheduleSearch', ['class' => 'btn btn-primary float-right', 'data-toggle'=>"collapse", 'role'=>"button"]) ?>
         </div>
 
         <div class="card-body p-0">
@@ -97,7 +95,7 @@ document.addEventListener('DOMContentLoaded', function() {
             startTime: '09:00',
             endTime: '22:00',
         },
-        events: '<?php echo Url::to(["schedule/calendar", "events" => 1], true); ?>'
+        events: '<?php echo  yii\helpers\Url::current(["calendar"=>1, "events"=>1])?>', // This will pass query string & calendar parameters
     });
 
     calendar.render();
