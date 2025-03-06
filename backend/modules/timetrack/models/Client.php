@@ -254,7 +254,7 @@ public function getState()
         return $this->getNewTimeEntries()
         ->where(['client_id' => $this->id])
         ->andWhere(['status' => 1, 'invoice_locked'=>0])
-        ->sum('total_fee+addon_sum')
+        ->sum('rate')
         // ->sum('((UNIX_TIMESTAMP(end_time)-UNIX_TIMESTAMP(start_time))/3600)*client_charge')
         ;
     }
