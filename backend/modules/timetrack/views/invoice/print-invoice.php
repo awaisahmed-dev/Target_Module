@@ -139,7 +139,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             <td>Reason</td>
                             <td>Total</td>
                         </tr>           
-                    <?php foreach($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->all() as $entry):?>
+                    <?php foreach($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->orderBy('start_time')->all()  as $entry):?>
                         <tr>
                             
                             <td><?php echo Yii::$app->formatter->asTimelabel($entry->start_time);?></td>
