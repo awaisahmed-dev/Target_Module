@@ -146,6 +146,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     ],
                     ['attribute'=>'addon_sum', 'format'=>'currency',
                         'contentOptions' => ['class' => 'client-non-print'],  'headerOptions' => ['class' => 'client-non-print'] ,  'footerOptions' => ['class' => 'client-non-print'],
+                        'visible'=> Yii::$app->user->can('viewDollarAmount'),
                         'footer' => Yii::$app->request->get('TimeEntrySearch')['provider_id']?
                         Yii::$app->formatter->asCurrency( TimeEntry::getTotal($dataProvider->models, 'addon_sum'))
                         :""] ,
