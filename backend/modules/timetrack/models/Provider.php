@@ -198,14 +198,14 @@ public function getSupervisor()
     {   $lastMonth = ( date('m', strtotime('-1 month') ) );        $monthYear = ( date('Y', strtotime('-1 month') ) );
         $thisMonth = ( date('m', strtotime('this month') ) );        $thisYear = ( date('Y', strtotime('this month') ) );
         return $this->hasMany(TimeEntry::className(), ['provider_id' => 'id'])->where(['status' => 1, 'is_locked'=>$isLocked])
-        ->andWhere(['Month(start_time)' => $thisMonth, 'Year(start_time)' => $thisYear])
+        ->andWhere(['Month(start_time)' => $lastMonth, 'Year(start_time)' => $monthYear])
         ;
     }
 
     public function getActiveHours()
     {
         // return $this->timeEntries->sum('(UNIX_TIMESTAMP(end_time)-UNIX_TIMESTAMP(start_time))/3600')->where(['status' => 1, 'is_locked'=>0]);
-        return TimeEntry::find()
+        return $this->getNewTimeEntries()
         ->where(['provider_id' => $this->id])
         ->andWhere(['status' => 1, 'is_locked'=>0])
         ->sum('(UNIX_TIMESTAMP(end_time)-UNIX_TIMESTAMP(start_time))/3600')
@@ -219,7 +219,7 @@ public function getSupervisor()
     public function getDuePaymentsAmount()
     {
         //return $this->activeHours*$this->provider_fee;
-        return TimeEntry::find()
+        return $this->getNewTimeEntries()
         ->where(['provider_id' => $this->id])
         ->andWhere(['status' => 1, 'is_locked'=>0])
         ->sum('total_fee+addon_sum')
@@ -230,7 +230,7 @@ public function getSupervisor()
     public function getTotalFeeSum()
     {
         //return $this->activeHours*$this->provider_fee;
-        return TimeEntry::find()
+        return $this->getNewTimeEntries()
         ->where(['provider_id' => $this->id])
         ->andWhere(['status' => 1, 'is_locked'=>0])
         ->sum('total_fee')
@@ -241,7 +241,7 @@ public function getSupervisor()
     public function getAddonSum()
     {
         //return $this->activeHours*$this->provider_fee;
-        return TimeEntry::find()
+        return $this->getNewTimeEntries()
         ->where(['provider_id' => $this->id])
         ->andWhere(['status' => 1, 'is_locked'=>0])
         ->sum('addon_sum')

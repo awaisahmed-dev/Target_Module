@@ -86,7 +86,7 @@ class TimeEntrySearch extends TimeEntry
             'start_time' => $this->start_time,
             'end_time' => $this->end_time,
             'count' => $this->count,
-            'is_locked' => $this->is_locked,
+            // 'is_locked' => $this->is_locked,
             'status' => $this->status,
            
         ]);
@@ -95,7 +95,10 @@ class TimeEntrySearch extends TimeEntry
             ->andFilterWhere(['like', 'details', $this->details])
             ->andFilterWhere(['created_by' => $this->created_by])
             ->andFilterWhere(['updated_by' => $this->updated_by]);
-
+        if($this->is_locked ==1)
+        $query->andFilterWhere(['>','is_locked' , $this->is_locked]);
+        else
+        $query->andFilterWhere(['is_locked' => $this->is_locked]);
         return $dataProvider;
     }
 }

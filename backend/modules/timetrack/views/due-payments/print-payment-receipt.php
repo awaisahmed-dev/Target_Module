@@ -117,7 +117,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             <td>Site/Location</td>
                             <td>Billed Hours</td>
                             <td>Initial</td>
-                            <td>Follow up</td>
+                            <td>Follow-up</td>
                             <td>Reason</td>
                             <td>Add-ons</td>
                             <td>Total</td>
@@ -132,8 +132,8 @@ $this->params['breadcrumbs'][] = $this->title;
                             <td><?php echo $entry->location->name;?></td>
                             
                             <td><?php echo $entry->hours;?><?php if($entry->in_person) echo " (In Person)";?></td>
-                            <td><?php echo $entry->count;?></td>
                             <td><?php echo $entry->initial_count;?></td>
+                            <td><?php echo $entry->count;?></td>
                             <td><?php echo $entry->reasons[$entry->reason_for_change];?></td>
                             <td><?php echo $entry->addon_sum? Yii::$app->formatter->asCurrency($entry->addon_sum): '--';?></td>
                             <td><?php echo Yii::$app->formatter->asCurrency($entry->total_fee);?></td>

@@ -41,14 +41,6 @@ echo GridView::widget([
             },
         ],
         [
-            'label'=>'Patients',
-            'class' => 'yii\grid\DataColumn', // can be omitted, as it is the default
-            'format'=>'decimal',
-            'value' => function ($data) {
-                return $data->getNewTimeEntries()->sum('count'); 
-            },
-        ],
-        [
             'label'=>'Initial',
             'class' => 'yii\grid\DataColumn', // can be omitted, as it is the default
             'format'=>'decimal',
@@ -56,6 +48,15 @@ echo GridView::widget([
                 return $data->getNewTimeEntries()->sum('initial_count'); 
             },
         ],
+        [
+            'label'=>'Follow-up',
+            'class' => 'yii\grid\DataColumn', // can be omitted, as it is the default
+            'format'=>'decimal',
+            'value' => function ($data) {
+                return $data->getNewTimeEntries()->sum('count'); 
+            },
+        ],
+        
         ['class' => \common\widgets\ActionColumn::class,
            
        'template' => '{view-entries}&nbsp;&nbsp; ',  

@@ -418,26 +418,19 @@ $logEntries[] = [
                                 || 'payment-invoice-review' === Yii::$app->controller->id),
                             'items' => [
                                 [
-                                    'label' => Yii::t('backend', 'Due Payments'),
-                                    'url' => ['/time-track/due-payments/index'],
-                                    'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
-                                    'active' => Yii::$app->controller->id === 'due-payments',
-                                    'visible' => Yii::$app->user->can('viewDuePayments'),
-                                ],
-                                [
                                     'label' => Yii::t('backend', 'Payments Review'),
-                                    'url' => ['payment-invoice-review/
+                                    'url' => ['/time-track/payment-invoice-review/
 '],
                                     'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
                                     'active' => Yii::$app->controller->id === 'payment-invoice-review' && Yii::$app->controller->action->id === 'index',
                                     'visible' => Yii::$app->user->can('viewDuePayments'),
                                 ],
                                 [
-                                    'label' => Yii::t('backend', 'Invoices'),
-                                    'url' => ['/time-track/invoice/index'],
+                                    'label' => Yii::t('backend', 'Due Payments'),
+                                    'url' => ['/time-track/due-payments/index'],
                                     'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
-                                    'active' => Yii::$app->controller->id === 'invoice',
-                                    'visible' => Yii::$app->user->can('viewInvoice'),
+                                    'active' => Yii::$app->controller->id === 'due-payments',
+                                    'visible' => Yii::$app->user->can('viewDuePayments'),
                                 ],
                                 [
                                     'label' => Yii::t('backend', 'Invoices Review'),
@@ -446,6 +439,14 @@ $logEntries[] = [
                                     'active' => Yii::$app->controller->action->id === 'invoice-review',
                                     'visible' => Yii::$app->user->can('viewInvoice'),
                                 ],
+                                [
+                                    'label' => Yii::t('backend', 'Invoices'),
+                                    'url' => ['/time-track/invoice/index'],
+                                    'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
+                                    'active' => Yii::$app->controller->id === 'invoice',
+                                    'visible' => Yii::$app->user->can('viewInvoice'),
+                                ],
+                                
                                
                             ],
                             // 'visible' => Yii::$app->user->can('administrator'),
