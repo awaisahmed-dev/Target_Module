@@ -156,24 +156,40 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
 
 </div>
 <!-- Widgets Row -->
+<!-- Widgets & Charts Row -->
+<!-- Widgets Row (Numbers) -->
 <div class="row">
     <!-- Timesheet Total Amount Submitted -->
-    <div class="col-lg-3 col-md-6">
+    <div class="col-lg-6 col-md-6">
         <div class="small-box bg-info">
             <div class="inner">
                 <h3>$<?= number_format($totalAmountSubmitted, 2) ?></h3>
-                <p> Total Amount Submitted/Invoiced to client</p>
+                <p>Total Amount Submitted/Invoiced to Client</p>
             </div>
             <div class="icon">
                 <i class="fa fa-dollar"></i>
             </div>
         </div>
     </div>
-</div> 
+
+    <!-- Hours Invoiced to Clinic/Client Prior Month -->
+    <div class="col-lg-6 col-md-6">
+        <div class="small-box bg-info">
+            <div class="inner">
+                <h3><?= number_format($totalHoursInvoicedPriorMonth, 2) ?> hrs</h3>
+                <p>Hours Invoiced (Prior Month)</p>
+            </div>
+            <div class="icon">
+                <i class="fa fa-clock-o"></i>
+            </div>
+        </div>
+    </div>
+</div>
 
 <!-- Bar Chart Row -->
-<div class="row mt-4"> 
-    <div class="col-lg-12">
+<div class="row mt-4">
+    <!-- Total Amount by Month Chart -->
+    <div class="col-lg-6">
         <div class="card">
             <div class="card-header bg-primary">
                 <h3 class="card-title text-white">Total Amount by Month for Last 12 Months</h3>
@@ -183,7 +199,21 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
             </div>
         </div>
     </div>
+
+    <!-- Hours Invoiced Chart -->
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header bg-success">
+                <h3 class="card-title text-white">Hours Invoiced - Last 12 Months</h3>
+            </div>
+            <div class="card-body">
+                <canvas id="hoursInvoicedBarChart" style="min-height: 300px; height: 300px;"></canvas>
+            </div>
+        </div>
+    </div>
 </div>
+
+
 <div class="row">
     <!-- Amount Due to Providers Prior Month -->
     <div class="col-lg-3 col-md-6">
@@ -208,34 +238,6 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
             </div>
             <div class="card-body">
                 <canvas id="duePaymentsBarChart" style="min-height: 300px; height: 300px;"></canvas>
-            </div>
-        </div>
-    </div>
-</div>
-<div class="row">
-    <!-- Hours Invoiced to Clinic/Client Prior Month -->
-    <div class="col-lg-3 col-md-6">
-        <div class="small-box bg-info">
-            <div class="inner">
-                <h3><?= number_format($totalHoursInvoicedPriorMonth, 2) ?> hrs</h3>
-                <p>Hours Invoiced (Prior Month)</p>
-            </div>
-            <div class="icon">
-                <i class="fa fa-clock-o"></i>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Bar Chart Row -->
-<div class="row mt-4">
-    <div class="col-lg-12">
-        <div class="card">
-            <div class="card-header bg-success">
-                <h3 class="card-title text-white">Hours Invoiced - Last 12 Months</h3>
-            </div>
-            <div class="card-body">
-                <canvas id="hoursInvoicedBarChart" style="min-height: 300px; height: 300px;"></canvas>
             </div>
         </div>
     </div>

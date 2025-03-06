@@ -202,7 +202,7 @@ $priorMonth = date('Y-m', strtotime('-1 month'));
     }
 
     $totalHoursInvoicedPriorMonth = TimeEntry::find()
-    ->where(['between', 'created_at', $priorMonthStart, $priorMonthEnd])
+    ->where(['between', 'end_time', $priorMonthStart, $priorMonthEnd])
     ->sum('duration');
 
 $totalHoursInvoicedPriorMonth = $totalHoursInvoicedPriorMonth ? (float) $totalHoursInvoicedPriorMonth : 0;
@@ -218,7 +218,7 @@ for ($i = 11; $i >= 0; $i--) {
 
     // Fetch total hours invoiced for this month
     $totalHours = TimeEntry::find()
-        ->where(['between', 'created_at', $monthStart, $monthEnd])
+        ->where(['between', 'end_time', $monthStart, $monthEnd])
         ->sum('duration');
 
     $hoursInvoicedChartData[] = $totalHours ? floatval($totalHours) : 0;
