@@ -354,12 +354,12 @@ $logEntries[] = [
                             'url' => '#',
                             'icon' => FAS::icon('clock', ['class' => ['nav-icon']]),
                             'options' => ['class' => 'nav-item has-treeview'],
-                            // 'active' => 'time-track' === Yii::$app->controller->module->id &&
-                            //     ('client' === Yii::$app->controller->id || 'provider' === Yii::$app->controller->id
-                            //     || 'time-entry' === Yii::$app->controller->id || 'contract' === Yii::$app->controller->id
-                            //     || 'invoice' === Yii::$app->controller->id || 'due-payments' === Yii::$app->controller->id
-                            //     ),
-                            'active' =>true,    
+                            'active' => 'time-track' === Yii::$app->controller->module->id &&
+                                ('contract' === Yii::$app->controller->id || 'schedule' === Yii::$app->controller->id || 'time-off' === Yii::$app->controller->id
+                                || 'time-entry' === Yii::$app->controller->id || 'service-feedback' === Yii::$app->controller->id
+                                // || 'invoice' === Yii::$app->controller->id || 'due-payments' === Yii::$app->controller->id
+                                ),
+                            // 'active' =>true,    
 
                             'items' => [
                                 
@@ -406,12 +406,30 @@ $logEntries[] = [
                                     // 'visible' => Yii::$app->user->can('viewInvoice'),
                                 ],
                                 
-                                
+                            ]
+                        ], 
+                        [
+                            'label' => Yii::t('backend', 'Accounts & Finance'),
+                            'url' => '#',
+                            'icon' => FAS::icon('dollar-sign', ['class' => ['nav-icon']]),
+                            'options' => ['class' => 'nav-item has-treeview'],
+                            'active' =>
+                                ('due-payments' === Yii::$app->controller->id || 'invoice' === Yii::$app->controller->id
+                                || 'payment-invoice-review' === Yii::$app->controller->id),
+                            'items' => [
                                 [
-                                    'label' => Yii::t('backend', 'Payments'),
+                                    'label' => Yii::t('backend', 'Due Payments'),
                                     'url' => ['/time-track/due-payments/index'],
                                     'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
                                     'active' => Yii::$app->controller->id === 'due-payments',
+                                    'visible' => Yii::$app->user->can('viewDuePayments'),
+                                ],
+                                [
+                                    'label' => Yii::t('backend', 'Payments Review'),
+                                    'url' => ['payment-invoice-review/
+'],
+                                    'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
+                                    'active' => Yii::$app->controller->id === 'payment-invoice-review' && Yii::$app->controller->action->id === 'index',
                                     'visible' => Yii::$app->user->can('viewDuePayments'),
                                 ],
                                 [
@@ -421,8 +439,18 @@ $logEntries[] = [
                                     'active' => Yii::$app->controller->id === 'invoice',
                                     'visible' => Yii::$app->user->can('viewInvoice'),
                                 ],
-                            ]
-                        ], 
+                                [
+                                    'label' => Yii::t('backend', 'Invoices Review'),
+                                    'url' => ['/time-track/payment-invoice-review/invoice-review'],
+                                    'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
+                                    'active' => Yii::$app->controller->action->id === 'invoice-review',
+                                    'visible' => Yii::$app->user->can('viewInvoice'),
+                                ],
+                               
+                            ],
+                            // 'visible' => Yii::$app->user->can('administrator'),
+                            'visible' => Yii::$app->user->can('viewDuePayments') || Yii::$app->user->can('viewInvoice'),
+                        ],
                         [
                             'label' => Yii::t('backend', 'Issue Tracker'),
                             'icon' => FAS::icon('tasks', ['class' => ['nav-icon']]),
@@ -430,8 +458,6 @@ $logEntries[] = [
                             'encode' => false, // Ensure HTML is not escaped
                             'visible' => !Yii::$app->user->isGuest,
                         ],
-                        
-                          
                         [
                             'label' => Yii::t('backend', 'Articles'),
                             'url' => '#',

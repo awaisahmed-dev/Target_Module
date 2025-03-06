@@ -96,14 +96,37 @@ $this->params['breadcrumbs'][] = $this->title;
                 <div class=" titles"><p>
                     <?php //echo $model->provider->title;?>
                     Client: <?php echo $model->client->title;?><br />
+                    Address: <?php echo $model->client->address;?><br />
+                    Phone: <?php echo $model->client->phone;?>
                     
-                    Phone: <?php echo $model->client->phone;?><br />
-                    Address: <?php echo $model->client->address;?>
                     </p>
 
                     <p>Invoice Month: <?php echo date('F', strtotime($model->date));?></p>
                     <p>Invoice Year: <?php echo date('Y', strtotime($model->date));?></p>
                     <p>Invoice date: <?php echo Yii::$app->formatter->asDate($model->date);?></p>
+
+
+                    <table class="voucher">
+                        <tr>
+                            <td>Site Name</td>
+                            <td>Billed Hours</td>
+                            <td>Total</td>
+                            
+                        </tr>    
+                    <?php foreach($model->client->locations as $site):?>
+                            <td><?php echo $site->name;?></td>
+                            <td><?php echo $model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->sum('duration');?></td>
+                            <td><?php echo Yii::$app->formatter->asCurrency($model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->sum('addon_sum+total_fee'));?>  </td>
+                            
+                    <?php endforeach;?> 
+                    </table>   
+
+                    <?php foreach($model->client->locations as $site):?>
+                    <p>Site: <?php echo $site->name;?></p>
+                    <?php $providers = $model->getTimeEntries()->select('provider_id')->distinct()->all(); ?>
+                    <?php foreach($providers as $pr):?>
+                    <p>Provider: <?php print($pr->provider->title); ?></p>
+                    
                 </div>    
                     <table class="voucher">
                         <tr>
@@ -116,7 +139,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             <td>Reason</td>
                             <td>Total</td>
                         </tr>           
-                    <?php foreach($model->timeEntries as $entry):?>
+                    <?php foreach($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->all() as $entry):?>
                         <tr>
                             
                             <td><?php echo Yii::$app->formatter->asTimelabel($entry->start_time);?></td>
@@ -134,6 +157,8 @@ $this->params['breadcrumbs'][] = $this->title;
                         <td colspan="6" class="no-bottom-border"><strong><?php echo Yii::$app->formatter->asCurrency($model->total_amount);?></strong></td>
                     </tr>
                 </table>
+                <?php endforeach;?> 
+                <?php endforeach ?>
 
 
             <?php  DetailView::widget([

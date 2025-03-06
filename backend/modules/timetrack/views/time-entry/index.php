@@ -139,6 +139,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     ],    
                     ['attribute'=>'total_fee', 'format'=>'currency', 
                         'contentOptions' => ['class' => 'client-non-print'],  'headerOptions' => ['class' => 'client-non-print'] ,  'footerOptions' => ['class' => 'client-non-print'],
+                        'visible'=> Yii::$app->user->can('viewDollarAmount'),
                         'footer' => Yii::$app->request->get('TimeEntrySearch')['provider_id']?
                         Yii::$app->formatter->asCurrency( TimeEntry::getTotal($dataProvider->models, 'total_fee'))
                         :""
@@ -150,11 +151,13 @@ $this->params['breadcrumbs'][] = $this->title;
                         :""] ,
                     ['label'=>'Total', 'format'=>'currency', 'value'=> function($model) { return $model->total_fee + $model->addon_sum; },
                         'contentOptions' => ['class' => 'client-non-print'],  'headerOptions' => ['class' => 'client-non-print'] ,  'footerOptions' => ['class' => 'client-non-print'],
+                        'visible'=> Yii::$app->user->can('viewDollarAmount'),
                         'footer' => Yii::$app->request->get('TimeEntrySearch')['provider_id']?
                         Yii::$app->formatter->asCurrency( TimeEntry::getTotal($dataProvider->models, 'addon_sum')+TimeEntry::getTotal($dataProvider->models, 'total_fee'))
                         :""] ,
                     ['attribute'=>'rate', 'format'=>'currency', 'label' =>'Client Total',
                         'contentOptions' => ['class' => 'provider-non-print'],  'headerOptions' => ['class' => 'provider-non-print'] ,  'footerOptions' => ['class' => 'provider-non-print'],
+                        'visible'=> Yii::$app->user->can('viewDollarAmount'),
                         'footer' => Yii::$app->request->get('TimeEntrySearch')['client_id']?
                         Yii::$app->formatter->asCurrency( TimeEntry::getTotal($dataProvider->models, 'rate'))
                         :""
