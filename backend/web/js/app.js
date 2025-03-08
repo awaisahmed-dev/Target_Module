@@ -763,30 +763,40 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 });
 
-document.addEventListener("DOMContentLoaded", function() {
-    if (window.expiryChartData) {
-        var ctx = document.getElementById("credentialExpiryBarChart").getContext("2d");
+document.addEventListener("DOMContentLoaded", function () {
+    // Debug: Log the data to see what's coming in
+    console.log("Expiry Chart Data:", window.expiryChartData);
+    
+    let ctx = document.getElementById("credentialExpiryBarChart").getContext("2d");
 
-        new Chart(ctx, {
-            type: 'bar',
-            data: {
-                labels: window.expiryChartLabels,
-                datasets: [{
-                    label: 'Providers with Expiring Credentials',
-                    backgroundColor: window.expiryColors,
-                    borderColor: '#000',
-                    borderWidth: 1,
-                    data: window.expiryChartData
-                }]
-            },
-            options: {
-                responsive: true,
-                scales: {
-                    y: {
-                        beginAtZero: true
+    new Chart(ctx, {
+        type: "bar",
+        data: {
+            labels: window.expiryChartData.labels,
+            datasets: [{
+                label: "Expiring Credentials",
+                data: window.expiryChartData.data,
+                backgroundColor: window.expiryChartData.colors,
+                borderColor: "rgba(0,0,0,0.2)",
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { 
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0,  // Show whole numbers only
+                        stepSize: 1    // Increment by 1
                     }
                 }
+            },
+            plugins: {
+                legend: {
+                    display: false  // Hide legend for cleaner look
+                }
             }
-        });
-    }
+        }
+    });
 });

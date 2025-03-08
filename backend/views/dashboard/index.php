@@ -254,33 +254,24 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
     </div>
 </div>
 
-<div class="col-lg-12">
-    <div class="card">
-        <div class="card-header bg-primary">
-            <h3 class="card-title text-white">Credential Expiry Details</h3>
-        </div>
-        <div class="card-body">
-            <table class="table table-bordered">
-                <thead>
-                    <tr>
-                        <th>Provider Name</th>
-                        <th>Expiry Date</th>
-                        <th>Category</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($expiryDetails as $detail): ?>
-                        <tr>
-                            <td><?= htmlspecialchars($detail['name']) ?></td>
-                            <td><?= htmlspecialchars($detail['expiry_date']) ?></td>
-                            <td><?= htmlspecialchars($detail['category']) ?></td>
-                        </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
-        </div>
-    </div>
-</div>
+<table class="table table-striped mt-4">
+    <thead>
+        <tr>
+            <th>Provider Name</th>
+            <th>Expiry Date</th>
+            <th>Category</th>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($expiryDetails as $detail) : ?>
+            <tr>
+                <td><?= htmlspecialchars($detail['name']); ?></td>
+                <td><?= date('m/d/Y', strtotime($detail['expiry_date'])); ?></td>
+                <td><?= htmlspecialchars($detail['category']); ?></td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>
 
 <?php \yii\widgets\Pjax::end() ?>
 

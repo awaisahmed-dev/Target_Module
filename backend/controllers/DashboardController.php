@@ -233,7 +233,6 @@ $expiryChartData = [
 ];
 $expiryChartLabels = ['30 Days', '60 Days', '90 Days'];
 $expiryColors = ['rgba(255, 0, 0, 0.6)', 'rgba(255, 165, 0, 0.6)', 'rgba(255, 255, 0, 0.6)'];
-
 $expiryDetails = [];
 
 $currentDate = date('Y-m-d');
@@ -241,36 +240,44 @@ $thirtyDays = date('Y-m-d', strtotime('+30 days'));
 $sixtyDays = date('Y-m-d', strtotime('+60 days'));
 $ninetyDays = date('Y-m-d', strtotime('+90 days'));
 
-$providers = Credentials::find()->all();
+// Use Query builder with aliases to avoid ambiguous column names
+$credentials = (new \yii\db\Query())
+    ->select([
+        'c.id', 
+        'c.medical_license_expiration_date',
+        'p.title AS provider_name'
+    ])
+    ->from(['c' => 'credentials'])
+    ->leftJoin(['p' => 'provider'], 'c.provider_id = p.id')
+    ->where(['c.organization_id' => 15]) // Specify which table's organization_id
+    ->all();
 
-foreach ($providers as $provider) {
-    $expiryDate = $provider->medical_license_expiration_date;
-
+foreach ($credentials as $credential) {
+    $expiryDate = date('Y-m-d', strtotime($credential['medical_license_expiration_date']));
+    
     if ($expiryDate <= $thirtyDays && $expiryDate >= $currentDate) {
         $expiryChartData['30_days']++;
         $expiryDetails[] = [
-            'name' => $provider->name,
-            'expiry_date' => $expiryDate,
+            'name' => $credential['provider_name'],
+            'expiry_date' => $credential['medical_license_expiration_date'],
             'category' => '30 Days'
         ];
     } elseif ($expiryDate <= $sixtyDays && $expiryDate > $thirtyDays) {
         $expiryChartData['60_days']++;
         $expiryDetails[] = [
-            'name' => $provider->name,
-            'expiry_date' => $expiryDate,
+            'name' => $credential['provider_name'],
+            'expiry_date' => $credential['medical_license_expiration_date'],
             'category' => '60 Days'
         ];
     } elseif ($expiryDate <= $ninetyDays && $expiryDate > $sixtyDays) {
         $expiryChartData['90_days']++;
         $expiryDetails[] = [
-            'name' => $provider->name,
-            'expiry_date' => $expiryDate,
+            'name' => $credential['provider_name'],
+            'expiry_date' => $credential['medical_license_expiration_date'],
             'category' => '90 Days'
         ];
     }
 }
-
-
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
@@ -301,11 +308,10 @@ foreach ($providers as $provider) {
             'totalHoursInvoicedPriorMonth' => $totalHoursInvoicedPriorMonth,
     'hoursInvoicedChartLabels' => $hoursInvoicedChartLabels,
     'hoursInvoicedChartData' => $hoursInvoicedChartData,
-    'expiryChartData' => array_values($expiryChartData), 
-    'expiryChartLabels' => $expiryChartLabels, 
-    'expiryColors' => $expiryColors, 
-    'expiryDetails' => $expiryDetails
-
+   'expiryChartLabels' => $expiryChartLabels,
+    'expiryColors' => $expiryColors,
+    'expiryDetails' => $expiryDetails,
+    'expiryChartData' => $expiryChartData 
         ]);
     }
 
