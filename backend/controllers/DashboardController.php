@@ -277,7 +277,40 @@ foreach ($credentials as $credential) {
             'category' => '90 Days'
         ];
     }
+    
 }
+
+
+
+$timesheetChartLabels = [];
+    $timesheetChartData = [];
+    
+    $currentMonth = date('Y-m');
+    $priorMonth = date('Y-m', strtotime('-1 month'));
+    
+    $timesheetData = TimeEntry::find()
+        ->select(["DATE_FORMAT(created_at, '%Y-%m') AS month", "SUM(addon_sum) AS total_amount"])
+        ->where(['>=', 'created_at', date('Y-m-01', strtotime('-11 months'))])
+        ->groupBy("month")
+        ->orderBy("month ASC")
+        ->asArray()
+        ->all();
+    
+    $monthlyTimesheetData = [];
+    
+    foreach ($timesheetData as $entry) {
+        $monthlyTimesheetData[$entry['month']] = (float) $entry['total_amount'];
+    }
+
+    // Fill missing months with zero values
+    for ($i = 11; $i >= 0; $i--) {
+        $month = date('Y-m', strtotime("-$i months"));
+        $timesheetChartLabels[] = date('M Y', strtotime("-$i months"));
+        $timesheetChartData[] = $monthlyTimesheetData[$month] ?? 0;
+    }
+    
+ 
+
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
@@ -311,7 +344,9 @@ foreach ($credentials as $credential) {
    'expiryChartLabels' => $expiryChartLabels,
     'expiryColors' => $expiryColors,
     'expiryDetails' => $expiryDetails,
-    'expiryChartData' => $expiryChartData 
+    'expiryChartData' => $expiryChartData ,
+    'timesheetChartLabels' => $timesheetChartLabels,
+        'timesheetChartData' => $timesheetChartData,
         ]);
     }
 

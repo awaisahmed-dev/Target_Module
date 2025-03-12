@@ -272,7 +272,16 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
         <?php endforeach; ?>
     </tbody>
 </table>
-
+<div class="col-lg-6">
+    <div class="card">
+        <div class="card-header bg-primary">
+            <h3 class="card-title text-white">Timesheet Amount Submitted</h3>
+        </div>
+        <div class="card-body">
+            <canvas id="timesheetBarChart" style="min-height: 300px; height: 300px;"></canvas>
+        </div>
+    </div>
+</div>
 <?php \yii\widgets\Pjax::end() ?>
 
 <?php
@@ -311,6 +320,10 @@ $this->registerJs("
         data: " . json_encode(array_values($expiryChartData)) . ",
         labels: " . json_encode($expiryChartLabels) . ",
         colors: " . json_encode($expiryColors) . "
+    };
+    window.timesheetChartData = {
+        data: " . json_encode($timesheetChartData) . ",
+        labels: " . json_encode($timesheetChartLabels) . "
     };
 ", \yii\web\View::POS_HEAD);
 
