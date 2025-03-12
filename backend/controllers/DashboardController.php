@@ -289,12 +289,13 @@ $timesheetChartLabels = [];
     $priorMonth = date('Y-m', strtotime('-1 month'));
     
     $timesheetData = TimeEntry::find()
-        ->select(["DATE_FORMAT(created_at, '%Y-%m') AS month", "SUM(addon_sum) AS total_amount"])
-        ->where(['>=', 'created_at', date('Y-m-01', strtotime('-11 months'))])
-        ->groupBy("month")
-        ->orderBy("month ASC")
-        ->asArray()
-        ->all();
+    ->select(["DATE_FORMAT(FROM_UNIXTIME(created_at), '%Y-%m') AS month", "SUM(addon_sum) AS total_amount"])
+    ->where(['>=', 'created_at', strtotime('-11 months')]) // Convert PHP date to timestamp
+    ->groupBy("month")
+    ->orderBy("month ASC")
+    ->asArray()
+    ->all();
+
     
     $monthlyTimesheetData = [];
     
