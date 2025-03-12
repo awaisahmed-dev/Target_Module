@@ -44,19 +44,19 @@ class TimeEntryController extends AdminDefaultController
      * Lists all TimeEntry models.
      * @return mixed
      */
-    public function actionIndex($process = NULL)
+    public function actionIndex($approval = NULL)
     {
         $searchModel = new TimeEntrySearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
-        if($process and $process= 1){ 
-            Yii::$app->session->setFlash('success', 'Contracts Payments Processed successfully.');
-
-            $this->process();
-
-        }
         if(Yii::$app->request->get('TimeEntrySearch')['provider_id'] != null){
             $provider = Provider::findOne(Yii::$app->request->get('TimeEntrySearch')['provider_id']);
+            if($approval and $approval= 1){ 
+                Yii::$app->session->setFlash('success', 'Provider Approval Processed successfully.');
+    
+                $this->approveTimeEntries($provider->id);
+    
+            }
         }
         if(Yii::$app->request->get('TimeEntrySearch')['client_id'] != null){
             $client = Client::findOne(Yii::$app->request->get('TimeEntrySearch')['client_id']);

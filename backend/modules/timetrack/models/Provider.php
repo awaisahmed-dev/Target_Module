@@ -221,7 +221,7 @@ public function getSupervisor()
         //return $this->activeHours*$this->provider_fee;
         return $this->getNewTimeEntries()
         ->where(['provider_id' => $this->id])
-        ->andWhere(['status' => 1, 'is_locked'=>0])
+        ->andWhere(['status' => 5, 'is_locked'=>0])
         ->sum('total_fee+addon_sum')
         // ->sum('((UNIX_TIMESTAMP(end_time)-UNIX_TIMESTAMP(start_time))/3600)*provider_fee')
         ;
@@ -232,7 +232,7 @@ public function getSupervisor()
         //return $this->activeHours*$this->provider_fee;
         return $this->getNewTimeEntries()
         ->where(['provider_id' => $this->id])
-        ->andWhere(['status' => 1, 'is_locked'=>0])
+        ->andWhere(['status' => 5, 'is_locked'=>0])
         ->sum('total_fee')
         ;
 
@@ -243,7 +243,7 @@ public function getSupervisor()
         //return $this->activeHours*$this->provider_fee;
         return $this->getNewTimeEntries()
         ->where(['provider_id' => $this->id])
-        ->andWhere(['status' => 1, 'is_locked'=>0])
+        ->andWhere(['status' => 5, 'is_locked'=>0])
         ->sum('addon_sum')
         ;
 

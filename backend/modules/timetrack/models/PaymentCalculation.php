@@ -172,16 +172,22 @@ trait PaymentCalculation
         $monthYear = ( date('Y', strtotime('-1 month') ) );
         TimeEntry::updateAll(['is_locked' => 1], ['contract_id' => $this->thisContract->id ,'Month(start_time)' => $lastMonth, 'Year(start_time)' => $monthYear]);
     }
+    public function approveTimeEntries($providerId)
+    {
+        $lastMonth = ( date('m', strtotime('-1 month') ) );        $monthYear = ( date('Y', strtotime('-1 month') ) );
+        $thisMonth = ( date('m', strtotime('this month') ) );        $thisYear = ( date('Y', strtotime('this month') ) );
+        TimeEntry::updateAll(['status' => 5], ['status'=>1, 'Month(start_time)' => $lastMonth, 'Year(start_time)' => $monthYear, 'provider_id' => $providerId]);
+    }
     public function lockTimeEntries()
     {
         $lastMonth = ( date('m', strtotime('-1 month') ) );        $monthYear = ( date('Y', strtotime('-1 month') ) );
         $thisMonth = ( date('m', strtotime('this month') ) );        $thisYear = ( date('Y', strtotime('this month') ) );
-        TimeEntry::updateAll(['is_locked' => $this->paymentRecord->id], ['is_locked'=>0, 'Month(start_time)' => $thisMonth, 'Year(start_time)' => $thisYear, 'provider_id' => $this->thisProvider->id]);
+        TimeEntry::updateAll(['is_locked' => $this->paymentRecord->id], [ 'status'=>5, 'is_locked'=>0, 'Month(start_time)' => $lastMonth, 'Year(start_time)' => $monthYear, 'provider_id' => $this->thisProvider->id]);
     }
     public function lockInvoiceTimeEntries()
     {
         $lastMonth = ( date('m', strtotime('-1 month') ) );        $monthYear = ( date('Y', strtotime('-1 month') ) );
         $thisMonth = ( date('m', strtotime('this month') ) );        $thisYear = ( date('Y', strtotime('this month') ) );
-        TimeEntry::updateAll(['invoice_locked' => $this->invoiceRecord->id], [ 'invoice_locked' =>0, 'Month(start_time)' => $thisMonth, 'Year(start_time)' => $thisYear, 'client_id' => $this->thisClient->id]);
+        TimeEntry::updateAll(['invoice_locked' => $this->invoiceRecord->id], [ 'status'=>5, 'invoice_locked' =>0, 'Month(start_time)' => $lastMonth, 'Year(start_time)' => $monthYear, 'client_id' => $this->thisClient->id]);
     }
 }
