@@ -17,9 +17,9 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="contract-view">
     <div class="card">
         <div class="card-header">
-        <?php //if (Yii::$app->user->role != "provider"): ?>
+        <?php if (Yii::$app->user->role != "office-admin-scheduler" && Yii::$app->user->role != "operation-assistant-data-entry"): ?>
             <?php echo GhostHtml::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
-            <?php// endif; ?>
+            <?php endif; ?>
         </div>
         <div class="card-body">
             <?php echo DetailView::widget([

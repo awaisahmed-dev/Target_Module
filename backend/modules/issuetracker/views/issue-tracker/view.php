@@ -16,6 +16,7 @@ $this->params['breadcrumbs'][] = $this->title;
     <div class="card">
         <div class="card-header">
             <?= Html::a(Yii::t('backend', 'Update'), ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
+            <?php if (Yii::$app->user->role != "office-admin-scheduler" && Yii::$app->user->role != "operation-assistant-data-entry"): ?>
             <?= Html::a(Yii::t('backend', 'Delete'), ['delete', 'id' => $model->id], [
                 'class' => 'btn btn-danger',
                 'data' => [
@@ -23,6 +24,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'method' => 'post',
                 ],
             ]) ?>
+             <?php endif; ?>
         </div>
         <div class="card-body">
             <?= DetailView::widget([
@@ -53,39 +55,38 @@ $this->params['breadcrumbs'][] = $this->title;
                             if (empty($timelineEvents)) {
                                 return "<span style='color: red;'>No Timeline Events</span>";
                             }
-
+                    
                             $html = "<table class='table table-bordered'>";
-                            $html .= "<tr><th>Date</th><th>Event Name</th><th>Title</th><th>Priority</th><th>Status</th><th>Content</th><th>Action Performed By</th></tr>";
-
+                            $html .= "<tr><th>Date</th><th>Event Name</th><th>Priority</th><th>Status</th><th>Content</th><th>Action Performed By</th></tr>";
+                    
                             foreach ($timelineEvents as $event) {
                                 $data = $event->data; // Extract data for easy reference
                         
                                 $html .= "<tr>";
                                 $html .= "<td>" . Yii::$app->formatter->asDatetime($event->created_at) . "</td>";
                                 $html .= "<td>" . Html::encode($event->getFullEventName() ?? 'N/A') . "</td>";
-                                $html .= "<td>" . Html::encode($data['title'] ?? 'N/A') . "</td>";
+                                // Removed Title Column
                                 $html .= "<td>" . Yii::$app->formatter->asPrioritylabel($data['priority'] ?? 'N/A') . "</td>";
                                 $html .= "<td>" . Yii::$app->formatter->asIssuestatuslabel($data['status'] ?? 'N/A') . "</td>";
                                 $html .= "<td>" . Html::encode($data['content'] ?? 'N/A') . "</td>";
-
-                               
+                    
+                                // Getting the action performed by user
                                 $createdBy = $data['created_by'] ?? ($data['updated_by'] ?? null);
-
-                                
+                    
                                 if (!$createdBy && isset($data['content'])) {
                                     preg_match('/by:([\w@.]+)/', $data['content'], $matches);
                                     $createdBy = $matches[1] ?? 'N/A';
                                 }
-
+                    
                                 $html .= "<td>" . Html::encode($createdBy) . "</td>";
                                 $html .= "</tr>";
                             }
-
+                    
                             $html .= "</table>";
                             return $html;
                         }
-
                     ],
+                    
                 ],
             ]) ?>
         </div>
