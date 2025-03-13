@@ -289,8 +289,8 @@ $timesheetChartLabels = [];
     $priorMonth = date('Y-m', strtotime('-1 month'));
     
     $timesheetData = TimeEntry::find()
-    ->select(["DATE_FORMAT(FROM_UNIXTIME(created_at), '%Y-%m') AS month", "SUM(addon_sum) AS total_amount"])
-    ->where(['>=', 'created_at', strtotime('-11 months')]) // Convert PHP date to timestamp
+    ->select(["DATE_FORMAT(FROM_UNIXTIME(created_at), '%Y-%m') AS month", "SUM(addon_sum + total_fee) AS total_amount"])
+    ->where(['>=', 'created_at', strtotime('-11 months')]) 
     ->groupBy("month")
     ->orderBy("month ASC")
     ->asArray()
@@ -310,7 +310,7 @@ $timesheetChartLabels = [];
         $timesheetChartData[] = $monthlyTimesheetData[$month] ?? 0;
     }
     
- 
+    $priorMonthTotal = $monthlyTimesheetData[$priorMonth] ?? 0;
 
         return $this->render('index', [
             'searchModel' => $searchModel,
@@ -348,6 +348,7 @@ $timesheetChartLabels = [];
     'expiryChartData' => $expiryChartData ,
     'timesheetChartLabels' => $timesheetChartLabels,
         'timesheetChartData' => $timesheetChartData,
+        'priorMonthTotal' => $priorMonthTotal,
         ]);
     }
 

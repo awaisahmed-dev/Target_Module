@@ -272,6 +272,21 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
         <?php endforeach; ?>
     </tbody>
 </table>
+<div class="row">
+    <!-- Amount Due to Providers Prior Month -->
+    <div class="col-lg-3 col-md-6">
+        <div class="small-box bg-warning">
+            <div class="inner">
+                <h3>$<?= number_format($priorMonthTotal, 2) ?></h3>
+                <p>Amount Due to Providers (Prior Month)</p>
+            </div>
+            <div class="icon">
+                <i class="fa fa-money"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="col-lg-6">
     <div class="card">
         <div class="card-header bg-primary">
