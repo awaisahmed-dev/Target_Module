@@ -16,10 +16,9 @@ $this->params['breadcrumbs'][] = $this->title;
     <div class="card">
         <div class="card-header">
 
-        
-        
+        <?php if (Yii::$app->user->role != "client"): ?>
     <?php echo Html::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
-
+    <?php endif; ?>
 
 
 

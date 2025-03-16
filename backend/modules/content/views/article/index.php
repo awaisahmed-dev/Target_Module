@@ -22,7 +22,7 @@ $this->params['breadcrumbs'][] = $this->title;
 
 <div class="card">
     <div class="card-header">
-    <?php if (!empty(Yii::$app->user->role) && Yii::$app->user->role != "provider" && Yii::$app->user->role != "finance-manager"): ?>
+    <?php if (!empty(Yii::$app->user->role) && Yii::$app->user->role != "provider" && Yii::$app->user->role != "finance-manager" && Yii::$app->user->role != "client"): ?>
         <?php echo GhostHtml::a(FAS::icon('user-plus').' '.Yii::t('backend', 'Add New {modelClass}', [
             'modelClass' => 'Article',
         ]), ['create'], ['class' => 'btn btn-success']) ?>
@@ -113,7 +113,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 [
     'class' => \common\widgets\ActionColumn::class,
     'options' => ['style' => 'width: 5%'],
-    'template' => in_array(Yii::$app->user->role, ["provider", "finance-manager"]) ? '{delete}' : '{update} {delete}',
+    'template' => in_array(Yii::$app->user->role, ["provider", "finance-manager","client"]) ? '{delete}' : '{update} {delete}',
 ],
             ],
         ]); ?>

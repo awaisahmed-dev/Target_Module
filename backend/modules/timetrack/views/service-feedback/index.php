@@ -18,7 +18,7 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="service-feedback-index">
     <div class="card">
         <div class="card-header">
-        <?php if (!in_array(Yii::$app->user->role, ["provider", "finance-manager"])): ?>
+        <?php if (!in_array(Yii::$app->user->role, ["provider", "finance-manager","client"])): ?>
 
             <?php echo GhostHtml::a('Create Service Feedback', ['create'], ['class' => 'btn btn-success']) ?>
             <?php echo GhostHtml::a('Create Multiple Service Feedbacks', ['create-multiple'], ['class' => 'btn btn-primary']) ?>
@@ -133,10 +133,10 @@ $this->params['breadcrumbs'][] = $this->title;
                         'class' => \common\widgets\ActionColumn::class,
                         'visibleButtons' => [
                             'update' => function ($model, $key, $index) {
-                                return Yii::$app->user->role !== "finance-manager"; // Finance Manager ke liye hide
+                                return !in_array(Yii::$app->user->role, ["finance-manager", "client"]); 
                             },
                             'delete' => function ($model, $key, $index) {
-                                return Yii::$app->user->role !== "finance-manager"; // Agar delete bhi hide karna ho
+                                return Yii::$app->user->role !== "finance-manager"; 
                             },
                         ],
                     ],

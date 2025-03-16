@@ -16,7 +16,7 @@ $this->params['breadcrumbs'][] = $this->title;
     <div class="card">
         <div class="card-header">
             <?= Html::a(Yii::t('backend', 'Update'), ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
-            <?php if (Yii::$app->user->role != "office-admin-scheduler" && Yii::$app->user->role != "operation-assistant-data-entry"  && Yii::$app->user->role != "finance-manager"  && Yii::$app->user->role != "provider" ): ?>
+            <?php if (Yii::$app->user->role != "office-admin-scheduler" && Yii::$app->user->role != "operation-assistant-data-entry"  && Yii::$app->user->role != "finance-manager"  && Yii::$app->user->role != "provider"  && Yii::$app->user->role != "client" ): ?>
             <?= Html::a(Yii::t('backend', 'Delete'), ['delete', 'id' => $model->id], [
                 'class' => 'btn btn-danger',
                 'data' => [

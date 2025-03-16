@@ -27,9 +27,10 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="time-entry-index">
     <div class="card">
         <div class="card-header">
+        <?php if (Yii::$app->user->role != "client"): ?>
             <?php echo Html::a('Create Time Entry', ['create'], ['class' => 'btn btn-success']) ?>
             <?php echo Html::a('Process Schedule Time Entries', ['create-multiple'], ['class' => 'btn btn-primary']) ?>
-
+            <?php endif; ?>
             <div class="dropdown float-right ml-2">
                 <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
                 <i class="fa fa-print"></i> Print 
@@ -47,8 +48,9 @@ $this->params['breadcrumbs'][] = $this->title;
                      '_month'=>Yii::$app->params['_months'][Yii::$app->request->get('_month')] , '_year'=>Yii::$app->request->get('_year') )) ?>' >Provider</a>
                 </div>
             </div>
-
+            <?php if (Yii::$app->user->role != "client"): ?>
             <?php echo Html::a('Process Payments', ['index?process=1'], ['class' => 'btn btn-success float-right']) ?>
+            <?php endif; ?>
             <div class="ml-2 mr-2 float-right">
             <?=  webvimark\extensions\GridPageSize\GridPageSize::widget([        'pjaxId'=>'time-entry-grid-pjax', 'class'=>'float-right']) ?>
             </div>
@@ -238,6 +240,8 @@ $this->params['breadcrumbs'][] = $this->title;
                     
                     ['class' => \common\widgets\ActionColumn::class,
                     'contentOptions' => ['class' => 'non-print'],  'headerOptions' => ['class' => 'non-print'] ,  'footerOptions' => ['class' => 'non-print'],
+                    'options' => ['style' => 'width: 5%'],
+                    'template' => Yii::$app->user->role == 'client' ? '{view} {delete}' : '{view} {update} {delete}',
                     ],
                 ],
             ]); ?>
