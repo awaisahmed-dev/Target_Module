@@ -17,7 +17,9 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="time-off-index">
     <div class="card">
         <div class="card-header">
+        <?php if (Yii::$app->user->role != "client"): ?>
             <?php echo Html::a('Create Time Off', ['create'], ['class' => 'btn btn-success']) ?>
+            <?php endif; ?>
         </div>
 
         <div class="card-body p-0">
@@ -99,7 +101,16 @@ $this->params['breadcrumbs'][] = $this->title;
                     ],
                     // 'updated_at',
                     
-                    ['class' => \common\widgets\ActionColumn::class],
+                    [
+                        'class' => \common\widgets\ActionColumn::class,
+                        'visibleButtons' => [
+                            'update' => function ($model) {
+                                return Yii::$app->user->role != "client"; 
+                            },
+                            'delete' => true, 
+                            'view' => true,
+                        ],
+                    ],
                 ],
             ]); ?>
     

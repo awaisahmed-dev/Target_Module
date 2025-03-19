@@ -17,7 +17,9 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="invoice-index">
     <div class="card">
         <div class="card-header">
+        <?php if (Yii::$app->user->role != "client"): ?>
             <?php echo Html::a('Create Invoice', ['create'], ['class' => 'btn btn-success']) ?>
+            <?php endif; ?>
         </div>
 
         <div class="card-body p-0">

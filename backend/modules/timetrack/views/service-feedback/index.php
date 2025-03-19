@@ -18,7 +18,8 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="service-feedback-index">
     <div class="card">
         <div class="card-header">
-        <?php if (Yii::$app->user->role != "provider"): ?>
+        <?php if (!in_array(Yii::$app->user->role, ["provider", "finance-manager","client"])): ?>
+
             <?php echo GhostHtml::a('Create Service Feedback', ['create'], ['class' => 'btn btn-success']) ?>
             <?php echo GhostHtml::a('Create Multiple Service Feedbacks', ['create-multiple'], ['class' => 'btn btn-primary']) ?>
             <?php endif; ?>
@@ -128,7 +129,17 @@ $this->params['breadcrumbs'][] = $this->title;
                             'attribute' => 'created_at',
                         ]),
                     ],
-                    ['class' => \common\widgets\ActionColumn::class],
+                    [
+                        'class' => \common\widgets\ActionColumn::class,
+                        'visibleButtons' => [
+                            'update' => function ($model, $key, $index) {
+                                return !in_array(Yii::$app->user->role, ["finance-manager", "client"]); 
+                            },
+                            'delete' => function ($model, $key, $index) {
+                                return Yii::$app->user->role !== "finance-manager"; 
+                            },
+                        ],
+                    ],
                 ],
             ]); ?>
         </div>
