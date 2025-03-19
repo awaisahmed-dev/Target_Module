@@ -11,6 +11,7 @@ use \backend\modules\timetrack\models\Provider;
 use \backend\modules\timetrack\models\Invoice;
 use \backend\modules\timetrack\models\TimeEntry;
 use \backend\modules\timetrack\models\DuePayments;
+use \backend\modules\timetrack\models\Credentials;
 use yii\db\Expression;
 
 /**
@@ -201,6 +202,115 @@ $priorMonth = date('Y-m', strtotime('-1 month'));
         $duePaymentsChartLabels[] = date('M Y', strtotime($monthStart));
     }
 
+    $totalHoursInvoicedPriorMonth = TimeEntry::find()
+    ->where(['between', 'end_time', $priorMonthStart, $priorMonthEnd])
+    ->sum('duration');
+
+$totalHoursInvoicedPriorMonth = $totalHoursInvoicedPriorMonth ? (float) $totalHoursInvoicedPriorMonth : 0;
+
+// Prepare bar chart data for hours invoiced
+$hoursInvoicedChartData = [];
+$hoursInvoicedChartLabels = [];
+
+for ($i = 11; $i >= 0; $i--) {
+    $month = date('Y-m', strtotime("-$i month"));
+    $monthStart = $month . "-01";
+    $monthEnd = date("Y-m-t", strtotime($monthStart));
+
+    // Fetch total hours invoiced for this month
+    $totalHours = TimeEntry::find()
+        ->where(['between', 'end_time', $monthStart, $monthEnd])
+        ->sum('duration');
+
+    $hoursInvoicedChartData[] = $totalHours ? floatval($totalHours) : 0;
+    $hoursInvoicedChartLabels[] = date('M Y', strtotime($monthStart));
+}
+
+$expiryChartData = [
+    '30_days' => 0,
+    '60_days' => 0,
+    '90_days' => 0
+];
+$expiryChartLabels = ['30 Days', '60 Days', '90 Days'];
+$expiryColors = ['rgba(255, 0, 0, 0.6)', 'rgba(255, 165, 0, 0.6)', 'rgba(255, 255, 0, 0.6)'];
+$expiryDetails = [];
+
+$currentDate = date('Y-m-d');
+$thirtyDays = date('Y-m-d', strtotime('+30 days'));
+$sixtyDays = date('Y-m-d', strtotime('+60 days'));
+$ninetyDays = date('Y-m-d', strtotime('+90 days'));
+
+// Use Query builder with aliases to avoid ambiguous column names
+$credentials = (new \yii\db\Query())
+    ->select([
+        'c.id', 
+        'c.medical_license_expiration_date',
+        'p.title AS provider_name'
+    ])
+    ->from(['c' => 'credentials'])
+    ->leftJoin(['p' => 'provider'], 'c.provider_id = p.id')
+    ->where(['c.organization_id' => 15]) // Specify which table's organization_id
+    ->all();
+
+foreach ($credentials as $credential) {
+    $expiryDate = date('Y-m-d', strtotime($credential['medical_license_expiration_date']));
+    
+    if ($expiryDate <= $thirtyDays && $expiryDate >= $currentDate) {
+        $expiryChartData['30_days']++;
+        $expiryDetails[] = [
+            'name' => $credential['provider_name'],
+            'expiry_date' => $credential['medical_license_expiration_date'],
+            'category' => '30 Days'
+        ];
+    } elseif ($expiryDate <= $sixtyDays && $expiryDate > $thirtyDays) {
+        $expiryChartData['60_days']++;
+        $expiryDetails[] = [
+            'name' => $credential['provider_name'],
+            'expiry_date' => $credential['medical_license_expiration_date'],
+            'category' => '60 Days'
+        ];
+    } elseif ($expiryDate <= $ninetyDays && $expiryDate > $sixtyDays) {
+        $expiryChartData['90_days']++;
+        $expiryDetails[] = [
+            'name' => $credential['provider_name'],
+            'expiry_date' => $credential['medical_license_expiration_date'],
+            'category' => '90 Days'
+        ];
+    }
+    
+}
+
+
+
+$timesheetChartLabels = [];
+    $timesheetChartData = [];
+    
+    $currentMonth = date('Y-m');
+    $priorMonth = date('Y-m', strtotime('-1 month'));
+    
+    $timesheetData = TimeEntry::find()
+    ->select(["DATE_FORMAT(FROM_UNIXTIME(created_at), '%Y-%m') AS month", "SUM(addon_sum + total_fee) AS total_amount"])
+    ->where(['>=', 'created_at', strtotime('-11 months')]) 
+    ->groupBy("month")
+    ->orderBy("month ASC")
+    ->asArray()
+    ->all();
+
+    
+    $monthlyTimesheetData = [];
+    
+    foreach ($timesheetData as $entry) {
+        $monthlyTimesheetData[$entry['month']] = (float) $entry['total_amount'];
+    }
+
+    // Fill missing months with zero values
+    for ($i = 11; $i >= 0; $i--) {
+        $month = date('Y-m', strtotime("-$i months"));
+        $timesheetChartLabels[] = date('M Y', strtotime("-$i months"));
+        $timesheetChartData[] = $monthlyTimesheetData[$month] ?? 0;
+    }
+    
+    $priorMonthTotal = $monthlyTimesheetData[$priorMonth] ?? 0;
 
         return $this->render('index', [
             'searchModel' => $searchModel,
@@ -224,12 +334,21 @@ $priorMonth = date('Y-m', strtotime('-1 month'));
 
             'totalAmountDuePriorMonth' => $totalAmountDuePriorMonth,
         'duePaymentsChartLabels' => $duePaymentsChartLabels,
-        'duePaymentsChartData' => $duePaymentsChartData
+        'duePaymentsChartData' => $duePaymentsChartData,
             // 'period'               => $period,
             // 'clinic'               => $clinic,
             // 'startDate'            => $start->format('Y-m-d'),
             // 'endDate'              => $end->format('Y-m-d'),
-
+            'totalHoursInvoicedPriorMonth' => $totalHoursInvoicedPriorMonth,
+    'hoursInvoicedChartLabels' => $hoursInvoicedChartLabels,
+    'hoursInvoicedChartData' => $hoursInvoicedChartData,
+   'expiryChartLabels' => $expiryChartLabels,
+    'expiryColors' => $expiryColors,
+    'expiryDetails' => $expiryDetails,
+    'expiryChartData' => $expiryChartData ,
+    'timesheetChartLabels' => $timesheetChartLabels,
+        'timesheetChartData' => $timesheetChartData,
+        'priorMonthTotal' => $priorMonthTotal,
         ]);
     }
 
