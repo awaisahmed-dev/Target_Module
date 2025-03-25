@@ -19,7 +19,7 @@ class PaymentInvoiceReviewController extends \yii\web\Controller
         // set dataprovide length to 100
         $dataProvider->pagination->pageSize = 100;
 
-        if($process and $process= 1){ 
+        if($process and $process== 1){ 
             Yii::$app->session->setFlash('success', 'Provider Payments Processed successfully.');
 
             $this->process();

@@ -17,7 +17,7 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="invoice-index">
     <div class="card">
         <div class="card-header">
-            <?php echo Html::a('Create Invoice', ['create'], ['class' => 'btn btn-success']) ?>
+            <?php //echo Html::a('Create Invoice', ['create'], ['class' => 'btn btn-success']) ?>
         </div>
 
         <div class="card-body p-0">

@@ -194,10 +194,10 @@ public function getSupervisor()
         return $this->hasMany(TimeEntry::className(), ['provider_id' => 'id']);
     }
 
-    public function getNewTimeEntries($isLocked = 0)
+    public function getNewTimeEntries($isLocked = 0, $status=1)
     {   $lastMonth = ( date('m', strtotime('-1 month') ) );        $monthYear = ( date('Y', strtotime('-1 month') ) );
         $thisMonth = ( date('m', strtotime('this month') ) );        $thisYear = ( date('Y', strtotime('this month') ) );
-        return $this->hasMany(TimeEntry::className(), ['provider_id' => 'id'])->where(['status' => 1, 'is_locked'=>$isLocked])
+        return $this->hasMany(TimeEntry::className(), ['provider_id' => 'id'])->where(['status' => $status, 'is_locked'=>$isLocked])
         ->andWhere(['Month(start_time)' => $lastMonth, 'Year(start_time)' => $monthYear])
         ;
     }
