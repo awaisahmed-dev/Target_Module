@@ -16,8 +16,9 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="time-entry-view">
     <div class="card">
         <div class="card-header">
+        <?php if (Yii::$app->user->role != "client"): ?>
             <?php echo Html::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
-            
+            <?php endif; ?>
         </div>
         <div class="card-body">
             <?php echo Yii::$app->timeZone; ?>

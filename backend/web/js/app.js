@@ -734,3 +734,93 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 });
+
+document.addEventListener("DOMContentLoaded", function() {
+    if (window.hoursInvoicedChartData) {
+        var ctx = document.getElementById("hoursInvoicedBarChart").getContext("2d");
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: window.hoursInvoicedChartData.labels,
+                datasets: [{
+                    label: 'Total Hours Invoiced',
+                    backgroundColor: 'rgba(40, 167, 69, 0.6)',
+                    borderColor: 'rgba(40, 167, 69, 1)',
+                    borderWidth: 1,
+                    data: window.hoursInvoicedChartData.data
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    }
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+    // Debug: Log the data to see what's coming in
+    console.log("Expiry Chart Data:", window.expiryChartData);
+    
+    let ctx = document.getElementById("credentialExpiryBarChart").getContext("2d");
+
+    new Chart(ctx, {
+        type: "bar",
+        data: {
+            labels: window.expiryChartData.labels,
+            datasets: [{
+                label: "Expiring Credentials",
+                data: window.expiryChartData.data,
+                backgroundColor: window.expiryChartData.colors,
+                borderColor: "rgba(0,0,0,0.2)",
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { 
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0,  // Show whole numbers only
+                        stepSize: 1    // Increment by 1
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false  // Hide legend for cleaner look
+                }
+            }
+        }
+    });
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+    let ctx = document.getElementById("timesheetBarChart").getContext("2d");
+
+    new Chart(ctx, {
+        type: "bar",
+        data: {
+            labels: window.timesheetChartData.labels,
+            datasets: [{
+                label: "Total Amount Submitted",
+                data: window.timesheetChartData.data,
+                backgroundColor: "rgba(54, 162, 235, 0.6)",
+                borderColor: "rgba(54, 162, 235, 1)",
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+});

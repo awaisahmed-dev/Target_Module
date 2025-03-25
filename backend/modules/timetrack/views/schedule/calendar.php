@@ -16,7 +16,9 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="schedule-index">
     <div class="card">
         <div class="card-header">
+        <?php if (Yii::$app->user->role != "provider" && Yii::$app->user->role != "client"): ?>
             <?php echo GhostHtml::a('Create Schedule', ['/time-track/contract/index', 'selectcontract' => 1], ['class' => 'btn btn-success']) ?>
+            <?php endif; ?>
             <?php echo Html::a('Search', '#scheduleSearch', ['class' => 'btn btn-primary float-right', 'data-toggle'=>"collapse", 'role'=>"button"]) ?>
         </div>
 
@@ -67,7 +69,16 @@ $this->params['breadcrumbs'][] = $this->title;
                     'status:statuslabel',
                     'created_by:userlabel',
                     'created_at:date',
-                    ['class' => \common\widgets\ActionColumn::class],
+                    [
+                        'class' => \common\widgets\ActionColumn::class,
+                        'visibleButtons' => [
+                            'update' => function ($model) {
+                                return Yii::$app->user->role != "client"; 
+                            },
+                            'delete' => true, 
+                            'view' => true,
+                        ],
+                    ],
                 ],
             ]); ?>
         </div>

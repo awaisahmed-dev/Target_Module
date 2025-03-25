@@ -2,6 +2,7 @@
 use yii\helpers\Url;
 
 use yii\helpers\Html;
+use webvimark\modules\UserManagement\components\GhostHtml;
 use yii\grid\GridView;
 use yii\helpers\ArrayHelper;
 use backend\modules\timetrack\models\Contract;
@@ -17,7 +18,7 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="invoice-index">
     <div class="card">
         <div class="card-header">
-            <?php //echo Html::a('Create Invoice', ['create'], ['class' => 'btn btn-success']) ?>
+            <?php echo GhostHtml::a('Create Invoice', ['create'], ['class' => 'btn btn-success']) ?>
         </div>
 
         <div class="card-body p-0">
