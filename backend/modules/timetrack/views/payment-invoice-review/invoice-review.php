@@ -2,9 +2,11 @@
 use yii\grid\GridView;
 use yii\helpers\Url;
 use yii\helpers\Html;
+use backend\modules\timetrack\models\Invoice;
 
+$this->title = 'Client invoice Review for '. date('F Y', strtotime('-1 month')) ;
+$this->params['breadcrumbs'][] = $this->title;
 ?>
-<h1>Client invoice Review</h1>
 
 <?php 
 echo GridView::widget([
@@ -59,16 +61,28 @@ echo GridView::widget([
         
         ['class' => \common\widgets\ActionColumn::class,
            
-       'template' => '{view-entries}&nbsp;&nbsp; ',  
-       'buttons'=>[                
-           'view-entries' => function ($a, $data)  {
-                   $url = Url::to(['/time-track/time-entry/index?_month=2&_year=2025&TimeEntrySearch[client_id]='.$data->id]);
-                   
-               return Html::a('<span class="fas fa-list"></span> Time Entries', $url, [
-                         'target'=>'_blank',  'title' => Yii::t('app', 'List Time Entries') , 'class'=>'btn btn-success btn-xs  text-white', 'data-pjax' => 0
-               ]);
-           },],
-        ]
+        'template' => '{view-entries}&nbsp;&nbsp;{view-invoice} ', 
+        'visibleButtons' => [ 'view-invoice'=> function ($model, $key, $index) {
+                 return Invoice::find()->where(['client_id'=>$model->id])->exists();
+             }
+         ],
+        'buttons'=>[                
+            'view-entries' => function ($a, $data)  {
+                    $url = Url::to(['/time-track/time-entry/index?_month=2&_year=2025&TimeEntrySearch[client_id]='.$data->id]);
+                    
+                return Html::a('<span class="fas fa-list"></span> Time Entries', $url, [
+                          'target'=>'_blank',  'title' => Yii::t('app', 'List Time Entries') , 'class'=>'btn btn-success btn-xs  text-white', 'data-pjax' => 0
+                ]);
+            },
+            'view-invoice' => function ($a, $data)  {
+                    $url = Url::to(['/time-track/invoice/index?_month=2&_year=2025&InvoiceSearch[client_id]='.$data->id]);
+                    
+                return Html::a('<span class="fas fa-dollar-sign"></span>Invoice', $url, [
+                          'target'=>'_blank',  'title' => Yii::t('app', 'Invoice') , 'class'=>'btn btn-success btn-xs  text-white', 'data-pjax' => 0
+                ]);
+            },
+         ],
+         ]
     ],
 ]);
 ?>

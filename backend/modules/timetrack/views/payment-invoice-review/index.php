@@ -1,11 +1,23 @@
 <?php
+
+use backend\modules\timetrack\models\DuePayments;
 use yii\grid\GridView;
 use yii\helpers\Url;
 use yii\helpers\Html;
 
-?>
-<h1>Provider Payment-review</h1>
 
+$this->title = 'Provider Payment-review for '. date('F Y', strtotime('-1 month')) ;
+$this->params['breadcrumbs'][] = $this->title;
+?>
+
+<div class="payment-invoice-review-index">
+    <div class="card">
+        <div class="card-header">
+            
+            <div class="ml-2 mr-2 float-right">
+                <?php echo Html::a('Process Payments', ['index?process=1'], ['class' => 'btn btn-success float-right']) ?>
+            </div>
+        </div>
 <?php 
 echo GridView::widget([
     'layout' => "{items}\n{pager}",
@@ -59,7 +71,11 @@ echo GridView::widget([
         
         ['class' => \common\widgets\ActionColumn::class,
            
-       'template' => '{view-entries}&nbsp;&nbsp; ',  
+       'template' => '{view-entries}&nbsp;&nbsp;{view-payment-receipt} ', 
+       'visibleButtons' => [ 'view-payment-receipt'=> function ($model, $key, $index) {
+                return DuePayments::find()->where(['provider_id'=>$model->id])->exists();
+            }
+        ],
        'buttons'=>[                
            'view-entries' => function ($a, $data)  {
                    $url = Url::to(['/time-track/time-entry/index?_month=2&_year=2025&TimeEntrySearch[provider_id]='.$data->id]);
@@ -67,8 +83,19 @@ echo GridView::widget([
                return Html::a('<span class="fas fa-list"></span> Time Entries', $url, [
                          'target'=>'_blank',  'title' => Yii::t('app', 'List Time Entries') , 'class'=>'btn btn-success btn-xs  text-white', 'data-pjax' => 0
                ]);
-           },],
+           },
+           'view-payment-receipt' => function ($a, $data)  {
+                   $url = Url::to(['/time-track/due-payments/index?_month=2&_year=2025&DuePaymentsSearch[provider_id]='.$data->id]);
+                   
+               return Html::a('<span class="fas fa-dollar-sign"></span> Payment Receipt', $url, [
+                         'target'=>'_blank',  'title' => Yii::t('app', 'Payment Receipt') , 'class'=>'btn btn-success btn-xs  text-white', 'data-pjax' => 0
+               ]);
+           },
+        ],
         ]
     ],
 ]);
 ?>
+
+    </div>
+</div>

@@ -194,10 +194,10 @@ public function getSupervisor()
         return $this->hasMany(TimeEntry::className(), ['provider_id' => 'id']);
     }
 
-    public function getNewTimeEntries($isLocked = 0)
+    public function getNewTimeEntries($isLocked = 0, $status=1)
     {   $lastMonth = ( date('m', strtotime('-1 month') ) );        $monthYear = ( date('Y', strtotime('-1 month') ) );
         $thisMonth = ( date('m', strtotime('this month') ) );        $thisYear = ( date('Y', strtotime('this month') ) );
-        return $this->hasMany(TimeEntry::className(), ['provider_id' => 'id'])->where(['status' => 1, 'is_locked'=>$isLocked])
+        return $this->hasMany(TimeEntry::className(), ['provider_id' => 'id'])->where(['status' => $status, 'is_locked'=>$isLocked])
         ->andWhere(['Month(start_time)' => $lastMonth, 'Year(start_time)' => $monthYear])
         ;
     }
@@ -221,7 +221,7 @@ public function getSupervisor()
         //return $this->activeHours*$this->provider_fee;
         return $this->getNewTimeEntries()
         ->where(['provider_id' => $this->id])
-        ->andWhere(['status' => 1, 'is_locked'=>0])
+        ->andWhere(['status' => 5, 'is_locked'=>0])
         ->sum('total_fee+addon_sum')
         // ->sum('((UNIX_TIMESTAMP(end_time)-UNIX_TIMESTAMP(start_time))/3600)*provider_fee')
         ;
@@ -232,7 +232,7 @@ public function getSupervisor()
         //return $this->activeHours*$this->provider_fee;
         return $this->getNewTimeEntries()
         ->where(['provider_id' => $this->id])
-        ->andWhere(['status' => 1, 'is_locked'=>0])
+        ->andWhere(['status' => 5, 'is_locked'=>0])
         ->sum('total_fee')
         ;
 
@@ -243,7 +243,7 @@ public function getSupervisor()
         //return $this->activeHours*$this->provider_fee;
         return $this->getNewTimeEntries()
         ->where(['provider_id' => $this->id])
-        ->andWhere(['status' => 1, 'is_locked'=>0])
+        ->andWhere(['status' => 5, 'is_locked'=>0])
         ->sum('addon_sum')
         ;
 

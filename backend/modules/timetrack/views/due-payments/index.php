@@ -19,10 +19,9 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="due-payments-index">
     <div class="card">
         <div class="card-header">
-            <!-- Hide Create Button  -->
-        <?php //if (Yii::$app->user->role != "provider"): ?>
-            <?php echo GhostHtml::a('Create Due Payments', ['create'], ['class' => 'btn btn-success']) ?>
-            <?php //endif; ?>
+            
+            <?php //echo GhostHtml::a('Create Due Payments', ['create'], ['class' => 'btn btn-success']) ?>
+            
         </div>
 
         <div class="card-body p-0">

@@ -118,7 +118,7 @@ use yii\web\JsExpression;
                 <?php echo $form->field($model, 'initial_count')->textInput() ?>
                 <?php //echo $form->field($model, 'is_locked')->textInput() ?>
                 <?php echo $form->field($model, 'type')->dropdownList(Yii::$app->params['time-entry-types'],['prompt' => 'Select Type'])->hint('Leave blank for scheduled time entry') ?>
-                <?php echo $form->field($model, 'status')->dropdownList(['1' => 'Active', '0' => 'Inactive']) ?>
+                <?php echo $form->field($model, 'status')->dropdownList(['1' => 'Submitted', '1' => 'Approved', '0' => 'Inactive']) ?>
                 
             </div>
             <div class="card-footer">

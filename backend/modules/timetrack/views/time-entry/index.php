@@ -48,9 +48,11 @@ $this->params['breadcrumbs'][] = $this->title;
                      '_month'=>Yii::$app->params['_months'][Yii::$app->request->get('_month')] , '_year'=>Yii::$app->request->get('_year') )) ?>' >Provider</a>
                 </div>
             </div>
-            <?php if (Yii::$app->user->role != "client"): ?>
-            <?php echo Html::a('Process Payments', ['index?process=1'], ['class' => 'btn btn-success float-right']) ?>
-            <?php endif; ?>
+
+            <?php if(Yii::$app->request->get('TimeEntrySearch')['provider_id'] and Yii::$app->user->role != "client"):
+                 echo Html::a('Approve Payments', ['index?approval=1&TimeEntrySearch[provider_id]='.Yii::$app->request->get('TimeEntrySearch')['provider_id'].''], ['class' => 'btn btn-success float-right']);
+             endif; ?>
+
             <div class="ml-2 mr-2 float-right">
             <?=  webvimark\extensions\GridPageSize\GridPageSize::widget([        'pjaxId'=>'time-entry-grid-pjax', 'class'=>'float-right']) ?>
             </div>
@@ -184,10 +186,11 @@ $this->params['breadcrumbs'][] = $this->title;
                         'attribute' => 'status',
                         
                         'filter' => [
-                            1 => 'Active',
+                            1 => 'Submitted',
+                            5 => 'Approved',
                             0 => 'Inactive'
                         ],
-                        'format' => 'statuslabel', 
+                        'format' => 'testatuslabel', 
                         'contentOptions' => ['class' => 'non-print'],  'headerOptions' => ['class' => 'non-print'] ,  'footerOptions' => ['class' => 'non-print'],
                     ],
                     // 'created_by',

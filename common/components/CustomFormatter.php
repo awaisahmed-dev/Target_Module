@@ -42,6 +42,18 @@ class CustomFormatter extends \yii\i18n\Formatter{
          else $statuslabel = $status;
         return $statuslabel; 
     }
+    public function asTeStatuslabel($status = null) {
+        
+        if($status == '1' )   $statuslabel = "<span class='badge badge-warning'>Submitted</span>";
+         
+		else if($status == '0')
+            $statuslabel = "<span class='badge badge-danger'>Inactive</span>";
+		else if($status == '5' || $status == '50')
+            $statuslabel = "<span class='badge badge-success'>Approved</span>";
+
+         else $statuslabel = $status;
+        return $statuslabel; 
+    }
     public function asApplicationlabel($status = null) {
         
          if($status == '1' )   $statuslabel = "<span class='badge badge-primary'>Approved</span>";
@@ -144,7 +156,7 @@ class CustomFormatter extends \yii\i18n\Formatter{
          else if($status == '5')
             $statuslabel = "<span class='badge badge-primary'>Completed</span>";
          else if($status == '0' or $status == NULL)
-            $statuslabel = "<i class ='fa-fw fas fa-clock text-success' title='New/unlocked'></i>";
+            $statuslabel = "<i class ='fa-fw fas fa-clock text-warning' title='New/unlocked'></i>";
          else if($status == '10')
             $statuslabel = "<span class='badge badge-primary'>Draft</span>";
          else if($status == '-10')

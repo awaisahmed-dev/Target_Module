@@ -46,7 +46,7 @@ trait PaymentCalculation
         
             $this->thisProvider = $provider; 
             
-            if(count($this->thisProvider->newTimeEntries )>0){
+            if($this->thisProvider->getNewTimeEntries(0,5)->count() >0){
                 $this->thisProvider = $provider;
                 $this->processProvider($provider);}
           }
@@ -61,7 +61,7 @@ trait PaymentCalculation
         
             $this->thisClient = $client;
             
-            if(count($this->thisClient->newTimeEntries )>0){
+            if($this->thisClient->getNewTimeEntries(0,5)->count() >0){
                 $this->thisClient = $client;
                 $this->processClient($client);}
           }
@@ -141,7 +141,7 @@ trait PaymentCalculation
         $invoice->organization_id = $this->thisContract->organization_id;
         $invoice->contract_id = $this->thisContract->id;
         $invoice->client_id = $this->thisContract->client_id;
-        $invoice->title = 'Invoice created for '.$this->thisContract->title. ", Time Entries: ". $this->thisContract->getNewTimeEntries()->count();;
+        $invoice->title = 'Invoice created for '.$this->thisContract->title. ", Time Entries: ". $this->thisContract->getNewTimeEntries(0,5)->count();;
         $invoice->date = date('Y-m-d');
         $invoice->total_amount = $this->thisContract->getInvoiceAmount();
         $invoice->payment_status = 1;
@@ -157,7 +157,7 @@ trait PaymentCalculation
         $invoice->organization_id = $this->thisClient->organization_id;
         
         $invoice->client_id = $this->thisClient->id;
-        $invoice->title = 'Invoice created for '.$this->thisClient->title. ", Time Entries: ". $this->thisClient->getNewTimeEntries()->count();;
+        $invoice->title = 'Invoice created for '.$this->thisClient->title. ", Time Entries: ". $this->thisClient->getNewTimeEntries(0,5)->count();;
         $invoice->date = date('Y-m-d');
         $invoice->total_amount = $this->thisClient->getInvoiceAmount();
         $invoice->payment_status = 1;
@@ -172,16 +172,25 @@ trait PaymentCalculation
         $monthYear = ( date('Y', strtotime('-1 month') ) );
         TimeEntry::updateAll(['is_locked' => 1], ['contract_id' => $this->thisContract->id ,'Month(start_time)' => $lastMonth, 'Year(start_time)' => $monthYear]);
     }
+    public function approveTimeEntries($providerId)
+    {
+        $lastMonth = ( date('m', strtotime('-1 month') ) );        $monthYear = ( date('Y', strtotime('-1 month') ) );
+        $thisMonth = ( date('m', strtotime('this month') ) );        $thisYear = ( date('Y', strtotime('this month') ) );
+        TimeEntry::updateAll(['status' => 5], [ 'and',
+            ['status'=>1, 'provider_id' => $providerId], 
+            [ '<', 'start_time', date("Y-m-t", strtotime(date('Y-m')." -1 month"))]
+        ]);
+    }
     public function lockTimeEntries()
     {
         $lastMonth = ( date('m', strtotime('-1 month') ) );        $monthYear = ( date('Y', strtotime('-1 month') ) );
         $thisMonth = ( date('m', strtotime('this month') ) );        $thisYear = ( date('Y', strtotime('this month') ) );
-        TimeEntry::updateAll(['is_locked' => $this->paymentRecord->id], ['is_locked'=>0, 'Month(start_time)' => $thisMonth, 'Year(start_time)' => $thisYear, 'provider_id' => $this->thisProvider->id]);
+        TimeEntry::updateAll(['is_locked' => $this->paymentRecord->id], [ 'status'=>5, 'is_locked'=>0, 'Month(start_time)' => $lastMonth, 'Year(start_time)' => $monthYear, 'provider_id' => $this->thisProvider->id]);
     }
     public function lockInvoiceTimeEntries()
     {
         $lastMonth = ( date('m', strtotime('-1 month') ) );        $monthYear = ( date('Y', strtotime('-1 month') ) );
         $thisMonth = ( date('m', strtotime('this month') ) );        $thisYear = ( date('Y', strtotime('this month') ) );
-        TimeEntry::updateAll(['invoice_locked' => $this->invoiceRecord->id], [ 'invoice_locked' =>0, 'Month(start_time)' => $thisMonth, 'Year(start_time)' => $thisYear, 'client_id' => $this->thisClient->id]);
+        TimeEntry::updateAll(['invoice_locked' => $this->invoiceRecord->id], [ 'status'=>5, 'invoice_locked' =>0, 'Month(start_time)' => $lastMonth, 'Year(start_time)' => $monthYear, 'client_id' => $this->thisClient->id]);
     }
 }
