@@ -49,7 +49,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     // 'details:ntext',
                     'date:date',
                     
-                    'payment_status:statuslabel',
+                    'payment_status:paymentstatuslabel',
                     [
                         'attribute' => 'status',
                         

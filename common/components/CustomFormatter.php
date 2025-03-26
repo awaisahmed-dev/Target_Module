@@ -81,9 +81,9 @@ class CustomFormatter extends \yii\i18n\Formatter{
     }
     public function asPaymentStatuslabel($status = null) {
         
-         if($status == '1' )   $statuslabel = "<span class='badge badge-success'>Paid</span>";
-         else if($status == '0')
-            $statuslabel = "<span class='badge badge-danger'>Pending</span>";
+         if($status == '1' )   $statuslabel = "<span class='badge badge-primary'>Due / Pending</span>";
+         else if($status == '5')
+            $statuslabel = "<span class='badge badge-success'>Paid/received</span>";
          else if($status == '-10')
             $statuslabel = "<span class='badge badge-warning'>Cancelled</span>";
          else $statuslabel = $status;
