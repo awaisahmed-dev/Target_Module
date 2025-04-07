@@ -13,6 +13,7 @@ use \backend\modules\timetrack\models\TimeEntry;
 use \backend\modules\timetrack\models\DuePayments;
 use \backend\modules\timetrack\models\Credentials;
 use yii\db\Expression;
+use common\components\traits\DashboardFeeTrait;
 
 /**
  * Description of DashboardController
@@ -21,6 +22,7 @@ use yii\db\Expression;
  */
 class DashboardController extends AdminDefaultController
 {
+    use DashboardFeeTrait;
     public $layout = 'common';
     //    public $freeAccess = true;
     protected $courseArray = array();
