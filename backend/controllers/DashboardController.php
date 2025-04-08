@@ -13,7 +13,7 @@ use \backend\modules\timetrack\models\TimeEntry;
 use \backend\modules\timetrack\models\DuePayments;
 use \backend\modules\timetrack\models\Credentials;
 use yii\db\Expression;
-use common\components\traits\DashboardFeeTrait;
+use common\components\DashboardTrait;
 
 /**
  * Description of DashboardController
@@ -22,7 +22,7 @@ use common\components\traits\DashboardFeeTrait;
  */
 class DashboardController extends AdminDefaultController
 {
-    use DashboardFeeTrait;
+    use DashboardTrait;
     public $layout = 'common';
     //    public $freeAccess = true;
     protected $courseArray = array();
@@ -37,6 +37,8 @@ class DashboardController extends AdminDefaultController
 
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $last30Days = (new \DateTime('-30 days'))->format('Y-m-d');
+
+        $chartData = (new class { use DashboardTrait; })->getFeeBreakdownChartData();
         
         $activeClinicGroupCount = \backend\modules\timetrack\models\Client::find()
             ->where(['client.status' => 1])
@@ -333,7 +335,8 @@ $timesheetChartLabels = [];
             // 'target'               => $target,
             'barChartData' => json_encode($barChartData),
             'barChartLabels' => json_encode($barChartLabels),
-
+'feeChartLabels' => $chartData['feeChartLabels'],
+    'feeChartDatasets' => $chartData['feeChartDatasets'],
             'totalAmountDuePriorMonth' => $totalAmountDuePriorMonth,
         'duePaymentsChartLabels' => $duePaymentsChartLabels,
         'duePaymentsChartData' => $duePaymentsChartData,
