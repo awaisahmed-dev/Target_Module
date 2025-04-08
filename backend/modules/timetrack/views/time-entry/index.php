@@ -100,7 +100,9 @@ $this->params['breadcrumbs'][] = $this->title;
                             'attribute' => 'end_time',
                         ]),
                     ],
-                    'schedule.hours',
+                    ['attribute' =>'schedule.hours',
+                    'contentOptions' => ['class' => 'client-non-print'],  'headerOptions' => ['class' => 'client-non-print'] ,  'footerOptions' => ['class' => 'client-non-print'],
+                    ],
                     ['attribute' => 'location_id', 'label'=>'Site Name', 'value' => function($model) { return $model->location->name; }, 'filter' => ArrayHelper::map(Location::find()->orderBy(['name' => SORT_ASC])->all(), 'id', 'name'), 'visible'=> Yii::$app->user->role != "client"],
                     ['label'=>'Billing Type', 'value' => function($model){return Contract::TYPES[$model->contract->type];}],
                     
