@@ -93,10 +93,10 @@ $this->params['breadcrumbs'][] = $this->title;
         
                 <div class="card-body">
                 <h3 class="school-titlle">PSYCHIATRIC MEDICAL PRACTITIONERS, INC</h3>
-                <h5 class="school-titlle">Confidential Service Invoice</h5>
+                <h5 class="school-titlle">Confidential Service Payment Receipt</h5>
                     <div class=" titles"><p>
                         <?php //echo $model->provider->title;?>
-                        Provide: <?php echo $model->provider->user->profile->surname;?>
+                        Provider: <?php echo $model->provider->user->profile->surname;?>
                         <?php echo $model->provider->user->profile->firstname;?>
                         <?php echo $model->provider->user->profile->lastname;?><br />
                         DBA: <?php echo $model->provider->user->profile->work_at;?><br />
@@ -104,9 +104,9 @@ $this->params['breadcrumbs'][] = $this->title;
                         Address: <?php echo $model->provider->user->profile->address;?>
                         </p>
 
-                        <p>Invoice Month: <?php echo date('F', strtotime($model->date));?></p>
-                        <p>Invoice Year: <?php echo date('Y', strtotime($model->date));?></p>
-                        <p>Invoice date: <?php echo Yii::$app->formatter->asDate($model->date);?></p>
+                        <p>Receipt Month: <?php echo date('F', strtotime($model->date. "- 1 month"));?></p>
+                        <p>Receipt Year: <?php echo date('Y', strtotime($model->date. "- 1 month"));?></p>
+                        <p>Receipt date: <?php echo Yii::$app->formatter->asDate($model->date);?></p>
                     </div>
                     <table class="voucher">
                         <tr>

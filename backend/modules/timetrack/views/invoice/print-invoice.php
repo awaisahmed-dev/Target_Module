@@ -95,14 +95,14 @@ $this->params['breadcrumbs'][] = $this->title;
                 <h5 class="school-titlle">Confidential Service Invoice</h5>
                 <div class=" titles"><p>
                     <?php //echo $model->provider->title;?>
-                    Client: <?php echo $model->client->title;?><br />
+                    Clinic/Client: <?php echo $model->client->title;?><br />
                     Address: <?php echo $model->client->address;?><br />
                     Phone: <?php echo $model->client->phone;?>
                     
                     </p>
 
-                    <p>Invoice Month: <?php echo date('F', strtotime($model->date));?></p>
-                    <p>Invoice Year: <?php echo date('Y', strtotime($model->date));?></p>
+                    <p>Invoice Month: <?php echo date('F', strtotime($model->date. "- 1 month"));?></p>
+                    <p>Invoice Year: <?php echo date('Y', strtotime($model->date. "- 1 month"));?></p>
                     <p>Invoice date: <?php echo Yii::$app->formatter->asDate($model->date);?></p>
 
 
@@ -121,56 +121,106 @@ $this->params['breadcrumbs'][] = $this->title;
                         </tr>    
                             
                     <?php endforeach;?> 
-                    </table>   
+                    </table>
 
-                    <?php foreach($model->client->locations as $site):?>
-                    <p>Site: <?php echo $site->name;?></p>
-                    <?php $providers = $model->getTimeEntries()->select('provider_id')->distinct()->all(); ?>
+                    <!-- If invoice template is simple -->
+                    <?php if(str_contains($model->client->details, '[SIMPLE_INVOICE_TEMPLATE]')):?>
                     
-                    <?php foreach($providers as $pr):?>
-                        <?php if($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->orderBy('start_time')->count() == 0) continue;?>    
-                    <p>Provider: <?php print($pr->provider->title); ?></p>
-                    
-                  
-                    <table class="voucher">
+                        <table class="voucher">
+                            <tr>
+                                
+                                <td>Start Time</td>
+                                <td>End Time</td>
+                                <!-- <td>Scheduled Hours</td> -->
+                                <td>Site</td>
+                                <td>Provider</td>
+                                <td>Billed Hours</td>
+                                <!--<td>Reason</td> -->
+                                <td>Total</td>
+                            </tr>           
+                        <?php $shours = 0; $dhours = 0; 
+                            foreach($model->getTimeEntries()->orderBy('start_time')->all()  as $entry):?>
+                            <tr>
+                                
+                                <td><?php echo Yii::$app->formatter->asTimelabel($entry->start_time);?></td>
+                                <td><?php echo Yii::$app->formatter->asTimelabel($entry->end_time);?></td>
+                                <!-- <td><?php //$shours +=$entry->schedule->hours; echo $entry->schedule->hours;?></td> -->
+                                <td><?php echo $entry->location->name;?></td>
+                                <td><?php echo $entry->provider->title;?></td>
+                                
+                                <td><?php $dhours +=$entry->hours; echo $entry->hours;?><?php if($entry->in_person) echo " (In Person)";?></td>
+                                <!--<td><?php //echo $entry->reasons[$entry->reason_for_change];?></td> -->
+                                <td><?php echo Yii::$app->formatter->asCurrency($entry->rate);?></td>
+                            </tr>
+                        <?php endforeach;?>    
                         <tr>
-                            
-                            <td>Start Time</td>
-                            <td>End Time</td>
-                            <td>Scheduled Hours</td>
-                            <td>Provider</td>
-                            <td>Hours</td>
-                            <td>Reason</td>
-                            <td>Total</td>
-                        </tr>           
-                    <?php $shours = 0; $dhours = 0; 
-                        foreach($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->orderBy('start_time')->all()  as $entry):?>
-                        <tr>
-                            
-                            <td><?php echo Yii::$app->formatter->asTimelabel($entry->start_time);?></td>
-                            <td><?php echo Yii::$app->formatter->asTimelabel($entry->end_time);?></td>
-                            <td><?php $shours +=$entry->schedule->hours; echo $entry->schedule->hours;?></td>
-                            <td><?php echo $entry->provider->title;?></td>
-                            
-                            <td><?php $dhours +=$entry->hours; echo $entry->hours;?><?php if($entry->in_person) echo " (In Person)";?></td>
-                            <td><?php echo $entry->reasons[$entry->reason_for_change];?></td>
-                            <td><?php echo Yii::$app->formatter->asCurrency($entry->rate);?></td>
+                            <td>Total Amount </td>
+                            <td> </td>
+                            <td> </td>
+                            <!-- <td><?php //echo $shours ?> </td> -->
+                            <td>&nbsp; </td>
+                            <td><?php echo $dhours ?> </td>
+                            <!--<td>&nbsp; </td> -->
+                            <td  class="no-bottom-border"><strong><?php echo Yii::$app->formatter->asCurrency($model->getTimeEntries()->sum('addon_sum+rate'));?></strong></td>
                         </tr>
-                    <?php endforeach;?>    
-                    <tr>
-                        <td>Total Amount </td>
-                        <td>Total Amount </td>
-                        <td><?php echo $shours ?> </td>
-                        <td>&nbsp; </td>
-                        <td><?php echo $dhours ?> </td>
-                        <td>&nbsp; </td>
-                        <td  class="no-bottom-border"><strong><?php echo Yii::$app->formatter->asCurrency($model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->sum('addon_sum+rate'));?></strong></td>
-                    </tr>
-                </table>
-                <?php if($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->orderBy('start_time')->count() == 0) echo "No records to list for this site.";?>    
-                <?php endforeach;?> 
-                
-                <?php endforeach ?>
+                    </table>
+                    <?php if($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->orderBy('start_time')->count() == 0) echo "No records to list for this site.";?>    
+                     
+
+                    <?php else:?> <!-- Site based template -->   
+
+                        <?php foreach($model->client->locations as $site):?>
+                        <p>Site: <?php echo $site->name;?></p>
+                        <?php $providers = $model->getTimeEntries()->select('provider_id')->distinct()->all(); ?>
+                        
+                        <?php foreach($providers as $pr):?>
+                            <?php if($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->orderBy('start_time')->count() == 0) continue;?>    
+                        <p>Provider: <?php print($pr->provider->title); ?></p>
+                        
+                    
+                        <table class="voucher">
+                            <tr>
+                                
+                                <td>Start Time</td>
+                                <td>End Time</td>
+                                <!-- <td>Scheduled Hours</td> -->
+                                <td>Provider</td>
+                                <td>Billed Hours</td>
+                                <!--<td>Reason</td> -->
+                                <td>Total</td>
+                            </tr>           
+                        <?php $shours = 0; $dhours = 0; 
+                            foreach($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->orderBy('start_time')->all()  as $entry):?>
+                            <tr>
+                                
+                                <td><?php echo Yii::$app->formatter->asTimelabel($entry->start_time);?></td>
+                                <td><?php echo Yii::$app->formatter->asTimelabel($entry->end_time);?></td>
+                                <!-- <td><?php //$shours +=$entry->schedule->hours; echo $entry->schedule->hours;?></td> -->
+                                <td><?php echo $entry->provider->title;?></td>
+                                
+                                <td><?php $dhours +=$entry->hours; echo $entry->hours;?><?php if($entry->in_person) echo " (In Person)";?></td>
+                                <!--<td><?php //echo $entry->reasons[$entry->reason_for_change];?></td> -->
+                                <td><?php echo Yii::$app->formatter->asCurrency($entry->rate);?></td>
+                            </tr>
+                        <?php endforeach;?>    
+                        <tr>
+                            <td>Total Amount </td>
+                            <td> </td>
+                            <!-- <td><?php //echo $shours ?> </td> -->
+                            <td>&nbsp; </td>
+                            <td><?php echo $dhours ?> </td>
+                            <!--<td>&nbsp; </td> -->
+                            <td  class="no-bottom-border"><strong><?php echo Yii::$app->formatter->asCurrency($model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->sum('addon_sum+rate'));?></strong></td>
+                        </tr>
+                    </table>
+                    <?php if($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->orderBy('start_time')->count() == 0) echo "No records to list for this site.";?>    
+                    <?php endforeach;?> 
+                    
+                    <?php endforeach ?>
+
+                <?php endif?>
+
+                <!-- end site based invoice template -->
                 </div>  
 
 
