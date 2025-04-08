@@ -164,7 +164,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             <td  class="no-bottom-border"><strong><?php echo Yii::$app->formatter->asCurrency($model->getTimeEntries()->sum('addon_sum+rate'));?></strong></td>
                         </tr>
                     </table>
-                    <?php if($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->orderBy('start_time')->count() == 0) echo "No records to list for this site.";?>    
+                    <?php if($model->getTimeEntries()->orderBy('start_time')->count() == 0) echo "No records to list for this site.";?>    
                      
 
                     <?php else:?> <!-- Site based template -->   
