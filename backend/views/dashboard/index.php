@@ -26,7 +26,7 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
             <div class="icon">
                 <i class="ion ion-stats-bars"></i>
             </div>
-            <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+            <a href="/time-track/provider" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
         </div>
     </div>
 
@@ -40,7 +40,7 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
             <div class="icon">
                 <i class="fas fa-hospital"></i>
             </div>
-            <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+            <a href="/time-track/client" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
         </div>
     </div>
 
@@ -54,7 +54,7 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
             <div class="icon">
                 <i class="fas fa-map-marker-alt"></i>
             </div>
-            <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+            <a href="/general-options/location" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
         </div>
     </div>
 </div>
@@ -91,7 +91,7 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
         <div class="small-box bg-info">
             <div class="inner">
                 <h3><?= $totalSubmittedTimesheets ?></h3>
-                <p>Total Submitted Timesheets</p>
+                <p>Total Submitted Time Enteries</p>
             </div>
             <div class="icon">
                 <i class="fas fa-file-alt"></i>
@@ -104,7 +104,7 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
         <div class="small-box bg-success">
             <div class="inner">
                 <h3><?= $totalActiveProvidersTimesheets ?></h3>
-                <p>Total Active Providers' Timesheets</p>
+                <p>Total Active Providers' TimeEnteries</p>
             </div>
             <div class="icon">
                 <i class="fas fa-user-check"></i>
@@ -117,7 +117,7 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
         <div class="small-box bg-warning">
             <div class="inner">
                 <h3><?= $pendingTimesheetsCount ?></h3>
-                <p>Pending Timesheets (Last 30 Days)</p>
+                <p>Pending Time Enteries (Last 30 Days)</p>
             </div>
             <div class="icon">
                 <i class="fas fa-exclamation-circle"></i>
@@ -129,7 +129,7 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
 
 <div class="card">
     <div class="card-header bg-primary">
-        <h3 class="card-title">Pending Providers' Timesheet Data</h3>
+        <h3 class="card-title">Pending Providers' Time Enteries Data</h3>
     </div>
     <div class="card-body">
         <?= GridView::widget([
@@ -290,7 +290,7 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
 <div class="col-lg-6">
     <div class="card">
         <div class="card-header bg-primary">
-            <h3 class="card-title text-white">Timesheet Amount Submitted</h3>
+            <h3 class="card-title text-white">Time Enteries Amount Submitted</h3>
         </div>
         <div class="card-body">
             <canvas id="timesheetBarChart" style="min-height: 300px; height: 300px;"></canvas>

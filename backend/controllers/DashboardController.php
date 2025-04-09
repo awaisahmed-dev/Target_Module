@@ -34,7 +34,7 @@ class DashboardController extends AdminDefaultController
     {
         $searchModel = new TimelineEventSearch();
         $request = Yii::$app->request;
-
+        $organizationId = Yii::$app->user->identity->organization_id;
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $last30Days = (new \DateTime('-30 days'))->format('Y-m-d');
 
@@ -99,15 +99,18 @@ class DashboardController extends AdminDefaultController
             ->all();
 
 
-        $providersByTitle = (new Query())
-            ->select(['surname' => 'COALESCE(up.surname, "Unspecified")', 'count' => 'COUNT(*)'])
-            ->from(['p' => 'provider'])
-            ->leftJoin(['u' => 'user'], 'p.user_id = u.id')
-            ->leftJoin(['up' => 'user_profile'], 'u.id = up.user_id')
-            ->where(['p.status' => 1])
-            ->andWhere(['IS NOT', 'up.surname', null])
-            ->groupBy('up.surname')
-            ->all();
+           
+
+            $providersByTitle = (new Query())
+                ->select(['surname' => 'COALESCE(up.surname, "Unspecified")', 'count' => 'COUNT(*)'])
+                ->from(['p' => 'provider'])
+                ->leftJoin(['u' => 'user'], 'p.user_id = u.id')
+                ->leftJoin(['up' => 'user_profile'], 'u.id = up.user_id')
+                ->where(['p.status' => 1])
+                ->andWhere(['p.organization_id' => $organizationId])
+                ->andWhere(['IS NOT', 'up.surname', null])
+                ->groupBy('up.surname')
+                ->all();
 
         $totalSubmittedTimesheets = TimeEntry::find()->count();
 
