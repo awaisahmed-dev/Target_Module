@@ -43,7 +43,7 @@ class InvoiceQuery extends \yii\db\ActiveQuery
 			else 
                $this->andWhere(['organization_id' => \Yii::$app->user->identity->organization_id]);
 
-            if(\Yii::$app->user->role == 'provider')
+               if (\Yii::$app->user->role == 'provider' && $this->modelClass::getTableSchema()->getColumn('provider_id'))
                $this->andWhere(['provider_id' => \Yii::$app->user->provider->id]);   
             return parent::prepare($builder);
     }
