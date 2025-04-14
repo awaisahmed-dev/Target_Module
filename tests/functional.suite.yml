@@ -1,0 +1,26 @@
+# Codeception Test Suite Configuration
+#
+# Suite for functional (integration) tests
+# Emulate web requests and make application process them
+# Include one of framework modules (Symfony2, Yii2, Laravel5) to use it
+
+class_name: FunctionalTester
+modules:
+    enabled:
+        # add framework module here
+        - \Helper\Functional
+        - PhpBrowser
+    config:
+        PhpBrowser:
+# PLEASE ADJUST IT TO THE ACTUAL ENTRY POINT WITHOUT PATH INFO
+
+            
+            url: http://backend.time-tracking-app.local/
+            #url: http://backend_timetrack.local/
+            # url: https://timetrack.pmpimed.com/
+            
+
+
+
+#            url: http://backend.school-management.local   
+#            url: http://schooladmin.kidsroboticacademy.com
