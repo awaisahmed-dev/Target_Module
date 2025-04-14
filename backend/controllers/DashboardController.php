@@ -112,7 +112,13 @@ class DashboardController extends AdminDefaultController
     ->all();
 
 
-        $totalSubmittedTimesheets = TimeEntry::find()->count();
+    $startOfMonth = strtotime(date('Y-m-01 00:00:00'));
+    $endOfMonth = strtotime(date('Y-m-t 23:59:59'));
+    
+    $totalSubmittedTimesheets = TimeEntry::find()
+        ->where(['between', 'created_at', $startOfMonth, $endOfMonth])
+        ->count();
+    
 
         // Total active providers' timesheets (only from active providers)
         $totalActiveProvidersTimesheets = Provider::find()
@@ -130,10 +136,15 @@ class DashboardController extends AdminDefaultController
 
 
 
-        $pendingTimesheetsCount = TimeEntry::find()
-            ->where(['is_approved' => 0]) // Pending timesheets
-            ->andWhere(['>=', 'time_entry.created_at', $last30Days])
-            ->count();
+       // Get first and last day of the **previous month**
+$startOfLastMonth = strtotime(date('Y-m-01 00:00:00', strtotime('first day of last month')));
+$endOfLastMonth = strtotime(date('Y-m-t 23:59:59', strtotime('last day of last month')));
+
+$pendingTimesheetsCount = TimeEntry::find()
+    ->where(['is_approved' => 0])
+    ->andWhere(['between', 'created_at', $startOfLastMonth, $endOfLastMonth])
+    ->count();
+
 
 
         $pendingTimesheets = (new Query()) 

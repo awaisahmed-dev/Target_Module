@@ -26,7 +26,7 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
             <div class="icon">
                 <i class="ion ion-stats-bars"></i>
             </div>
-            <a href="/time-track/provider" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+            <a href="/time-track/provider" class="small-box-footer">Provider's Listing <i class="fas fa-arrow-circle-right"></i></a>
         </div>
     </div>
 
@@ -39,7 +39,7 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
             <div class="icon">
                 <i class="fas fa-hospital"></i>
             </div>
-            <a href="/time-track/client" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+            <a href="/time-track/client" class="small-box-footer">Client's Listing <i class="fas fa-arrow-circle-right"></i></a>
         </div>
     </div>
 
@@ -52,7 +52,7 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
             <div class="icon">
                 <i class="fas fa-map-marker-alt"></i>
             </div>
-            <a href="/general-options/location" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+            <a href="/general-options/location" class="small-box-footer">Location's Listing <i class="fas fa-arrow-circle-right"></i></a>
         </div>
     </div>
 </div>
@@ -63,7 +63,9 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
         <div class="small-box bg-info">
             <div class="inner">
                 <h3><?= $totalSubmittedTimesheets ?></h3>
-                <p>Total Submitted Time Enteries</p>
+                <p>Total Submitted Time Enteries(Current Month)</p>
+                  
+                </p>
             </div>
             <div class="icon">
                 <i class="fas fa-file-alt"></i>
@@ -89,7 +91,7 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
         <div class="small-box bg-warning">
             <div class="inner">
                 <h3><?= $pendingTimesheetsCount ?></h3>
-                <p>Pending Time Enteries (Last 30 Days)</p>
+                <p>Pending Time Enteries (Prior Month)</p>
             </div>
             <div class="icon">
                 <i class="fas fa-exclamation-circle"></i>
