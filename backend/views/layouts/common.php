@@ -423,7 +423,7 @@ $logEntries[] = [
 '],
                                     'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
                                     'active' => Yii::$app->controller->id === 'payment-invoice-review' && Yii::$app->controller->action->id === 'index',
-                                    'visible' => Yii::$app->user->can('viewDuePayments'),
+                                    'visible' => Yii::$app->user->can('reviewDuePayments'),
                                 ],
                                 [
                                     'label' => Yii::t('backend', 'Due Payments'),
@@ -437,7 +437,7 @@ $logEntries[] = [
                                     'url' => ['/time-track/payment-invoice-review/invoice-review'],
                                     'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
                                     'active' => Yii::$app->controller->action->id === 'invoice-review',
-                                    'visible' => Yii::$app->user->can('viewInvoice'),
+                                    'visible' => Yii::$app->user->can('reviewInvoice'),
                                 ],
                                 [
                                     'label' => Yii::t('backend', 'Invoices'),
