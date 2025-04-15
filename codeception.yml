@@ -1,17 +1,27 @@
-include:
-  - tests/common
-  - tests/console
-  - tests/backend
-  - tests/frontend
-  - tests/api
-
+actor: Tester
 paths:
-  log: tests/_output
-
+    tests: tests
+    log: tests/_output
+    data: tests/_data
+    support: tests/_support
+    envs: tests/_envs
 settings:
-  colors: true
-
-db:
-  dsn:
-  username:
-  password:
+    bootstrap: _bootstrap.php
+    log: true
+    colors: true
+    memory_limit: 1024M
+extensions:
+    enabled:
+        - Codeception\Extension\RunFailed
+modules:
+    config:
+        Db:
+            dsn: ''
+            user: ''
+            password: ''
+            dump: tests/_data/dump.sql
+config:
+    # the entry script URL (with host info) for functional and acceptance tests
+    # PLEASE ADJUST IT TO THE ACTUAL ENTRY SCRIPT URL
+#    test_entry_url: http://localhost:8080/index-test.php
+    test_entry_url: http://backend.time-tracking-app.local/index-test.php
