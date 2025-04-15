@@ -179,6 +179,8 @@ class ScheduleController extends Controller
            $this->loadTodayEvents($dataProvider, $start->format('Y-m-d')); 
             
         }
+        
+        $this->loadRecentTimeOffs( $startDay);
         return $this->events;
     }
 
@@ -267,6 +269,18 @@ class ScheduleController extends Controller
             // return $model->title;
 
         }
+    }
+
+    public function loadRecentTimeOffs($startDay, $endDay = null){
+
+        if(Yii::$app->user->role == 'provider') $providerId =  Yii::$app->user->provider->id;
+        if(Yii::$app->request->get('ScheduleSearch')['provider_id']) $providerId = Yii::$app->request->get('ScheduleSearch')['provider_id'];
+        $timeOffData = TimeOff::find()->where(['provider_id' => $providerId ])->andWhere('approved_at is not null')->andWhere( [ '>=', 'start_time', $startDay ] )
+        ->limit(100)->all();
+        foreach($timeOffData as $timeOff){
+                $this->events[] = ['title' =>"Time Off from: ".$timeOff->provider->title, 'color' => 'grey', 'start'=>substr($timeOff->start_time,0,10), 'end'=>substr($timeOff->end_time,0, 10)]; 
+        }
+        
     }
 
     /**

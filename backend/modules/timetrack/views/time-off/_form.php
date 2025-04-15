@@ -18,12 +18,15 @@ use yii\web\JsExpression;
             <?php echo $form->errorSummary($model); ?>
 
             <?php //echo $form->field($model, 'organization_id')->textInput() ?>
-            <?php echo $form->field($model, 'provider_id')->dropDownList(\yii\helpers\ArrayHelper::map(
+            <?php if(\Yii::$app->user->role == 'provider'){ $model->provider_id = \Yii::$app->user->provider->id;
+                    echo $form->field($model, 'provider_id')->hiddenInput()->label(false);
+                }else{ echo $form->field($model, 'provider_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                 $providers,
                 'id',
                 'title'
-            ), ['prompt' => 'Select Provider']) ?>
-            <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
+            ), ['prompt' => 'Select Provider']);
+            } ?>
+            
             <!-- <?php echo $form->field($model, 'start_date')->widget(
                 DateTimePicker::class,
                 [
@@ -76,9 +79,10 @@ use yii\web\JsExpression;
                     ]
                 ]
             ) ?>
+            <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
 
 
-            <?php if (Yii::$app->user->role != "provide"): ?>
+            <?php if (Yii::$app->user->role != "provider"): ?>
 
                 <?php echo $form->field($model, 'isApproved')->checkbox()->label("Approved") ?>
             <?php endif; ?>
