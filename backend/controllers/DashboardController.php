@@ -93,7 +93,7 @@ class DashboardController extends AdminDefaultController
             ->select(['COALESCE(s.state_name, "Unassigned") as state', 'COUNT(*) AS count'])
             ->leftJoin('states s', 'provider.state_id = s.id')
             ->where(['provider.status' => 1])
-            ->andWhere(['provider.organization_id' => 15])
+            
             ->groupBy('s.state_name')
             ->asArray()
             ->all();
@@ -106,10 +106,15 @@ class DashboardController extends AdminDefaultController
     ->leftJoin(['u' => 'user'], 'p.user_id = u.id')
     ->leftJoin(['up' => 'user_profile'], 'u.id = up.user_id')
     ->where(['p.status' => 1])
-    ->andWhere(['u.organization_id' => Yii::$app->user->identity->organization_id]) // Filter by organization
+   
     ->andWhere(['IS NOT', 'up.surname', null])
     ->groupBy('up.surname')
     ->all();
+
+        
+
+
+
 
 
     $startOfMonth = strtotime(date('Y-m-01 00:00:00'));
@@ -147,17 +152,17 @@ $pendingTimesheetsCount = TimeEntry::find()
 
 
 
-        $pendingTimesheets = (new Query()) 
-            ->select([
-                't.id',
-                'p.title AS provider_name',
-                't.is_approved'
-            ])
-            ->from(['t' => 'time_entry']) 
-            ->leftJoin(['p' => 'provider'], 't.provider_id = p.id') 
-            ->where(['t.is_approved' => 0]) 
-            ->andWhere(['>=', 't.created_at', $last30Days]) 
-            ->all();
+            $pendingTimesheets = (new Query()) 
+                ->select([
+                    't.id',
+                    'p.title AS provider_name',
+                    't.is_approved'
+                ])
+                ->from(['t' => 'time_entry']) 
+                ->leftJoin(['p' => 'provider'], 't.provider_id = p.id') 
+                ->where(['t.is_approved' => 0]) 
+                ->andWhere(['>=', 't.created_at', $last30Days]) 
+                ->all();
 
         $pendingTimesheetsDataProvider = new ArrayDataProvider([
             'allModels' => $pendingTimesheets, 

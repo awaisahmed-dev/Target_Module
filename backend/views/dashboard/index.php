@@ -70,7 +70,7 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
             <div class="icon">
                 <i class="fas fa-file-alt"></i>
             </div>
-            <a href="/time-track/time-entry" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+            <a id="time-entry-more-info" href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
         </div>
     </div>
 
@@ -83,7 +83,7 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
             <div class="icon">
                 <i class="fas fa-user-check"></i>
             </div>
-            <a href="/time-track/time-entry" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+            <a  class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
         </div>
     </div>
 
@@ -96,7 +96,7 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
             <div class="icon">
                 <i class="fas fa-exclamation-circle"></i>
             </div>
-            <a href="/time-track/time-entry" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+            <a id="last-month-time-entry" href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
         </div>
     </div>
 </div>
