@@ -296,33 +296,8 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
     </div>
 </div>
 
-<script>
-    const feeBreakdownCtx = document.getElementById('feeBreakdownChart').getContext('2d');
-    const feeBreakdownChart = new Chart(feeBreakdownCtx, {
-        type: 'bar',
-        data: {
-            labels: <?= $feeChartLabels ?>,
-            datasets: <?= $feeChartDatasets ?>
-        },
-        options: {
-            responsive: true,
-            plugins: {
-                tooltip: { mode: 'index', intersect: false },
-                legend: { position: 'top' }
-            },
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    ticks: {
-                        callback: function(value) {
-                            return '$' + value;
-                        }
-                    }
-                }
-            }
-        }
-    });
-</script>
+
+
 
 <?php \yii\widgets\Pjax::end() ?>
 
@@ -367,6 +342,11 @@ $this->registerJs("
         data: " . json_encode($timesheetChartData) . ",
         labels: " . json_encode($timesheetChartLabels) . "
     };
+window.feeBreakdownChartData = {
+    labels: " . $feeChartLabels . ",
+    data: " . $feeChartDatasets . "
+};
+    
 ", \yii\web\View::POS_HEAD);
 
 ?>

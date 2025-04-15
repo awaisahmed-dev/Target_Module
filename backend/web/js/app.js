@@ -859,3 +859,39 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 });
+
+
+document.addEventListener('DOMContentLoaded', function () {
+    const ctx = document.getElementById('feeBreakdownChart')?.getContext('2d');
+    if (!ctx || !window.feeBreakdownChartData) return;
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: window.feeBreakdownChartData.labels,
+            datasets: window.feeBreakdownChartData.data
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                tooltip: {
+                    mode: 'index',
+                    intersect: false
+                },
+                legend: {
+                    position: 'top'
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function (value) {
+                            return '$' + value;
+                        }
+                    }
+                }
+            }
+        }
+    });
+});
