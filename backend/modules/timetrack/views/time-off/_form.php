@@ -54,8 +54,8 @@ use yii\web\JsExpression;
                         'stepMinute' => 10,
 
                         // 'minView'=> 2,
-            
-                        'todayBtn' => true,
+                        'startDate' => date('Y-m-d H:i', strtotime('+3 days')),            
+                        // 'todayBtn' => true,
                     ]
                 ]
             ) ?>
@@ -72,7 +72,7 @@ use yii\web\JsExpression;
                         // 'minView'=> 2,
                         'stepMinute' => 15,
                         'todayBtn' => true,
-                        'endDate' => date('Y-m-d H:i'),
+                        'endDate' => date('Y-m-d H:i', strtotime('6 months')),
                     ]
                 ]
             ) ?>
