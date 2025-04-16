@@ -895,3 +895,31 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 });
+
+const clientCtx = document.getElementById('clientBreakdownChart')?.getContext('2d');
+    if (clientCtx && window.clientBreakdownChartData) {
+        new Chart(clientCtx, {
+            type: 'line',
+            data: {
+                labels: window.clientBreakdownChartData.labels,
+                datasets: window.clientBreakdownChartData.data
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    tooltip: { mode: 'index', intersect: false },
+                    legend: { position: 'top' }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function (value) {
+                                return '$' + value;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }

@@ -289,14 +289,21 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
 <!-- Fee Breakdown Chart -->
 <div class="card mb-4">
     <div class="card-header bg-primary text-white">
-        <strong>Fee Breakdown (Last 12 Months)</strong>
+        <strong>Provider Breakdown (Last 12 Months)</strong>
     </div>
     <div class="card-body">
         <canvas id="feeBreakdownChart" height="120"></canvas>
     </div>
 </div>
 
-
+<div class="card mb-4">
+    <div class="card-header bg-success text-white">
+        <strong>Client Charge Breakdown (Last 12 Months)</strong>
+    </div>
+    <div class="card-body">
+        <canvas id="clientBreakdownChart" height="120"></canvas>
+    </div>
+</div>
 
 
 <?php \yii\widgets\Pjax::end() ?>
@@ -346,7 +353,11 @@ window.feeBreakdownChartData = {
     labels: " . $feeChartLabels . ",
     data: " . $feeChartDatasets . "
 };
-    
+ 
+window.clientBreakdownChartData = {
+        labels: ". $clientChartLabels . ",
+        data: ".$clientChartDatasets . "
+    };
 ", \yii\web\View::POS_HEAD);
 
 ?>

@@ -39,7 +39,7 @@ class DashboardController extends AdminDefaultController
         $last30Days = (new \DateTime('-30 days'))->format('Y-m-d');
 
         $chartData = (new class { use DashboardTrait; })->getFeeBreakdownChartData();
-        
+        $clientChartData = (new class { use DashboardTrait; })->getClientChargeBreakdownChartData();
         $activeClinicGroupCount = \backend\modules\timetrack\models\Client::find()
             ->where(['client.status' => 1])
             ->andWhere([
@@ -356,6 +356,10 @@ $timesheetChartLabels = [];
             'barChartLabels' => json_encode($barChartLabels),
 'feeChartLabels' => $chartData['feeChartLabels'],
     'feeChartDatasets' => $chartData['feeChartDatasets'],
+    'clientChartLabels'=>$clientChartData['clientChartLabels'],
+    'clientChartDatasets'=>$clientChartData['clientChartDatasets'],
+
+
             'totalAmountDuePriorMonth' => $totalAmountDuePriorMonth,
         'duePaymentsChartLabels' => $duePaymentsChartLabels,
         'duePaymentsChartData' => $duePaymentsChartData,

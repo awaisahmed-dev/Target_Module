@@ -2,6 +2,7 @@
 namespace common\components;
 
 use backend\modules\timetrack\models\Provider;
+use backend\modules\timetrack\models\Client;
 
 trait DashboardTrait
 {
@@ -93,4 +94,89 @@ trait DashboardTrait
     ];
 }
 
+
+
+public function getClientChargeBreakdownChartData()
+    {
+        $chargeTypes = [
+            'per_hour_charge',
+            'monthly_charge',
+            'fix_charge',
+            'per_pt',
+            'in_person',
+        ];
+
+        $chartLabels = [];
+        $monthlyData = [];
+
+        // Initialize 12 months
+        for ($i = 11; $i >= 0; $i--) {
+            $monthKey = date('Y-m', strtotime("-$i months"));
+            $label = date('M Y', strtotime("-$i months"));
+            $chartLabels[] = $label;
+
+            foreach ($chargeTypes as $chargeType) {
+                $monthlyData[$chargeType][$monthKey] = 0;
+            }
+        }
+
+        // Fetch data from DB
+        $chargeData = Client::find()
+            ->select([
+                "DATE_FORMAT(FROM_UNIXTIME(created_at), '%Y-%m') AS month",
+                "SUM(per_hour_charge) AS per_hour_charge",
+                "SUM(monthly_charge) AS monthly_charge",
+                "SUM(fix_charge) AS fix_charge",
+                "SUM(per_pt) AS per_pt",
+                "SUM(in_person) AS in_person",
+            ])
+            ->where(['>=', 'created_at', strtotime('-11 months')])
+            ->groupBy('month')
+            ->orderBy('month ASC')
+            ->asArray()
+            ->all();
+
+        foreach ($chargeData as $row) {
+            $month = $row['month'];
+            foreach ($chargeTypes as $chargeType) {
+                if (isset($row[$chargeType])) {
+                    $monthlyData[$chargeType][$month] = (float) $row[$chargeType];
+                }
+            }
+        }
+
+        // Color scheme
+        $colors = [
+            'per_hour_charge' => 'rgba(255, 99, 132, 1)',
+            'monthly_charge' => 'rgba(54, 162, 235, 1)',
+            'fix_charge' => 'rgba(255, 206, 86, 1)',
+            'per_pt' => 'rgba(75, 192, 192, 1)',
+            'in_person' => 'rgba(153, 102, 255, 1)',
+        ];
+
+        $datasets = [];
+
+        foreach ($chargeTypes as $chargeType) {
+            $data = [];
+            foreach ($chartLabels as $i => $label) {
+                $monthKey = date('Y-m', strtotime("-" . (11 - $i) . " months"));
+                $data[] = $monthlyData[$chargeType][$monthKey];
+            }
+
+            $datasets[] = [
+                'label' => ucfirst(str_replace('_', ' ', $chargeType)),
+                'data' => $data,
+                'fill' => false,
+                'borderColor' => $colors[$chargeType],
+                'tension' => 0.3,
+            ];
+        }
+
+        return [
+            'clientChartLabels' => json_encode($chartLabels),
+            'clientChartDatasets' => json_encode($datasets),
+        ];
+    }
 }
+
+
