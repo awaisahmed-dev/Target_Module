@@ -13,6 +13,7 @@ use \backend\modules\timetrack\models\TimeEntry;
 use \backend\modules\timetrack\models\DuePayments;
 use \backend\modules\timetrack\models\Credentials;
 use yii\db\Expression;
+use common\components\DashboardTrait;
 
 /**
  * Description of DashboardController
@@ -21,6 +22,7 @@ use yii\db\Expression;
  */
 class DashboardController extends AdminDefaultController
 {
+    use DashboardTrait;
     public $layout = 'common';
     //    public $freeAccess = true;
     protected $courseArray = array();
@@ -32,10 +34,12 @@ class DashboardController extends AdminDefaultController
     {
         $searchModel = new TimelineEventSearch();
         $request = Yii::$app->request;
-
+       
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         $last30Days = (new \DateTime('-30 days'))->format('Y-m-d');
-        
+
+        $chartData = (new class { use DashboardTrait; })->getFeeBreakdownChartData();
+        $clientChartData = (new class { use DashboardTrait; })->getClientChargeBreakdownChartData();
         $activeClinicGroupCount = \backend\modules\timetrack\models\Client::find()
             ->where(['client.status' => 1])
             ->andWhere([
@@ -89,23 +93,37 @@ class DashboardController extends AdminDefaultController
             ->select(['COALESCE(s.state_name, "Unassigned") as state', 'COUNT(*) AS count'])
             ->leftJoin('states s', 'provider.state_id = s.id')
             ->where(['provider.status' => 1])
-            ->andWhere(['provider.organization_id' => 15])
+            
             ->groupBy('s.state_name')
             ->asArray()
             ->all();
 
 
-        $providersByTitle = (new Query())
-            ->select(['surname' => 'COALESCE(up.surname, "Unspecified")', 'count' => 'COUNT(*)'])
-            ->from(['p' => 'provider'])
-            ->leftJoin(['u' => 'user'], 'p.user_id = u.id')
-            ->leftJoin(['up' => 'user_profile'], 'u.id = up.user_id')
-            ->where(['p.status' => 1])
-            ->andWhere(['IS NOT', 'up.surname', null])
-            ->groupBy('up.surname')
-            ->all();
+           
+            $providersByTitle = (new \yii\db\Query())
+    ->select(['surname' => 'COALESCE(up.surname, "Unspecified")', 'count' => 'COUNT(*)'])
+    ->from(['p' => 'provider'])
+    ->leftJoin(['u' => 'user'], 'p.user_id = u.id')
+    ->leftJoin(['up' => 'user_profile'], 'u.id = up.user_id')
+    ->where(['p.status' => 1])
+   
+    ->andWhere(['IS NOT', 'up.surname', null])
+    ->groupBy('up.surname')
+    ->all();
 
-        $totalSubmittedTimesheets = TimeEntry::find()->count();
+        
+
+
+
+
+
+    $startOfMonth = strtotime(date('Y-m-01 00:00:00'));
+    $endOfMonth = strtotime(date('Y-m-t 23:59:59'));
+    
+    $totalSubmittedTimesheets = TimeEntry::find()
+        ->where(['between', 'created_at', $startOfMonth, $endOfMonth])
+        ->count();
+    
 
         // Total active providers' timesheets (only from active providers)
         $totalActiveProvidersTimesheets = Provider::find()
@@ -123,23 +141,28 @@ class DashboardController extends AdminDefaultController
 
 
 
-        $pendingTimesheetsCount = TimeEntry::find()
-            ->where(['is_approved' => 0]) // Pending timesheets
-            ->andWhere(['>=', 'time_entry.created_at', $last30Days])
-            ->count();
+       // Get first and last day of the **previous month**
+$startOfLastMonth = strtotime(date('Y-m-01 00:00:00', strtotime('first day of last month')));
+$endOfLastMonth = strtotime(date('Y-m-t 23:59:59', strtotime('last day of last month')));
+
+$pendingTimesheetsCount = TimeEntry::find()
+    ->where(['is_approved' => 0])
+    ->andWhere(['between', 'created_at', $startOfLastMonth, $endOfLastMonth])
+    ->count();
 
 
-        $pendingTimesheets = (new Query()) 
-            ->select([
-                't.id',
-                'p.title AS provider_name',
-                't.is_approved'
-            ])
-            ->from(['t' => 'time_entry']) 
-            ->leftJoin(['p' => 'provider'], 't.provider_id = p.id') 
-            ->where(['t.is_approved' => 0]) 
-            ->andWhere(['>=', 't.created_at', $last30Days]) 
-            ->all();
+
+            $pendingTimesheets = (new Query()) 
+                ->select([
+                    't.id',
+                    'p.title AS provider_name',
+                    't.is_approved'
+                ])
+                ->from(['t' => 'time_entry']) 
+                ->leftJoin(['p' => 'provider'], 't.provider_id = p.id') 
+                ->where(['t.is_approved' => 0]) 
+                ->andWhere(['>=', 't.created_at', $last30Days]) 
+                ->all();
 
         $pendingTimesheetsDataProvider = new ArrayDataProvider([
             'allModels' => $pendingTimesheets, 
@@ -331,6 +354,11 @@ $timesheetChartLabels = [];
             // 'target'               => $target,
             'barChartData' => json_encode($barChartData),
             'barChartLabels' => json_encode($barChartLabels),
+'feeChartLabels' => $chartData['feeChartLabels'],
+    'feeChartDatasets' => $chartData['feeChartDatasets'],
+    'clientChartLabels'=>$clientChartData['clientChartLabels'],
+    'clientChartDatasets'=>$clientChartData['clientChartDatasets'],
+
 
             'totalAmountDuePriorMonth' => $totalAmountDuePriorMonth,
         'duePaymentsChartLabels' => $duePaymentsChartLabels,

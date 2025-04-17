@@ -608,6 +608,41 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 });
+
+
+function setTimeEntryLink(elementId, offsetMonths = 0) {
+    const now = new Date();
+
+    // Adjust month by offset
+    let targetMonth = now.getMonth() + 1 + offsetMonths; 
+    let year = now.getFullYear();
+
+    // Handle overflow/underflow for month
+    if (targetMonth > 12) {
+        targetMonth -= 12;
+        year += 1;
+    } else if (targetMonth < 1) {
+        targetMonth += 12;
+        year -= 1;
+    }
+
+    const url = `/time-track/time-entry/index?_month=${targetMonth}&_year=${year}&TimeEntrySearch[provider_id]=&TimeEntrySearch[client_id]=`;
+
+    const link = document.getElementById(elementId);
+    if (link) {
+        link.setAttribute('href', url);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    // Set current month link
+    setTimeEntryLink('time-entry-more-info', 0);
+
+    // Set previous month link
+    setTimeEntryLink('last-month-time-entry', -1);
+});
+
+
 document.addEventListener('DOMContentLoaded', function () {
     // Retrieve chart data from the global variable
     const { stateData, stateCounts, titleData, titleCounts } = window.chartData;
@@ -824,3 +859,67 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 });
+
+
+document.addEventListener('DOMContentLoaded', function () {
+    const ctx = document.getElementById('feeBreakdownChart')?.getContext('2d');
+    if (!ctx || !window.feeBreakdownChartData) return;
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: window.feeBreakdownChartData.labels,
+            datasets: window.feeBreakdownChartData.data
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                tooltip: {
+                    mode: 'index',
+                    intersect: false
+                },
+                legend: {
+                    position: 'top'
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function (value) {
+                            return '$' + value;
+                        }
+                    }
+                }
+            }
+        }
+    });
+});
+
+const clientCtx = document.getElementById('clientBreakdownChart')?.getContext('2d');
+    if (clientCtx && window.clientBreakdownChartData) {
+        new Chart(clientCtx, {
+            type: 'line',
+            data: {
+                labels: window.clientBreakdownChartData.labels,
+                datasets: window.clientBreakdownChartData.data
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    tooltip: { mode: 'index', intersect: false },
+                    legend: { position: 'top' }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function (value) {
+                                return '$' + value;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
