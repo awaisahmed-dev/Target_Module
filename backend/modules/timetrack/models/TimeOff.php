@@ -56,12 +56,12 @@ class TimeOff extends \yii\db\ActiveRecord
             [['details'], 'string'],
             [['start_date', 'end_date', 'approved_at'], 'safe'],
 
-            [['start_time', 'end_time'], 'match', 'pattern' => '/^\d{2}:\d{2}(:\d{2})?$/', 'message' => 'Time should be in HH:MM format.'],
-            ['end_time', function ($attribute, $params) {
-                if (strtotime($this->$attribute) > time()) {
-                    $this->addError($attribute, 'End time cannot be in the future.');
-                }
-            }],           
+            // [['start_time', 'end_time'], 'match', 'pattern' => '/^\d{2}:\d{2}(:\d{2})?$/', 'message' => 'Time should be in HH:MM format.'],
+            // ['end_time', function ($attribute, $params) {
+            //     if (strtotime($this->$attribute) > time()) {
+            //         $this->addError($attribute, 'End time cannot be in the future.');
+            //     }
+            // }],           
             [['shift'], 'string', 'max' => 255],
             [['organization_id'], 'exist', 'skipOnError' => true, 'targetClass' => Organization::className(), 'targetAttribute' => ['organization_id' => 'id']],
             [['provider_id'], 'exist', 'skipOnError' => true, 'targetClass' => Provider::className(), 'targetAttribute' => ['provider_id' => 'id']],

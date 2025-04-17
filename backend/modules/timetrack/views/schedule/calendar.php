@@ -101,7 +101,7 @@ document.addEventListener('DOMContentLoaded', function() {
             center: 'title',
             right: 'dayGridMonth,timeGridWeek,listWeek'
         },
-        allDaySlot: false,
+        allDaySlot: true,
         businessHours: {
             startTime: '09:00',
             endTime: '22:00',
