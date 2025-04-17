@@ -144,7 +144,7 @@ class DashboardController extends AdminDefaultController
         $pendingTimesheetsDataProvider = new ArrayDataProvider([
             'allModels' => $pendingTimesheets, 
             'pagination' => [
-                'pageSize' => 20, 
+                'pageSize' => 5, 
             ],
         ]);
 
