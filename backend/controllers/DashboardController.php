@@ -167,7 +167,7 @@ $pendingTimesheetsCount = TimeEntry::find()
         $pendingTimesheetsDataProvider = new ArrayDataProvider([
             'allModels' => $pendingTimesheets, 
             'pagination' => [
-                'pageSize' => 20, 
+                'pageSize' => 5, 
             ],
         ]);
 
