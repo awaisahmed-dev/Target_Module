@@ -334,6 +334,13 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
         </table>
     </div>
 </div>
+<script>
+   window.providerPerformanceLabels = JSON.parse('<?= $providerPerformanceLabels ?>');
+    window.providerPerformanceDatasets = JSON.parse('<?= $providerPerformanceDatasets ?>');
+
+    console.log('Labels:', window.providerPerformanceLabels);
+    console.log('Datasets:', window.providerPerformanceDatasets);
+</script>
 
 <?php \yii\widgets\Pjax::end() ?>
 
@@ -388,8 +395,7 @@ window.clientBreakdownChartData = {
         data: ".$clientChartDatasets . "
     };
 
-     window.providerPerformanceLabels = {$providerPerformanceLabels};
-    window.providerPerformanceDatasets = {$providerPerformanceDatasets};
+     
 ", \yii\web\View::POS_HEAD);
 
 ?>
