@@ -22,6 +22,7 @@ use common\components\DashboardTrait;
  */
 class DashboardController extends AdminDefaultController
 {
+    
     use DashboardTrait;
     public $layout = 'common';
     //    public $freeAccess = true;
@@ -40,9 +41,9 @@ class DashboardController extends AdminDefaultController
 
         $chartData = (new class { use DashboardTrait; })->getFeeBreakdownChartData();
         $clientChartData = (new class { use DashboardTrait; })->getClientChargeBreakdownChartData();
-        $loggedInUserId = Yii::$app->user->id;
-$provider = Provider::find()->where(['user_id' => $loggedInUserId])->one();
-$loggedInProviderId = $provider?->id;
+       
+
+        $loggedInProviderId = Yii::$app->user->identity->id;
 
 $providerPerformanceData = (new class { use DashboardTrait; })->getProviderPerformanceChartData($loggedInProviderId);
         $activeClinicGroupCount = \backend\modules\timetrack\models\Client::find()
