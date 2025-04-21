@@ -923,3 +923,31 @@ const clientCtx = document.getElementById('clientBreakdownChart')?.getContext('2
             }
         });
     }
+
+    const providerCtx = document.getElementById('providerPerformanceChart')?.getContext('2d');
+if (providerCtx && window.providerPerformanceLabels && window.providerPerformanceDatasets) {
+    new Chart(providerCtx, {
+        type: 'line',
+        data: {
+            labels: JSON.parse(window.providerPerformanceLabels),
+            datasets: JSON.parse(window.providerPerformanceDatasets)
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                tooltip: { mode: 'index', intersect: false },
+                legend: { position: 'top' }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function (value) {
+                            return value + ' hrs';
+                        }
+                    }
+                }
+            }
+        }
+    });
+}

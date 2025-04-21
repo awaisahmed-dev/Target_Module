@@ -3,6 +3,7 @@ namespace common\components;
 
 use backend\modules\timetrack\models\Provider;
 use backend\modules\timetrack\models\Client;
+use backend\modules\timetrack\models\TimeEntry;
 
 trait DashboardTrait
 {
@@ -177,6 +178,144 @@ public function getClientChargeBreakdownChartData()
             'clientChartDatasets' => json_encode($datasets),
         ];
     }
+    public function getProviderPerformanceChartData($loggedInProviderId)
+{
+    $chartLabels = [];
+    $meData = [];
+    $topData = [];
+
+    $months = [];
+
+    // Initialize 12 months
+    for ($i = 11; $i >= 0; $i--) {
+        $monthKey = date('Y-m', strtotime("-$i months"));
+        $chartLabels[] = date('M Y', strtotime("-$i months"));
+        $meData[$monthKey] = 0;
+        $topData[$monthKey] = 0;
+        $months[] = $monthKey;
+    }
+
+    // Fetch all time entries from the past 12 months
+    $entries = TimeEntry::find()
+        ->select(['provider_id', 'duration', 'start_time'])
+        ->where(['>=', 'start_time', strtotime('-12 months')])
+        ->all();
+
+    // Group hours per month per provider
+    $monthlyHours = [];
+
+    foreach ($entries as $entry) {
+        $month = date('Y-m', strtotime($entry->start_time));
+
+        if (!isset($monthlyHours[$month])) {
+            $monthlyHours[$month] = [];
+        }
+
+        if (!isset($monthlyHours[$month][$entry->provider_id])) {
+            $monthlyHours[$month][$entry->provider_id] = 0;
+        }
+
+        $monthlyHours[$month][$entry->provider_id] += $entry->duration;
+    }
+
+    // Populate Me vs Top data
+    foreach ($months as $month) {
+        if (!isset($monthlyHours[$month])) continue;
+
+        $meData[$month] = $monthlyHours[$month][$loggedInProviderId] ?? 0;
+        $topData[$month] = max($monthlyHours[$month]);
+    }
+
+    // Last month & prior month values
+    $lastMonthKey = date('Y-m', strtotime('-1 month'));
+    $priorMonthKey = date('Y-m', strtotime('-2 month'));
+
+    // This year data
+    $thisYearStart = strtotime(date('Y-01-01'));
+    $thisYearEntries = TimeEntry::find()
+        ->where(['>=', 'start_time', $thisYearStart])
+        ->all();
+
+    $thisYearMe = 0;
+    $thisYearTopMap = [];
+
+    foreach ($thisYearEntries as $entry) {
+        if ($entry->provider_id == $loggedInProviderId) {
+            $thisYearMe += $entry->duration;
+        }
+
+        if (!isset($thisYearTopMap[$entry->provider_id])) {
+            $thisYearTopMap[$entry->provider_id] = 0;
+        }
+
+        $thisYearTopMap[$entry->provider_id] += $entry->duration;
+    }
+
+    // Last year data
+    $lastYearStart = strtotime(date('Y-01-01', strtotime('-1 year')));
+    $lastYearEnd = strtotime(date('Y-12-31', strtotime('-1 year')));
+
+    $lastYearEntries = TimeEntry::find()
+        ->where(['between', 'start_time', $lastYearStart, $lastYearEnd])
+        ->all();
+
+    $lastYearMe = 0;
+    $lastYearTopMap = [];
+
+    foreach ($lastYearEntries as $entry) {
+        if ($entry->provider_id == $loggedInProviderId) {
+            $lastYearMe += $entry->duration;
+        }
+
+        if (!isset($lastYearTopMap[$entry->provider_id])) {
+            $lastYearTopMap[$entry->provider_id] = 0;
+        }
+
+        $lastYearTopMap[$entry->provider_id] += $entry->duration;
+    }
+
+    return [
+        'labels' => json_encode($chartLabels),
+        'data' => json_encode([
+            [
+                'label' => 'Me',
+                'data' => array_values($meData),
+                'borderColor' => 'rgba(75, 192, 192, 1)',
+                'fill' => false,
+                'tension' => 0.3
+            ],
+            [
+                'label' => 'Top Performer',
+                'data' => array_values($topData),
+                'borderColor' => 'rgba(255, 99, 132, 1)',
+                'fill' => false,
+                'tension' => 0.3
+            ]
+        ]),
+        'tableData' => [
+            'lastMonth' => [
+                'me' => $meData[$lastMonthKey] ?? 0,
+                'top' => $topData[$lastMonthKey] ?? 0,
+            ],
+            'priorMonth' => [
+                'me' => $meData[$priorMonthKey] ?? 0,
+                'top' => $topData[$priorMonthKey] ?? 0,
+            ],
+            'thisYear' => [
+                'me' => $thisYearMe,
+               'top' => !empty($thisYearTopMap) ? max($thisYearTopMap) : 0,
+
+            ],
+            'lastYear' => [
+                'me' => $lastYearMe,
+                'top' => !empty($lastYearTopMap) ? max($lastYearTopMap) : 0,
+
+            ]
+        ]
+    ];
 }
+
+}
+
 
 
