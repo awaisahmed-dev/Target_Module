@@ -305,42 +305,46 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
     </div>
 </div>
 
-<div class="card mb-4">
-    <div class="card-header bg-primary text-white">
-        <strong>Comparative to Top Performer Provider (Total Hours)</strong>
+<?php if (!empty($providerPerformanceTableData)): ?>
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <strong>Comparative to Top Performer Provider (Total Hours)</strong>
+        </div>
+        <div class="card-body">
+            <canvas id="providerPerformanceChart" height="120"></canvas>
+
+            <hr>
+
+            <table class="table table-bordered mt-4 text-center">
+                <thead>
+                    <tr>
+                        <th>Last Month</th>
+                        <th>Prior Month</th>
+                        <th>This Year</th>
+                        <th>Last Year</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><?= round($providerPerformanceTableData['lastMonth']['me']) ?> Hrs / <?= round($providerPerformanceTableData['lastMonth']['top']) ?> Hrs</td>
+                        <td><?= round($providerPerformanceTableData['priorMonth']['me']) ?> Hrs / <?= round($providerPerformanceTableData['priorMonth']['top']) ?> Hrs</td>
+                        <td><?= round($providerPerformanceTableData['thisYear']['me']) ?> Hrs / <?= round($providerPerformanceTableData['thisYear']['top']) ?> Hrs</td>
+                        <td><?= round($providerPerformanceTableData['lastYear']['me']) ?> Hrs / <?= round($providerPerformanceTableData['lastYear']['top']) ?> Hrs</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
-    <div class="card-body">
-        <canvas id="providerPerformanceChart" height="120"></canvas>
 
-        <hr>
+    <script> 
+        window.providerPerformanceLabels = JSON.parse('<?= $providerPerformanceLabels ?>');
+        window.providerPerformanceDatasets = JSON.parse('<?= $providerPerformanceDatasets ?>');
 
-        <table class="table table-bordered mt-4 text-center">
-            <thead>
-                <tr>
-                    <th>Last Month</th>
-                    <th>Prior Month</th>
-                    <th>This Year</th>
-                    <th>Last Year</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><?= round($providerPerformanceTableData['lastMonth']['me']) ?> Hrs / <?= round($providerPerformanceTableData['lastMonth']['top']) ?> Hrs</td>
-                    <td><?= round($providerPerformanceTableData['priorMonth']['me']) ?> Hrs / <?= round($providerPerformanceTableData['priorMonth']['top']) ?> Hrs</td>
-                    <td><?= round($providerPerformanceTableData['thisYear']['me']) ?> Hrs / <?= round($providerPerformanceTableData['thisYear']['top']) ?> Hrs</td>
-                    <td><?= round($providerPerformanceTableData['lastYear']['me']) ?> Hrs / <?= round($providerPerformanceTableData['lastYear']['top']) ?> Hrs</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</div>
-<script>
-   window.providerPerformanceLabels = JSON.parse('<?= $providerPerformanceLabels ?>');
-    window.providerPerformanceDatasets = JSON.parse('<?= $providerPerformanceDatasets ?>');
+        console.log('Labels:', window.providerPerformanceLabels);
+        console.log('Datasets:', window.providerPerformanceDatasets);
+    </script>
+<?php endif; ?>
 
-    console.log('Labels:', window.providerPerformanceLabels);
-    console.log('Datasets:', window.providerPerformanceDatasets);
-</script>
 
 <?php \yii\widgets\Pjax::end() ?>
 

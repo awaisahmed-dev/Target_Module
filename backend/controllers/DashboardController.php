@@ -43,9 +43,24 @@ class DashboardController extends AdminDefaultController
         $clientChartData = (new class { use DashboardTrait; })->getClientChargeBreakdownChartData();
        
 
-        $loggedInProviderId = Yii::$app->user->identity->id;
+        $identity = Yii::$app->user;
 
-$providerPerformanceData = (new class { use DashboardTrait; })->getProviderPerformanceChartData($loggedInProviderId);
+        // Check if user is a provider
+        if (!$identity || $identity->role !== 'provider') {
+            // Optionally display a message or skip rendering the chart
+            $providerPerformanceTableData = [];
+            $providerPerformanceLabels = '[]';
+            $providerPerformanceDatasets = '[]';
+        } else {
+            $loggedInProviderId = $identity->id;
+        
+            $providerPerformanceData = (new class { use DashboardTrait; })->getProviderPerformanceChartData($loggedInProviderId);
+        
+            $providerPerformanceLabels = $providerPerformanceData['labels'];
+            $providerPerformanceDatasets = $providerPerformanceData['data'];
+            $providerPerformanceTableData = $providerPerformanceData['tableData'];
+        }
+        
         $activeClinicGroupCount = \backend\modules\timetrack\models\Client::find()
             ->where(['client.status' => 1])
             ->andWhere([
