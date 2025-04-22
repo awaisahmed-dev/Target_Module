@@ -126,12 +126,17 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
     </div>
 </div>
 
-<!-- Pending Time Entries Table -->
 <div class="card mb-4">
     <div class="card-header bg-primary text-white">
-        <h3 class="card-title">Pending Providers' Time Entries Data</h3>
+        <h3 class="card-title d-flex justify-content-between w-100">
+            <span>Pending Providers' Time Entries Data</span>
+            <!-- Collapsible Toggle Button -->
+            <button class="btn btn-sm btn-light" type="button" data-card-widget="collapse" aria-expanded="false">
+                <i class="fas fa-chevron-down"></i>
+            </button>
+        </h3>
     </div>
-    <div class="card-body">
+    <div class="card-body collapse">
         <?= GridView::widget([
             'dataProvider' => $pendingTimesheets,
             'columns' => [
@@ -153,7 +158,6 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
         ]); ?>
     </div>
 </div>
-
 <!-- Summary Financials -->
 <div class="row mb-4">
     <div class="col-md-6">
