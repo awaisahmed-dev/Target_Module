@@ -960,3 +960,23 @@ const clientCtx = document.getElementById('clientBreakdownChart')?.getContext('2
             console.error("Canvas element with ID 'providerPerformanceChart' not found.");
         }
     });
+
+
+    
+    $(document).ready(function() {
+        // Check if dashboard tabs exist on the page
+        if ($('#dashboardTabs').length > 0) {
+            // Handle tab clicks
+            $('#dashboardTabs a').on('click', function (e) {
+                e.preventDefault();
+                $(this).tab('show');
+            });
+            
+            // Refresh all charts when tab is shown to ensure proper rendering
+            $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+                setTimeout(function() {
+                    window.dispatchEvent(new Event('resize'));
+                }, 100);
+            });
+        }
+    });
