@@ -257,86 +257,96 @@ private function calculatePerformanceData($loggedInProviderId, $months)
         ->select(['provider_id', 'duration', 'start_time'])
         ->where(['>=', 'start_time', strtotime('-12 months')])
         ->all();
-        echo "<!-- Debug: Total TimeEntry records: {$entries} -->";
 
-    // Group hours per month per provider
-    $monthlyHours = [];
-    $providerTotalHours = []; // To track top performers overall
-    $meData = [];
-    
-    // Initialize meData for all months
+    // Debugging line to check how many records are fetched
+    echo "<!-- Debug: Total TimeEntry records: {$entries} -->";
+
+    // Initialize data structures
+    $monthlyHours = [];         // Store total hours per provider per month
+    $providerTotalHours = [];   // Store total hours per provider (overall), to determine top performers
+    $meData = [];               // Store monthly hours specifically for the logged-in provider
+
+    // Set up empty values for each month for the logged-in provider
     foreach ($months as $month) {
         $meData[$month] = 0;
     }
 
+    // Loop through all fetched entries
     foreach ($entries as $entry) {
-        $month = date('Y-m', strtotime($entry->start_time));
+        $month = date('Y-m', strtotime($entry->start_time)); // Get month in 'YYYY-MM' format
 
+        // Initialize month and provider slot if not already set
         if (!isset($monthlyHours[$month])) {
             $monthlyHours[$month] = [];
         }
-
         if (!isset($monthlyHours[$month][$entry->provider_id])) {
             $monthlyHours[$month][$entry->provider_id] = 0;
         }
 
+        // Add duration to the correct month and provider
         $monthlyHours[$month][$entry->provider_id] += $entry->duration;
-        
-        // Track total hours per provider for overall ranking
+
+        // Track total hours per provider for ranking
         if (!isset($providerTotalHours[$entry->provider_id])) {
             $providerTotalHours[$entry->provider_id] = 0;
         }
         $providerTotalHours[$entry->provider_id] += $entry->duration;
-        
-        // Update meData if this is the logged-in user
+
+        // Track the logged-in provider's data
         if ($entry->provider_id == $loggedInProviderId && isset($meData[$month])) {
             $meData[$month] += $entry->duration;
         }
     }
-    
-    // Find top 5 performers overall
+
+    // Sort providers by total hours in descending order
     arsort($providerTotalHours);
+
+    // Get the top 5 performers' IDs
     $topPerformerIds = array_keys(array_slice($providerTotalHours, 0, 5, true));
-    
-    // Initialize data structure for top performers
+
+    // Prepare monthly data for each top performer
     $topPerformersData = [];
     foreach ($topPerformerIds as $providerId) {
         $topPerformersData[$providerId] = [];
         foreach ($months as $month) {
-            $topPerformersData[$providerId][$month] = isset($monthlyHours[$month][$providerId]) ? 
-                $monthlyHours[$month][$providerId] : 0;
+            // Fill with 0 if no data exists
+            $topPerformersData[$providerId][$month] = isset($monthlyHours[$month][$providerId])
+                ? $monthlyHours[$month][$providerId]
+                : 0;
         }
     }
 
-    // Last month & prior month values
+    // Get keys for last and prior month
     $lastMonthKey = date('Y-m', strtotime('-1 month'));
     $priorMonthKey = date('Y-m', strtotime('-2 month'));
 
-    // Get provider names for labels
+    // Get provider names (labels for top performers)
     $providers = [];
     foreach ($topPerformerIds as $providerId) {
-        // Use the Provider model with title field
         $provider = Provider::find()
-            ->select(['id', 'title'])
+            ->select(['id', 'title']) // Only fetch what's needed
             ->where(['id' => $providerId])
             ->asArray()
             ->one();
-        
+
         if ($provider) {
             $providers[$providerId] = $provider;
         }
     }
 
-    // This year data calculations
+    // ========== THIS YEAR DATA ==========
     $thisYearStart = strtotime(date('Y-01-01'));
     $thisYearEntries = TimeEntry::find()
         ->where(['>=', 'start_time', $thisYearStart])
         ->all();
-        Yii::debug("Total entries found: " . count($entries));
-        Yii::debug("Providers with data: " . json_encode(array_keys($providerTotalHours)));
+
+    Yii::debug("Total entries found: " . count($entries));
+    Yii::debug("Providers with data: " . json_encode(array_keys($providerTotalHours)));
+
     $thisYearMe = 0;
     $thisYearTopMap = [];
 
+    // Loop for this year's data
     foreach ($thisYearEntries as $entry) {
         if ($entry->provider_id == $loggedInProviderId) {
             $thisYearMe += $entry->duration;
@@ -349,7 +359,7 @@ private function calculatePerformanceData($loggedInProviderId, $months)
         $thisYearTopMap[$entry->provider_id] += $entry->duration;
     }
 
-    // Last year data
+    // ========== LAST YEAR DATA ==========
     $lastYearStart = strtotime(date('Y-01-01', strtotime('-1 year')));
     $lastYearEnd = strtotime(date('Y-12-31', strtotime('-1 year')));
 
@@ -360,6 +370,7 @@ private function calculatePerformanceData($loggedInProviderId, $months)
     $lastYearMe = 0;
     $lastYearTopMap = [];
 
+    // Loop for last year's data
     foreach ($lastYearEntries as $entry) {
         if ($entry->provider_id == $loggedInProviderId) {
             $lastYearMe += $entry->duration;
@@ -371,35 +382,39 @@ private function calculatePerformanceData($loggedInProviderId, $months)
 
         $lastYearTopMap[$entry->provider_id] += $entry->duration;
     }
-    
-    // Return complete performance data
+
+    // Return all calculated data in a structured array
     return [
-        'meData' => $meData,
-        'topPerformersData' => $topPerformersData,
-        'topPerformerIds' => $topPerformerIds,
-        'providers' => $providers,
-        'monthly' => $monthlyHours,
-        'lastUpdated' => date('Y-m-d H:i:s'),
-        'tableData' => [
+        'meData' => $meData,                         // Monthly data for logged-in user
+        'topPerformersData' => $topPerformersData,   // Monthly data for top performers
+        'topPerformerIds' => $topPerformerIds,       // Top 5 provider IDs
+        'providers' => $providers,                   // Top performer provider names
+        'monthly' => $monthlyHours,                  // Raw grouped data (month > provider > hours)
+        'lastUpdated' => date('Y-m-d H:i:s'),        // Timestamp for UI to know when data was fetched
+        'tableData' => [                             // Summary table for quick comparison
             'lastMonth' => [
                 'me' => $meData[$lastMonthKey] ?? 0,
-                'top' => !empty($monthlyHours[$lastMonthKey]) ? max(array_map(function($hours) {
-                    return empty($hours) ? 0 : max($hours);
-                }, [$monthlyHours[$lastMonthKey] ?? []])) : 0,
+                'top' => !empty($monthlyHours[$lastMonthKey]) 
+                    ? max($monthlyHours[$lastMonthKey]) 
+                    : 0,
             ],
             'priorMonth' => [
                 'me' => $meData[$priorMonthKey] ?? 0,
-                'top' => !empty($monthlyHours[$priorMonthKey]) ? max(array_map(function($hours) {
-                    return empty($hours) ? 0 : max($hours);
-                }, [$monthlyHours[$priorMonthKey] ?? []])) : 0,
+                'top' => !empty($monthlyHours[$priorMonthKey]) 
+                    ? max($monthlyHours[$priorMonthKey]) 
+                    : 0,
             ],
             'thisYear' => [
                 'me' => $thisYearMe,
-                'top' => !empty($thisYearTopMap) ? max($thisYearTopMap) : 0,
+                'top' => !empty($thisYearTopMap) 
+                    ? max($thisYearTopMap) 
+                    : 0,
             ],
             'lastYear' => [
                 'me' => $lastYearMe,
-                'top' => !empty($lastYearTopMap) ? max($lastYearTopMap) : 0,
+                'top' => !empty($lastYearTopMap) 
+                    ? max($lastYearTopMap) 
+                    : 0,
             ]
         ]
     ];
@@ -410,18 +425,24 @@ private function calculatePerformanceData($loggedInProviderId, $months)
  */
 private function savePerformanceDataToCache($key, $data)
 {
+    // Try to find existing cache record by key
     $model = KeyStorageItem::findOne(['key' => $key]);
+    
+    // If no record exists, create a new KeyStorageItem model
     if (!$model) {
         $model = new KeyStorageItem();
         $model->key = $key;
     }
     
+    // Save the performance data as a JSON-encoded string
     $model->value = json_encode($data);
     $model->save();
     
-    // Also save a historical record
+    // Save a historical snapshot under a key like 'performance_history_2025-04'
     $historicalKey = 'performance_history_' . date('Y-m');
-    $historyModel =KeyStorageItem::findOne(['key' => $historicalKey]);
+    $historyModel = KeyStorageItem::findOne(['key' => $historicalKey]);
+    
+    // Only save history once per month if it doesn't already exist
     if (!$historyModel) {
         $historyModel = new KeyStorageItem();
         $historyModel->key = $historicalKey;
@@ -431,58 +452,69 @@ private function savePerformanceDataToCache($key, $data)
 }
 
 /**
- * Format performance data for chart display
+ * Prepares performance data for chart rendering.
+ *
+ * @param array $performanceData      Data returned from calculatePerformanceData()
+ * @param array $chartLabels          X-axis labels (months like ['2024-05', '2024-06', ...])
+ * @param int $loggedInProviderId     Currently logged-in provider ID to highlight "Me"
+ * @return array                      Formatted labels and datasets for use in Chart.js
  */
 private function formatPerformanceData($performanceData, $chartLabels, $loggedInProviderId)
 {
     $datasets = [];
+    
+    // Define a set of color codes to use for each line in the chart
     $colors = [
-        'rgba(75, 192, 192, 1)',  // For "Me"
-        'rgba(255, 99, 132, 1)',
-        'rgba(54, 162, 235, 1)',
-        'rgba(255, 206, 86, 1)',
-        'rgba(153, 102, 255, 1)',
-        'rgba(255, 159, 64, 1)'
+        'rgba(75, 192, 192, 1)',  // Teal-ish (for Me)
+        'rgba(255, 99, 132, 1)',  // Red
+        'rgba(54, 162, 235, 1)',  // Blue
+        'rgba(255, 206, 86, 1)',  // Yellow
+        'rgba(153, 102, 255, 1)', // Purple
+        'rgba(255, 159, 64, 1)'   // Orange
     ];
     
-    // Add my data
+    // Add dataset for "Me" (current provider)
     $datasets[] = [
         'label' => 'Me',
-        'data' => array_values($performanceData['meData']),
-        'borderColor' => $colors[0],
-        'backgroundColor' => 'rgba(75, 192, 192, 0.2)',
+        'data' => array_values($performanceData['meData']), // Values over months
+        'borderColor' => $colors[0],                        // Use the first color
+        'backgroundColor' => 'rgba(75, 192, 192, 0.2)',     // Semi-transparent fill
         'fill' => false,
-        'tension' => 0.3
+        'tension' => 0.3                                    // Smooth curves
     ];
     
-    // Add top performers
-    $colorIndex = 1;
+    $colorIndex = 1; // Start from second color for other providers
+
+    // Add datasets for top 5 performers excluding the current provider
     foreach ($performanceData['topPerformerIds'] as $providerId) {
-        // Skip if this is the logged-in provider (already shown as "Me")
+        // Skip current provider to avoid duplicate display
         if ($providerId == $loggedInProviderId) {
             continue;
         }
         
+        // Get the provider's display name (or fallback if missing)
         $providerName = isset($performanceData['providers'][$providerId]['title']) 
             ? $performanceData['providers'][$providerId]['title'] 
             : 'Provider #' . $providerId;
-            
+        
+        // Add each top provider's data to the chart
         $datasets[] = [
             'label' => $providerName,
             'data' => array_values($performanceData['topPerformersData'][$providerId]),
-            'borderColor' => $colors[$colorIndex % count($colors)],
-            'backgroundColor' => 'rgba(0, 0, 0, 0)',
+            'borderColor' => $colors[$colorIndex % count($colors)], // Rotate colors
+            'backgroundColor' => 'rgba(0, 0, 0, 0)', // Transparent fill
             'fill' => false,
             'tension' => 0.3
         ];
         
-        $colorIndex++;
+        $colorIndex++; // Move to next color
     }
     
+    // Return formatted labels and datasets for use in front-end chart rendering
     return [
-        'labels' => json_encode($chartLabels),
-        'data' => json_encode($datasets),
-        'tableData' => $performanceData['tableData']
+        'labels' => json_encode($chartLabels), // Months on x-axis
+        'data' => json_encode($datasets),      // All lines on chart
+        'tableData' => $performanceData['tableData'] // Summary stats for table
     ];
 }
 }
