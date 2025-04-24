@@ -216,11 +216,29 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
                         </div>
                     </div>
 
+                    <pre>
+Debug Info:
+providerPerformanceLabels = <?= htmlspecialchars($providerPerformanceLabels) ?>
+providerPerformanceDatasets = <?= htmlspecialchars($providerPerformanceDatasets) ?>
+</pre>
                     <?php if (!empty($providerPerformanceTableData)): ?>
                         <div class="card shadow-sm mt-4">
                             <div class="card-header bg-gradient-primary text-white">
                                 <strong>Comparative to Top Performer Provider (Total Hours)</strong>
                             </div>
+                            <?php if (Yii::$app->user->role =='trackAdmin'): ?>
+                        <div class="card-tools">
+                    <?= Html::a('<i class="fas fa-sync"></i> Refresh Data', ['refresh-performance-cache'], [
+                        'class' => 'btn btn-sm btn-primary',
+                        'data' => [
+                            'confirm' => 'Are you sure you want to refresh the performance cache?',
+                            'method' => 'post',
+                        ],
+                    ]) 
+                  
+                    ?>
+                </div>
+                <?php endif; ?>
                             <div class="card-body">
                                 <canvas id="providerPerformanceChart" height="120"></canvas>
 
