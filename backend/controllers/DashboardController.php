@@ -14,6 +14,7 @@ use \backend\modules\timetrack\models\DuePayments;
 use \backend\modules\timetrack\models\Credentials;
 use yii\db\Expression;
 use common\components\DashboardTrait;
+use common\models\KeyStorageItem;
 
 /**
  * Description of DashboardController
@@ -22,7 +23,21 @@ use common\components\DashboardTrait;
  */
 class DashboardController extends AdminDefaultController
 {
+    
     use DashboardTrait;
+   
+
+// Add a command to refresh cache if needed
+// Could be used in console controller or as an action
+public function actionRefreshPerformanceCache()
+{
+    if (Yii::$app->user->can('admin')) {
+        $dashboardHelper = new class { use DashboardTrait; };
+        $dashboardHelper->getProviderPerformanceChartData(Yii::$app->user->id, true); // Force refresh
+        Yii::$app->session->setFlash('success', 'Performance data cache has been refreshed.');
+    }
+    return $this->redirect(['index']);
+}
     public $layout = 'common';
     //    public $freeAccess = true;
     protected $courseArray = array();
@@ -40,6 +55,33 @@ class DashboardController extends AdminDefaultController
 
         $chartData = (new class { use DashboardTrait; })->getFeeBreakdownChartData();
         $clientChartData = (new class { use DashboardTrait; })->getClientChargeBreakdownChartData();
+       
+        $identity = Yii::$app->user;
+    $isAdmin = $identity->role=='trackAdmin';
+    echo "<!-- Debug: User ID: {$identity->id}, Role: {$identity->role}, IsAdmin: " . ($isAdmin ? 'true' : 'false') . " -->";
+    // Default values
+    $providerPerformanceTableData = [];
+    $providerPerformanceLabels = '[]';
+    $providerPerformanceDatasets = '[]';
+    
+    if (!$identity || $identity->role !== 'provider' && !$isAdmin) {
+        // Not a provider or admin, skip rendering chart
+    } else {
+        $loggedInProviderId = $identity->id;
+        
+        $dashboardHelper = new class { use DashboardTrait; };
+        
+        // Force refresh of data if admin
+        $forceRefresh = $isAdmin;
+        $providerPerformanceData = $dashboardHelper->getProviderPerformanceChartData($loggedInProviderId, $forceRefresh);
+        
+        $providerPerformanceLabels = $providerPerformanceData['labels'];
+        $providerPerformanceDatasets = $providerPerformanceData['data'];
+        $providerPerformanceTableData = $providerPerformanceData['tableData'];
+        Yii::debug("Provider Performance Labels: " . $providerPerformanceLabels);
+Yii::debug("Provider Performance Datasets: " . $providerPerformanceDatasets);
+    }
+    
         $activeClinicGroupCount = \backend\modules\timetrack\models\Client::find()
             ->where(['client.status' => 1])
             ->andWhere([
@@ -377,6 +419,9 @@ $timesheetChartLabels = [];
     'timesheetChartLabels' => $timesheetChartLabels,
         'timesheetChartData' => $timesheetChartData,
         'priorMonthTotal' => $priorMonthTotal,
+       'providerPerformanceLabels' => $providerPerformanceLabels,
+        'providerPerformanceDatasets' => $providerPerformanceDatasets,
+        'providerPerformanceTableData' => $providerPerformanceTableData,
         ]);
     }
 

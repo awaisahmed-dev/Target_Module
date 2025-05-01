@@ -923,3 +923,192 @@ const clientCtx = document.getElementById('clientBreakdownChart')?.getContext('2
             }
         });
     }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const ctx = document.getElementById('providerPerformanceChart');
+        if (ctx) {
+            console.log("Chart element found");
+            
+            // Check if data variables exist
+            if (typeof window.providerPerformanceLabels === 'undefined' || 
+                typeof window.providerPerformanceDatasets === 'undefined') {
+                console.error("Chart data is undefined");
+                return;
+            }
+            
+            // Log the raw data for debugging
+            console.log("Raw labels:", window.providerPerformanceLabels);
+            console.log("Raw datasets:", window.providerPerformanceDatasets);
+            
+            // Parse JSON data if it's in string format
+            let parsedLabels;
+            let parsedDatasets;
+            
+            try {
+                parsedLabels = typeof window.providerPerformanceLabels === 'string' 
+                    ? JSON.parse(window.providerPerformanceLabels) 
+                    : window.providerPerformanceLabels;
+                
+                parsedDatasets = typeof window.providerPerformanceDatasets === 'string' 
+                    ? JSON.parse(window.providerPerformanceDatasets) 
+                    : window.providerPerformanceDatasets;
+                
+                // Log the parsed data
+                console.log("Parsed labels:", parsedLabels);
+                console.log("Parsed datasets:", parsedDatasets);
+                
+                // Check if we have actual data to display
+                if (!parsedLabels || !parsedLabels.length || !parsedDatasets || !parsedDatasets.length) {
+                    console.warn("No data available for chart");
+                    const noDataMessage = document.createElement('div');
+                    noDataMessage.className = 'alert alert-info mt-3';
+                    noDataMessage.textContent = 'No performance data available to display.';
+                    ctx.parentNode.insertBefore(noDataMessage, ctx);
+                    ctx.style.display = 'none';
+                    return;
+                }
+            } catch (error) {
+                console.error("Error parsing chart data:", error);
+                return;
+            }
+            
+            // Create the chart
+            const chart = new Chart(ctx.getContext('2d'), {
+                type: 'line',
+                data: {
+                    labels: parsedLabels,
+                    datasets: parsedDatasets
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false,
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += Math.round(context.parsed.y) + ' hrs';
+                                    }
+                                    return label;
+                                }
+                            }
+                        },
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                // Highlight "Me" in the legend
+                                generateLabels: function(chart) {
+                                    const defaultLabels = Chart.defaults.plugins.legend.labels.generateLabels(chart);
+                                    
+                                    defaultLabels.forEach(label => {
+                                        if (label.text === 'Me') {
+                                            label.fontStyle = 'bold';
+                                        }
+                                    });
+                                    
+                                    return defaultLabels;
+                                }
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Provider Performance Comparison'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function (value) {
+                                    return value + ' hrs';
+                                }
+                            },
+                            title: {
+                                display: true,
+                                text: 'Hours'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Month'
+                            }
+                        }
+                    },
+                    interaction: {
+                        mode: 'nearest',
+                        axis: 'x',
+                        intersect: false
+                    }
+                }
+            });
+            
+            // Add a toggle button to show/hide specific providers
+            const chartContainer = document.querySelector('.chart-container') || ctx.parentNode;
+            if (chartContainer && parsedDatasets) {
+                const toggleContainer = document.createElement('div');
+                toggleContainer.className = 'provider-toggles mt-3';
+                toggleContainer.innerHTML = '<h5>Toggle Providers</h5>';
+                
+                parsedDatasets.forEach((dataset, index) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'btn btn-sm m-1 active';
+                    btn.style.backgroundColor = dataset.borderColor;
+                    btn.style.color = '#fff';
+                    btn.textContent = dataset.label;
+                    btn.dataset.index = index;
+                    
+                    // Make "Me" button stand out
+                    if (dataset.label === 'Me') {
+                        btn.style.fontWeight = 'bold';
+                        btn.style.borderWidth = '2px';
+                    }
+                    
+                    btn.addEventListener('click', function() {
+                        const datasetIndex = parseInt(this.dataset.index);
+                        
+                        const isDatasetVisible = chart.isDatasetVisible(datasetIndex);
+                        
+                        if (isDatasetVisible) {
+                            chart.hide(datasetIndex);
+                            this.classList.remove('active');
+                            this.style.opacity = '0.5';
+                        } else {
+                            chart.show(datasetIndex);
+                            this.classList.add('active');
+                            this.style.opacity = '1';
+                        }
+                    });
+                    
+                    toggleContainer.appendChild(btn);
+                });
+                
+                chartContainer.appendChild(toggleContainer);
+            }
+        } else {
+            console.error("Canvas element with ID 'providerPerformanceChart' not found.");
+        }
+    });
+    
+    $(document).ready(function() {
+        // Check if dashboard tabs exist on the page
+        if ($('#dashboardTabs').length > 0) {
+            // Handle tab clicks
+            $('#dashboardTabs a').on('click', function (e) {
+                e.preventDefault();
+                $(this).tab('show');
+            });
+            
+            // Refresh all charts when tab is shown to ensure proper rendering
+            $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+                setTimeout(function() {
+                    window.dispatchEvent(new Event('resize'));
+                }, 100);
+            });
+        }
+    });
