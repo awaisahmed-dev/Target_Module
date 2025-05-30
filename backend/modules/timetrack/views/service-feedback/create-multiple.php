@@ -111,7 +111,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         <b> Cancelled Pts. </b>
                     </div>
                     <div class="col-md-1">
-                        <b> Un Utilized Time. </b>
+                        <b> Un Utilized Units. </b>
                     </div>
                     
                 </div>   
