@@ -163,6 +163,8 @@ public static function getPriorityOptions()
               $this->organization_id = Yii::$app->user->organization->id;
             if(!isset($this->logged_by) && $insert)
               $this->logged_by = Yii::$app->user->id;
+            if(!isset($this->assigned_to) && $insert)
+              $this->assigned_to = "";
 
         }
 
