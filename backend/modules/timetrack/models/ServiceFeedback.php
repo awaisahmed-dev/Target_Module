@@ -82,6 +82,7 @@ class ServiceFeedback extends \yii\db\ActiveRecord
             'new_patients' => 'New Patients',
             'follow_up' => 'Follow Up',
             'no_show' => 'No Show',
+            'unutilized_time' => 'Unutilized Units', //changed lable as requested by PMPI staff
             'details' => 'Details',
             'is_private' => 'Is Private',
             'status' => 'Status',
