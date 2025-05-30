@@ -471,13 +471,14 @@ $logEntries[] = [
                                     'label' => Yii::t('backend', 'Articles'),
                                     'url' => ['/content/article/index'],
                                     'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
-                                    'active' => Yii::$app->controller->id === 'article',
+                                    'active' => Yii::$app->controller->id === 'article'
                                 ],
                                 [
                                     'label' => Yii::t('backend', 'Categories'),
                                     'url' => ['/content/category/index'],
                                     'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
                                     'active' => Yii::$app->controller->id === 'category',
+                                    'visible' => Yii::$app->user->role === 'trackAdmin',
                                 ],
                             ],
                             // 'visible' => Yii::$app->user->can('administrator'),
