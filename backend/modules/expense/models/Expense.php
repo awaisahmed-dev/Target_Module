@@ -148,8 +148,8 @@ class Expense extends \yii\db\ActiveRecord
         
         if (parent::beforeSave($insert)) {
             
-            // if(!isset($this->organization_id) && $insert)
-            //   $this->organization_id = Yii::$app->user->organization->id;
+            if(!isset($this->organization_id) && $insert)
+              $this->organization_id = Yii::$app->user->organization->id;
             if(!isset($this->expense_report_by_user) && $insert)
               $this->expense_report_by_user = Yii::$app->user->id;
 
