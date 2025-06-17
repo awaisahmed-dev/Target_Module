@@ -5,7 +5,10 @@ use webvimark\modules\UserManagement\components\GhostHtml;
 use yii\grid\GridView;
 use backend\modules\timetrack\models\Provider;
 use yii\helpers\ArrayHelper;
-
+use webvimark\extensions\GridPageSize\GridPageSize;
+use yii\helpers\Url;
+use yii\widgets\Pjax;
+use kartik\datetime\DateTimePicker;
 /**
  * @var yii\web\View $this
  * @var backend\modules\timetrack\models\search\ServiceFeedbackSearch $searchModel
@@ -41,7 +44,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 'tableOptions' => [
                     'class' => ['table', 'text-nowrap', 'table-striped', 'table-bordered', 'mb-0'],
                 ],
-                'id'=>'progress-feedback-entry-grid',
+                'id'=>'service-feedback-grid',
                 'dataProvider' => $dataProvider,
                 'filterModel' => $searchModel,
                 'columns' => [

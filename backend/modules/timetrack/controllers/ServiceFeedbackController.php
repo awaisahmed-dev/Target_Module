@@ -24,7 +24,7 @@ class ServiceFeedbackController extends AdminDefaultController
 {
     use MultipleScheduleTrait;
     public $thisSchedules;
-    public $freeAccessActions = ['create-multiple', 'report'];
+    public $freeAccessActions = ['create-multiple', 'report', 'grid-page-size'];
 
     /** @inheritdoc */
     public function behaviors()

@@ -56,7 +56,7 @@ use yii\bootstrap4\ActiveForm;
                     </div>
                 </div> <!-- End row -->
 
-                <div class="form-group">
+                <div class="card-footer form-group">
     <?php echo Html::submitButton(Yii::t('backend', 'Filter'), ['class' => 'btn btn-primary', 'style' => 'margin-left: 15px;']) ?>
     <?php echo Html::a('Reset', ['index'], ['class' => 'btn btn-secondary']) ?>
 </div>
