@@ -56,6 +56,12 @@ class ServiceFeedbackSearch extends ServiceFeedback
             'query' => $query,
             'sort'=>['defaultOrder'=>['id'=>SORT_DESC,],]
         ]);
+        
+        if(Yii::$app->request->get('_month') != null){
+            $query->andWhere(new \yii\db\Expression('DATE_FORMAT(time_entry_date, "%m") = :month'), [
+            ':month' => str_pad(Yii::$app->request->get('_month'), 2, '0', STR_PAD_LEFT),
+        ]);
+        }
        
         if (!($this->load($params) && $this->validate())) {
             return $dataProvider;
@@ -67,9 +73,8 @@ class ServiceFeedbackSearch extends ServiceFeedback
         if ($this->updated_at !== null) {
             $query->andFilterWhere(['between', 'updated_at', $this->updated_at, $this->updated_at + 3600 * 24]);
         }
-        $query->andWhere(new \yii\db\Expression('DATE_FORMAT(time_entry_date, "%m") = :month'), [
-            ':month' => str_pad(Yii::$app->request->get('_month'), 2, '0', STR_PAD_LEFT),
-        ]);
+        
+        
         
         
         $query->andFilterWhere([

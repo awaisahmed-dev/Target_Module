@@ -5,6 +5,7 @@ namespace backend\modules\timetrack\controllers;
 use Yii;
 use backend\modules\timetrack\models\MultipleScheduleTrait;
 use backend\modules\timetrack\models\Provider;
+use backend\modules\general_options\models\Location;
 use backend\modules\timetrack\models\Contract;
 use backend\modules\timetrack\models\Schedule;
 use backend\modules\timetrack\models\TimeEntry;
@@ -41,41 +42,25 @@ class ServiceFeedbackController extends Controller
      * Lists all ServiceFeedback models.
      * @return mixed
      */
-    public function actionIndex()
-{
-    $searchModel = new ServiceFeedbackSearch();  // Initialize the search model
-    $query = ServiceFeedback::find();
-    $month = Yii::$app->request->get('_month');
-    $year = Yii::$app->request->get('_year');
-    
-    if (!empty($month) && !empty($year)) {
-        $startDate = "$year-" . str_pad($month, 2, '0', STR_PAD_LEFT) . "-01";
-        $endDate = date('Y-m-t', strtotime($startDate));
-        $query->andWhere(['between', 'time_entry_date', $startDate, $endDate]);
-    } elseif (!empty($month)) {
-      
-        $query->andWhere(['MONTH(time_entry_date)' => $month]);
-    } elseif (!empty($year)) {
-      
-        $query->andWhere(['YEAR(time_entry_date)' => $year]);
-    }
-    // Log the generated SQL query
-    Yii::info($query->createCommand()->getRawSql(), 'application');
+    public function actionIndex($approval = NULL)
+    {
+        $searchModel = new ServiceFeedbackSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
-    // Now assign the search model to the data provider
-    $dataProvider = new \yii\data\ActiveDataProvider([
-        'query' => $query,
-        'pagination' => [
-            'pageSize' => 10, // Adjust as needed
-        ],
-    ]);
-    
-    // Render the index view with both the search model and data provider
-    return $this->render('index', [
-        'dataProvider' => $dataProvider,
-        'searchModel' => $searchModel,  // Pass the search model to the view
-    ]);
-}
+        if(Yii::$app->request->get('ServiceFeedbackSearch')['provider_id'] != null){
+            $provider = Provider::findOne(Yii::$app->request->get('ServiceFeedbackSearch')['provider_id']);
+            
+        }
+        if(Yii::$app->request->get('ServiceFeedbackSearch')['location_id'] != null){
+            $client = Location::findOne(Yii::$app->request->get('ServiceFeedbackSearch')['location_id']);
+        }
+        return $this->render('index', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'provider' => $provider,
+            'client' => $client
+        ]);
+    }
     
 
     /**
