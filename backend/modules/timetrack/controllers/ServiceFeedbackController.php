@@ -15,11 +15,12 @@ use backend\models\Model;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
+use webvimark\components\AdminDefaultController;
 
 /**
  * ServiceFeedbackController implements the CRUD actions for ServiceFeedback model.
  */
-class ServiceFeedbackController extends Controller
+class ServiceFeedbackController extends AdminDefaultController
 {
     use MultipleScheduleTrait;
     public $thisSchedules;

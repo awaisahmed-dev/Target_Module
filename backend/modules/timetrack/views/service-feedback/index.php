@@ -17,7 +17,9 @@ $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="service-feedback-index">
     <div class="card">
-        <div class="card-header">
+        <div class="card-header"> <div class="ml-2 mr-2 float-right">
+            <?=  webvimark\extensions\GridPageSize\GridPageSize::widget([        'pjaxId'=>'progress-feedback-grid-pjax', 'class'=>'float-right']) ?>
+            </div>  
         <?php if (!in_array(Yii::$app->user->role, ["provider", "finance-manager","client"])): ?>
 
             <?php echo GhostHtml::a('Create Service Feedback', ['create'], ['class' => 'btn btn-success']) ?>
@@ -25,8 +27,8 @@ $this->params['breadcrumbs'][] = $this->title;
             <?php endif; ?>
         </div>
 
-
-
+         
+         <?php yii\widgets\Pjax::begin([        'id'=>'progress-feedback-grid-pjax','timeout' => 5000 ]) ?>   
 
         <div class="card-body p-0">
             <?php echo $this->render('_search', ['model' => $searchModel]); ?>
@@ -39,6 +41,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 'tableOptions' => [
                     'class' => ['table', 'text-nowrap', 'table-striped', 'table-bordered', 'mb-0'],
                 ],
+                'id'=>'progress-feedback-entry-grid',
                 'dataProvider' => $dataProvider,
                 'filterModel' => $searchModel,
                 'columns' => [
@@ -146,5 +149,6 @@ $this->params['breadcrumbs'][] = $this->title;
         <div class="card-footer">
             <?php echo getDataProviderSummary($dataProvider) ?>
         </div>
+        <?php yii\widgets\Pjax::end() ?>
     </div>
 </div>

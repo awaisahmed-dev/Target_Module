@@ -54,6 +54,7 @@ class ServiceFeedbackSearch extends ServiceFeedback
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            'pagination' => ['pageSize' => Yii::$app->request->cookies->getValue('_grid_page_size', 30),],
             'sort'=>['defaultOrder'=>['id'=>SORT_DESC,],]
         ]);
         
