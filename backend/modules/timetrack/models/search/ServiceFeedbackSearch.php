@@ -21,7 +21,7 @@ class ServiceFeedbackSearch extends ServiceFeedback
     public function rules()
     {
         return [
-            [['id', 'organization_id', 'provider_id', 'time_entry_id', 'scheduled_patients', 'new_patients', 'follow_up', 'no_show', 'canceled_patients', 'unutilized_time', 'is_private', 'status', 'created_by', 'updated_by'], 'integer'],
+            [['id', 'organization_id', 'location_id', 'provider_id', 'time_entry_id', 'scheduled_patients', 'new_patients', 'follow_up', 'no_show', 'canceled_patients', 'unutilized_time', 'is_private', 'status', 'created_by', 'updated_by'], 'integer'],
             [[ 'created_at', 'updated_at'], 'filter', 'filter' => 'strtotime', 'skipOnEmpty' => true],
             [['created_at', 'updated_at'], 'default', 'value' => null],
             [['time_entry_date', 'details','time_entry_month', 'status'], 'safe'],
@@ -81,6 +81,7 @@ class ServiceFeedbackSearch extends ServiceFeedback
         $query->andFilterWhere([
             'id' => $this->id,
             'organization_id' => $this->organization_id,
+            'location_id' => $this->location_id,
             'provider_id' => $this->provider_id,
             'time_entry_id' => $this->time_entry_id,
             'time_entry_date' => $this->time_entry_date,

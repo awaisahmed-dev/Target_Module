@@ -4,6 +4,7 @@ use yii\helpers\Html;
 use webvimark\modules\UserManagement\components\GhostHtml;
 use yii\grid\GridView;
 use backend\modules\timetrack\models\Provider;
+use backend\modules\general_options\models\Location;
 use yii\helpers\ArrayHelper;
 use webvimark\extensions\GridPageSize\GridPageSize;
 use yii\helpers\Url;
@@ -51,6 +52,12 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['class' => 'yii\grid\SerialColumn'],
                     'id',
                     [
+                        'attribute' => 'location_id',
+                        'value' => function($model) { return $model->location->name; },
+                        // 'visible'=> Yii::$app->user->role != "provider",
+                        'filter' => ArrayHelper::map(Location::find()->all(), 'id', 'name'),
+                    ],
+                    [
                         'attribute' => 'provider_id',
                         'value' => function($model) { return $model->provider->title; },
                         'visible'=> Yii::$app->user->role != "provider",
@@ -60,6 +67,15 @@ $this->params['breadcrumbs'][] = $this->title;
                     'scheduled_patients',
                     'new_patients',
                     'follow_up',
+                    [
+                        'attribute'=> 'no_show_new', 
+                        'value' => function($model) { 
+                            if ($model->new_patients > 0) {
+                                return $model->no_show_new . " (" . round($model->no_show_new * 100 / $model->new_patients, 2) . "%)";
+                            }
+                            return $model->no_show_new . " (N/A)";
+                        }
+                    ],
                     [
                         'attribute'=> 'no_show', 
                         'value' => function($model) { 

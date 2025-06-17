@@ -6,6 +6,7 @@ use Yii;
 use yii\behaviors\BlameableBehavior;
 use yii\behaviors\SluggableBehavior;
 use yii\behaviors\TimestampBehavior;
+use backend\modules\general_options\models\Location;
 
 /**
  * This is the model class for table "service_feedback".
@@ -112,6 +113,15 @@ class ServiceFeedback extends \yii\db\ActiveRecord
     public function getProvider()
     {
         return $this->hasOne(Provider::className(), ['id' => 'provider_id']);
+    }
+    /**
+     * Gets query for [[Location]].
+     *
+     * @return \yii\db\ActiveQuery|\backend\modules\timetrack\models\query\ProviderQuery
+     */
+    public function getLocation()
+    {
+        return $this->hasOne(Location::className(), ['id' => 'location_id']);
     }
 
     /**
