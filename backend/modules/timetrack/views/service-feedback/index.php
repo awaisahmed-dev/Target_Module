@@ -64,6 +64,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         'filter' => ArrayHelper::map(Provider::find()->all(), 'id', 'title'),
                     ],
                     'time_entry_date:date',
+                    'duration',
                     'scheduled_patients',
                     'new_patients',
                     'follow_up',

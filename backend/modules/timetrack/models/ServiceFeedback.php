@@ -79,6 +79,7 @@ class ServiceFeedback extends \yii\db\ActiveRecord
             'organization_id' => 'Organization ID',
             'provider_id' => 'Provider ID',
             'time_entry_id' => 'Time Entry ID',
+            'duration' => 'Hrs Worked',
             'time_entry_date' => 'Time Entry Date',
             'scheduled_patients' => 'Scheduled Patients',
             'new_patients' => 'New Patients',
