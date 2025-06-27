@@ -79,7 +79,7 @@ use backend\modules\UserManagement\models\iUser as User;
 </div>
 </div>
 
-                <?php echo $form->field($model, 'provider_fee')->hiddenInput(['id' => 'provider-fee'])->label(false) ?>
+                <?php echo $form->field($model, 'provider_fee')->textInput(['id' => 'provider-fee'])->hint('Leave Blank to follow contract type defaults.')//->label(false) ?>
 
                 
 
@@ -132,7 +132,7 @@ use backend\modules\UserManagement\models\iUser as User;
 
     
                 
-                <?php echo $form->field($model, 'client_charges')->hiddenInput(['id' => 'client-charges'])->label(false) ?>
+                <?php echo $form->field($model, 'client_charges')->textInput(['id' => 'client-charges'])->hint('Leave Blank to follow contract type defaults.')//->label(false) ?>
                 <?php echo $form->field($model, 'currency')->hiddenInput()->label(false)?>
                 <?php echo $form->field($model, 'start_date')->widget(
     DateTimePicker::class,

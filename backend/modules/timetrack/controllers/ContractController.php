@@ -84,7 +84,7 @@ class ContractController extends Controller
             $provider = Provider::findOne($model->provider_id);
             
             // Check if the client exists and assign client charges based on type
-            if ($client !== null) {
+            if ($client !== null and $model->client_charges == null) {
                 if ($model->type == 0) {
                     $model->client_charges = $client->per_hour_charge;
                 } elseif ($model->type == 1) {
@@ -135,7 +135,7 @@ class ContractController extends Controller
             $provider = Provider::findOne($model->provider_id);
     
             // Check if the client exists and set the client charges based on type
-            if ($client !== null) {
+            if ($client !== null and $model->client_charges == null) {
                 if ($model->type == 0) {
                     $model->client_charges = $client->per_hour_charge;
                 } elseif ($model->type == 1) {
