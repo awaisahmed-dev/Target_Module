@@ -52,7 +52,7 @@ class ArticleSearch extends Article
 
         $query->andFilterWhere([
             'id' => $this->id,
-            'slug' => $this->slug,
+            // 'slug' => $this->slug,
             'created_by' => $this->created_by,
             'category_id' => $this->category_id,
             'updated_by' => $this->updated_by,
@@ -71,7 +71,8 @@ class ArticleSearch extends Article
             $query->andFilterWhere(['between', 'updated_at', $this->updated_at, $this->updated_at + 3600 * 24]);
         }
 
-        $query->andFilterWhere(['like', 'slug', $this->slug])
+        $query
+            ->andFilterWhere(['like', 'slug', $this->slug])
             ->andFilterWhere(['like', 'title', $this->title])
             ->andFilterWhere(['like', 'body', $this->body]);
 
