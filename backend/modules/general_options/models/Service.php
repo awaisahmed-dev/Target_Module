@@ -71,7 +71,7 @@ class Service extends \yii\db\ActiveRecord
         return [
             'id' => 'ID',
             'organization_id' => 'Organization ID',
-            'name' => 'Name',
+            'name' => 'Service Name',
             'category_id' => 'Category',
             'type_id' => 'Service Type',
             'details' => 'Details',
