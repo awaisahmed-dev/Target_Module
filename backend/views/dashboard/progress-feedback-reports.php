@@ -17,6 +17,11 @@ use backend\modules\general_options\models\Location;
 use Codeception\Util\Locator;
 use yii\bootstrap4\ActiveForm;
 
+
+$this->title = 'Service Feedback Reports';
+$this->params['breadcrumbs'][] = ['label' => 'Dashboard', 'url' => ['index']];
+$this->params['breadcrumbs'][] = $this->title;
+
 $this->title = Yii::t('backend', 'Service Feedback Reports');
 $icons = [
     'user' => FAS::icon('user', ['bg-blue'])

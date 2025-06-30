@@ -21,7 +21,10 @@ $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="service-feedback-index">
     <div class="card">
-        <div class="card-header"> <div class="ml-2 mr-2 float-right">
+        <div class="card-header"> 
+            <div class="ml-2 mr-2 float-right"><?php echo Html::a('Reports', ['/dashboard/progress-feedback-reports'], ['class' => 'btn btn-primary']) ?>
+            </div>
+            <div class="ml-2 mr-2 float-right">
             <?=  webvimark\extensions\GridPageSize\GridPageSize::widget([        'pjaxId'=>'progress-feedback-grid-pjax', 'class'=>'float-right']) ?>
             </div>  
         <?php if (!in_array(Yii::$app->user->role, ["provider", "finance-manager","client"])): ?>
