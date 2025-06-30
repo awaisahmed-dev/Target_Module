@@ -14,6 +14,7 @@ use \backend\modules\timetrack\models\DuePayments;
 use \backend\modules\timetrack\models\Credentials;
 use yii\db\Expression;
 use common\components\DashboardTrait;
+use backend\models\ServiceFeedbackReportsTrait;
 use common\models\KeyStorageItem;
 
 /**
@@ -23,8 +24,8 @@ use common\models\KeyStorageItem;
  */
 class DashboardController extends AdminDefaultController
 {
-    
-    use DashboardTrait;
+    public $freeAccessActions = ['progress-feedback-reports'];
+    use DashboardTrait, ServiceFeedbackReportsTrait;
    
 
 // Add a command to refresh cache if needed
@@ -423,6 +424,13 @@ $timesheetChartLabels = [];
         'providerPerformanceDatasets' => $providerPerformanceDatasets,
         'providerPerformanceTableData' => $providerPerformanceTableData,
         ]);
+    }
+
+    public function actionProgressFeedbackReports($reportBy = 'provider_id', $_month = null, $_year = null)
+    {    
+        $lastMonthlReport = $this->processLastMonthData($reportBy, $_month, $_year);
+        
+        return $this->render('progress-feedback-reports', ['monthlyReport' => $lastMonthlReport, 'reportBy' => $reportBy]);
     }
 
     public function actionApplicationReports()

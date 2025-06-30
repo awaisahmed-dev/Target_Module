@@ -1,0 +1,137 @@
+<?php
+/**
+ * @author Jawwad Ahmed <jawwad.software@gmail.com>
+ * @var yii\web\View $this
+ */
+
+use rmrevin\yii\fontawesome\FAS;
+use miloschuman\highcharts\Highcharts;
+use yii\data\ActiveDataProvider;
+
+use yii\grid\GridView;
+use yii\bootstrap4\Html;
+use yii\helpers\ArrayHelper;
+use yii\data\ArrayDataProvider;
+use backend\modules\timetrack\models\Provider;
+use backend\modules\general_options\models\Location;
+use Codeception\Util\Locator;
+use yii\bootstrap4\ActiveForm;
+
+$this->title = Yii::t('backend', 'Service Feedback Reports');
+$icons = [
+    'user' => FAS::icon('user', ['bg-blue'])
+];
+
+$formatter = Yii::$app->formatter;
+// $reportBy = Yii::$app->request->get('reportBy');
+
+$dataProvider = new ArrayDataProvider([
+            'key'=>'id',
+            'allModels' => ($monthlyReport),
+            'sort' => [
+                'attributes' => [$reportBy, 'hours', 'scheduled', 'new', 'follow_up', 'no_show_new', 'no_show', 'canceled', 'selected_month'],
+                'defaultOrder' => [
+                    'hours' => SORT_DESC    ,
+                ],
+            ],
+            'pagination' => [
+                'pageSize' => 50,
+            ],
+    ]);
+?>
+<div class="provider-index">
+    <div class="card">
+        <div class="card-header">
+            <?php $form = ActiveForm::begin([ 
+            'action' => ['/dashboard/progress-feedback-reports?reportBy='.$reportBy.'&selectedLocation='.$selectedLocation], 
+            'method' => 'get',
+        ]); ?>
+            <?php //echo Html::a('Create Provider', ['create'], ['class' => 'btn btn-success']) ?>
+            <div class="row">
+            <div class="col-md-3">
+                By:
+                <a class="btn btn-success" href="/dashboard/progress-feedback-reports?reportBy=provider_id">Provider</a>
+                <a class="btn btn-success" href="/dashboard/progress-feedback-reports?reportBy=location_id">Location</a>
+            </div>
+            <div class="col-md-2">
+                    <?php echo Html::dropDownList('selectedProvider',Yii::$app->request->get('selectedProvider'), ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'),  [
+                    'prompt' => 'Select Provider',
+                    'class' => 'form-control',
+                    'id' => 'selectedProvider'
+                ]); ?>
+            </div>
+            <div class="col-md-2">
+                    <?php echo Html::dropDownList('selectedLocation',Yii::$app->request->get('selectedLocation'), ArrayHelper::map(Location::find()->orderBy(['name' => SORT_ASC])->all(), 'id', 'name'), [
+                    'prompt' => 'Select Location',
+                    'class' => 'form-control',
+                    'id' => 'selectedLocation'
+                ]); ?>
+            </div>
+            
+            <div class="col-md-2">
+
+            <?php $selectedMonth = Yii::$app->request->get('_month')? Yii::$app->request->get('_month') : date('n', strtotime("-1 month"));?>
+            <?php echo Html::dropDownList('_month', $selectedMonth, Yii::$app->params['_months'], [
+                'prompt' => 'Select Month',
+                'class' => 'form-control',
+                'id' => 'month'
+            ]); ?>
+            </div>
+            <div class="col-md-2 ">
+           
+            <?php 
+                $selectedYear = Yii::$app->request->get('_year')? Yii::$app->request->get('_year') : date('Y');
+                $years = range(2022, 2025);
+            ?>
+            <?php echo Html::dropDownList('_year', $selectedYear ?: '', array_combine($years, $years), [
+                'prompt' => 'Select Year',
+                'class' => 'form-control',
+                'id' => 'year'
+            ]); ?>
+            </div>
+            <div class="col-md-1 ">
+            <button type="submit" class="btn btn-primary">Submit</button>
+            </div>
+        </div>
+        <?php ActiveForm::end(); ?>
+        </div>
+
+        <div class="card-body p-0">
+<?php echo GridView::widget([
+        'layout' => "{items}\n{pager}",
+        'options' => [
+            'class' => ['gridview', 'table-responsive'],
+        ],
+        'tableOptions' => [
+            'class' => ['table', 'text-nowrap', 'table-striped', 'table-bordered', 'mb-0'],
+        ],
+        'dataProvider' => $dataProvider,
+//                'filterModel' => $searchModel,
+        'columns' => [
+            ['class' => 'yii\grid\SerialColumn'],
+            ['attribute'=> $reportBy, 'value' => function($model) use ($reportBy) { 
+                return $reportBy == 'provider_id' ?
+                 Html::a( Provider::findOne($model[$reportBy])->title, '?reportBy=provider_id&selectedLocation=&selectedProvider='.$model[$reportBy])
+                :
+                 (Location::findOne($model[$reportBy])->name."-".Location::findOne($model[$reportBy])->client->title); 
+                }, 
+            'filter' => ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'), 
+            'format' => 'html'], 
+            ['attribute' =>  'selected_month', 'value' => function($model) { return Yii::$app->params['_months'][$model['selected_month']]. " " . $model['selected_year']; }, 'visible'=> Yii::$app->request->get('selectedProvider')!="" and $reportBy == 'provider_id'],
+            'hours:html',
+            'scheduled:html',
+            'new',
+            'follow_up',
+            'no_show_new',
+            'no_show',
+            'canceled',
+        ]
+    ]);
+?>
+
+        </div>
+        <div class="card-footer">
+            <?php echo getDataProviderSummary($dataProvider) ?>
+        </div>
+    </div>
+</div>
