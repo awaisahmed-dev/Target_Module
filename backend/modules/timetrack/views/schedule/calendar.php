@@ -102,9 +102,12 @@ document.addEventListener('DOMContentLoaded', function() {
             right: 'dayGridMonth,timeGridWeek,listWeek'
         },
         allDaySlot: true,
+        slotMinTime: "07:00:00",
+        slotMaxTime: "20:00:00",
+        height: 800,
         businessHours: {
-            startTime: '09:00',
-            endTime: '22:00',
+            startTime: '08:00',
+            endTime: '19:00',
         },
         events: '<?php echo  yii\helpers\Url::current(["calendar"=>1, "events"=>1])?>', // This will pass query string & calendar parameters
     });
