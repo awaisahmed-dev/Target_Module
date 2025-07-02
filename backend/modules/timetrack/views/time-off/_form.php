@@ -41,8 +41,8 @@ use yii\web\JsExpression;
                     ]
                 ]
             ) ?> -->
-            <?php echo $form->field($model, 'start_date')->hiddenInput()->label(false) ?>
-            <?php echo $form->field($model, 'end_date')->hiddenInput()->label(false) ?>
+            <?php //echo $form->field($model, 'start_date')->hiddenInput()->label(false) ?>
+            <?php //echo $form->field($model, 'end_date')->hiddenInput()->label(false) ?>
 
             <?php echo $form->field($model, 'start_time')->widget(
                 DateTimePicker::class,
@@ -57,7 +57,7 @@ use yii\web\JsExpression;
                         'stepMinute' => 10,
 
                         // 'minView'=> 2,
-                        'startDate' => date('Y-m-d H:i', strtotime('+3 days')),            
+                        'startDate' => date('Y-m-d H:i', strtotime('today')),            
                         // 'todayBtn' => true,
                     ]
                 ]
@@ -75,6 +75,7 @@ use yii\web\JsExpression;
                         // 'minView'=> 2,
                         'stepMinute' => 15,
                         'todayBtn' => true,
+                        'startDate' => date('Y-m-d H:i', strtotime('today')), 
                         'endDate' => date('Y-m-d H:i', strtotime('6 months')),
                     ]
                 ]
