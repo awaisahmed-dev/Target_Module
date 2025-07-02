@@ -429,8 +429,10 @@ $timesheetChartLabels = [];
     public function actionProgressFeedbackReports($reportBy = 'provider_id', $_month = null, $_year = null)
     {    
         $lastMonthlReport = $this->processLastMonthData($reportBy, $_month, $_year);
+        $lastMonthlReportSUM = $this->getMonthlyReportSUM($_year, $_month);
         
-        return $this->render('progress-feedback-reports', ['monthlyReport' => $lastMonthlReport, 'reportBy' => $reportBy]);
+        return $this->render('progress-feedback-reports',
+         ['monthlyReport' => $lastMonthlReport, 'reportBy' => $reportBy, 'lastMonthlReportSUM' => $lastMonthlReportSUM[0]]);
     }
 
     public function actionApplicationReports()

@@ -5,7 +5,7 @@
  */
 
 use rmrevin\yii\fontawesome\FAS;
-use miloschuman\highcharts\Highcharts;
+
 use yii\data\ActiveDataProvider;
 
 use yii\grid\GridView;
@@ -14,7 +14,7 @@ use yii\helpers\ArrayHelper;
 use yii\data\ArrayDataProvider;
 use backend\modules\timetrack\models\Provider;
 use backend\modules\general_options\models\Location;
-use Codeception\Util\Locator;
+
 use yii\bootstrap4\ActiveForm;
 
 
@@ -44,7 +44,7 @@ $dataProvider = new ArrayDataProvider([
             ],
     ]);
 ?>
-<div class="provider-index">
+<div class="progress-feedback-reports-index">
     <div class="card">
         <div class="card-header">
             <?php $form = ActiveForm::begin([ 
@@ -102,6 +102,52 @@ $dataProvider = new ArrayDataProvider([
         </div>
 
         <div class="card-body p-0">
+        <?php if($monthlyReport): ?>    
+        <div class="row m-3">
+            <div class="col-lg-4 col-6">
+            <!-- small box -->
+            <div class="small-box bg-primary">
+              <div class="inner">
+                <h3><?php echo count($monthlyReport);?></h3>
+
+                <p>Active <?php echo $reportBy=='provider_id'?'Providers':'Locations'?> in <?php echo  date('F Y', strtotime("01-".Yii::$app->request->get('_month')."-". Yii::$app->request->get('_year')))?></p>
+              </div>
+              <div class="icon">
+                <i class="ion ion-stats-bars"></i>
+              </div>
+              <!-- <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a> -->
+            </div>
+          </div>
+            <div class="col-lg-4 col-6">
+            <!-- small box -->
+            <div class="small-box bg-success">
+              <div class="inner">
+                <h3><?php echo $lastMonthlReportSUM['hours'];?></h3>
+
+                <p>Hours in <?php echo  date('F Y', strtotime("01-".Yii::$app->request->get('_month')."-". Yii::$app->request->get('_year')))?></p>
+              </div>
+              <div class="icon">
+                <i class="ion ion-stats-bars"></i>
+              </div>
+              <!-- <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a> -->
+            </div>
+          </div>
+            <div class="col-lg-4 col-6">
+            <!-- small box -->
+            <div class="small-box bg-info">
+              <div class="inner">
+                <h3><?php echo $lastMonthlReportSUM['scheduled'];?></h3>
+
+                <p>Scheduled Patients in <?php echo  date('F Y', strtotime("01-".Yii::$app->request->get('_month')."-". Yii::$app->request->get('_year')))?></p>
+              </div>
+              <div class="icon">
+                <i class="ion ion-stats-bars"></i>
+              </div>
+              <!-- <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a> -->
+            </div>
+          </div>
+        </div>
+        <?php endif;?>
 <?php echo GridView::widget([
         'layout' => "{items}\n{pager}",
         'options' => [
