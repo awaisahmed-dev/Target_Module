@@ -185,7 +185,7 @@ public function afterFind()
     parent::afterFind();
     if (!empty($this->date_of_birth)) {
         // Convert from YYYY-MM-DD to MM/DD/YYYY
-        $this->date_of_birth = date('m/d/Y', strtotime($this->date_of_birth));
+        $this->date_of_birth = date('m-d-Y', strtotime($this->date_of_birth));
     }
 }
 

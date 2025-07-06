@@ -50,7 +50,7 @@ $this->params['breadcrumbs'][] = $this->title;
             // 'work_at',
             [
                 'attribute' => 'date_of_birth',
-                'value' => $model->date_of_birth ? date('m/d/Y', strtotime($model->date_of_birth)) : null,
+                'value' => $model->date_of_birth ? date('m-d-Y', strtotime($model->date_of_birth)) : null,
             ],
             
             'address:ntext',
