@@ -61,7 +61,7 @@ use yii\web\JsExpression;
                     [
                         // 'type' => DateTimePicker::TYPE_INLINE,
                         'pluginOptions' => [
-                            'format' => 'mm/dd/yyyy',
+                            'format' => 'yyyy-mm-dd',
                             // 'showMeridian' => true,
                             'autoclose' => true,
                             'minView'=> 2,
