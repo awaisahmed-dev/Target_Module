@@ -33,7 +33,7 @@ use yii\web\JsExpression;
    </div>
     <div class="row">
         <div class="col-md-6">
-   <?= $form->field($model, 'work_at')->textInput(['maxlength' => true])->label("DBA") ?>    
+   <?= $form->field($model, 'medical_concern')->textInput(['maxlength' => true])->label("DBA") ?>    
    </div>
                 <div class="col-md-6"> 
     <?= $form->field($model, 'address')->textarea(['rows' => 3])
@@ -230,7 +230,7 @@ use yii\web\JsExpression;
             <?= $form->field($model, 'profession')->textInput(['maxlength' => true]) ?>
                         </div>
                         <div class="col-md-6">   
-            <?= $form->field($model, 'job_title')->textInput(['maxlength' => true]) ?>
+            <?php $form->field($model, 'job_title')->textInput(['maxlength' => true]) ?>
                         </div>
                        
         </div>
@@ -248,16 +248,16 @@ use yii\web\JsExpression;
                         <div class="col-md-6">
             <?= $form->field($model, 'qualification')->textInput(['maxlength' => true]) ?>    
                         </div>
-                        <div class="col-md-6">
-            <?= $form->field($model, 'profession')->textInput(['maxlength' => true]) ?>    
+                        <div class="col-md-6"><?= $form->field($model, 'join_date')->textInput(['maxlength' => true]) ?>
+            <?php // $form->field($model, 'profession')->textInput(['maxlength' => true]) ?>    
                         </div>
         </div>
-        <div class="row">
+        <div class="row hide">
                         <div class="col-md-6">
-            <?= $form->field($model, 'job_title')->textInput(['maxlength' => true]) ?>    
+            <?php // $form->field($model, 'job_title')->textInput(['maxlength' => true]) ?>    
                         </div>
                         <div class="col-md-6">
-            <?= $form->field($model, 'join_date')->textInput(['maxlength' => true]) ?>    
+                
                         </div>
         </div>
         <div class="row">
@@ -273,7 +273,7 @@ use yii\web\JsExpression;
             <?= $form->field($model, 'disablity')->textInput(['maxlength' => true]) ?>    
                         </div>
                         <div class="col-md-6">
-            <?= $form->field($model, 'medical_concern')->textInput(['maxlength' => true]) ?>    
+            <?= $form->field($model, 'work_at')->textInput(['maxlength' => true]) ?>    
                         </div>
         </div>
         <div class="row">

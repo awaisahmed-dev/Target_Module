@@ -76,7 +76,7 @@ use yii\web\JsExpression;
                     <input type="number" id="time-entry-minutes" name="time-entry-minutes" step="15" max="60" min="00" value="<?php echo $entryDuration[1] ? $entryDuration[1]*.6 : '0'?>">:
                     <button class="btn btn-primary btn-md increase duration-calculator">+</button>
                 </div>    
-                <?php echo $form->field($model, 'schedule_id')->textInput(['maxlength' => true]) ?>
+                <?php echo $form->field($model, 'schedule_id')->textInput(['maxlength' => true])->hint('Leave blank for non-scheduled/or you do not have a schedule') ?>
                 <?php echo $form->field($model, 'duration')->textInput(['maxlength' => true]) ?>
 
                 <?php echo $form->field($model, 'end_time')->widget(
