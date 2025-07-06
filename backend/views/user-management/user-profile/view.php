@@ -41,7 +41,7 @@ $this->params['breadcrumbs'][] = $this->title;
 //            'created_at',
 //            'updated_at',
             'full_name',
-            'medical_concern',
+            'medical_concern', //DBA
             'user.username',
             'user.email',
             'phone',

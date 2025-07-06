@@ -100,6 +100,7 @@ class UserProfile extends ActiveRecord
             'firstname' => Yii::t('common', 'First name'),
             'middlename' => Yii::t('common', 'Middle name'),
             'lastname' => Yii::t('common', 'Last name'),
+            'medical_concern' => Yii::t('common', 'DBA'),
             'locale' => Yii::t('common', 'Locale'),
             'picture' => Yii::t('common', 'Picture'),
             'gender' => Yii::t('common', 'Gender'),
