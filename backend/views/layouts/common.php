@@ -837,5 +837,7 @@ $logEntries[] = [
     <!-- /control sidebar -->
     <?php //endif; ?>
      <link href="/css/custom.css" rel="stylesheet">
+     
+     
 </div>
 <?php $this->endContent(); ?>

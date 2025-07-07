@@ -49,7 +49,24 @@ trait ServiceFeedbackReportsTrait{
            $lastMonthSum[0]['scheduled']= $lastMonthSum[0]['scheduled']." ". $this->setArrow($lastMonthSum[0], $priorMonthSum[0], 'scheduled');
            
             return $lastMonthSum;
-    }        
+    }     
+    
+    public function getPastMonthsStats(){
+         return ServiceFeedback::find()
+            ->select(' MONTH(time_entry_date) stat_month, Year(time_entry_date) stat_year, COUNT(DISTINCT(provider_id)) active_provider, COUNT(DISTINCT(location_id)) active_location, SUM(duration) hours, SUM(scheduled_patients) scheduled, SUM(new_patients) new, SUM(follow_up) follow_up, SUM(no_show_new) no_show_new, SUM(no_show) no_show, SUM(canceled_patients) canceled')
+             ->groupBy('MONTH(time_entry_date)')
+            ->asArray()
+            ->all();
+    }
+    public function getPastMonthsProviderStats(){
+         return ServiceFeedback::find()
+            ->select(' provider_id, SUM(duration) hours, SUM(scheduled_patients) scheduled, SUM(new_patients) new, SUM(follow_up) follow_up, SUM(no_show_new) no_show_new, SUM(no_show) no_show, SUM(canceled_patients) canceled')
+            ->where(['>', 'provider_id' , 37]) 
+            ->groupBy('provider_id')
+             ->with('provider')
+            ->asArray()
+            ->all();
+    }
 
     public function processLastMonthData($groupBy = 'provider_id', $_month = null, $_year = null){
 
@@ -74,6 +91,7 @@ trait ServiceFeedbackReportsTrait{
                                       
              $lastMonthlReport[$key]['hours'] = $value['hours']." ". $this->setArrow($value, $priorMonthReport[$key]);
              $lastMonthlReport[$key]['scheduled'] = $value['scheduled']." ". $this->setArrow($value, $priorMonthReport[$key], 'scheduled');
+             $lastMonthlReport[$key]['current_hours'] = $value['hours'];
         }
         return $lastMonthlReport;
 
