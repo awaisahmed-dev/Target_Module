@@ -240,7 +240,7 @@ $(function () {
                 // pointHoverBorderColor    : '#ced4da'
             },
             {
-                label: 'NewPatients',
+                label: 'New Patients',
                 type: 'bar',
                 data: provider_schdeuled_patients_new,
                 backgroundColor: 'tansparent',
@@ -256,20 +256,6 @@ $(function () {
                 label: 'Patients Follow-up',
                 type: 'bar',
                 data: provider_schdeuled_patients_fu,
-                backgroundColor: 'pink',
-                borderColor: '#ced4da',
-                pointBorderColor: '#ced4da',
-                pointBackgroundColor: '#ced4da',
-                fill: false,
-                 stack: 'Stack 0',
-                // pointHoverBackgroundColor: '#ced4da',
-                // pointHoverBorderColor    : '#ced4da'
-            },
-            
-            {
-                label: 'Patients Canceled',
-                type: 'bar',
-                data: provider_schdeuled_patients_canceled,
                 backgroundColor: 'lightblue',
                 borderColor: '#ced4da',
                 pointBorderColor: '#ced4da',
@@ -280,21 +266,36 @@ $(function () {
                 // pointHoverBorderColor    : '#ced4da'
             },
             {
-                label: 'Patients No Show',
-                type: 'bar',
-                data: provider_schdeuled_patients_no_show,
-                backgroundColor: 'lightgreen',
-                borderColor: '#ced4da',
-                 stack: 'Stack 0',
-            },
-            {
                 label: 'Patients No Show New',
                 type: 'bar',
                 data: provider_schdeuled_patients_new_no_show,
                 backgroundColor: 'red',
                 borderColor: '#ced4da',
                  stack: 'Stack 0',
-            }
+            },
+            {
+                label: 'Patients No Show',
+                type: 'bar',
+                data: provider_schdeuled_patients_no_show,
+                backgroundColor: 'orange',
+                borderColor: '#ced4da',
+                 stack: 'Stack 0',
+            },
+            {
+                label: 'Patients Canceled',
+                type: 'bar',
+                data: provider_schdeuled_patients_canceled,
+                backgroundColor: 'pink',
+                borderColor: '#ced4da',
+                pointBorderColor: '#ced4da',
+                pointBackgroundColor: '#ced4da',
+                fill: false,
+                 stack: 'Stack 0',
+                // pointHoverBackgroundColor: '#ced4da',
+                // pointHoverBorderColor    : '#ced4da'
+            },
+            
+            
             
         ]
         },

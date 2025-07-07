@@ -149,8 +149,8 @@ $dataProvider = new ArrayDataProvider([
           </div>
         <?php endif;?>
         
-        <input type="text" id="pastMonthsStats" value=<?php echo json_encode($pastMonthsStats);?>>
-        <input type="text" id="pastMonthsProviderStats" value='<?php echo trim(json_encode($pastMonthsProviderStats));?>'>
+        <input type="hidden" id="pastMonthsStats" value=<?php echo json_encode($pastMonthsStats);?>>
+        <input type="hidden" id="pastMonthsProviderStats" value='<?php echo trim(json_encode($pastMonthsProviderStats));?>'>
         
         <div class="row">
           <div class="col-lg-6">
