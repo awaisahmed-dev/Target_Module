@@ -10,7 +10,7 @@ $(function () {
 
   var mode = 'index'
   var intersect = true
-  var monthsLabel = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var monthsLabel = [0, 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   var active_providers = [], active_locations = [], hours = [], scheduled = [], newPatients = [], followupPatients = [], stat_months = [] ; 
     var statsData = JSON.parse($('#pastMonthsStats').val());
