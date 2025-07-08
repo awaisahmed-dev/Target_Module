@@ -77,7 +77,7 @@ $dataProvider = new ArrayDataProvider([
 
             <?php $selectedMonth = Yii::$app->request->get('_month')? Yii::$app->request->get('_month') : date('n', strtotime("-1 month"));?>
             <?php echo Html::dropDownList('_month', $selectedMonth, Yii::$app->params['_months'], [
-                'prompt' => 'Select Month',
+                'prompt' => 'Select Month',  'required' => true,
                 'class' => 'form-control',
                 'id' => 'month'
             ]); ?>
@@ -89,7 +89,7 @@ $dataProvider = new ArrayDataProvider([
                 $years = range(2022, 2025);
             ?>
             <?php echo Html::dropDownList('_year', $selectedYear ?: '', array_combine($years, $years), [
-                'prompt' => 'Select Year',
+                'prompt' => 'Select Year',  'required' => true,
                 'class' => 'form-control',
                 'id' => 'year'
             ]); ?>
