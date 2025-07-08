@@ -60,11 +60,11 @@ trait ServiceFeedbackReportsTrait{
     }
     public function getPastMonthsProviderStats(){
          return ServiceFeedback::find()
-            ->select(' provider_id, SUM(duration) hours, SUM(scheduled_patients) scheduled, SUM(new_patients) new, SUM(follow_up) follow_up, SUM(no_show_new) no_show_new, SUM(no_show) no_show, SUM(canceled_patients) canceled')
-            ->where(['status' => 1]) 
+            ->select(' title, provider_id, SUM(duration) hours, SUM(scheduled_patients) scheduled, SUM(new_patients) new, SUM(follow_up) follow_up, SUM(no_show_new) no_show_new, SUM(no_show) no_show, SUM(canceled_patients) canceled')
+            ->where(['provider.status' => 1,]) 
             ->andWhere('provider_id IS NOT NULL and provider_id != "" and duration IS NOT NULL') 
             ->groupBy('provider_id')
-             ->with('provider')
+            ->leftjoin('provider', 'provider.id = service_feedback.provider_id')
             ->asArray()
             ->all();
     }

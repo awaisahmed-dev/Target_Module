@@ -206,7 +206,7 @@ $(function () {
         provider_schdeuled_patients_no_show.push(providerSt.no_show); 
         provider_schdeuled_patients_new_no_show.push(providerSt.no_show_new); 
         
-        providers.push(providerSt.provider.title.split(' ')[0]); 
+        providers.push(providerSt.title.split(' ')[0]); 
         
     });
     var $patientByProvider = $('#patients-by-provider-chart')
