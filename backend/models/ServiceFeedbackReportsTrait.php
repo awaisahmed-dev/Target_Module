@@ -55,28 +55,31 @@ trait ServiceFeedbackReportsTrait{
             return $lastMonthSum;
     }     
     
-    public function getPastMonthsStats(){
+    public function getPastMonthsStats($year = null, $month = null){
          return ServiceFeedback::find()
             ->select(' MONTH(time_entry_date) stat_month, Year(time_entry_date) stat_year, COUNT(DISTINCT(provider_id)) active_provider, COUNT(DISTINCT(location_id)) active_location, SUM(duration) hours, SUM(scheduled_patients) scheduled, SUM(new_patients) new, SUM(follow_up) follow_up, SUM(no_show_new) no_show_new, SUM(no_show) no_show, SUM(canceled_patients) canceled')
-            ->andWhere('provider_id IS NOT NULL and provider_id != "" and duration IS NOT NULL and duration != 0') 
+            // ->andFilterWhere(['year(time_entry_date)' => $year, 'month(time_entry_date)' => $month, 'service_feedback.status' => 1])
+            ->andWhere('provider_id IS NOT NULL and provider_id != "" and duration IS NOT NULL and duration != 0')
              ->groupBy('MONTH(time_entry_date)')
             ->asArray()
             ->all();
     }
-    public function getPastMonthsProviderStats(){
+    public function getPastMonthsProviderStats($year = null, $month = null){
          return ServiceFeedback::find()
             ->select(' title, provider_id, SUM(duration) hours, SUM(scheduled_patients) scheduled, SUM(new_patients) new, SUM(follow_up) follow_up, SUM(no_show_new) no_show_new, SUM(no_show) no_show, SUM(canceled_patients) canceled')
             ->where(['provider.status' => 1,]) 
+            ->andFilterWhere(['year(time_entry_date)' => $year, 'month(time_entry_date)' => $month, 'service_feedback.status' => 1])
             ->andWhere('provider_id IS NOT NULL and provider_id != "" and duration IS NOT NULL and duration != 0') 
             ->groupBy('provider_id')
             ->leftjoin('provider', 'provider.id = service_feedback.provider_id')
             ->asArray()
             ->all();
     }
-    public function getPastMonthsLocationStats(){
+    public function getPastMonthsLocationStats($year = null, $month = null){
          return ServiceFeedback::find()
             ->select(' name, location_id, SUM(duration) hours, SUM(scheduled_patients) scheduled, SUM(new_patients) new, SUM(follow_up) follow_up, SUM(no_show_new) no_show_new, SUM(no_show) no_show, SUM(canceled_patients) canceled')
             ->where(['location.status' => 1,]) 
+            ->andFilterWhere(['year(time_entry_date)' => $year, 'month(time_entry_date)' => $month, 'service_feedback.status' => 1])
             ->andWhere('location_id IS NOT NULL and location_id != "" and duration IS NOT NULL and duration != 0') 
             ->groupBy('location_id')
             ->leftjoin('location', 'location.id = service_feedback.location_id')
