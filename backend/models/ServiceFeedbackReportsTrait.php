@@ -54,6 +54,7 @@ trait ServiceFeedbackReportsTrait{
     public function getPastMonthsStats(){
          return ServiceFeedback::find()
             ->select(' MONTH(time_entry_date) stat_month, Year(time_entry_date) stat_year, COUNT(DISTINCT(provider_id)) active_provider, COUNT(DISTINCT(location_id)) active_location, SUM(duration) hours, SUM(scheduled_patients) scheduled, SUM(new_patients) new, SUM(follow_up) follow_up, SUM(no_show_new) no_show_new, SUM(no_show) no_show, SUM(canceled_patients) canceled')
+            ->andWhere('provider_id IS NOT NULL and provider_id != "" and duration IS NOT NULL and duration = 0') 
              ->groupBy('MONTH(time_entry_date)')
             ->asArray()
             ->all();
