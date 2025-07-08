@@ -431,11 +431,11 @@ $timesheetChartLabels = [];
         $lastMonthlReport = $this->processLastMonthData($reportBy, $_month, $_year);
         $lastMonthlReportSUM = $this->getMonthlyReportSUM($_year, $_month);
         $pastMonthsStats = $this->getPastMonthsStats();
-        $pastMonthsProviderStats = $this->getPastMonthsProviderStats();
+        $pastMonthsProviderStats = $this->getPastMonthsProviderStats(); $pastMonthsLocationStats = $this->getPastMonthsLocationStats();
         
         return $this->render('progress-feedback-reports',
          ['monthlyReport' => $lastMonthlReport, 'reportBy' => $reportBy, 'lastMonthlReportSUM' => $lastMonthlReportSUM[0],
-          'pastMonthsStats' => $pastMonthsStats, 'pastMonthsProviderStats' => $pastMonthsProviderStats
+          'pastMonthsStats' => $pastMonthsStats, 'pastMonthsProviderStats' => $pastMonthsProviderStats, 'pastMonthsLocationStats' => $pastMonthsLocationStats
          ]);
     }
 

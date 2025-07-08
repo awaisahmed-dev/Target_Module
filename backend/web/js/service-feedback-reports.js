@@ -337,5 +337,152 @@ $(function () {
         }
         }
     })
+    // Location Stats starts here
+    var location_hours = [], location_schdeuled_patients = [], locations = [], 
+    location_schdeuled_patients_new = [], location_schdeuled_patients_fu = [], 
+    location_schdeuled_patients_canceled = [], location_schdeuled_patients_no_show = [], 
+    location_schdeuled_patients_new_no_show = [];
+    var locationStatsData = JSON.parse($('#pastMonthsLocationStats').val());
+    $.each(locationStatsData, function(index, locationSt){
+        
+        location_hours.push(locationSt.hours); 
+        location_schdeuled_patients.push(locationSt.scheduled); 
+        location_schdeuled_patients_new.push(locationSt.new); 
+        location_schdeuled_patients_fu.push(locationSt.follow_up); 
+        location_schdeuled_patients_canceled.push(locationSt.canceled); 
+        location_schdeuled_patients_no_show.push(locationSt.no_show); 
+        location_schdeuled_patients_new_no_show.push(locationSt.no_show_new); 
+        
+        locations.push(locationSt.name.split(' ')[0]); 
+        
+    });
+    var $patientByLocation = $('#patients-by-location-chart')
+    var patientByLocation = new Chart($patientByLocation, {
+        data: {
+        labels: locations, //months
+        datasets: [
+            // {
+            // label: 'Hours',
+            // type: 'line',
+            // data:provider_hours,// past six months active providers data
+            // backgroundColor: 'transparent',
+            // borderColor: '#007bff',
+            // pointBorderColor: '#007bff',
+            // pointBackgroundColor: '#007bff',
+            // fill: false
+            // // pointHoverBackgroundColor: '#007bff',
+            // // pointHoverBorderColor    : '#007bff'
+            // },
+            {
+                label: 'Patients',
+                type: 'line',
+                data: location_schdeuled_patients,
+                backgroundColor: 'tansparent',
+                borderColor: '#007bff',
+                pointBorderColor: '#007bff',
+                pointBackgroundColor: '#007bff',
+                fill: false,
+                //  stack: 'Stack 0',
+                // pointHoverBackgroundColor: '#ced4da',
+                // pointHoverBorderColor    : '#ced4da'
+            },
+            {
+                label: 'New Patients',
+                type: 'bar',
+                data: location_schdeuled_patients_new,
+                backgroundColor: 'tansparent',
+                borderColor: '#ced4da',
+                pointBorderColor: '#ced4da',
+                pointBackgroundColor: '#ced4da',
+                fill: false,
+                 stack: 'Stack 0',
+                // pointHoverBackgroundColor: '#ced4da',
+                // pointHoverBorderColor    : '#ced4da'
+            },
+            {
+                label: 'Patients Follow-up',
+                type: 'bar',
+                data: location_schdeuled_patients_fu,
+                backgroundColor: 'lightblue',
+                borderColor: '#ced4da',
+                pointBorderColor: '#ced4da',
+                pointBackgroundColor: '#ced4da',
+                fill: false,
+                 stack: 'Stack 0',
+                // pointHoverBackgroundColor: '#ced4da',
+                // pointHoverBorderColor    : '#ced4da'
+            },
+            {
+                label: 'Patients No Show New',
+                type: 'bar',
+                data: location_schdeuled_patients_new_no_show,
+                backgroundColor: 'red',
+                borderColor: '#ced4da',
+                 stack: 'Stack 0',
+            },
+            {
+                label: 'Patients No Show',
+                type: 'bar',
+                data: location_schdeuled_patients_no_show,
+                backgroundColor: 'orange',
+                borderColor: '#ced4da',
+                 stack: 'Stack 0',
+            },
+            {
+                label: 'Patients Canceled',
+                type: 'bar',
+                data: location_schdeuled_patients_canceled,
+                backgroundColor: 'pink',
+                borderColor: '#ced4da',
+                pointBorderColor: '#ced4da',
+                pointBackgroundColor: '#ced4da',
+                fill: false,
+                 stack: 'Stack 0',
+                // pointHoverBackgroundColor: '#ced4da',
+                // pointHoverBorderColor    : '#ced4da'
+            },
+            
+            
+            
+        ]
+        },
+        options: {
+             responsive: true,
+        maintainAspectRatio: false,
+            tooltips: {
+                mode: mode,
+                intersect: intersect
+            },
+        hover: {
+            mode: mode,
+            intersect: intersect
+        },
+        legend: {
+            // display: false
+        },
+        scales: {
+            yAxes: [{
+            // display: false,
+            gridLines: {
+                display: true,
+                lineWidth: '4px',
+                color: 'rgba(0, 0, 0, .2)',
+                zeroLineColor: 'transparent'
+            },
+            ticks: $.extend({
+                beginAtZero: true,
+                suggestedMax: 200
+            }, ticksStyle)
+            }],
+            xAxes: [{
+            display: true,
+            gridLines: {
+                display: false
+            },
+            ticks: ticksStyle
+            }]
+        }
+        }
+    })
 
   })
