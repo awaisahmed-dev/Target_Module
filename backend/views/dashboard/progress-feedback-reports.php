@@ -233,7 +233,8 @@ $dataProvider = new ArrayDataProvider([
                 </div>
           </div>
         </div>  
-        
+        <!-- provider stats start here -->
+         <?php if( $reportBy == null or $reportBy == 'provider_id'): ?>
         <div class="row">
           <div class="col-lg-12">
             <div class="card">
@@ -275,7 +276,9 @@ $dataProvider = new ArrayDataProvider([
                 </div>
           </div>
           </div>
+          <?php endif;?>
         <!-- location stats start here -->
+         <?php if( Yii::$app->request->get('reportBy') == null or $reportBy == '' or $reportBy == 'location_id'): ?>
           <div class="row">
           <div class="col-lg-12">
             <div class="card">
@@ -317,6 +320,7 @@ $dataProvider = new ArrayDataProvider([
                 </div>
           </div>
           </div>
+        <?php endif; ?>
 <?php echo GridView::widget([
         'layout' => "{items}\n{pager}",
         'options' => [
