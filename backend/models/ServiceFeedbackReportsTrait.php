@@ -53,7 +53,7 @@ trait ServiceFeedbackReportsTrait{
             ->all();
 
            $lastMonthSum[0]['hours']= $priorMonthSum[0]['hours'] <= 0 ? round($lastMonthSum[0]['hours']) : $lastMonthSum[0]['hours']." ". $this->setArrow($lastMonthSum[0], $priorMonthSum[0]);
-           $lastMonthSum[0]['scheduled']= $lastMonthSum[0]['scheduled']? round($lastMonthSum[0]['scheduled']): $lastMonthSum[0]['scheduled']." ". $this->setArrow($lastMonthSum[0], $priorMonthSum[0], 'scheduled');
+           $lastMonthSum[0]['scheduled']= $priorMonthSum[0]['scheduled']<= 0 ? round($lastMonthSum[0]['scheduled']): $lastMonthSum[0]['scheduled']." ". $this->setArrow($lastMonthSum[0], $priorMonthSum[0], 'scheduled');
            
             return $lastMonthSum;
     }     
@@ -113,8 +113,8 @@ trait ServiceFeedbackReportsTrait{
         }
         foreach($lastMonthlReport as $key => $value){
                                       
-             $lastMonthlReport[$key]['hours'] = $value['hours'];//." ". $this->setArrow($value, $priorMonthReport[$key]);
-             $lastMonthlReport[$key]['scheduled'] = $value['scheduled'];//." ". $this->setArrow($value, $priorMonthReport[$key], 'scheduled');
+             $lastMonthlReport[$key]['hours'] =$priorMonthReport[$key]['hours'] <= 0 ? round($value['hours']) : $value['hours']." ". $this->setArrow($value, $priorMonthReport[$key]);
+             $lastMonthlReport[$key]['scheduled'] =$priorMonthReport[$key]['scheduled'] <= 0 ? round($value['scheduled']) : $value['scheduled']." ". $this->setArrow($value, $priorMonthReport[$key], 'scheduled');
              $lastMonthlReport[$key]['current_hours'] = $value['hours'];
         }
         //   die(count($lastMonthlReport)."is count");
