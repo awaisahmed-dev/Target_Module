@@ -23,9 +23,10 @@ trait ServiceFeedbackReportsTrait{
         else
         return ServiceFeedback::find()
         ->select($groupBy.', SUM(duration) hours, SUM(scheduled_patients) scheduled, SUM(new_patients) new, SUM(follow_up) follow_up, SUM(no_show_new) no_show_new, SUM(no_show) no_show, SUM(canceled_patients) canceled')
-        ->where(['year(time_entry_date)' => $year, 'month(time_entry_date)' => $month, 'status' => 1])
+        ->where(['year(time_entry_date)' => $year,  'status' => 1])
          ->andWhere('provider_id IS NOT NULL and provider_id != "" and duration IS NOT NULL and duration != 0') 
          ->andWhere('location_id IS NOT NULL and location_id != "" and duration IS NOT NULL and duration != 0') 
+        ->andFilterWhere(['month(time_entry_date)'=> $month])
         ->andFilterWhere(['provider_id'=> Yii::$app->request->get('selectedProvider')])
         ->andFilterWhere(['location_id'=> Yii::$app->request->get('selectedLocation')])
         ->groupBy($groupBy)
@@ -34,23 +35,25 @@ trait ServiceFeedbackReportsTrait{
     }
 
     public function getMonthlyReportSUM($year, $month){
-        
+            // if(!$year || !$month) return [];
             $lastMonthSum = ServiceFeedback::find()
             ->select(' SUM(duration) hours, SUM(scheduled_patients) scheduled, SUM(new_patients) new, SUM(follow_up) follow_up, SUM(no_show_new) no_show_new, SUM(no_show) no_show, SUM(canceled_patients) canceled')
-            ->where(['year(time_entry_date)' => $year, 'month(time_entry_date)' => $month, 'status' => 1])
+            ->where(['year(time_entry_date)' => $year,  'status' => 1])
+            ->andFilterWhere(['month(time_entry_date)'=> $month])
             ->asArray()
             ->all();
 
-            $lm = $month-1;
-            $priorM= $lm >0 ?$lm: 01; $priorY= date('Y', strtotime("-$lm month") );
+            if($month){$lm = $month-1;
+            $priorM= $lm >0 ?$lm: 01; $priorY= date('Y', strtotime("-$lm month") );}
             $priorMonthSum  = ServiceFeedback::find()
             ->select(' SUM(duration) hours, SUM(scheduled_patients) scheduled, SUM(new_patients) new, SUM(follow_up) follow_up, SUM(no_show_new) no_show_new, SUM(no_show) no_show, SUM(canceled_patients) canceled')
-            ->where(['year(time_entry_date)' => $priorY, 'month(time_entry_date)' => $priorM, 'status' => 1])
+            ->where(['year(time_entry_date)' => $priorY, 'status' => 1])
+            ->andFilterWhere(['month(time_entry_date)'=> $priorM])
             ->asArray()
             ->all();
 
-           $lastMonthSum[0]['hours']= $lastMonthSum[0]['hours']." ". $this->setArrow($lastMonthSum[0], $priorMonthSum[0]);
-           $lastMonthSum[0]['scheduled']= $lastMonthSum[0]['scheduled']." ". $this->setArrow($lastMonthSum[0], $priorMonthSum[0], 'scheduled');
+           $lastMonthSum[0]['hours']= $priorMonthSum[0]['hours'] <= 0 ? round($lastMonthSum[0]['hours']) : $lastMonthSum[0]['hours']." ". $this->setArrow($lastMonthSum[0], $priorMonthSum[0]);
+           $lastMonthSum[0]['scheduled']= $lastMonthSum[0]['scheduled']? round($lastMonthSum[0]['scheduled']): $lastMonthSum[0]['scheduled']." ". $this->setArrow($lastMonthSum[0], $priorMonthSum[0], 'scheduled');
            
             return $lastMonthSum;
     }     
@@ -89,7 +92,6 @@ trait ServiceFeedbackReportsTrait{
 
     public function processLastMonthData($groupBy = 'provider_id', $_month = null, $_year = null){
 
-       
         if($_month && $_year){
             $currentM= $_month; $currentY= $_year;
             $lastMonthlReport = $this->getMonthlyReport($currentY, $currentM, $groupBy);
@@ -97,21 +99,25 @@ trait ServiceFeedbackReportsTrait{
             $priorM= $lm >0 ?$lm: 01; $priorY= date('Y', strtotime("-$lm month") );
             $priorMonthReport = $this->getMonthlyReport($priorY, $priorM, $groupBy);
             $priorMonthReport[0]['hours'];
-        }else{
-             $m= 0; $lm = $m-1;
-            $currentM= date('n', strtotime("-$lm month") ); $currentY= date('Y', strtotime("-$lm month") );
-            $lastMonthlReport = $this->getMonthlyReport($currentY, $currentM, $groupBy);
+        }else{  $_year =(Yii::$app->request->get('_year')? Yii::$app->request->get('_year'):date('Y'));
+            $lastMonthlReport = $this->getMonthlyReport($_year, null, $groupBy);
+        //      $m= 0; $lm = $m-1;
+        //     $currentM= date('n', strtotime("-$lm month") ); $currentY= date('Y', strtotime("-$lm month") );
+        //     $lastMonthlReport = $this->getMonthlyReport($currentY, $currentM, $groupBy);
+             
             
-            $lm = $m-2;
-           $priorM= date('n', strtotime("-$lm month") ); $priorY= date('Y', strtotime("-$lm month") );
-            $priorMonthReport = $this->getMonthlyReport($priorY, $priorM, $groupBy);
+        //     $lm = $m-2;
+        //    $priorM= date('n', strtotime("-$lm month") ); $priorY= date('Y', strtotime("-$lm month") );
+        //     $priorMonthReport = $this->getMonthlyReport($priorY, $priorM, $groupBy);
+            
         }
         foreach($lastMonthlReport as $key => $value){
                                       
-             $lastMonthlReport[$key]['hours'] = $value['hours']." ". $this->setArrow($value, $priorMonthReport[$key]);
-             $lastMonthlReport[$key]['scheduled'] = $value['scheduled']." ". $this->setArrow($value, $priorMonthReport[$key], 'scheduled');
+             $lastMonthlReport[$key]['hours'] = $value['hours'];//." ". $this->setArrow($value, $priorMonthReport[$key]);
+             $lastMonthlReport[$key]['scheduled'] = $value['scheduled'];//." ". $this->setArrow($value, $priorMonthReport[$key], 'scheduled');
              $lastMonthlReport[$key]['current_hours'] = $value['hours'];
         }
+        //   die(count($lastMonthlReport)."is count");
         return $lastMonthlReport;
 
     }

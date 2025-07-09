@@ -122,8 +122,8 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
                 Financial Summary
             </h3>
             <div class="card-tools">
-                <button type="button" class="btn btn-tool" data-card-widget="collapse">
-                    <i class="fas fa-minus"></i>
+                <button class="btn btn-sm btn-light mr-2" type="button" data-card-widget="collapse" aria-expanded="false">
+                    <i class="fas fa-chevron-down"></i>
                 </button>
             </div>
         </div>
@@ -165,7 +165,18 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
     <!-- Interactive Analytics Tabs -->
     <div class="card mb-4">
         <div class="card-header bg-gradient-primary text-white p-2">
-            <ul class="nav nav-tabs card-header-tabs" id="dashboardTabs" role="tablist">
+            <h3 class="card-title">
+                <i class="fas fa-user mr-2"></i>
+                Provider Statistics
+            </h3>
+            <div class="card-tools">
+                <button class="btn btn-sm btn-light mr-3" type="button" data-card-widget="collapse" aria-expanded="false">
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+        </div> 
+        <div class="card-body">   
+            <ul class="nav nav-tabs card-header-tabs m-2" id="dashboardTabs" role="tablist">
                 <li class="nav-item">
                     <a class="nav-link active text-dark" id="provider-tab" data-toggle="tab" href="#provider-charts" role="tab">
                         <i class="fas fa-users mr-2"></i>Provider Statistics
@@ -187,8 +198,8 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
                     </a>
                 </li>
             </ul>
-        </div>
-        <div class="card-body">
+        
+        
             <div class="tab-content">
                 <!-- Provider Statistics Tab -->
                 <div class="tab-pane fade show active" id="provider-charts" role="tabpanel">
@@ -217,29 +228,33 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
                     </div>
 
                     <pre>
-Debug Info:
-providerPerformanceLabels = <?= htmlspecialchars($providerPerformanceLabels) ?>
-providerPerformanceDatasets = <?= htmlspecialchars($providerPerformanceDatasets) ?>
+<!-- Debug Info:
+providerPerformanceLabels = <?= htmlspecialchars($providerPerformanceLabels) ?> 
+providerPerformanceDatasets = <?= htmlspecialchars($providerPerformanceDatasets) ?>-->
 </pre>
                     <?php if (!empty($providerPerformanceTableData)): ?>
                         <div class="card shadow-sm mt-4">
                             <div class="card-header bg-gradient-primary text-white">
                                 <strong>Comparative to Top Performer Provider (Total Hours)</strong>
+                                <div class="card-tools">
+                                    <button class="btn btn-sm btn-light mr-3" type="button" data-card-widget="collapse" aria-expanded="false">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </button>
+                                </div>
                             </div>
-                            <?php if (Yii::$app->user->role =='trackAdmin'): ?>
-                        <div class="card-tools">
-                    <?= Html::a('<i class="fas fa-sync"></i> Refresh Data', ['refresh-performance-cache'], [
-                        'class' => 'btn btn-sm btn-primary',
-                        'data' => [
-                            'confirm' => 'Are you sure you want to refresh the performance cache?',
-                            'method' => 'post',
-                        ],
-                    ]) 
-                  
-                    ?>
-                </div>
-                <?php endif; ?>
+                            
                             <div class="card-body">
+                                <?php if (Yii::$app->user->role =='trackAdmin'): ?>
+                                <?= Html::a('<i class="fas fa-sync"></i> Refresh Data', ['refresh-performance-cache'], [
+                                    'class' => 'btn btn-sm btn-primary',
+                                    'data' => [
+                                        'confirm' => 'Are you sure you want to refresh the performance cache?',
+                                        'method' => 'post',
+                                    ],
+                                ]) 
+                            
+                                ?>
+                                <?php endif; ?>
                                 <canvas id="providerPerformanceChart" height="120"></canvas>
 
                                 <hr>
@@ -372,7 +387,32 @@ providerPerformanceDatasets = <?= htmlspecialchars($providerPerformanceDatasets)
             </div>
         </div>
     </div>
-
+    
+    <div class="card mb-4">
+        <div class="card-header bg-gradient-success text-white p-2">
+            <h3 class="card-title">
+                <i class="fas fa-user ml-2"></i>
+                Progress Feedback Reports
+            </h3>
+            <div class="card-tools">
+                <button class="btn btn-sm btn-light mr-3" type="button" data-card-widget="collapse" aria-expanded="false">
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+        </div> 
+        <div class="card-body"> 
+            <div class="row">
+                <div class="col-lg-12">
+                    <?php
+                    echo $this->render('progress-feedback-reports',
+         ['monthlyReport' => $monthlyReport, 'reportBy' => $reportBy, 'lastMonthlReportSUM' => $lastMonthlReportSUM,
+          'pastMonthsStats' => $pastMonthsStats, 'pastMonthsProviderStats' => $pastMonthsProviderStats, 'pastMonthsLocationStats' => $pastMonthsLocationStats
+         ]);
+                    ?>
+                </div>
+            </div>
+        </div>
+    </div>        
     <!-- Pending Timesheet Data -->
     <div class="card mb-4">
         <div class="card-header bg-gradient-warning text-white">

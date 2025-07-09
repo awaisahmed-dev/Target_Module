@@ -375,6 +375,18 @@ $timesheetChartLabels = [];
         $timesheetChartLabels[] = date('M Y', strtotime("-$i months"));
         $timesheetChartData[] = $monthlyTimesheetData[$month] ?? 0;
     }
+
+
+    /**Progress feedback reports start*/
+        $reportBy = 'provider_id'; $_month = null; $_year = date('Y');
+        $lastMonthlReport = $this->processLastMonthData($reportBy, $_month, $_year);
+        $lastMonthlReportSUM = $this->getMonthlyReportSUM($_year, $_month);
+        $pastMonthsStats = $this->getPastMonthsStats($_year, $_month);
+        $pastMonthsProviderStats = $this->getPastMonthsProviderStats($_year, $_month); $pastMonthsLocationStats = $this->getPastMonthsLocationStats($_year, $_month);
+        
+       
+    /**Progress feedback reports end*/     
+
     
     $priorMonthTotal = $monthlyTimesheetData[$priorMonth] ?? 0;
 
@@ -423,11 +435,14 @@ $timesheetChartLabels = [];
        'providerPerformanceLabels' => $providerPerformanceLabels,
         'providerPerformanceDatasets' => $providerPerformanceDatasets,
         'providerPerformanceTableData' => $providerPerformanceTableData,
+
+        'monthlyReport' => $lastMonthlReport, 'reportBy' => $reportBy, 'lastMonthlReportSUM' => $lastMonthlReportSUM[0],
+          'pastMonthsStats' => $pastMonthsStats, 'pastMonthsProviderStats' => $pastMonthsProviderStats, 'pastMonthsLocationStats' => $pastMonthsLocationStats
         ]);
     }
 
     public function actionProgressFeedbackReports($reportBy = 'provider_id', $_month = null, $_year = null)
-    {    
+    {    $_year =(Yii::$app->request->get('_year')? Yii::$app->request->get('_year'):date('Y'));
         $lastMonthlReport = $this->processLastMonthData($reportBy, $_month, $_year);
         $lastMonthlReportSUM = $this->getMonthlyReportSUM($_year, $_month);
         $pastMonthsStats = $this->getPastMonthsStats($_year, $_month);
