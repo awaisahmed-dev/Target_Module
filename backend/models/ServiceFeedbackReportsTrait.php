@@ -87,12 +87,14 @@ trait ServiceFeedbackReportsTrait{
             ->asArray()
             ->all();
     }
-    public function getPastMonthsLocationStats($year = null, $month = null, $provider_id = null){
+
+    public function getPastMonthsLocationStats($year = null, $month = null, $provider_id = null, $location_id = null){
          return ServiceFeedback::find()
             ->select(' name, location_id, SUM(duration) hours, SUM(scheduled_patients) scheduled, SUM(new_patients) new, SUM(follow_up) follow_up, SUM(no_show_new) no_show_new, SUM(no_show) no_show, SUM(canceled_patients) canceled')
             ->where(['location.status' => 1,]) 
             ->andFilterWhere(['year(time_entry_date)' => $year, 'month(time_entry_date)' => $month, 'service_feedback.status' => 1])
             ->andFilterWhere(['provider_id'=> $provider_id])
+            ->andFilterWhere(['location_id'=> $location_id])
             ->andWhere('location_id IS NOT NULL and location_id != "" and duration IS NOT NULL and duration != 0') 
             ->groupBy('location_id')
             ->leftjoin('location', 'location.id = service_feedback.location_id')

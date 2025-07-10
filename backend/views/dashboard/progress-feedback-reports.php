@@ -105,8 +105,14 @@ $dataProvider = new ArrayDataProvider([
         </div>
           <?php endif; ?>
         <div class="card-body p-0">
-          <?php if(!Yii::$app->request->get('selectedProvider') and !Yii::$app->request->get('selectedLocation')): ?>    
+          <?php //if(!Yii::$app->request->get('selectedProvider') and !Yii::$app->request->get('selectedLocation')): ?>    
             <div class="row m-3">
+              <?php if(
+                        (!Yii::$app->request->get('selectedProvider') and Yii::$app->request->get('reportBy') == 'provider_id')
+                        or
+                        (!Yii::$app->request->get('selectedLocation') and Yii::$app->request->get('reportBy') == 'location_id')
+
+                      ): ?> 
                 <div class="col-lg-4 col-md-6 col-12">
                 <!-- small box -->
                 <div class="small-box bg-primary">
@@ -121,6 +127,7 @@ $dataProvider = new ArrayDataProvider([
                   <!-- <a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a> -->
                 </div>
               </div>
+              <?php endif?>
                 <div class="col-lg-4 col-md-6 col-12">
                 <!-- small box -->
                 <div class="small-box bg-success">
@@ -150,7 +157,7 @@ $dataProvider = new ArrayDataProvider([
                 </div>
               </div>
             </div>
-          <?php endif;?>
+          <?php //endif;?>
           
           <input type="hidden" id="pastMonthsStats" value=<?php echo json_encode($pastMonthsStats);?>>
           <input type="hidden" id="pastMonthsProviderStats" value='<?php echo trim(json_encode($pastMonthsProviderStats));?>'>
