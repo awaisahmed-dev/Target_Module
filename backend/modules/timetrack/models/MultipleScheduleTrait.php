@@ -28,7 +28,7 @@ trait MultipleScheduleTrait{
         if(strtotime($startDay) > time()) return []; // to restrict future time entries
         $thisSchedules = [];
         //for loop through startdate and enddate to get all the days in between
-        for($start = new \DateTime($startDay); $start < new \DateTime($endDay); $start->modify('+1 day')){
+        for($start = new \DateTime($startDay); $start <= new \DateTime($endDay); $start->modify('+1 day')){
            
               $this->loadTodayEvents( $start->format('Y-m-d'), $endDay); 
              
