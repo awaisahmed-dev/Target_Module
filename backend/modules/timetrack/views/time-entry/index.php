@@ -248,7 +248,15 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['class' => \common\widgets\ActionColumn::class,
                     'contentOptions' => ['class' => 'non-print'],  'headerOptions' => ['class' => 'non-print'] ,  'footerOptions' => ['class' => 'non-print'],
                     'options' => ['style' => 'width: 5%'],
+                    'visibleButtons' => [
+                            'update' => function ($model) {
+                                return Yii::$app->user->role == 'trackAdmin' or (Yii::$app->user->role != "client" && $model->is_locked == 0); 
+                            },
+                            
+                        ],
                     'template' => Yii::$app->user->role == 'client' ? '{view} {delete}' : '{view} {update} {delete}',
+
+                    
                     ],
                 ],
             ]); ?>
