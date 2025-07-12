@@ -51,12 +51,13 @@ $this->params['breadcrumbs'][] = $this->title;
                     [
                         'attribute' => 'client_id',
                         'value' => function ($model) { return Html::encode($model->client->title); },
-                        'visible' => Yii::$app->user->role != "client"
+                        'visible' => Yii::$app->user->role != "client" && Yii::$app->user->role != "provider"
+
                     ],
                     [
                         'attribute' => 'provider_id',
                         'value' => function ($model) { return Html::encode($model->provider->title); },
-                        'visible' => Yii::$app->user->role != "provider"
+                        'visible' => Yii::$app->user->role != "provider" && Yii::$app->user->role != "client"
                     ],
                     [
                         'attribute' => 'contract_id',
@@ -67,13 +68,41 @@ $this->params['breadcrumbs'][] = $this->title;
                     'start_time',
                     'end_time',
                     'status:statuslabel',
-                    'created_by:userlabel',
-                    'created_at:date',
+                    [
+                        'attribute' => 'created_by',
+                        
+                        'label' => 'Created By',
+                        'format'=>'userlabel',
+                        'filter' => \yii\helpers\Html::activeDropDownList($searchModel, 'created_by', $searchModel->getUserList(), [
+                            'prompt' => 'Select User',
+                            'class' => 'form-control',
+                        ]),
+                        'visible' => Yii::$app->user->role != 'provider' && !Yii::$app->user->role != 'client',
+                    ],
+                    //'updated_by:userlabel',
+                    [
+                        'attribute' => 'created_at',
+                        
+                        'format' => 'datetime',
+                        'filter' => \common\widgets\DateRangePicker::widget([
+                            'model' => $searchModel,
+                            'attribute' => 'created_at',
+                        ]),
+                    ],
+                    [
+                        'attribute' => 'updated_at',
+                        
+                        'format' => 'datetime',
+                        'filter' => \common\widgets\DateRangePicker::widget([
+                            'model' => $searchModel,
+                            'attribute' => 'updated_at',
+                        ]),
+                    ],
                     [
                         'class' => \common\widgets\ActionColumn::class,
                         'visibleButtons' => [
                             'update' => function ($model) {
-                                return Yii::$app->user->role != "client"; 
+                                return Yii::$app->user->role != "client" && Yii::$app->user->role != "provider"; 
                             },
                             'delete' => true, 
                             'view' => true,
