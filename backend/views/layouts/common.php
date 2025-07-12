@@ -161,7 +161,7 @@ $logEntries[] = [
                         'class' => ['dropdown-menu', 'dropdown-menu-lg', 'dropdown-menu-right'],
                     ],
                     'items' => $logEntries,
-                    'visible' => Yii::$app->user->isSuperadmin || Yii::$app->user->role == 'trackAdmin' or Yii::$app->user->organization->id == 15
+                    'visible' => Yii::$app->user->role != 'provider' and (Yii::$app->user->isSuperadmin || Yii::$app->user->role == 'trackAdmin' or Yii::$app->user->organization->id == 15)
                 ],
                 '<li class="nav-item dropdown user-menu">
                     <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
