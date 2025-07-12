@@ -3,6 +3,7 @@
 namespace backend\models\search;
 
 use common\models\TimelineEvent;
+use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
 
@@ -17,7 +18,7 @@ class TimelineEventSearch extends TimelineEvent
     public function rules()
     {
         return [
-            [['application', 'category', 'event', 'created_at'], 'safe'],
+            [['application', 'category', 'event', 'created_at', 'data'], 'safe'],
         ];
     }
 
@@ -41,6 +42,9 @@ class TimelineEventSearch extends TimelineEvent
     {
         $query = TimelineEvent::find();
 
+         if(Yii::$app->user->role == 'provider') // Load provider entries only for provider login
+            $query->andWhere(['like', 'data', Yii::$app->user->username]);
+
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort'=>['defaultOrder'=>['id'=>SORT_DESC,],]
@@ -58,6 +62,7 @@ class TimelineEventSearch extends TimelineEvent
         $query->andFilterWhere(['like', 'application', $this->application]);
         $query->andFilterWhere(['like', 'category', $this->category]);
         $query->andFilterWhere(['like', 'event', $this->event]);
+       
 
         return $dataProvider;
     }

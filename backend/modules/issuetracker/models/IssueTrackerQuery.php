@@ -42,6 +42,9 @@ class IssueTrackerQuery extends \yii\db\ActiveQuery
                 return parent::prepare($builder);
 			else 
                $this->andWhere(['organization_id' => \Yii::$app->user->identity->organization_id]);
+            
+            if(\Yii::$app->user->role == 'provider') // Load provider entries only for provider login
+                $this->andWhere([ 'created_by'=> \Yii::$app->user->id]); // this is not working while testing
             return parent::prepare($builder);
     }
 }

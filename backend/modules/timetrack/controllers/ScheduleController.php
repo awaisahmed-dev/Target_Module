@@ -258,10 +258,10 @@ class ScheduleController extends Controller
     public function generateTitle($model){
 
         if(Yii::$app->user->role == 'provider'){
-            return $model->title. " at ".$model->client->title;
+            return " At ".$model->location->name.', '.$model->client->title;
         }
         else if(Yii::$app->user->role == 'client'){
-            return $model->title. " by ".$model->provider->title;
+            return "By ".$model->provider->title;
         }else{
             // if($model->title =="")
                 return $model->title. " - ".$model->provider->title. " at ".$model->client->title;
