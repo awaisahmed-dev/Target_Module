@@ -41,8 +41,10 @@ class TimelineEventSearch extends TimelineEvent
     public function search($params)
     {
         $query = TimelineEvent::find();
-         if(Yii::$app->user->role == 'provider')
+
+         if(Yii::$app->user->role == 'provider') // Load provider entries only for provider login
             $query->andWhere(['like', 'data', Yii::$app->user->username]);
+
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort'=>['defaultOrder'=>['id'=>SORT_DESC,],]

@@ -36,7 +36,14 @@ class IssueTrackerController extends Controller
     public function actionIndex()
     {
         $searchModel = new IssueTrackerSearch();
-        $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
+
+        $queryParams = array_merge(array(),Yii::$app->request->getQueryParams());
+        
+        if(!isset($queryParams["IssueTrackerSearch"]["created_by"]) and Yii::$app->user->role != 'trackAdmin')
+        $queryParams["IssueTrackerSearch"]["created_by"] = 
+                 !Yii::$app->user->isSuperadmin ? Yii::$app->user->id:'';
+
+        $dataProvider = $searchModel->search($queryParams);                 
 
         return $this->render('index', [
             'searchModel' => $searchModel,

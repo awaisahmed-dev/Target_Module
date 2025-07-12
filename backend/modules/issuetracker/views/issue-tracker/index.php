@@ -106,7 +106,9 @@ $this->params['breadcrumbs'][] = $this->title;
                     
                     // 'date_created:date',
                     // 'date_requested_by:date',
-                    'assigned_to',
+                   [ 'attribute' => 'assigned_to',
+                        'visible' => Yii::$app->user->role != 'provider' && !Yii::$app->user->role != 'client',
+                   ],
                     // 'resolution:ntext',
                     // 'testing_steps:ntext',
                     [
@@ -118,6 +120,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             'prompt' => 'Select User',
                             'class' => 'form-control',
                         ]),
+                        'visible' => Yii::$app->user->role != 'provider' && !Yii::$app->user->role != 'client',
                     ],
                     [
                         'attribute' => 'created_by',
@@ -128,6 +131,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             'prompt' => 'Select User',
                             'class' => 'form-control',
                         ]),
+                        'visible' => Yii::$app->user->role != 'provider' && !Yii::$app->user->role != 'client',
                     ],
                     //'updated_by:userlabel',
                     [
