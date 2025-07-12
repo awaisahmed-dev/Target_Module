@@ -37,6 +37,7 @@ use backend\modules\timetrack\models\Client;
                         ['prompt' => 'Select Year', 'class' => 'form-control']) ?>                
         </div>
     </div>
+    <?php if(Yii::$app->user->role != "client" and Yii::$app->user->role != "provider"):?>
     <div class="row">
         <div class="col-md-6">        
         <?php echo $form->field($model, 'provider_id')
@@ -49,6 +50,8 @@ use backend\modules\timetrack\models\Client;
             ->dropdownList(ArrayHelper::map(Client::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'),
                 ['prompt' => 'Select Client'])?>               
         </div>
+    </div>
+    <?php endif; ?>
     </div>
     
 
