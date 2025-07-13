@@ -5,7 +5,7 @@ use yii\bootstrap4\ActiveForm;
 use yii\jui\AutoComplete;
 use yii\web\JsExpression;
 use yii\widgets\Pjax;
-
+use backend\modules\general_options\models\Location;
 /**
  * @var yii\web\View $this
  * @var backend\modules\general_options\models\Location $model
@@ -120,23 +120,23 @@ use yii\widgets\Pjax;
                 
                 <div class="row">
                     <div class="col-md-6">
-                        <?php echo $form->field($model, 'type')->textInput(['maxlength' => true]) ?>
+                        <?php echo $form->field($model, 'type')->dropdownList(Location::TYPES, ['prompt' => 'Select Type']) ?>
                     </div>
                     <div class="col-md-6">
-                        <?php echo $form->field($model, 'dmh_level')->textInput(['maxlength' => true]) ?>
+                        <?php echo $form->field($model, 'dmh_level')->dropdownList(Location::DMH_LEVEL, ['prompt' => 'Select Type']) ?>
                     </div>
                 </div>
 
                 <div class="row">
                     <div class="col-md-6">
-                        <?php echo $form->field($model, 'clinic_license')->textInput(['maxlength' => true]) ?>
+                        <?php echo $form->field($model, 'clinic_license')->dropdownList(Location::ACTIVE_INACTIVE, ['prompt' => 'Select Type']) ?>
                     </div>
                     <div class="col-md-6">
-                        <?php echo $form->field($model, 'dea_status')->textInput(['maxlength' => true]) ?>
+                        <?php echo $form->field($model, 'dea_status')->dropdownList(Location::ACTIVE_INACTIVE, ['prompt' => 'Select Type']) ?>
                     </div>
                 </div>
 
-                <?php echo $form->field($model, 'schedule_II_IV')->textInput(['maxlength' => true]) ?>
+                <?php echo $form->field($model, 'schedule_II_IV')->dropdownList(Location::YES_NO, ['prompt' => 'Select Type']) ?>
 
                 <div class="row">
                     <div class="col-md-6">
