@@ -3,6 +3,7 @@ use yii\helpers\Html;
 use yii\widgets\DetailView;
 use app\models\State;
 use app\models\TimeEntry;
+use backend\modules\general_options\models\Location;
 
 /** 
  * @var yii\web\View $this 
@@ -162,27 +163,27 @@ $this->params['breadcrumbs'][] = $this->title;
 
         <div class="row border-bottom pb-2 mb-2">
             <div class="col-4"><strong><i class="fas fa-tags mr-1"></i> Type</strong></div>
-            <div class="col-8 text-muted"><?= $model->type ?? 'N/A' ?></div>
+            <div class="col-8 text-muted"><?= Location::TYPES[$model->type] ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
             <div class="col-4"><strong><i class="fas fa-hospital mr-1"></i> DMH Level</strong></div>
-            <div class="col-8 text-muted"><?= $model->dmh_level ?? 'N/A' ?></div>
+            <div class="col-8 text-muted"><?= Location::DMH_LEVELS[$model->dmh_level] ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
             <div class="col-4"><strong><i class="fas fa-certificate mr-1"></i> Clinic License</strong></div>
-            <div class="col-8 text-muted"><?= $model->clinic_license ?? 'N/A' ?></div>
+            <div class="col-8 text-muted"><?= Location::ACTIVE_INACTIVE[$model->clinic_license] ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
             <div class="col-4"><strong><i class="fas fa-prescription-bottle mr-1"></i> DEA Status</strong></div>
-            <div class="col-8 text-muted"><?= $model->dea_status ?? 'N/A' ?></div>
+            <div class="col-8 text-muted"><?= Location::ACTIVE_INACTIVE[$model->dea_status] ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">
             <div class="col-4"><strong><i class="fas fa-list-ol mr-1"></i> Schedule II IV</strong></div>
-            <div class="col-8 text-muted"><?= $model->schedule_II_IV ?? 'N/A' ?></div>
+            <div class="col-8 text-muted"><?= Location::YES_NO[$model->schedule_II_IV]  ?? 'N/A' ?></div>
         </div>
 
         <div class="row border-bottom pb-2 mb-2">

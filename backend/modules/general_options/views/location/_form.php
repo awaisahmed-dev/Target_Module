@@ -123,7 +123,7 @@ use backend\modules\general_options\models\Location;
                         <?php echo $form->field($model, 'type')->dropdownList(Location::TYPES, ['prompt' => 'Select Type']) ?>
                     </div>
                     <div class="col-md-6">
-                        <?php echo $form->field($model, 'dmh_level')->dropdownList(Location::DMH_LEVEL, ['prompt' => 'Select Type']) ?>
+                        <?php echo $form->field($model, 'dmh_level')->dropdownList(Location::DMH_LEVELS, ['prompt' => 'Select Type']) ?>
                     </div>
                 </div>
 

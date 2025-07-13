@@ -66,7 +66,7 @@ class Location extends \yii\db\ActiveRecord
     const STATUS_ACTIVE = 1;
     const YES_NO = [ 1=>'Yes', 2=>'No'];
     const ACTIVE_INACTIVE = [ 1=>'Active', 2=>'In Active', 3=>'Needed'];
-    const DMH_LEVEL = [ 1=>'I', 2=>'II', 3=>'III', 4=>'IV', 5=>'V'];
+    const DMH_LEVELS = [ 1=>'I', 2=>'II', 3=>'III', 4=>'IV', 5=>'V'];
     const TYPES = [
         1 => 'Outpatient',   
         2 => 'Outpatient DMH Specialty',   
