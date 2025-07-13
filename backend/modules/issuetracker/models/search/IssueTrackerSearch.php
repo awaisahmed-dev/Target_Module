@@ -51,13 +51,18 @@ class IssueTrackerSearch extends IssueTracker
 
      public function getUserList()
 {
-    return User::find()->select(['username', 'id'])->indexBy('id')->column();
+    return User::find()->select(['username', 'id'])
+    ->andWhere(['organization_id' => Yii::$app->user->organization->id])
+    ->indexBy('id')->column();
 }
 
 
      public function search($params)
     {
         $query = IssueTracker::find();
+
+        if(Yii::$app->user->role == 'provider') // Load provider entries only for provider login
+            $query->andWhere(['like', 'created_by', Yii::$app->user->id]);
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,

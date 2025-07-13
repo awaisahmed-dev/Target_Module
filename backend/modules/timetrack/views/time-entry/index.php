@@ -118,7 +118,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'Provider Total'
                     :""
                     ],
-                    ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'filter' => ArrayHelper::map(Client::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'), 'visible'=> Yii::$app->user->role != "client" && Yii::$app->request->get('TimeEntrySearch')['client_id'] == null,
+                    ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'filter' => ArrayHelper::map(Client::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'), 'visible'=> (Yii::$app->user->role != "client" and Yii::$app->user->role !='provider' ) && Yii::$app->request->get('TimeEntrySearch')['client_id'] == null,
                     'contentOptions' => ['class' => 'provider-non-print'],  'headerOptions' => ['class' => 'provider-non-print'] ,  'footerOptions' => ['class' => 'provider-non-print'],
                     ],
                     
@@ -164,7 +164,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         :""] ,
                     ['attribute'=>'rate', 'format'=>'currency', 'label' =>'Client Total',
                         'contentOptions' => ['class' => 'provider-non-print'],  'headerOptions' => ['class' => 'provider-non-print'] ,  'footerOptions' => ['class' => 'provider-non-print'],
-                        'visible'=> Yii::$app->user->can('viewDollarAmount'),
+                        'visible'=> Yii::$app->user->can('viewDollarAmount') and Yii::$app->user->role != "provider",
                         'footer' => Yii::$app->request->get('TimeEntrySearch')['client_id']?
                         Yii::$app->formatter->asCurrency( TimeEntry::getTotal($dataProvider->models, 'rate'))
                         :""
@@ -207,6 +207,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             'prompt' => 'Select User',
                             'class' => 'form-control',
                         ]),
+                        'visible' => Yii::$app->user->role != 'provider' && !Yii::$app->user->role != 'client',
                     ],
                     [
                         'attribute' => 'created_by',
@@ -218,6 +219,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             'prompt' => 'Select User',
                             'class' => 'form-control',
                         ]),
+                        'visible' => Yii::$app->user->role != 'provider' && !Yii::$app->user->role != 'client',
                     ],
                     //'updated_by:userlabel',
                     [
@@ -246,7 +248,15 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['class' => \common\widgets\ActionColumn::class,
                     'contentOptions' => ['class' => 'non-print'],  'headerOptions' => ['class' => 'non-print'] ,  'footerOptions' => ['class' => 'non-print'],
                     'options' => ['style' => 'width: 5%'],
+                    'visibleButtons' => [
+                            'update' => function ($model) {
+                                return Yii::$app->user->role == 'trackAdmin' or (Yii::$app->user->role != "client" && $model->is_locked == 0); 
+                            },
+                            
+                        ],
                     'template' => Yii::$app->user->role == 'client' ? '{view} {delete}' : '{view} {update} {delete}',
+
+                    
                     ],
                 ],
             ]); ?>

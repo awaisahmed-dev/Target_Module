@@ -57,6 +57,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             'prompt' => 'Select User',
                             'class' => 'form-control',
                         ]),
+                        'visible' => Yii::$app->user->role != 'provider' && !Yii::$app->user->role != 'client',
                     ],
                     [
                         'attribute' => 'created_by',
@@ -67,6 +68,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             'prompt' => 'Select User',
                             'class' => 'form-control',
                         ]),
+                        'visible' => Yii::$app->user->role != 'provider' && !Yii::$app->user->role != 'client',
                     ],
                     //'updated_by:userlabel',
                     [
