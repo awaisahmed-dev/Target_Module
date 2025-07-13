@@ -64,6 +64,15 @@ class Location extends \yii\db\ActiveRecord
     //public $ma_user; public $client_user;
     const STATUS_INACTIVE = 0;
     const STATUS_ACTIVE = 1;
+    const YES_NO = [ 1=>'Yes', 2=>'No'];
+    const ACTIVE_INACTIVE = [ 1=>'Active', 2=>'In Active', 3=>'Needed'];
+    const DMH_LEVELS = [ 1=>'I', 2=>'II', 3=>'III', 4=>'IV', 5=>'V'];
+    const TYPES = [
+        1 => 'Outpatient',   
+        2 => 'Outpatient DMH Specialty',   
+        3 => 'Partial Hospital Day Treatment',   
+        4 => 'Residential / IOP MH treatment',   
+    ];
     /**
      * {@inheritdoc}
      */
@@ -129,7 +138,7 @@ class Location extends \yii\db\ActiveRecord
             'county' => 'County',
             'type' => 'Type',
             'dmh_level' => 'DMH Level',
-            'clinic_license' => 'Clinic License',
+            'clinic_license' => ' Clinic Pharmacy License: and Dropdown needed',
             'dea_status' => 'DEA Status',
             'schedule_II_IV' => 'Schedule II IV',
             'emr' => 'EMR',
