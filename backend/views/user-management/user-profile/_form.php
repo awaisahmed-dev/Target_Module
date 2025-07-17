@@ -82,6 +82,7 @@ use yii\web\JsExpression;
 
     <div class="row">
                     <div class="col-md-4">
+                        <?php if($model->phone == '') $model->phone = '+1 (234) 5689';?>
         <?= $form->field($model, 'phone')->textInput(['maxlength' => true])->label("Phone")?>
                     </div>
                     <div class="col-md-4">
