@@ -28,7 +28,7 @@ $this->params['breadcrumbs'][] = $this->title;
     <div class="card">
         <div class="card-header">
         <?php if (Yii::$app->user->role != "client"): ?>
-            <?php echo Html::a('Create Time Entry', ['create'], ['class' => 'btn btn-success']) ?>
+            <?php if(Yii::$app->user->role != "provider" and Yii::$app->user->role != "medical-assistant")echo Html::a('Create Time Entry', ['create'], ['class' => 'btn btn-success']) ?>
             <?php echo Html::a('Process Schedule Time Entries', ['create-multiple'], ['class' => 'btn btn-primary']) ?>
             <?php endif; ?>
             <div class="dropdown float-right ml-2">
