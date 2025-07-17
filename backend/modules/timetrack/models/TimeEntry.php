@@ -36,7 +36,7 @@ use yii\behaviors\TimestampBehavior;
  */
 class TimeEntry extends \yii\db\ActiveRecord
 {
-    public $reasons = [0=>'Clinic Went Over', 1 =>'Complicated Patient', 3=>'Other (Provide more deatils )'];
+    public $reasons = [0=>'Clinic Went Over', 1 =>'Complicated Patient', 5=>'Sick Day', 7=>'Requested Off', 9=>'Holiday', 11=>'JV-220', 3=>'Other (Provide more deatils )'];
     const SCENARIO_NON_SCHEDULED = 'non-scheduled'; // This senarios selected for validate contract and location selectio for non scheduled time entries
     /**
      * {@inheritdoc}
