@@ -1,0 +1,342 @@
+<?php
+/**
+ * @var yii\web\View $this
+ */
+
+use rmrevin\yii\fontawesome\FAS;
+use yii\data\ActiveDataProvider;
+use yii\grid\GridView;
+use yii\bootstrap4\Html;
+use yii\helpers\ArrayHelper;
+
+$this->title = Yii::t('backend', 'Time Tracking Application Dashboard - Provider');
+?>
+
+<?php \yii\widgets\Pjax::begin() ?>
+
+<!-- Dashboard Main Container -->
+<div class="dashboard-container">
+    <!-- Dashboard Header Card -->
+    <div class="card mb-4">
+        <div class="card-header bg-gradient-primary text-white">
+            <h3 class="card-title">
+                <i class="fas fa-tachometer-alt mr-2"></i>
+                <?= $this->title ?>
+            </h3>
+        </div>
+        <div class="card-body p-0">
+            <!-- Key Metrics Section -->
+            <div class="p-3">
+                <!-- Summary Widgets: Providers, Clients, Locations -->
+                <div class="row mb-4">
+                    
+
+                    <div class="col-lg-6">
+                        <div class="small-box bg-gradient-primary">
+                            <div class="inner">
+                                <h3><?= $activeClinicGroupCount ?> </h3>
+                                <p>Active Clinic Groups</p>
+                            </div>
+                            <div class="icon">
+                                <i class="fas fa-hospital"></i>
+                            </div>
+                            <!-- <a href="/time-track/client" class="small-box-footer">Client's Listing <i class="fas fa-arrow-circle-right"></i></a> -->
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="small-box bg-gradient-secondary">
+                            <div class="inner">
+                                <h3><?= $activeLocationCount ?> </h3>
+                                <p>Active Locations/Sites</p>
+                            </div>
+                            <div class="icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <!-- <a href="/general-options/location" class="small-box-footer">Location's Listing <i class="fas fa-arrow-circle-right"></i></a> -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Time Entry Stats -->
+                <div class="row mb-4">
+                    <div class="col-lg-6">
+                        <div class="small-box bg-gradient-info">
+                            <div class="inner">
+                                <h3><?= $totalSubmittedTimesheets ?></h3>
+                                <p>Total Submitted Time Entries(Current Month)</p>
+                            </div>
+                            <div class="icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <a id="time-entry-more-info" href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- <div class="col-lg-4">
+                        <div class="small-box bg-gradient-success">
+                            <div class="inner">
+                                <h3><?= $totalActiveProvidersTimesheets ?></h3>
+                                <p>Total Active Providers' TimeEnteries</p>
+                            </div>
+                            <div class="icon">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <a class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+                        </div>
+                    </div> -->
+
+                    <div class="col-lg-6">
+                        <div class="small-box bg-gradient-warning">
+                            <div class="inner">
+                                <h3><?= $pendingTimesheetsCount ?></h3>
+                                <p>Pending Time Entries (Prior Month)</p>
+                            </div>
+                            <div class="icon">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                            <a id="last-month-time-entry" href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Financial Summary Section -->
+    <div class="card mb-4">
+        <div class="card-header bg-gradient-success text-white">
+            <h3 class="card-title">
+                <i class="fas fa-dollar-sign mr-2"></i>
+                Financial Summary
+            </h3>
+            <div class="card-tools">
+                <button class="btn btn-sm btn-light mr-2" type="button" data-card-widget="collapse" aria-expanded="false">
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="info-box bg-gradient-info">
+                        <span class="info-box-icon"><i class="fas fa-dollar-sign"></i></span>
+                        <div class="info-box-content">
+                            <span class="info-box-text">Total Amount Submitted</span>
+                            <span class="info-box-number">$<?= number_format($totalAmountSubmittedByProvider, 2) ?></span>
+                        </div>
+                    </div>
+                </div>
+
+                
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header bg-gradient-success text-white p-2">
+            <h3 class="card-title">
+                <i class="fas fa-user ml-2"></i>
+                Progress Feedback Reports
+            </h3>
+            <div class="card-tools">
+                <button class="btn btn-sm btn-light mr-3" type="button" data-card-widget="collapse" aria-expanded="false">
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+        </div> 
+        <div class="card-body"> 
+            <div class="row">
+                <div class="col-lg-12">
+                    <?php
+                    echo $this->render('progress-feedback-reports',
+         ['monthlyReport' => $monthlyReport, 'reportBy' => $reportBy, 'lastMonthlReportSUM' => $lastMonthlReportSUM,
+          'pastMonthsStats' => $pastMonthsStats, 'pastMonthsProviderStats' => $pastMonthsProviderStats, 'pastMonthsLocationStats' => $pastMonthsLocationStats
+         ]);
+                    ?>
+                </div>
+            </div>
+        </div>
+    </div> 
+
+    <!-- Interactive Analytics Tabs -->
+    <div class="card mb-4">
+        <div class="card-header bg-gradient-primary text-white p-2">
+            <h3 class="card-title">
+                <i class="fas fa-user mr-2"></i>
+                Provider Statistics
+            </h3>
+            <div class="card-tools">
+                <button class="btn btn-sm btn-light mr-3" type="button" data-card-widget="collapse" aria-expanded="false">
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+        </div> 
+        <div class="card-body">   
+          
+        
+        
+            <div class="tab-content">
+                <!-- Provider Statistics Tab -->
+                <div class="tab-pane fade show active" id="provider-charts" role="tabpanel">
+                    <div class="row">
+                        
+
+                        
+                    </div>
+
+
+                    <?php if (!empty($providerPerformanceTableData)): ?>
+                        <div class="card shadow-sm mt-4">
+                            <div class="card-header bg-gradient-primary text-white">
+                                <strong>Comparative to Top Performer Provider (Total Hours)</strong>
+                                <div class="card-tools hide">
+                                    <button class="btn btn-sm btn-light mr-3" type="button" data-card-widget="collapse" aria-expanded="false">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="card-body">
+                                <?php if (Yii::$app->user->role =='trackAdmin'): ?>
+                                <?= Html::a('<i class="fas fa-sync"></i> Refresh Data', ['refresh-performance-cache'], [
+                                    'class' => 'btn btn-sm btn-primary',
+                                    'data' => [
+                                        'confirm' => 'Are you sure you want to refresh the performance cache?',
+                                        'method' => 'post',
+                                    ],
+                                ]) 
+                            
+                                ?>
+                                <?php endif; ?>
+                                <canvas id="providerPerformanceChart" height="120"></canvas>
+
+                                <hr>
+
+                                <table class="table table-bordered mt-4 text-center">
+                                    <thead>
+                                        <tr class="bg-light">
+                                            <th>Last Month</th>
+                                            <th>Prior Month</th>
+                                            <th>This Year</th>
+                                            <th>Last Year</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><?= round($providerPerformanceTableData['lastMonth']['me']) ?> Hrs / <?= round($providerPerformanceTableData['lastMonth']['top']) ?> Hrs</td>
+                                            <td><?= round($providerPerformanceTableData['priorMonth']['me']) ?> Hrs / <?= round($providerPerformanceTableData['priorMonth']['top']) ?> Hrs</td>
+                                            <td><?= round($providerPerformanceTableData['thisYear']['me']) ?> Hrs / <?= round($providerPerformanceTableData['thisYear']['top']) ?> Hrs</td>
+                                            <td><?= round($providerPerformanceTableData['lastYear']['me']) ?> Hrs / <?= round($providerPerformanceTableData['lastYear']['top']) ?> Hrs</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    <?php endif; ?>
+                </div>
+
+                
+
+              
+            </div>
+        </div>
+    </div>
+    
+           
+    <!-- Pending Timesheet Data -->
+    <div class="card mb-4">
+        <div class="card-header bg-gradient-warning text-white">
+            <h3 class="card-title d-flex justify-content-between w-100">
+                <span><i class="fas fa-clock mr-2"></i>Pending Providers' Time Entries Data</span>
+                <!-- Collapsible Toggle Button -->
+                <button class="btn btn-sm btn-light" type="button" data-card-widget="collapse" aria-expanded="false">
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </h3>
+        </div>
+        <div class="card-body collapse">
+            <?= GridView::widget([
+                'dataProvider' => $pendingTimesheets,
+                'columns' => [
+                    ['class' => 'yii\grid\SerialColumn'],
+                    [
+                        'attribute' => 'provider.title',
+                        'label' => 'Provider Name',
+                        'format' => 'text',
+                    ],'start_time:date', 'contract.title',
+                    [
+                        'attribute' => 'is_approved',
+                        'label' => 'Approval Status',
+                        'format' => 'raw',
+                        'value' => function ($model) {
+                            return Html::tag('span', 'Pending', ['class' => 'badge bg-warning']);
+                        },
+                    ],
+                ],
+            ]); ?>
+        </div>
+    </div>
+</div>
+
+<?php \yii\widgets\Pjax::end() ?>
+
+<?php
+$this->registerJsFile('https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.js', ['position' => \yii\web\View::POS_HEAD]);
+
+$stateData = json_encode(array_column($providersByState, 'state'));
+$stateCounts = json_encode(array_column($providersByState, 'count'));
+$titleData = json_encode(array_column($providersByTitle, 'surname'));
+$titleCounts = json_encode(array_column($providersByTitle, 'count'));
+$duePaymentsChartLabels = json_encode($duePaymentsChartLabels);
+$duePaymentsChartData = json_encode($duePaymentsChartData);
+
+$this->registerJs("
+    window.chartData = {
+        stateData: $stateData, 
+        stateCounts: $stateCounts, 
+        titleData: $titleData, 
+        titleCounts: $titleCounts
+    };
+
+    window.invoiceChartData = {
+        data: $barChartData,
+        labels: $barChartLabels
+    };
+    window.duePaymentsChartData = {
+        data: $duePaymentsChartData,
+        labels: $duePaymentsChartLabels
+    };
+     window.hoursInvoicedChartData = {
+        data: " . json_encode($hoursInvoicedChartData) . ",
+        labels: " . json_encode($hoursInvoicedChartLabels) . "
+    };
+   window.expiryChartData = {
+        data: " . json_encode(array_values($expiryChartData)) . ",
+        labels: " . json_encode($expiryChartLabels) . ",
+        colors: " . json_encode($expiryColors) . "
+    };
+    window.timesheetChartData = {
+        data: " . json_encode($timesheetChartData) . ",
+        labels: " . json_encode($timesheetChartLabels) . "
+    };
+window.feeBreakdownChartData = {
+    labels: " . $feeChartLabels . ",
+    data: " . $feeChartDatasets . "
+};
+ 
+window.clientBreakdownChartData = {
+        labels: ". $clientChartLabels . ",
+        data: ".$clientChartDatasets . "
+    };
+
+    
+", \yii\web\View::POS_HEAD);
+
+if (!empty($providerPerformanceTableData)) {
+    $this->registerJs("
+        window.providerPerformanceLabels = JSON.parse('$providerPerformanceLabels');
+        window.providerPerformanceDatasets = JSON.parse('$providerPerformanceDatasets');
+    ", \yii\web\View::POS_HEAD);
+}
+?>

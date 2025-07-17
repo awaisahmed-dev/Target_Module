@@ -24,7 +24,7 @@ use common\models\KeyStorageItem;
  */
 class DashboardController extends AdminDefaultController
 {
-    public $freeAccessActions = ['progress-feedback-reports'];
+    public $freeAccessActions = ['progress-feedback-reports', 'index'];
     use DashboardTrait, ServiceFeedbackReportsTrait;
    
 
@@ -47,7 +47,9 @@ public function actionRefreshPerformanceCache()
      * @return mixed
      */
     public function actionIndex()
-    {
+    {   
+        if(Yii::$app->user->role == 'provider')
+            $_provider_id = Yii::$app->user->provider->id;
         $searchModel = new TimelineEventSearch();
         $request = Yii::$app->request;
        
@@ -165,6 +167,7 @@ Yii::debug("Provider Performance Datasets: " . $providerPerformanceDatasets);
     
     $totalSubmittedTimesheets = TimeEntry::find()
         ->where(['between', 'created_at', $startOfMonth, $endOfMonth])
+        ->andFilterWhere(['provider_id' => $_provider_id])
         ->count();
     
 
@@ -185,32 +188,28 @@ Yii::debug("Provider Performance Datasets: " . $providerPerformanceDatasets);
 
 
        // Get first and last day of the **previous month**
-$startOfLastMonth = strtotime(date('Y-m-01 00:00:00', strtotime('first day of last month')));
-$endOfLastMonth = strtotime(date('Y-m-t 23:59:59', strtotime('last day of last month')));
-
+$startOfLastMonth = date('Y-m-01 00:00:00', strtotime('first day of last month'));
+$endOfLastMonth = date('Y-m-t 23:59:59', strtotime('last day of last month'));
+$_provider_id = Yii::$app->user->provider->id;
 $pendingTimesheetsCount = TimeEntry::find()
     ->where(['is_approved' => 0])
-    ->andWhere(['between', 'created_at', $startOfLastMonth, $endOfLastMonth])
+    ->andWhere(['between', 'start_time', $startOfLastMonth, $endOfLastMonth])
+    ->andFilterWhere(['provider_id' => $_provider_id])
     ->count();
 
 
 
-            $pendingTimesheets = (new Query()) 
-                ->select([
-                    't.id',
-                    'p.title AS provider_name',
-                    't.is_approved'
-                ])
-                ->from(['t' => 'time_entry']) 
-                ->leftJoin(['p' => 'provider'], 't.provider_id = p.id') 
-                ->where(['t.is_approved' => 0]) 
-                ->andWhere(['>=', 't.created_at', $last30Days]) 
+            $pendingTimesheets = TimeEntry::find()
+    
+   ->where(['is_approved' => 0]) 
+                ->andFilterWhere(['provider_id' => $_provider_id])
+                ->andWhere(['>=', 'created_at', $last30Days]) 
                 ->all();
 
         $pendingTimesheetsDataProvider = new ArrayDataProvider([
             'allModels' => $pendingTimesheets, 
             'pagination' => [
-                'pageSize' => 5, 
+                'pageSize' => 15, 
             ],
         ]);
 
@@ -219,8 +218,12 @@ $pendingTimesheetsCount = TimeEntry::find()
     ->sum('total_amount');
 
 $totalAmountSubmitted = $totalAmountSubmitted ? (float) $totalAmountSubmitted : 0;
-
-
+if(Yii::$app->user->role == 'provider' and $_provider_id){
+    $totalAmountSubmittedByProvider = DuePayments::find()
+    ->where(['status' => 1])
+    ->andFilterWhere(['provider_id' => $_provider_id])
+    ->sum('total_amount');
+}
 
 $barChartData = [];
         $barChartLabels = [];
@@ -379,18 +382,23 @@ $timesheetChartLabels = [];
 
     /**Progress feedback reports start*/
         $reportBy = 'provider_id'; $_month = null; $_year = date('Y');
+        if(Yii::$app->user->role == 'provider')$provider_id = $_GET['selectedProvider'] = Yii::$app->user->provider->id;
         $lastMonthlReport = $this->processLastMonthData($reportBy, $_month, $_year);
-        $lastMonthlReportSUM = $this->getMonthlyReportSUM($_year, $_month);
-        $pastMonthsStats = $this->getPastMonthsStats($_year, $_month);
-        $pastMonthsProviderStats = $this->getPastMonthsProviderStats($_year, $_month); $pastMonthsLocationStats = $this->getPastMonthsLocationStats($_year, $_month);
+        $lastMonthlReportSUM = $this->getMonthlyReportSUM($_year, $_month, $provider_id );
+        $pastMonthsStats = $this->getPastMonthsStats($_year, $_month, $provider_id );
+        $pastMonthsProviderStats = $this->getPastMonthsProviderStats($_year, $_month, null,$provider_id); $pastMonthsLocationStats = $this->getPastMonthsLocationStats($_year, $_month, $provider_id );
         
        
     /**Progress feedback reports end*/     
 
     
     $priorMonthTotal = $monthlyTimesheetData[$priorMonth] ?? 0;
+    $view = 'index';
+    if(Yii::$app->user->role == 'provider'){
+        $view = 'index-provider';
+    }
 
-        return $this->render('index', [
+        return $this->render($view, [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
             'activeClinicGroupCount' => $activeClinicGroupCount,
@@ -406,6 +414,7 @@ $timesheetChartLabels = [];
             'totalSubmittedTimesheets' => $totalSubmittedTimesheets,
             'totalActiveProvidersTimesheets' => $totalActiveProvidersTimesheets,
             'totalAmountSubmitted' => $totalAmountSubmitted,
+            'totalAmountSubmittedByProvider' => $totalAmountSubmittedByProvider,
             // 'target'               => $target,
             'barChartData' => json_encode($barChartData),
             'barChartLabels' => json_encode($barChartLabels),
