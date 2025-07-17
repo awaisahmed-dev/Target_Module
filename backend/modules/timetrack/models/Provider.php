@@ -156,7 +156,7 @@ public function getSupervisor()
      */
     public function getCredentials()
     {
-        return $this->hasMany(Credentials::className(), ['provider_id' => 'id']);
+        return $this->hasMany(Credentials::className(), ['provider_id' => 'id'])->where(['status' => 1]);
     }
 
     /**

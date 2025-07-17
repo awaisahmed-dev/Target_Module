@@ -8,9 +8,9 @@ use yii\widgets\DetailView;
  * @var backend\modules\timetrack\models\Credentials $model
  */
 
-$this->title = $model->id;
+$this->title = 'Provider:'.$model->provider->title.' - Credentials:'.$model->stateName;
 $this->params['breadcrumbs'][] = ['label' => Yii::t('backend', 'Credentials'), 'url' => ['index']];
-$this->params['breadcrumbs'][] = ['label' => 'Providers', 'url' => ['/time-track/provider/index']];
+$this->params['breadcrumbs'][] = ['label' => 'Provider:'.$model->provider->title, 'url' => ['/time-track/provider/index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="credentials-view">
@@ -24,6 +24,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'method' => 'post',
                 ],
             ]) ?>
+            <?php echo Html::a(Yii::t('backend', 'Go to Provider'), ['//time-track/provider/view', 'id' => $model->provider_id], ['class' => 'btn btn-success float-right']) ?>
         </div>
         <div class="card-body">
             <?php echo DetailView::widget([
