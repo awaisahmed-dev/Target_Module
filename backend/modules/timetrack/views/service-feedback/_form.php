@@ -38,6 +38,7 @@ use yii\web\JsExpression;
                 <?php echo $form->field($model, 'scheduled_patients')->textInput() ?>
                 <?php echo $form->field($model, 'new_patients')->textInput() ?>
                 <?php echo $form->field($model, 'follow_up')->textInput() ?>
+                <?php echo $form->field($model, 'no_show_new')->textInput() ?>
                 <?php echo $form->field($model, 'no_show')->textInput() ?>
                 <?php echo $form->field($model, 'canceled_patients')->textInput() ?>
                 <?php echo $form->field($model, 'unutilized_time')->textInput() ?>
