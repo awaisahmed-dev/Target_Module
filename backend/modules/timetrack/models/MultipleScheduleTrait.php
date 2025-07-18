@@ -10,8 +10,7 @@ use backend\modules\timetrack\models\TimeOff;
 trait MultipleScheduleTrait{
 
     public $thisSchedules;
-    public function loadMultipleSchedules($month = null, $year = null, $start_date=null, $end_date=null){ 
-
+    public function loadMultipleSchedules($month = null, $year = null, $start_date=null, $end_date=null, $existingSchedules='TimeEntry') {
             
         $startDay = date('Y-m-01');
         $endDay = date('Y-m-t');
@@ -30,13 +29,13 @@ trait MultipleScheduleTrait{
         //for loop through startdate and enddate to get all the days in between
         for($start = new \DateTime($startDay); $start <= new \DateTime($endDay); $start->modify('+1 day')){
            
-              $this->loadTodayEvents( $start->format('Y-m-d'), $endDay); 
+              $this->loadTodayEvents( $start->format('Y-m-d'), $endDay, $existingSchedules); 
              
             
         }
     }
 
-    function loadTodayEvents( $eventsDate, $endDate){
+    function loadTodayEvents( $eventsDate, $endDate, $existingSchedules='TimeEntry'){
        $dayOfWeek = date('w', strtotime($eventsDate)); 
        $start = $eventsDate; $end = $endDate;
        $event = [];
@@ -96,7 +95,7 @@ trait MultipleScheduleTrait{
                 //             ->andWhere( [ '<=', 'start_time', $event['end'] ] )
                 //             ->andWhere( [ 'provider_id' => $model->provider_id ] )
                 //             ->exists() ){
-                if( TimeEntry::find()->where(["start_time"=>($eventsDate." " .$model->start_time), "contract_id"=>$model->contract_id])
+                if($existingSchedules == 'TimeEntry' && TimeEntry::find()->where(["start_time"=>($eventsDate." " .$model->start_time), "contract_id"=>$model->contract_id])
                             ->exists() ){
                     $timeEntry = TimeEntry::find()->where( [ '>=', 'start_time', $event['start'] ] )
                             ->andWhere( [ '<=', 'start_time', $event['end'] ] )
@@ -109,6 +108,23 @@ trait MultipleScheduleTrait{
                     $event['duration'] = $timeEntry->duration; $event['reason_for_change'] = $timeEntry->reason_for_change;
                     $event['borderColor'] = "LimeGreen";
                     $event['url'] = "/time-track/time-entry/update?id=".$timeEntry->id;
+                    // $event['timeEntry'] = $timeEntry;
+                   
+                }
+                 $event['start_date'] = date('Y-m-d', strtotime( $eventsDate));
+                if($existingSchedules == 'ServiceFeedback' && ServiceFeedback::find()->where(['time_entry_date'=> $event['start_date']])
+                            ->exists() ){
+                    $serviceFeedback = ServiceFeedback::find()->where( [ 'time_entry_date'=> $event['start_date'] ] )
+                            // ->andWhere( [ 'location_id' => $model->location_id ] )
+                            ->andWhere( [ 'provider_id' => $model->provider_id ] )->one();
+                    $event['color'] = "SeaGreen";
+                    $event['is_exists'] = 1;
+                    $event['scheduled_patients'] = $serviceFeedback->scheduled_patients;
+                    $event['new_patients'] = $serviceFeedback->new_patients;
+                    $event['cancelled_patients'] = $serviceFeedback->canceled_patients;
+                    $event['follow_up'] = $serviceFeedback->follow_up; $event['no_show_new'] = $serviceFeedback->no_show_new; $event['no_show'] = $serviceFeedback->no_show;
+                    $event['borderColor'] = "LimeGreen";
+                    $event['url'] = "/time-track/service-feedback/update?id=".$serviceFeedback->id;
                     // $event['timeEntry'] = $timeEntry;
                    
                 }

@@ -131,7 +131,7 @@ class ServiceFeedbackController extends AdminDefaultController
             } 
         }
 
-        $this->loadMultipleSchedules(Yii::$app->request->get('schedule_month'), Yii::$app->request->get('schedule_year'));
+        $this->loadMultipleSchedules(Yii::$app->request->get('schedule_month'), Yii::$app->request->get('schedule_year'), existingSchedules: 'ServiceFeedback');
 
         return $this->render('create-multiple', [
             'model' => $model,

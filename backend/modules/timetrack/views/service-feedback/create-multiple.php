@@ -154,10 +154,12 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <?php echo $modelSchedule['schedule']->weekday;?>
                             </div> 
                         
-                                <div class="col-md-2"> --</div>
-                                <div class="col-md-1"> --</div>
-                                <div class="col-md-1"> --</div>
-                                <div class="col-md-2"> --</div>
+                                <div class="col-md-1"> <?php echo $modelSchedule['scheduled_patients']?></div>
+                                <div class="col-md-1"> <?php echo $modelSchedule['new_patients']?></div>
+                                <div class="col-md-1"> <?php echo $modelSchedule['follow_up']?></div>
+                                <div class="col-md-1"> <?php echo $modelSchedule['no_show_new']?></div>
+                                <div class="col-md-1"> <?php echo $modelSchedule['no_show']?></div>
+                                <div class="col-md-1"> <?php echo $modelSchedule['cancelled']?></div>
                                 
                             
                     </div>
@@ -177,7 +179,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         <div class="col-md-1">
                             <?php echo $modelSchedule['schedule']->weekday;?>
                         </div> 
-                    
+                              
                         <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]scheduled_patients")->textInput(['maxlength' => true])->label(false)?></div>
                         <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]new_patients")->textInput(['maxlength' => true])->label(false)?></div>
                         <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]follow_up")->textInput(['maxlength' => true])->label(false)?></div>
@@ -185,7 +187,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]no_show")->textInput(['maxlength' => true])->label(false)?></div>
                         <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]canceled_patients")->textInput(['maxlength' => true])->label(false)?></div>
                         <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]unutilized_time")->textInput(['maxlength' => true])->label(false)?></div>
-                            
+                         
                             
                     </div>
                 <?php endif;?>  
