@@ -10,12 +10,12 @@ use yii\bootstrap4\ActiveForm;
  * @var yii\bootstrap4\ActiveForm $form
  */
 
-$this->title = 'Process Schedule Time Entries';
+if(!$this->title) {$this->title = 'Process Schedule Time Entries';
 $this->params['breadcrumbs'][] = ['label' => 'Time Entries', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
-
+}
 ?>
-
+<?php if(Yii::$app->controller->id == 'time-entry'):?>
 <div class="card" >
     <div class="card-header">
         <h1 class="card-title"> Select Contract to create multiple time entries</h1>
@@ -61,15 +61,24 @@ $this->params['breadcrumbs'][] = $this->title;
         <?php echo \yii\helpers\Html::endForm() ?>
     
 </div>
-
+<?php endif;?>
 <div class="time-entries-form">
 
     <?php if((Yii::$app->request->get('schedule_contract') != null or Yii::$app->user->role=='provider')and $schedules and count($schedules) > 0): ?>
     <?php $form = ActiveForm::begin(); ?>
     <div class="card">
         <div class="card-header">
+            <?php if(Yii::$app->controller->id == 'dashboard'):?>
+            <div class="float-right">
+                <?php echo Html::a('Process Schedule Time Entries', ['time-track/time-entry/create-multiple'], ['class' => 'btn btn-primary']) ?>
+            </div>
+            <?php endif;?>
+            <?php if(Yii::$app->user->role=='provider'): ?>
+                <h1 class="card-title"> Scheduled Time Entries for Provider <?php echo $schedules[0]['schedule']->provider->title;?> in <?php echo Yii::$app->request->get('schedule_month')? date('F Y' ,  strtotime('10-'.Yii::$app->request->get('schedule_month').'-'.(Yii::$app->request->get('schedule_year')))):date('F Y');?></h1>
+            <?php else:?>    
                 <b>Clinic Group: </b> <?php echo $schedules[0]['schedule']->contract->client->title?>, <b>Provider: </b><?php echo $schedules[0]['schedule']->provider->title;?>
                 <!-- <b>Provider Fee:</b> $<?php echo $schedules[0]['schedule']->contract->provider_fee?>USD -->
+            <?php endif; ?>
         </div>
             <div class="card-body">
                 <?php echo $form->errorSummary($model); ?>
@@ -219,9 +228,11 @@ $this->params['breadcrumbs'][] = $this->title;
                <?php endif;?>
             <?php  if($modelSchedule["is_exists"] != 1 and $modelSchedule["is_time_off"] != 1 ){  $key++;; } endforeach;?>    
             </div>
+            <?php if(Yii::$app->session->getFlash('success')):?>
             <div class="card-footer">
                 <?php echo Html::submitButton($model->isNewRecord ? 'Submit Time Entries' : 'Update', ['class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
             </div>
+            <?php endif;?>
         </div>
     <?php ActiveForm::end(); ?>
 	<?php elseif(Yii::$app->request->get('schedule_contract')!== null): ?>

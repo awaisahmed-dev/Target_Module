@@ -16,6 +16,7 @@ use yii\db\Expression;
 use common\components\DashboardTrait;
 use backend\models\ServiceFeedbackReportsTrait;
 use common\models\KeyStorageItem;
+use backend\modules\timetrack\models\MultipleScheduleTrait;
 
 /**
  * Description of DashboardController
@@ -24,21 +25,12 @@ use common\models\KeyStorageItem;
  */
 class DashboardController extends AdminDefaultController
 {
+    use MultipleScheduleTrait; 
     public $freeAccessActions = ['progress-feedback-reports', 'index'];
     use DashboardTrait, ServiceFeedbackReportsTrait;
    
 
-// Add a command to refresh cache if needed
-// Could be used in console controller or as an action
-public function actionRefreshPerformanceCache()
-{
-    if (Yii::$app->user->can('admin')) {
-        $dashboardHelper = new class { use DashboardTrait; };
-        $dashboardHelper->getProviderPerformanceChartData(Yii::$app->user->id, true); // Force refresh
-        Yii::$app->session->setFlash('success', 'Performance data cache has been refreshed.');
-    }
-    return $this->redirect(['index']);
-}
+
     public $layout = 'common';
     //    public $freeAccess = true;
     protected $courseArray = array();
@@ -46,6 +38,18 @@ public function actionRefreshPerformanceCache()
      * Lists all TimelineEvent models.
      * @return mixed
      */
+
+    // Add a command to refresh cache if needed
+    // Could be used in console controller or as an action
+    public function actionRefreshPerformanceCache()
+    {
+        if (Yii::$app->user->can('admin')) {
+            $dashboardHelper = new class { use DashboardTrait; };
+            $dashboardHelper->getProviderPerformanceChartData(Yii::$app->user->id, true); // Force refresh
+            Yii::$app->session->setFlash('success', 'Performance data cache has been refreshed.');
+        }
+        return $this->redirect(['index']);
+    }
     public function actionIndex()
     {   
         if(Yii::$app->user->role == 'provider')
@@ -166,7 +170,8 @@ Yii::debug("Provider Performance Datasets: " . $providerPerformanceDatasets);
     $endOfMonth = strtotime(date('Y-m-t 23:59:59'));
     
     $totalSubmittedTimesheets = TimeEntry::find()
-        ->where(['between', 'created_at', $startOfMonth, $endOfMonth])
+        // ->where(['between', 'created_at', $startOfMonth, $endOfMonth])
+        ->where(['Month(start_time)'=> date('m'), 'Year(start_time)'=> date('Y')])
         ->andFilterWhere(['provider_id' => $_provider_id])
         ->count();
     
@@ -391,6 +396,12 @@ $timesheetChartLabels = [];
        
     /**Progress feedback reports end*/     
 
+    $this->loadMultipleSchedules(06, 2025); // This will load schedules in thisSchedules
+    $priorMonthschedules = $this->thisSchedules;
+    $this->thisSchedules = null;
+     $this->loadMultipleSchedules(Yii::$app->request->get('schedule_month'), Yii::$app->request->get('schedule_year')); // This will load schedules in thisSchedules
+    
+    $thisMonthschedules = $this->thisSchedules;
     
     $priorMonthTotal = $monthlyTimesheetData[$priorMonth] ?? 0;
     $view = 'index';
@@ -446,7 +457,10 @@ $timesheetChartLabels = [];
         'providerPerformanceTableData' => $providerPerformanceTableData,
 
         'monthlyReport' => $lastMonthlReport, 'reportBy' => $reportBy, 'lastMonthlReportSUM' => $lastMonthlReportSUM[0],
-          'pastMonthsStats' => $pastMonthsStats, 'pastMonthsProviderStats' => $pastMonthsProviderStats, 'pastMonthsLocationStats' => $pastMonthsLocationStats
+          'pastMonthsStats' => $pastMonthsStats, 'pastMonthsProviderStats' => $pastMonthsProviderStats, 'pastMonthsLocationStats' => $pastMonthsLocationStats,
+
+          'priorMonthschedules' => $priorMonthschedules, 'priortimeEntry' => new TimeEntry(),
+          'schedules' => $thisMonthschedules, 'timeEntry' => new TimeEntry()
         ]);
     }
 
