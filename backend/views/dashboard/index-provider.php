@@ -102,6 +102,32 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard - Provider
             </div>
         </div>
     </div>
+    <!-- Schedules Section Start -->
+    <div class="card mb-4">
+        <div class="card-header bg-gradient-success text-white">
+            <h3 class="card-title">
+                <i class="fas fa-dollar-sign mr-2"></i>
+                Scheduled Time Entries
+            </h3>
+            <div class="card-tools">
+                <button class="btn btn-sm btn-light mr-2" type="button" data-card-widget="collapse" aria-expanded="false">
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <?php echo $this->render('create-multiple-time-entry', ['schedules' => $schedules, 'model' => $timeEntry]); ?>
+                </div>
+                <div class="col-md-6">
+                    <?php echo $this->render('create-multiple-time-entry', ['schedules' => $priorMonthschedules, 'model' => $priortimeEntry]); ?>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schedules Section End -->
 
     <!-- Financial Summary Section -->
     <div class="card mb-4">
