@@ -40,7 +40,7 @@ use yii\bootstrap4\ActiveForm;
                     <div class="col-md-3">
                        <b> Date/Time </b>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-md-1">
                        <b> Day </b>
                     </div>
                     <?php if($schedules[0]['schedule']->contract->type == 0):?> 
