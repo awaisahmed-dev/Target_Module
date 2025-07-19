@@ -132,7 +132,7 @@ use yii\bootstrap4\ActiveForm;
                     </div>
                <?php else: ?> 
                 <div class="row <?php if($modelSchedule["is_exists"] == 1):?> bg-gray <?php endif;?>" >
-                        <div class="col-md-2">
+                        <div class="col-md-4">
                                 <?php echo $key+1 .". "; echo $modelSchedule['schedule']->location->name;?>
                         
                         </div> 
