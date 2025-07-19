@@ -33,14 +33,14 @@ use yii\bootstrap4\ActiveForm;
                 <?php echo $form->errorSummary($model); ?>
                 
                 <div class="row">
-                    <div class="col-md-2">
+                    <div class="col-md-4">
                         <b>Site /Location</b>
                     </div>
                     
                     <div class="col-md-3">
                        <b> Date/Time </b>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-md-1">
                        <b> Day </b>
                     </div>
                     <?php if($schedules[0]['schedule']->contract->type == 0):?> 
@@ -106,7 +106,7 @@ use yii\bootstrap4\ActiveForm;
                     
                 <?php if($modelSchedule["is_exists"] == 1 or $modelSchedule["is_time_off"] == 1 ):?>        
                     <div class="row <?php if($modelSchedule["is_exists"] == 1):?> bg-success <?php elseif($modelSchedule["is_time_off"] == 1): ?> bg-gray<?php endif;?>" >
-                        <div class="col-md-2">
+                        <div class="col-md-4">
                                 <?php  echo $modelSchedule['schedule']->location->name;?>
                         
                         </div> 
@@ -132,7 +132,7 @@ use yii\bootstrap4\ActiveForm;
                     </div>
                <?php else: ?> 
                 <div class="row <?php if($modelSchedule["is_exists"] == 1):?> bg-gray <?php endif;?>" >
-                        <div class="col-md-2">
+                        <div class="col-md-4">
                                 <?php echo $key+1 .". "; echo $modelSchedule['schedule']->location->name;?>
                         
                         </div> 
