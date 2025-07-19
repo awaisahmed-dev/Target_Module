@@ -33,7 +33,7 @@ use yii\bootstrap4\ActiveForm;
                 <?php echo $form->errorSummary($model); ?>
                 
                 <div class="row">
-                    <div class="col-md-2">
+                    <div class="col-md-4">
                         <b>Site /Location</b>
                     </div>
                     
@@ -106,7 +106,7 @@ use yii\bootstrap4\ActiveForm;
                     
                 <?php if($modelSchedule["is_exists"] == 1 or $modelSchedule["is_time_off"] == 1 ):?>        
                     <div class="row <?php if($modelSchedule["is_exists"] == 1):?> bg-success <?php elseif($modelSchedule["is_time_off"] == 1): ?> bg-gray<?php endif;?>" >
-                        <div class="col-md-2">
+                        <div class="col-md-4">
                                 <?php  echo $modelSchedule['schedule']->location->name;?>
                         
                         </div> 
