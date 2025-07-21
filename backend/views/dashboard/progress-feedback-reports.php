@@ -55,18 +55,20 @@ $dataProvider = new ArrayDataProvider([
               ]); ?>
                 <?php //echo Html::a('Create Provider', ['create'], ['class' => 'btn btn-success']) ?>
                 <div class="row">
+                  
                   <div class="col-md-3">
                       
                       <div class="dropdown">
-  <button class="btn btn-success dropdown-toggle" type="button" data-toggle="dropdown">Report By
-  <span class="caret"></span></button>
-  <ul class="dropdown-menu">
-    <li class="p-2  border-bottom"><a class="text-success"  href="/dashboard/progress-feedback-reports?reportBy=provider_id">Provider</a></li>
-    <li class="p-2  border-bottom"><a class="text-success" href="/dashboard/progress-feedback-reports?reportBy=location_id">Location</a></li>
-    <li class="p-2  border-bottom"><a class="text-success" href="/dashboard/progress-feedback-reports?reportBy=client_id">Client</a></li>
-    <!-- <li><a href="#">JavaScript</a></li> -->
-  </ul>
-</div>
+                        <a class="btn btn-success"  href="/dashboard/progress-feedback-reports"><i class="fas fa-home"></i></a>
+                        <button class="btn btn-success dropdown-toggle" type="button" data-toggle="dropdown">Report By
+                        <span class="caret"></span></button>
+                        <ul class="dropdown-menu">
+                          <li class="p-2  border-bottom"><a class="text-success"  href="/dashboard/progress-feedback-reports?reportBy=provider_id">Provider</a></li>
+                          <li class="p-2  border-bottom"><a class="text-success" href="/dashboard/progress-feedback-reports?reportBy=location_id">Location</a></li>
+                          <li class="p-2  border-bottom"><a class="text-success" href="/dashboard/progress-feedback-reports?reportBy=client_id">Client</a></li>
+                          <!-- <li><a href="#">JavaScript</a></li> -->
+                        </ul>
+                    </div>
                       <!-- <a class="btn btn-success" href="/dashboard/progress-feedback-reports?reportBy=provider_id">Provider</a>
                       <a class="btn btn-success" href="/dashboard/progress-feedback-reports?reportBy=location_id">Location</a> -->
                   </div>

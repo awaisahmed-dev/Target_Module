@@ -17,6 +17,8 @@ trait ServiceFeedbackReportsTrait{
              ->andWhere('location_id IS NOT NULL and location_id != "" and duration IS NOT NULL and duration != 0') 
             ->andFilterWhere(['provider_id'=> Yii::$app->request->get('selectedProvider')])
             ->andFilterWhere(['location_id'=> Yii::$app->request->get('selectedLocation')])
+            ->andFilterWhere(['quarter(time_entry_date)'=> $quarter])
+            ->andFilterWhere(['year(time_entry_date)'=> $year])
             ->groupBy('MONTH(time_entry_date)')
             ->asArray()
             ->all();

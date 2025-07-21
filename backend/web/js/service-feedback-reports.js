@@ -228,6 +228,19 @@ $(function () {
             // // pointHoverBorderColor    : '#007bff'
             // },
             {
+                label: 'Hours',
+                type: 'line',
+                data: provider_hours,
+                backgroundColor: 'tansparent',
+                borderColor: '#7a6f0cff',
+                pointBorderColor: '#7a6f0cff',
+                pointBackgroundColor: '#7a6f0cff',
+                fill: false,
+                //  stack: 'Stack 0',
+                // pointHoverBackgroundColor: '#ced4da',
+                // pointHoverBorderColor    : '#ced4da'
+            },
+            {
                 label: 'Patients',
                 type: 'line',
                 data: provider_schdeuled_patients,
@@ -378,6 +391,19 @@ $(function () {
             // // pointHoverBackgroundColor: '#007bff',
             // // pointHoverBorderColor    : '#007bff'
             // },
+            {
+                label: 'Hours',
+                type: 'line',
+                data: location_hours,
+                backgroundColor: 'tansparent',
+                borderColor: '#7a6f0cff',
+                pointBorderColor: '#7a6f0cff',
+                pointBackgroundColor: '#7a6f0cff',
+                fill: false,
+                //  stack: 'Stack 0',
+                // pointHoverBackgroundColor: '#ced4da',
+                // pointHoverBorderColor    : '#ced4da'
+            },
             {
                 label: 'Patients',
                 type: 'line',
