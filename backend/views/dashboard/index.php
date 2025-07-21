@@ -406,7 +406,7 @@ providerPerformanceDatasets = <?= htmlspecialchars($providerPerformanceDatasets)
                     <?php
                     echo $this->render('progress-feedback-reports',
          ['monthlyReport' => $monthlyReport, 'reportBy' => $reportBy, 'lastMonthlReportSUM' => $lastMonthlReportSUM,
-          'pastMonthsStats' => $pastMonthsStats, 'pastMonthsProviderStats' => $pastMonthsProviderStats, 'pastMonthsLocationStats' => $pastMonthsLocationStats
+          'pastMonthsStats' => $pastMonthsStats, 'pastMonthsProviderStats' => $pastMonthsProviderStats, 'pastMonthsClinicStats' => $pastMonthsClinicStats, 'pastMonthsLocationStats' => $pastMonthsLocationStats
          ]);
                     ?>
                 </div>
