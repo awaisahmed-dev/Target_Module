@@ -26,6 +26,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'id',
                     // 'organization_id',
                     ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }, 'visible'=> Yii::$app->user->role != "provider"],
+                    ['attribute' => 'location_id', 'value' => function($model) { return $model->location->name; }],
                     // 'time_entry_id:datetime',
                     'time_entry_date:date',
                     'scheduled_patients',
