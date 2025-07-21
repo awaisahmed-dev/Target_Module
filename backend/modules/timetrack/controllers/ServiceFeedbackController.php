@@ -91,6 +91,7 @@ class ServiceFeedbackController extends AdminDefaultController
         return $this->render('create', [
             'model' => $model,
             'providers' => Provider::find()->where(['status' => Provider::STATUS_ACTIVE])->all(),
+            'locations' => Location::find()->where(['status' => Provider::STATUS_ACTIVE])->all(),
         ]);
     }
 
@@ -157,6 +158,7 @@ class ServiceFeedbackController extends AdminDefaultController
         return $this->render('update', [
             'model' => $model,
             'providers' => Provider::find()->where(['status' => Provider::STATUS_ACTIVE])->all(),
+            'locations' => Location::find()->where(['status' => Provider::STATUS_ACTIVE])->all(),
         ]);
     }
 
