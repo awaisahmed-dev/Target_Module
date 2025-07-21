@@ -55,9 +55,19 @@ $dataProvider = new ArrayDataProvider([
                 <?php //echo Html::a('Create Provider', ['create'], ['class' => 'btn btn-success']) ?>
                 <div class="row">
                   <div class="col-md-3">
-                      By:
-                      <a class="btn btn-success" href="/dashboard/progress-feedback-reports?reportBy=provider_id">Provider</a>
-                      <a class="btn btn-success" href="/dashboard/progress-feedback-reports?reportBy=location_id">Location</a>
+                      
+                      <div class="dropdown">
+  <button class="btn btn-success dropdown-toggle" type="button" data-toggle="dropdown">Report By
+  <span class="caret"></span></button>
+  <ul class="dropdown-menu">
+    <li class="p-2  border-bottom"><a class="text-success"  href="/dashboard/progress-feedback-reports?reportBy=provider_id">Provider</a></li>
+    <li class="p-2  border-bottom"><a class="text-success" href="/dashboard/progress-feedback-reports?reportBy=location_id">Location</a></li>
+    <li class="p-2  border-bottom"><a class="text-success" href="/dashboard/progress-feedback-reports?reportBy=client_id">Client</a></li>
+    <!-- <li><a href="#">JavaScript</a></li> -->
+  </ul>
+</div>
+                      <!-- <a class="btn btn-success" href="/dashboard/progress-feedback-reports?reportBy=provider_id">Provider</a>
+                      <a class="btn btn-success" href="/dashboard/progress-feedback-reports?reportBy=location_id">Location</a> -->
                   </div>
                   <div class="col-md-2">
                           <?php echo Html::dropDownList('selectedProvider',Yii::$app->request->get('selectedProvider'), ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'),  [
@@ -83,8 +93,19 @@ $dataProvider = new ArrayDataProvider([
                       'id' => 'month'
                   ]); ?>
                   </div>
-                  <div class="col-md-2 ">
+                  <div class="col-md-1 ">
                 
+                  <?php 
+                      $selectedYear = Yii::$app->request->get('_quarter')? Yii::$app->request->get('_quarter') : date('Y');
+                      $quarters = range(1, 4);
+                  ?>
+                  <?php echo Html::dropDownList('_quarter', $selectedQuarter ?: '', array_combine($quarters, $quarters), [
+                      'prompt' => 'Quarter',  'required' => true,
+                      'class' => 'form-control',
+                      'id' => 'quarter'
+                  ]); ?>
+                  </div>
+                  <div class="col-md-1 ">
                   <?php 
                       $selectedYear = Yii::$app->request->get('_year')? Yii::$app->request->get('_year') : date('Y');
                       $years = range(2022, 2025);
