@@ -470,10 +470,11 @@ $timesheetChartLabels = [];
         $lastMonthlReportSUM = $this->getMonthlyReportSUM($_year, $_month, quarter: $_quarter);
         $pastMonthsStats = $this->getPastMonthsStats($_year, $_month, $selectedProvider, $selectedLocation, quarter: $_quarter);
         $pastMonthsProviderStats = $this->getPastMonthsProviderStats($_year, $_month, $selectedLocation, $selectedProvider, quarter: $_quarter); $pastMonthsLocationStats = $this->getPastMonthsLocationStats($_year, $_month, $selectedProvider, $selectedLocation, quarter: $_quarter);
+        $pastMonthsClinicStats = $this->getClinicsMonthlyReport('clinic_id',$_month, $_year, quarter: $_quarter);
         
         return $this->render('progress-feedback-reports',
          ['monthlyReport' => $lastMonthlReport, 'reportBy' => $reportBy, 'lastMonthlReportSUM' => $lastMonthlReportSUM[0],
-          'pastMonthsStats' => $pastMonthsStats, 'pastMonthsProviderStats' => $pastMonthsProviderStats, 'pastMonthsLocationStats' => $pastMonthsLocationStats
+          'pastMonthsStats' => $pastMonthsStats, 'pastMonthsProviderStats' => $pastMonthsProviderStats, 'pastMonthsClinicStats' => $pastMonthsClinicStats, 'pastMonthsLocationStats' => $pastMonthsLocationStats
          ]);
     }
 

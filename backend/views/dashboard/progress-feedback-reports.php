@@ -65,7 +65,7 @@ $dataProvider = new ArrayDataProvider([
                         <ul class="dropdown-menu">
                           <li class="p-2  border-bottom"><a class="text-success"  href="/dashboard/progress-feedback-reports?reportBy=provider_id">Provider</a></li>
                           <li class="p-2  border-bottom"><a class="text-success" href="/dashboard/progress-feedback-reports?reportBy=location_id">Location</a></li>
-                          <li class="p-2  border-bottom"><a class="text-success" href="/dashboard/progress-feedback-reports?reportBy=client_id">Client</a></li>
+                          <li class="p-2  border-bottom"><a class="text-success" href="/dashboard/progress-feedback-reports?reportBy=clinic_id">Clinic</a></li>
                           <!-- <li><a href="#">JavaScript</a></li> -->
                         </ul>
                     </div>
@@ -191,6 +191,7 @@ $dataProvider = new ArrayDataProvider([
           
           <input type="hidden" id="pastMonthsStats" value=<?php echo json_encode($pastMonthsStats);?>>
           <input type="hidden" id="pastMonthsProviderStats" value='<?php echo trim(json_encode($pastMonthsProviderStats));?>'>
+          <input type="hidden" id="pastMonthsClinicStats" value='<?php echo trim(json_encode($pastMonthsClinicStats));?>'>
           <input type="hidden" id="pastMonthsLocationStats" value='<?php echo trim(json_encode($pastMonthsLocationStats));?>'>
           
           <div class="row">
@@ -317,6 +318,50 @@ $dataProvider = new ArrayDataProvider([
             </div>
             </div>
             <?php endif;?>
+          <!-- clinic stats start here -->
+          <?php if( Yii::$app->request->get('reportBy') == null or $reportBy == '' or $reportBy == 'clinic_id'): ?>
+            <div class="row">
+            <div class="col-lg-12">
+              <div class="card">
+                    <div class="card-header border-0">
+                      <div class="d-flex justify-content-between">
+                        <h3 class="card-title">Patients & Hours By Clicnis</h3>
+                        <!-- <a href="javascript:void(0);">View Report</a> -->
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <div class="d-flex">
+                      <!--   <p class="d-flex flex-column">
+                          <span class="text-bold text-lg">820</span>
+                          <span>Visitors Over Time</span>
+                        </p>
+                        <p class="ml-auto d-flex flex-column text-right">
+                          <span class="text-success">
+                            <i class="fas fa-arrow-up"></i> 12.5%
+                          </span>
+                          <span class="text-muted">Since last week</span>
+                        </p> -->
+                      </div>
+                      <!-- /.d-flex -->
+
+                      <div class="position-relative mb-4">
+                        <canvas id="patients-by-clinic-chart" height="500"></canvas>
+                      </div>
+
+                      <!-- <div class="d-flex flex-row justify-content-end">
+                        <span class="mr-2">
+                          <i class="fas fa-square text-primary"></i> This Week
+                        </span>
+
+                        <span>
+                          <i class="fas fa-square text-gray"></i> Last Week
+                        </span>
+                      </div> -->
+                    </div>
+                  </div>
+            </div>
+            </div>
+          <?php endif; ?>
           <!-- location stats start here -->
           <?php if( Yii::$app->request->get('reportBy') == null or $reportBy == '' or $reportBy == 'location_id'): ?>
             <div class="row">
@@ -374,15 +419,31 @@ $dataProvider = new ArrayDataProvider([
             //                'filterModel' => $searchModel,
                     'columns' => [
                         ['class' => 'yii\grid\SerialColumn'],
-                        ['attribute'=> $reportBy, 'value' => function($model) use ($reportBy) { 
-                            return $reportBy == 'provider_id' ?
-                            Html::a( Provider::findOne($model[$reportBy])->title, '?reportBy=provider_id&selectedLocation=&selectedProvider='.$model[$reportBy])
-                            :
-                            (Location::findOne($model[$reportBy])->name."-".Location::findOne($model[$reportBy])->client->title); 
+                        ['attribute'=> $reportBy, 
+                        // 'label'=> function($model)  use ($reportBy) {
+                        //   if($reportBy == 'provider_id') return 'Provider';
+                        //   if($reportBy == 'location_id') return 'Location'; 
+                        //   if($reportBy == 'clinic_id') return 'Clinic'; 
+
+                        // }, 
+                        'value' => function($model) use ($reportBy) { 
+                            if($reportBy == 'provider_id')
+                            $title =  Html::a( Provider::findOne($model[$reportBy])->title, '?reportBy=provider_id&selectedLocation=&selectedProvider='.$model[$reportBy]);
+                            else if($reportBy == 'location_id')
+                            $title = (Location::findOne($model[$reportBy])->name."-".Location::findOne($model[$reportBy])->client->title); 
+                            else if($reportBy == 'clinic_id')
+                            $title = (Client::findOne($model['client_id'])->title);
+
+
+                            return $title;
                             }, 
                         'filter' => ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'), 
                         'format' => 'html'], 
-                        ['attribute' =>  'selected_month', 'value' => function($model) { return Yii::$app->params['_months'][$model['selected_month']]. " " . $model['selected_year']; }, 'visible'=> Yii::$app->request->get('selectedProvider')!="" and $reportBy == 'provider_id'],
+                        ['attribute' =>  'selected_month', 'value' => function($model) { return Yii::$app->params['_months'][$model['selected_month']]. " " . $model['selected_year']; }, 
+                        'visible'=> 
+                        (Yii::$app->request->get('selectedProvider')!="" and $reportBy == 'provider_id')
+                        or (Yii::$app->request->get('selectedClient')!="" and $reportBy == 'clinic_id')
+                        ],
                         'hours:html',
                         'scheduled:html',
                         'new',
