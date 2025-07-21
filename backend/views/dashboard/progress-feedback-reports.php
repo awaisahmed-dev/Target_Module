@@ -13,6 +13,7 @@ use yii\bootstrap4\Html;
 use yii\helpers\ArrayHelper;
 use yii\data\ArrayDataProvider;
 use backend\modules\timetrack\models\Provider;
+use backend\modules\timetrack\models\Client;
 use backend\modules\general_options\models\Location;
 
 use yii\bootstrap4\ActiveForm;
@@ -76,9 +77,16 @@ $dataProvider = new ArrayDataProvider([
                           'id' => 'selectedProvider'
                       ]); ?>
                   </div>
-                  <div class="col-md-2">
+                  <div class="col-md-1">
+                          <?php echo Html::dropDownList('selectedClient',Yii::$app->request->get('selectedClient'), ArrayHelper::map(Client::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'), [
+                          'prompt' => 'Clinic',
+                          'class' => 'form-control',
+                          'id' => 'selectedClient'
+                      ]); ?>
+                  </div>
+                  <div class="col-md-1">
                           <?php echo Html::dropDownList('selectedLocation',Yii::$app->request->get('selectedLocation'), ArrayHelper::map(Location::find()->orderBy(['name' => SORT_ASC])->all(), 'id', 'name'), [
-                          'prompt' => 'Select Location',
+                          'prompt' => 'Location',
                           'class' => 'form-control',
                           'id' => 'selectedLocation'
                       ]); ?>
@@ -88,7 +96,7 @@ $dataProvider = new ArrayDataProvider([
 
                   <?php $selectedMonth = Yii::$app->request->get('_month')? Yii::$app->request->get('_month') : '';?>
                   <?php echo Html::dropDownList('_month', $selectedMonth, Yii::$app->params['_months'], [
-                      'prompt' => 'Select Month',  //'required' => true,
+                      'prompt' => 'Month',  //'required' => true,
                       'class' => 'form-control',
                       'id' => 'month'
                   ]); ?>
@@ -96,11 +104,11 @@ $dataProvider = new ArrayDataProvider([
                   <div class="col-md-1 ">
                 
                   <?php 
-                      $selectedYear = Yii::$app->request->get('_quarter')? Yii::$app->request->get('_quarter') : date('Y');
+                      $selectedQuarter = Yii::$app->request->get('_quarter')? Yii::$app->request->get('_quarter') :'';
                       $quarters = range(1, 4);
                   ?>
                   <?php echo Html::dropDownList('_quarter', $selectedQuarter ?: '', array_combine($quarters, $quarters), [
-                      'prompt' => 'Quarter',  'required' => true,
+                      'prompt' => 'Quarter',  
                       'class' => 'form-control',
                       'id' => 'quarter'
                   ]); ?>
@@ -111,7 +119,7 @@ $dataProvider = new ArrayDataProvider([
                       $years = range(2022, 2025);
                   ?>
                   <?php echo Html::dropDownList('_year', $selectedYear ?: '', array_combine($years, $years), [
-                      'prompt' => 'Select Year',  'required' => true,
+                      'prompt' => 'Year',  'required' => true,
                       'class' => 'form-control',
                       'id' => 'year'
                   ]); ?>
