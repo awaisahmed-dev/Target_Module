@@ -206,7 +206,8 @@ $(function () {
         provider_schdeuled_patients_no_show.push(providerSt.no_show); 
         provider_schdeuled_patients_new_no_show.push(providerSt.no_show_new); 
         
-        providers.push(providerSt.title.split(' ')[0]); 
+        if(providerSt.title.length < 15) providers.push(providerSt.title); 
+        else providers.push(providerSt.title.split(' ')[0]+' '+providerSt.title.split(' ')[1].substr(0,2)+'.'); 
         
     });
     var $patientByProvider = $('#patients-by-provider-chart')
@@ -353,7 +354,11 @@ $(function () {
         location_schdeuled_patients_no_show.push(locationSt.no_show); 
         location_schdeuled_patients_new_no_show.push(locationSt.no_show_new); 
         
-        locations.push(locationSt.name.split(' ')[0]); 
+        if(locationSt.name.length < 12) locations.push(locationSt.name); 
+        else if(typeof(locationSt.name.split(' ')[1]) != "undefined") 
+            locations.push(locationSt.name.split(' ')[0]+' '+locationSt.name.split(' ')[1].substr(0,2)+'.'); 
+        
+        else    locations.push(locationSt.name.split(' ')[0]); 
         
     });
     var $patientByLocation = $('#patients-by-location-chart')
