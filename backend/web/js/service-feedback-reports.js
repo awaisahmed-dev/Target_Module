@@ -206,7 +206,8 @@ $(function () {
         provider_schdeuled_patients_no_show.push(providerSt.no_show); 
         provider_schdeuled_patients_new_no_show.push(providerSt.no_show_new); 
         
-        providers.push(providerSt.title.split(' ')[0]); 
+        if(providerSt.title.length < 15) providers.push(providerSt.title); 
+        else providers.push(providerSt.title.split(' ')[0]+' '+providerSt.title.split(' ')[1].substr(0,2)+'.'); 
         
     });
     var $patientByProvider = $('#patients-by-provider-chart')
@@ -226,6 +227,19 @@ $(function () {
             // // pointHoverBackgroundColor: '#007bff',
             // // pointHoverBorderColor    : '#007bff'
             // },
+            {
+                label: 'Hours',
+                type: 'line',
+                data: provider_hours,
+                backgroundColor: 'tansparent',
+                borderColor: '#7a6f0cff',
+                pointBorderColor: '#7a6f0cff',
+                pointBackgroundColor: '#7a6f0cff',
+                fill: false,
+                //  stack: 'Stack 0',
+                // pointHoverBackgroundColor: '#ced4da',
+                // pointHoverBorderColor    : '#ced4da'
+            },
             {
                 label: 'Patients',
                 type: 'line',
@@ -337,6 +351,166 @@ $(function () {
         }
         }
     })
+    var clinic_hours = [], clinic_schdeuled_patients = [], clinics = [], 
+    clinic_schdeuled_patients_new = [], clinic_schdeuled_patients_fu = [], 
+    clinic_schdeuled_patients_canceled = [], clinic_schdeuled_patients_no_show = [], 
+    clinic_schdeuled_patients_new_no_show = [];
+    var clinicStatsData = JSON.parse($('#pastMonthsClinicStats').val());
+    $.each(clinicStatsData, function(index, clinicSt){
+        console.log(clinicSt.active_clinics);
+        clinic_hours.push(clinicSt.hours); 
+        clinic_schdeuled_patients.push(clinicSt.scheduled); 
+        clinic_schdeuled_patients_new.push(clinicSt.new); 
+        clinic_schdeuled_patients_fu.push(clinicSt.follow_up); 
+        clinic_schdeuled_patients_canceled.push(clinicSt.canceled); 
+        clinic_schdeuled_patients_no_show.push(clinicSt.no_show); 
+        clinic_schdeuled_patients_new_no_show.push(clinicSt.no_show_new); 
+        
+        if(clinicSt.title.length < 15) clinics.push(clinicSt.title); 
+        else clinics.push(clinicSt.title.split(' ')[0]+' '+clinicSt.title.split(' ')[1].substr(0,2)+'.'); 
+        
+    });
+    var $patientByClinic = $('#patients-by-clinic-chart')
+    var patientByClinic = new Chart($patientByClinic, {
+        data: {
+        labels: clinics, //months
+        datasets: [
+            // {
+            // label: 'Hours',
+            // type: 'line',
+            // data:provider_hours,// past six months active providers data
+            // backgroundColor: 'transparent',
+            // borderColor: '#007bff',
+            // pointBorderColor: '#007bff',
+            // pointBackgroundColor: '#007bff',
+            // fill: false
+            // // pointHoverBackgroundColor: '#007bff',
+            // // pointHoverBorderColor    : '#007bff'
+            // },
+            {
+                label: 'Hours',
+                type: 'line',
+                data: clinic_hours,
+                backgroundColor: 'tansparent',
+                borderColor: '#7a6f0cff',
+                pointBorderColor: '#7a6f0cff',
+                pointBackgroundColor: '#7a6f0cff',
+                fill: false,
+                //  stack: 'Stack 0',
+                // pointHoverBackgroundColor: '#ced4da',
+                // pointHoverBorderColor    : '#ced4da'
+            },
+            {
+                label: 'Patients',
+                type: 'line',
+                data: clinic_schdeuled_patients,
+                backgroundColor: 'tansparent',
+                borderColor: '#007bff',
+                pointBorderColor: '#007bff',
+                pointBackgroundColor: '#007bff',
+                fill: false,
+                //  stack: 'Stack 0',
+                // pointHoverBackgroundColor: '#ced4da',
+                // pointHoverBorderColor    : '#ced4da'
+            },
+            {
+                label: 'New Patients',
+                type: 'bar',
+                data: clinic_schdeuled_patients_new,
+                backgroundColor: 'tansparent',
+                borderColor: '#ced4da',
+                pointBorderColor: '#ced4da',
+                pointBackgroundColor: '#ced4da',
+                fill: false,
+                 stack: 'Stack 0',
+                // pointHoverBackgroundColor: '#ced4da',
+                // pointHoverBorderColor    : '#ced4da'
+            },
+            {
+                label: 'Patients Follow-up',
+                type: 'bar',
+                data: clinic_schdeuled_patients_fu,
+                backgroundColor: 'lightblue',
+                borderColor: '#ced4da',
+                pointBorderColor: '#ced4da',
+                pointBackgroundColor: '#ced4da',
+                fill: false,
+                 stack: 'Stack 0',
+                // pointHoverBackgroundColor: '#ced4da',
+                // pointHoverBorderColor    : '#ced4da'
+            },
+            {
+                label: 'Patients No Show New',
+                type: 'bar',
+                data: clinic_schdeuled_patients_new_no_show,
+                backgroundColor: 'red',
+                borderColor: '#ced4da',
+                 stack: 'Stack 0',
+            },
+            {
+                label: 'Patients No Show',
+                type: 'bar',
+                data: clinic_schdeuled_patients_no_show,
+                backgroundColor: 'orange',
+                borderColor: '#ced4da',
+                 stack: 'Stack 0',
+            },
+            {
+                label: 'Patients Canceled',
+                type: 'bar',
+                data: clinic_schdeuled_patients_canceled,
+                backgroundColor: 'pink',
+                borderColor: '#ced4da',
+                pointBorderColor: '#ced4da',
+                pointBackgroundColor: '#ced4da',
+                fill: false,
+                 stack: 'Stack 0',
+                // pointHoverBackgroundColor: '#ced4da',
+                // pointHoverBorderColor    : '#ced4da'
+            },
+            
+            
+            
+        ]
+        },
+        options: {
+             responsive: true,
+        maintainAspectRatio: false,
+            tooltips: {
+                mode: mode,
+                intersect: intersect
+            },
+        hover: {
+            mode: mode,
+            intersect: intersect
+        },
+        legend: {
+            // display: false
+        },
+        scales: {
+            yAxes: [{
+            // display: false,
+            gridLines: {
+                display: true,
+                lineWidth: '4px',
+                color: 'rgba(0, 0, 0, .2)',
+                zeroLineColor: 'transparent'
+            },
+            ticks: $.extend({
+                beginAtZero: true,
+                suggestedMax: 200
+            }, ticksStyle)
+            }],
+            xAxes: [{
+            display: true,
+            gridLines: {
+                display: false
+            },
+            ticks: ticksStyle
+            }]
+        }
+        }
+    })
     // Location Stats starts here
     var location_hours = [], location_schdeuled_patients = [], locations = [], 
     location_schdeuled_patients_new = [], location_schdeuled_patients_fu = [], 
@@ -353,7 +527,11 @@ $(function () {
         location_schdeuled_patients_no_show.push(locationSt.no_show); 
         location_schdeuled_patients_new_no_show.push(locationSt.no_show_new); 
         
-        locations.push(locationSt.name.split(' ')[0]); 
+        if(locationSt.name.length < 12) locations.push(locationSt.name); 
+        else if(typeof(locationSt.name.split(' ')[1]) != "undefined") 
+            locations.push(locationSt.name.split(' ')[0]+' '+locationSt.name.split(' ')[1].substr(0,2)+'.'); 
+        
+        else    locations.push(locationSt.name.split(' ')[0]); 
         
     });
     var $patientByLocation = $('#patients-by-location-chart')
@@ -373,6 +551,19 @@ $(function () {
             // // pointHoverBackgroundColor: '#007bff',
             // // pointHoverBorderColor    : '#007bff'
             // },
+            {
+                label: 'Hours',
+                type: 'line',
+                data: location_hours,
+                backgroundColor: 'tansparent',
+                borderColor: '#7a6f0cff',
+                pointBorderColor: '#7a6f0cff',
+                pointBackgroundColor: '#7a6f0cff',
+                fill: false,
+                //  stack: 'Stack 0',
+                // pointHoverBackgroundColor: '#ced4da',
+                // pointHoverBorderColor    : '#ced4da'
+            },
             {
                 label: 'Patients',
                 type: 'line',
