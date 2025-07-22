@@ -83,7 +83,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 <?php echo $form->errorSummary($model); ?>
                 
                 <div class="row">
-                    <div class="col-md-2">
+                    <div class="col-md-1">
                         <b>Site /Location</b>
                     </div>
                     
@@ -95,6 +95,9 @@ $this->params['breadcrumbs'][] = $this->title;
                     </div>
             
             
+                    <div class="col-md-1">
+                        <b> Hours </b> 
+                    </div>
                     <div class="col-md-1">
                         <b> Scheduled Pts. </b> 
                     </div>
@@ -126,6 +129,7 @@ $this->params['breadcrumbs'][] = $this->title;
 						
 						$modelsFeedcacks[$key]->status = 1;
 						$modelsFeedcacks[$key]->time_entry_date = $modelSchedule['start'];
+						$modelsFeedcacks[$key]->location_id = $modelSchedule['location_id'];
                         
                         $modelsFeedcacks[$key]->status = 1;
                         
@@ -137,10 +141,11 @@ $this->params['breadcrumbs'][] = $this->title;
     
                     <?php echo $form->field($modelsFeedcacks[$key], "[{$key}]status")->hiddenInput()->label(false)?>   
                     <?php echo $form->field($modelsFeedcacks[$key], "[{$key}]time_entry_date")->hiddenInput()->label(false)?>   
+                    <?php echo $form->field($modelsFeedcacks[$key], "[{$key}]location_id")->hiddenInput()->label(false)?>   
 
                 <?php if($modelSchedule["is_exists"] == 1): ?>   
                     <div class="row <?php if($modelSchedule["is_exists"] == 1) echo "bg-light";?>">
-                        <div class="col-md-2">
+                        <div class="col-md-1" style="font-size: 8px;">
                                 <?php echo $key+1 .". "; echo $modelSchedule['schedule']->location->name;?>
                         
                         </div> 
@@ -154,6 +159,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <?php echo $modelSchedule['schedule']->weekday;?>
                             </div> 
                         
+                                <div class="col-md-1"> <?php echo $modelSchedule['duration']?></div>
                                 <div class="col-md-1"> <?php echo $modelSchedule['scheduled_patients']?></div>
                                 <div class="col-md-1"> <?php echo $modelSchedule['new_patients']?></div>
                                 <div class="col-md-1"> <?php echo $modelSchedule['follow_up']?></div>
@@ -166,7 +172,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 <?php else:?>    
                 
                     <div class="row <?php if($modelSchedule["is_exists"] == 1) echo "bg-light";?>">
-                        <div class="col-md-2">
+                        <div class="col-md-1" style="font-size: 12px;">
                                 <?php echo $key+1 .". "; echo $modelSchedule['schedule']->location->name;?>
                         
                         </div> 
@@ -180,13 +186,14 @@ $this->params['breadcrumbs'][] = $this->title;
                             <?php echo $modelSchedule['schedule']->weekday;?>
                         </div> 
                               
-                        <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]scheduled_patients")->textInput(['maxlength' => true])->label(false)?></div>
-                        <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]new_patients")->textInput(['maxlength' => true])->label(false)?></div>
-                        <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]follow_up")->textInput(['maxlength' => true])->label(false)?></div>
-                        <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]no_show_new")->textInput(['maxlength' => true])->label(false)?></div>
-                        <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]no_show")->textInput(['maxlength' => true])->label(false)?></div>
-                        <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]canceled_patients")->textInput(['maxlength' => true])->label(false)?></div>
-                        <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]unutilized_time")->textInput(['maxlength' => true])->label(false)?></div>
+                        <div class="col-md-1"> <?php $modelsFeedcacks[$key]->duration = $modelSchedule['schedule']->hours; echo  $form->field($modelsFeedcacks[$key], "[{$key}]duration")->textInput(['maxlength' => true, 'placeholder' => 'Hours'])->label(false)?></div>
+                        <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]scheduled_patients")->textInput(['maxlength' => true, 'placeholder' => 'Sch, Pts'])->label(false)?></div>
+                        <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]new_patients")->textInput(['maxlength' => true, 'placeholder' => 'New Pts.'])->label(false)?></div>
+                        <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]follow_up")->textInput(['maxlength' => true, 'placeholder' => 'Follow up'])->label(false)?></div>
+                        <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]no_show_new")->textInput(['maxlength' => true, 'placeholder' => 'No Show New'])->label(false)?></div>
+                        <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]no_show")->textInput(['maxlength' => true, 'placeholder' => 'No Show'])->label(false)?></div>
+                        <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]canceled_patients")->textInput(['maxlength' => true, 'placeholder' => 'Canceled'])->label(false)?></div>
+                        <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]unutilized_time")->textInput(['maxlength' => true, 'placeholder' => 'Unutilized'])->label(false)?></div>
                          
                             
                     </div>

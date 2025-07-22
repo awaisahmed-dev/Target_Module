@@ -66,7 +66,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         'visible'=> Yii::$app->user->role != "provider",
                         'filter' => ArrayHelper::map(Provider::find()->all(), 'id', 'title'),
                     ],
-                    'time_entry_date:date',
+                    'time_entry_date:timelabel',
                     'duration',
                     'scheduled_patients',
                     'new_patients',
