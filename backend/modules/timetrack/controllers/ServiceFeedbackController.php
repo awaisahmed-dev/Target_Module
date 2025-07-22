@@ -90,8 +90,8 @@ class ServiceFeedbackController extends AdminDefaultController
         }
         return $this->render('create', [
             'model' => $model,
-            'providers' => Provider::find()->where(['status' => Provider::STATUS_ACTIVE])->all(),
-            'locations' => Location::find()->where(['status' => Provider::STATUS_ACTIVE])->all(),
+            'providers' => Provider::find()->where(['status' => Provider::STATUS_ACTIVE])->orderBy(['title' => SORT_ASC])->all(),
+            'locations' => Location::find()->where(['status' => Provider::STATUS_ACTIVE])->orderBy(['name' => SORT_ASC])->all(),
         ]);
     }
 
@@ -136,8 +136,8 @@ class ServiceFeedbackController extends AdminDefaultController
 
         return $this->render('create-multiple', [
             'model' => $model,
-            'contracts' => Contract::find()->getContractsList()->all(),
-            'providers' => Provider::find()->active()->all(),
+            'contracts' => Contract::find()->getContractsList()->orderBy(['title' => SORT_ASC])->all(),
+            'providers' => Provider::find()->active()->orderBy(['title' => SORT_ASC])->all(),
             'schedules' => $this->thisSchedules,
             'modelsFeedcacks' => (empty($modelsFeedcacks)) ? [new ServiceFeedback, new ServiceFeedback, new ServiceFeedback] : $modelsFeedcacks
         ]);
@@ -157,8 +157,8 @@ class ServiceFeedbackController extends AdminDefaultController
         }
         return $this->render('update', [
             'model' => $model,
-            'providers' => Provider::find()->where(['status' => Provider::STATUS_ACTIVE])->all(),
-            'locations' => Location::find()->where(['status' => Provider::STATUS_ACTIVE])->all(),
+            'providers' => Provider::find()->where(['status' => Provider::STATUS_ACTIVE])->orderBy(['title' => SORT_ASC])->all(),
+            'locations' => Location::find()->where(['status' => Provider::STATUS_ACTIVE])->orderBy(['title' => SORT_ASC])->all(),
         ]);
     }
 

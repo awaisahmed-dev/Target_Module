@@ -126,8 +126,8 @@ class TimeEntryController extends AdminDefaultController
         }
         return $this->render('create', [
             'model' => $model,
-            'contracts' => Yii::$app->user->role == 'provider'?  Contract::find()->getProviderContracts()->all(): Contract::find()->active()->all(),
-            'locations' => Yii::$app->user->role == 'provider'?  Location::find()->getProviderContractsLocations()->all(): Location::find()->active()->all(),
+            'contracts' => Yii::$app->user->role == 'provider'?  Contract::find()->getProviderContracts()->orderBy(['title' => SORT_ASC])->all(): Contract::find()->active()->orderBy(['title' => SORT_ASC])->all(),
+            'locations' => Yii::$app->user->role == 'provider'?  Location::find()->getProviderContractsLocations()->orderBy(['name' => SORT_ASC])->all(): Location::find()->orderBy(['name' => SORT_ASC])->active()->all(),
         ]);
     }
 
@@ -182,8 +182,8 @@ class TimeEntryController extends AdminDefaultController
         $this->loadMultipleSchedules(Yii::$app->request->get('schedule_month'), Yii::$app->request->get('schedule_year')); // This will load schedules in thisSchedules
         return $this->render('create-multiple', [
             'model' => $model,
-            'contracts' => Contract::find()->getContractsList()->all(),
-            'providers' => Provider::find()->active()->all(),
+            'contracts' => Contract::find()->getContractsList()->orderBy(['title' => SORT_ASC])->all(),
+            'providers' => Provider::find()->active()->orderBy(['title' => SORT_ASC])->all(),
             'schedules' => $this->thisSchedules,
             'modelsEntries' => (empty($modelsEntries)) ? [new TimeEntry, new TimeEntry, new TimeEntry] : $modelsEntries
         ]);
@@ -204,7 +204,7 @@ class TimeEntryController extends AdminDefaultController
         }
         return $this->render('update', [
             'model' => $model,
-            'contracts' => Contract::find()->getContractsList()->all()
+            'contracts' => Contract::find()->getContractsList()->orderBy(['title' => SORT_ASC])->all()
         ]);
     }
 
