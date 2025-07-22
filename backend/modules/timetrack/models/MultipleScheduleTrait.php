@@ -89,6 +89,7 @@ trait MultipleScheduleTrait{
                 $event['start'] = date('Y-m-d', strtotime( $eventsDate)). "T". $model->start_time;
                 $event['end'] = date('Y-m-d', strtotime( $eventsDate)). "T". $model->end_time;
                 $event['contract_id'] = $model->contract->id;
+                $event['location_id'] = $model->location_id;
                 $event['is_exists'] = 0;
                 // $event['contract'] = $model->contract;
                 // if( TimeEntry::find()->where( [ '>=', 'start_time', $event['start'] ] )
@@ -111,14 +112,19 @@ trait MultipleScheduleTrait{
                     // $event['timeEntry'] = $timeEntry;
                    
                 }
-                 $event['start_date'] = date('Y-m-d', strtotime( $eventsDate));
-                if($existingSchedules == 'ServiceFeedback' && ServiceFeedback::find()->where(['time_entry_date'=> $event['start_date']])
+                $event['start_date'] = date('Y-m-d', strtotime( $eventsDate));
+                if($existingSchedules == 'ServiceFeedback' && ServiceFeedback::find()->where(['(time_entry_date)'=> ($eventsDate." " .$model->start_time.":00")])
                             ->exists() ){
-                    $serviceFeedback = ServiceFeedback::find()->where( [ 'time_entry_date'=> $event['start_date'] ] )
+                    // $serviceFeedbackQ = ServiceFeedback::find()->where( [ 'Date(time_entry_date)'=> ($eventsDate." " .$model->start_time)] )
+                    //         ->andWhere( [ 'location_id' => $model->location_id ] )
+                    //         ->andWhere( [ 'provider_id' => $model->provider_id ] );
+                    //         echo $serviceFeedbackQ->createCommand()->getRawSql();
+                    $serviceFeedback = ServiceFeedback::find()->where( [ '(time_entry_date)'=> ($eventsDate." " .$model->start_time.":00") ] )
                             // ->andWhere( [ 'location_id' => $model->location_id ] )
                             ->andWhere( [ 'provider_id' => $model->provider_id ] )->one();
                     $event['color'] = "SeaGreen";
                     $event['is_exists'] = 1;
+                    $event['duration'] = $serviceFeedback->duration;
                     $event['scheduled_patients'] = $serviceFeedback->scheduled_patients;
                     $event['new_patients'] = $serviceFeedback->new_patients;
                     $event['cancelled_patients'] = $serviceFeedback->canceled_patients;

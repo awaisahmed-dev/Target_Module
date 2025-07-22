@@ -50,7 +50,7 @@ class ServiceFeedback extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['time_entry_date'], 'required'],
+            [['time_entry_date', 'provider_id', 'location_id'], 'required'],
             [['organization_id', 'location_id', 'provider_id', 'time_entry_id', 'scheduled_patients', 'new_patients', 'follow_up', 'no_show', 'no_show_new', 'canceled_patients', 'unutilized_time', 'is_private', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['time_entry_date'], 'safe'],
             [['duration'], 'number'],

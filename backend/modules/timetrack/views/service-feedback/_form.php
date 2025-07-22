@@ -28,15 +28,20 @@ use yii\web\JsExpression;
                     [
                         // 'type' => DateTimePicker::TYPE_INLINE,
                         'pluginOptions' => [
-                            'format' => 'yyyy-mm-dd',
-                            // 'showMeridian' => true,
+                            'dateFormat'=> 'dd/mm/yy',
+                            'timeFormat'=> 'hh:mm:ss',
+                            'showMeridian' => true,
                             'autoclose' => true,
-                            'minView'=> 2,
+                            'stepHour'=> 2,
+                            'stepMinute'=> 10,
+
+                            // 'minView'=> 2,
 
                             'todayBtn' => true,
                         ]
                     ]
                 ) ?>
+                <?php echo $form->field($model, 'duration')->textInput() ?>
                 <?php echo $form->field($model, 'scheduled_patients')->textInput() ?>
                 <?php echo $form->field($model, 'new_patients')->textInput() ?>
                 <?php echo $form->field($model, 'follow_up')->textInput() ?>

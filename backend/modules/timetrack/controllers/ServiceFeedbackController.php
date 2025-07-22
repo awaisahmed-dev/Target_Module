@@ -158,7 +158,7 @@ class ServiceFeedbackController extends AdminDefaultController
         return $this->render('update', [
             'model' => $model,
             'providers' => Provider::find()->where(['status' => Provider::STATUS_ACTIVE])->orderBy(['title' => SORT_ASC])->all(),
-            'locations' => Location::find()->where(['status' => Provider::STATUS_ACTIVE])->orderBy(['title' => SORT_ASC])->all(),
+            'locations' => Location::find()->where(['status' => Provider::STATUS_ACTIVE])->orderBy(['name' => SORT_ASC])->all(),
         ]);
     }
 
