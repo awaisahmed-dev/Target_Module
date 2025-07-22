@@ -26,7 +26,7 @@ use backend\modules\timetrack\models\MultipleScheduleTrait;
 class DashboardController extends AdminDefaultController
 {
     use MultipleScheduleTrait; 
-    public $freeAccessActions = ['progress-feedback-reports', 'index'];
+    // public $freeAccessActions = ['progress-feedback-reports', 'index'];
     use DashboardTrait, ServiceFeedbackReportsTrait;
    
 
