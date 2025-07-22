@@ -113,7 +113,7 @@ trait MultipleScheduleTrait{
                    
                 }
                 $event['start_date'] = date('Y-m-d', strtotime( $eventsDate));
-                if($existingSchedules == 'ServiceFeedback' && ServiceFeedback::find()->where(['(time_entry_date)'=> ($eventsDate." " .$model->start_time.":00")])
+                if($existingSchedules == 'ServiceFeedback' && ServiceFeedback::find()->where(['Date(time_entry_date)'=> $event['start_date']])
                             ->exists() ){
                     // $serviceFeedbackQ = ServiceFeedback::find()->where( [ 'Date(time_entry_date)'=> ($eventsDate." " .$model->start_time)] )
                     //         ->andWhere( [ 'location_id' => $model->location_id ] )
