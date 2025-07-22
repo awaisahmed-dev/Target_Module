@@ -486,7 +486,7 @@ private function formatPerformanceData($performanceData, $chartLabels, $loggedIn
     $colorIndex = 1; // Start from second color for other providers
 
     // Add datasets for top 5 performers excluding the current provider
-    foreach ($performanceData['topPerformerIds'] as $providerId) {
+    foreach ($performanceData['topPerformerIds'] as $key=> $providerId) {
         // Skip current provider to avoid duplicate display
         if ($providerId == $loggedInProviderId) {
             continue;
@@ -494,7 +494,7 @@ private function formatPerformanceData($performanceData, $chartLabels, $loggedIn
         
         // Get the provider's display name (or fallback if missing)
         $providerName = isset($performanceData['providers'][$providerId]['title']) 
-            ? $performanceData['providers'][$providerId]['title'] 
+            ? (Yii::$app->user->role == 'provider' ? $key+1 :$performanceData['providers'][$providerId]['title'] )
             : 'Provider #' . $providerId;
         
         // Add each top provider's data to the chart
