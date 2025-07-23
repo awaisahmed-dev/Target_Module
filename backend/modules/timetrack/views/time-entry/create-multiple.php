@@ -229,10 +229,11 @@ $this->params['breadcrumbs'][] = $this->title;
             <?php  if($modelSchedule["is_exists"] != 1 and $modelSchedule["is_time_off"] != 1 ){  $key++;; } endforeach;?>    
             </div>
             <?php if(Yii::$app->session->getFlash('success')):?>
-            <div class="card-footer">
+           
+            <?php endif;?>
+             <div class="card-footer">
                 <?php echo Html::submitButton($model->isNewRecord ? 'Submit Time Entries' : 'Update', ['class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
             </div>
-            <?php endif;?>
         </div>
     <?php ActiveForm::end(); ?>
 	<?php elseif(Yii::$app->request->get('schedule_contract')!== null): ?>
