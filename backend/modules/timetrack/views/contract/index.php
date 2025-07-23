@@ -55,10 +55,10 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['attribute' => 'service_id', 'value' => function($model) { return $model->service->name; }
                     ,'filter' => ArrayHelper::map(Service::find()->all(), 'id', 'name'),],
                     ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'visible'=> Yii::$app->user->role != "client" and Yii::$app->user->role != "provider",
-                    'filter' => ArrayHelper::map(Client::find()->all(), 'id', 'title'),
+                    'filter' => ArrayHelper::map(Client::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'),
                     ],
                     ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }, 'visible'=> Yii::$app->user->role != "provider" and Yii::$app->user->role != "client",
-                    'filter' => ArrayHelper::map(Provider::find()->all(), 'id', 'title'),],
+                    'filter' => ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'),],
                     'title',
                     
                     // 'details:ntext',
