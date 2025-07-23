@@ -8,7 +8,7 @@ use yii\widgets\DetailView;
  * @var backend\modules\timetrack\models\TimeEntry $model
  */
 
-$this->title = $model->title;
+$this->title = $model->provider->title . ' - ' .'Time Entry for date '. Yii::$app->formatter->asDate($model->start_time);
 $this->params['breadcrumbs'][] = ['label' => 'Time Entries', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 
@@ -21,7 +21,7 @@ $this->params['breadcrumbs'][] = $this->title;
             <?php endif; ?>
         </div>
         <div class="card-body">
-            <?php echo Yii::$app->timeZone; ?>
+            <?php //echo Yii::$app->timeZone; ?>
             <?php echo DetailView::widget([
                 'model' => $model,
                 'attributes' => [
@@ -29,25 +29,27 @@ $this->params['breadcrumbs'][] = $this->title;
                     // 'organization_id',
                     ["attribute" => "client.title", "label" => "Clinic Group/Clients"],
                     ["attribute" => "provider.title", "label" => "Provider"],
-                    'title',
-                    'details:ntext',
-                    'contract_id',
-                    ['attribute' => 'provider_fee', 'format'=> 'currency', 'visible'=> Yii::$app->user->can('viewDollarAmount')],
-                    ['attribute' => 'client_charge', 'format'=> 'currency', 'visible'=> Yii::$app->user->can('viewDollarAmount')],
+                    // 'title',
+                    'location.name',
+                    'contract.title',
+                    ['attribute' => 'provider_fee', 'format'=> 'currency', 'visible'=> Yii::$app->user->role!="client" && Yii::$app->user->can('viewDollarAmount')],
+                    ['attribute' => 'client_charge', 'format'=> 'currency', 'visible'=> Yii::$app->user->role!="provider" && Yii::$app->user->can('viewDollarAmount')],
                     'hours',
                     'start_time:timelabel',
                     'end_time:timelabel',
                     // 'start_time:datetime',
                     // 'end_time:datetime',
                     'count',
-                    'is_locked:statuslabel',
+                    
+                    'details:ntext',
+                    ['attribute'=> 'is_locked', 'format' => 'locklabel'],
                     'in_person:statuslabel',
                     'type',
-                    'status:statuslabel',
+                    'status:testatuslabel',
                     'created_by:userlabel',
                     'updated_by:userlabel',
                     'created_at:datetime',
-                    'updated_at:date',
+                    'updated_at:datetime',
                     
                 ],
             ]) ?>
