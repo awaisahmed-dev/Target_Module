@@ -159,6 +159,11 @@ $this->params['breadcrumbs'][] = $this->title;
 						],
 					],
 					['class' => 'yii\grid\CheckboxColumn', 'options'=>['style'=>'width:10px'] ],
+					[	'format'=>'raw',
+						'visible'=>Yii::$app->user->isSuperadmin or Yii::$app->user->role =='trackAdmin',
+						'value'=>function($model){
+						return Html::a('<span class="fa fa-user"></span>', '/user-management/user/change-to-user?uuid='.$model->id, ['class'=>'btn btn-default btn-xs', 'title'=>UserManagementModule::t('back', 'Login as user'), 'data-pjax'=>0]);
+					}],
 					[
 						'class' => 'yii\grid\ActionColumn',
 						'contentOptions'=>['style'=>'width:70px; text-align:center;'],

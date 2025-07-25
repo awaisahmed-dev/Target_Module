@@ -109,4 +109,32 @@ class UserController extends AdminDefaultController
 		return $this->renderIsAjax('changePassword', compact('model'));
 	}
 
+	public function actionChangeToUser($uuid=null)
+	{
+		$initialId = Yii::$app->user->getId(); //here is the current ID, so you can go back after that.
+		if ($uuid == $initialId) {
+			//Same user!
+		} else {
+			$user = User::findOne($uuid);
+			$duration = 0;
+			if(Yii::$app->user->isSuperAdmin or Yii::$app->user->role == 'trackAdmin')Yii::$app->session->set('user.idbeforeswitch',$initialId); //Save in the session the id of your admin user.
+			Yii::$app->user->switchIdentity($user, $duration); //Change the current user.
+			\webvimark\modules\UserManagement\components\AuthHelper::updatePermissions($user);
+			// return $this->render('index'); //redirect to any page you like.
+		}
+		return $this->redirect(['/']);
+	}
+	public function actionBackToAdmin($originalId=null)
+	{
+		$originalId = Yii::$app->session->get('user.idbeforeswitch');
+		if ($originalId) {
+			$user = User::findOne($originalId);
+			$duration = 0;
+			Yii::$app->user->switchIdentity($user, $duration);
+			\webvimark\modules\UserManagement\components\AuthHelper::updatePermissions($user);
+			Yii::$app->session->remove('user.idbeforeswitch');
+		}
+		return $this->redirect(['/']);
+	}
+
 }

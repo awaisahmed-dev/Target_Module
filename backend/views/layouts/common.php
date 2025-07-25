@@ -138,7 +138,15 @@ $logEntries[] = [
                 <a href="/issuetracker/issue-tracker/create" class=" nav-link" target="_blank" >
                     <i class="fa fa-plus fa-4 nav-icon"> <strong> Support </strong></i>
                 </a>
-            </li>    
+            </li> 
+            <?php if(Yii::$app->session->get('user.idbeforeswitch')!==null):?>
+                <li class=" col-md-3 col-xs-1 bg-red">
+                    <a href="/user-management/user/back-to-admin?originalId=<?php echo Yii::$app->session->get('user.idbeforeswitch');?>">
+                    <i class="fa fa-user"><strong class="hidden-sm hidden-xs"> Switch </strong></i>
+
+                    </a>
+                </li>
+            <?php endif;?>   
         </ul>    
         <!-- /left navbar links -->
 
