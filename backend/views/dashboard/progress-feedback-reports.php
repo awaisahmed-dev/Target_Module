@@ -445,12 +445,14 @@ $dataProvider = new ArrayDataProvider([
                         or (Yii::$app->request->get('selectedClient')!="" and $reportBy == 'clinic_id')
                         ],
                         'hours:html',
-                        'scheduled:html',
-                        'new',
-                        'follow_up',
+                        ['attribute'=>'scheduled', 'format' => 'html', 'label' => 'Scheduled Pts', 'value' => function($model) { return $model['scheduled']; }, 'filter' => []],
+                        ['attribute'=>'new', 'format' => 'html', 'label' => 'New Pts', 'value' => function($model) { return $model['new']; }, 'filter' => []],
+                        ['attribute'=>'follow_up', 'format' => 'html', 'label' => 'F/U Pts', 'value' => function($model) { return $model['new']; }, 'filter' => []],
+                        
                         'no_show_new',
                         'no_show',
-                        'canceled',
+                        ['attribute'=>'canceled', 'format' => 'html', 'label' => 'Canceled Pts', 'value' => function($model) { return $model['canceled']; }, 'filter' => []],
+                        
                     ]
                 ]);
             ?>

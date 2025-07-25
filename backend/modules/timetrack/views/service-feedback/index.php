@@ -99,7 +99,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         }
                     ],
                     [
-                        'label' => 'Confirmed',
+                        'label' => 'Total Pts. Seen',
                         'value' => function($model) { return $model->new_patients + $model->follow_up; },
                     ],
                     'unutilized_time',
