@@ -166,8 +166,8 @@ $this->params['breadcrumbs'][] = $this->title;
                     'headerOptions' => ['style' => 'width:10%'],   
                     'visibleButtons' => [
                         
-                         'update' =>  (Yii::$app->user->isSuperadmin || Yii::$app->user->role =='trackAdmin' || Yii::$app->user->role =='general-manager') ,
-                         'create-schedule' =>  (Yii::$app->user->isSuperadmin || Yii::$app->user->role =='trackAdmin' || Yii::$app->user->role =='general-manager') ,
+                         'update' =>  (Yii::$app->user->isSuperadmin || Yii::$app->user->role =='trackAdmin' || Yii::$app->user->role =='executive-manager') ,
+                         'create-schedule' =>  (Yii::$app->user->isSuperadmin || Yii::$app->user->role =='trackAdmin' || Yii::$app->user->role =='executive-manager') ,
                          'delete' =>  (Yii::$app->user->isSuperadmin || Yii::$app->user->role =='school-admin') 
                         ],   
                    'template' => '{view}&nbsp;&nbsp;{update}&nbsp;&nbsp;{create-time-entry}&nbsp;&nbsp;{create-multiple-time-entries}&nbsp;{create-schedule}&nbsp;{delete}  ',  

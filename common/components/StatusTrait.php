@@ -9,7 +9,7 @@ trait StatusTrait
     {
         
         return [
-            '' =>  'Select Status', 
+            // '' =>  'Select Status', 
             01 => 'New',
             12 => 'Development Queue',
             02 => 'Hold-Future Fix',
