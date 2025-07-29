@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @var yii\web\View $this
  */
@@ -16,6 +17,9 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
 
 <!-- Dashboard Main Container -->
 <div class="dashboard-container">
+
+    <?php if ($pendingTimeoff > 0): ?><div class='alert alert-warning shadow'> <?php echo $pendingTimeoff; ?> Pending Time Off Requests, waiting for approval.</div><?php endif; ?>
+
     <!-- Dashboard Header Card -->
     <div class="card mb-4">
         <div class="card-header bg-gradient-primary text-white">
@@ -174,8 +178,8 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
                     <i class="fas fa-chevron-down"></i>
                 </button>
             </div>
-        </div> 
-        <div class="card-body">   
+        </div>
+        <div class="card-body">
             <ul class="nav nav-tabs card-header-tabs m-2" id="dashboardTabs" role="tablist">
                 <li class="nav-item">
                     <a class="nav-link active text-dark" id="provider-tab" data-toggle="tab" href="#provider-charts" role="tab">
@@ -198,8 +202,8 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
                     </a>
                 </li>
             </ul>
-        
-        
+
+
             <div class="tab-content">
                 <!-- Provider Statistics Tab -->
                 <div class="tab-pane fade show active" id="provider-charts" role="tabpanel">
@@ -242,18 +246,18 @@ providerPerformanceDatasets = <?= htmlspecialchars($providerPerformanceDatasets)
                                     </button>
                                 </div>
                             </div>
-                            
+
                             <div class="card-body">
-                                <?php if (Yii::$app->user->role =='trackAdmin'): ?>
-                                <?= Html::a('<i class="fas fa-sync"></i> Refresh Data', ['refresh-performance-cache'], [
-                                    'class' => 'btn btn-sm btn-primary',
-                                    'data' => [
-                                        'confirm' => 'Are you sure you want to refresh the performance cache?',
-                                        'method' => 'post',
-                                    ],
-                                ]) 
-                            
-                                ?>
+                                <?php if (Yii::$app->user->role == 'trackAdmin'): ?>
+                                    <?= Html::a('<i class="fas fa-sync"></i> Refresh Data', ['refresh-performance-cache'], [
+                                        'class' => 'btn btn-sm btn-primary',
+                                        'data' => [
+                                            'confirm' => 'Are you sure you want to refresh the performance cache?',
+                                            'method' => 'post',
+                                        ],
+                                    ])
+
+                                    ?>
                                 <?php endif; ?>
                                 <canvas id="providerPerformanceChart" height="120"></canvas>
 
@@ -387,7 +391,7 @@ providerPerformanceDatasets = <?= htmlspecialchars($providerPerformanceDatasets)
             </div>
         </div>
     </div>
-    
+
     <div class="card mb-4">
         <div class="card-header bg-gradient-success text-white p-2">
             <h3 class="card-title">
@@ -399,20 +403,28 @@ providerPerformanceDatasets = <?= htmlspecialchars($providerPerformanceDatasets)
                     <i class="fas fa-chevron-down"></i>
                 </button>
             </div>
-        </div> 
-        <div class="card-body"> 
+        </div>
+        <div class="card-body">
             <div class="row">
                 <div class="col-lg-12">
                     <?php
-                    echo $this->render('progress-feedback-reports',
-         ['monthlyReport' => $monthlyReport, 'reportBy' => $reportBy, 'lastMonthlReportSUM' => $lastMonthlReportSUM,
-          'pastMonthsStats' => $pastMonthsStats, 'pastMonthsProviderStats' => $pastMonthsProviderStats, 'pastMonthsClinicStats' => $pastMonthsClinicStats, 'pastMonthsLocationStats' => $pastMonthsLocationStats
-         ]);
+                    echo $this->render(
+                        'progress-feedback-reports',
+                        [
+                            'monthlyReport' => $monthlyReport,
+                            'reportBy' => $reportBy,
+                            'lastMonthlReportSUM' => $lastMonthlReportSUM,
+                            'pastMonthsStats' => $pastMonthsStats,
+                            'pastMonthsProviderStats' => $pastMonthsProviderStats,
+                            'pastMonthsClinicStats' => $pastMonthsClinicStats,
+                            'pastMonthsLocationStats' => $pastMonthsLocationStats
+                        ]
+                    );
                     ?>
                 </div>
             </div>
         </div>
-    </div>        
+    </div>
     <!-- Pending Timesheet Data -->
     <div class="card mb-4">
         <div class="card-header bg-gradient-warning text-white">
@@ -495,8 +507,8 @@ window.feeBreakdownChartData = {
 };
  
 window.clientBreakdownChartData = {
-        labels: ". $clientChartLabels . ",
-        data: ".$clientChartDatasets . "
+        labels: " . $clientChartLabels . ",
+        data: " . $clientChartDatasets . "
     };
 
     
