@@ -46,7 +46,7 @@ $(function () {
                 // pointHoverBorderColor    : '#ced4da'
             },
             {
-                label: 'Scheduled Pts.',
+                label: 'Scheduled Patients',
                 type: 'line',
                 data: scheduled,
                 backgroundColor: 'tansparent',
@@ -58,7 +58,7 @@ $(function () {
                 // pointHoverBorderColor    : '#ced4da'
             },
             {
-                label: 'New Pts.',
+                label: 'New Patients',
                 type: 'line',
                 data: newPatients,
                 backgroundColor: 'tansparent',
@@ -70,7 +70,7 @@ $(function () {
                 // pointHoverBorderColor    : '#ced4da'
             },
             {
-                label: 'F/U Pts',
+                label: 'Follow-up Patients',
                 type: 'line',
                 data: followupPatients,
                 backgroundColor: 'tansparent',
@@ -241,7 +241,7 @@ $(function () {
                 // pointHoverBorderColor    : '#ced4da'
             },
             {
-                label: 'Scheduled Pts.',
+                label: 'Patients',
                 type: 'line',
                 data: provider_schdeuled_patients,
                 backgroundColor: 'tansparent',
@@ -254,7 +254,7 @@ $(function () {
                 // pointHoverBorderColor    : '#ced4da'
             },
             {
-                label: 'New Pts.',
+                label: 'New Patients',
                 type: 'bar',
                 data: provider_schdeuled_patients_new,
                 backgroundColor: 'tansparent',
@@ -267,7 +267,7 @@ $(function () {
                 // pointHoverBorderColor    : '#ced4da'
             },
             {
-                label: 'F/U Pts.',
+                label: 'Patients Follow-up',
                 type: 'bar',
                 data: provider_schdeuled_patients_fu,
                 backgroundColor: 'lightblue',
@@ -280,7 +280,7 @@ $(function () {
                 // pointHoverBorderColor    : '#ced4da'
             },
             {
-                label: 'Pts. No Show New',
+                label: 'Patients No Show New',
                 type: 'bar',
                 data: provider_schdeuled_patients_new_no_show,
                 backgroundColor: 'red',
@@ -288,7 +288,7 @@ $(function () {
                  stack: 'Stack 0',
             },
             {
-                label: 'Pts. No Show',
+                label: 'Patients No Show',
                 type: 'bar',
                 data: provider_schdeuled_patients_no_show,
                 backgroundColor: 'orange',
@@ -296,7 +296,7 @@ $(function () {
                  stack: 'Stack 0',
             },
             {
-                label: 'Canceled Pts.',
+                label: 'Patients Canceled',
                 type: 'bar',
                 data: provider_schdeuled_patients_canceled,
                 backgroundColor: 'pink',
@@ -401,7 +401,7 @@ $(function () {
                 // pointHoverBorderColor    : '#ced4da'
             },
             {
-                label: 'Scheduled Pts.',
+                label: 'Patients',
                 type: 'line',
                 data: clinic_schdeuled_patients,
                 backgroundColor: 'tansparent',
@@ -414,7 +414,7 @@ $(function () {
                 // pointHoverBorderColor    : '#ced4da'
             },
             {
-                label: 'New Pts.',
+                label: 'New Patients',
                 type: 'bar',
                 data: clinic_schdeuled_patients_new,
                 backgroundColor: 'tansparent',
@@ -427,7 +427,7 @@ $(function () {
                 // pointHoverBorderColor    : '#ced4da'
             },
             {
-                label: 'F/U Pts.',
+                label: 'Patients Follow-up',
                 type: 'bar',
                 data: clinic_schdeuled_patients_fu,
                 backgroundColor: 'lightblue',
@@ -440,7 +440,7 @@ $(function () {
                 // pointHoverBorderColor    : '#ced4da'
             },
             {
-                label: 'Pts. No Show New',
+                label: 'Patients No Show New',
                 type: 'bar',
                 data: clinic_schdeuled_patients_new_no_show,
                 backgroundColor: 'red',
@@ -448,7 +448,7 @@ $(function () {
                  stack: 'Stack 0',
             },
             {
-                label: 'Pts. No Show',
+                label: 'Patients No Show',
                 type: 'bar',
                 data: clinic_schdeuled_patients_no_show,
                 backgroundColor: 'orange',
@@ -456,7 +456,7 @@ $(function () {
                  stack: 'Stack 0',
             },
             {
-                label: 'Canceled Pts.',
+                label: 'Patients Canceled',
                 type: 'bar',
                 data: clinic_schdeuled_patients_canceled,
                 backgroundColor: 'pink',
@@ -565,7 +565,7 @@ $(function () {
                 // pointHoverBorderColor    : '#ced4da'
             },
             {
-                label: 'Scheduled Pts.',
+                label: 'Patients',
                 type: 'line',
                 data: location_schdeuled_patients,
                 backgroundColor: 'tansparent',
@@ -578,7 +578,7 @@ $(function () {
                 // pointHoverBorderColor    : '#ced4da'
             },
             {
-                label: 'New Pts.',
+                label: 'New Patients',
                 type: 'bar',
                 data: location_schdeuled_patients_new,
                 backgroundColor: 'tansparent',
@@ -591,7 +591,7 @@ $(function () {
                 // pointHoverBorderColor    : '#ced4da'
             },
             {
-                label: 'F/U Pts.',
+                label: 'Patients Follow-up',
                 type: 'bar',
                 data: location_schdeuled_patients_fu,
                 backgroundColor: 'lightblue',
@@ -604,7 +604,7 @@ $(function () {
                 // pointHoverBorderColor    : '#ced4da'
             },
             {
-                label: 'Pts. No Show New',
+                label: 'Patients No Show New',
                 type: 'bar',
                 data: location_schdeuled_patients_new_no_show,
                 backgroundColor: 'red',
@@ -612,7 +612,7 @@ $(function () {
                  stack: 'Stack 0',
             },
             {
-                label: 'Pts. No Show',
+                label: 'Patients No Show',
                 type: 'bar',
                 data: location_schdeuled_patients_no_show,
                 backgroundColor: 'orange',
@@ -620,7 +620,7 @@ $(function () {
                  stack: 'Stack 0',
             },
             {
-                label: 'Canceled Pts.',
+                label: 'Patients Canceled',
                 type: 'bar',
                 data: location_schdeuled_patients_canceled,
                 backgroundColor: 'pink',
