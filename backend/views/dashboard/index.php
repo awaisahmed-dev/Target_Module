@@ -18,7 +18,7 @@ $this->title = Yii::t('backend', 'Time Tracking Application Dashboard');
 <!-- Dashboard Main Container -->
 <div class="dashboard-container">
 
-    <?php if ($pendingTimeoff > 0): ?><div class='alert alert-warning shadow'> <?php echo $pendingTimeoff; ?> Pending Time Off Requests, waiting for approval.</div><?php endif; ?>
+    <?php if ($pendingTimeoff > 0): ?><div class='alert alert-warning shadow'> <?php echo $pendingTimeoff; ?> Pending Time Off Requests, waiting for approval. <a href="/time-track/time-off" class="btn btn-sm btn-primary">View</a></div><?php endif; ?>
 
     <!-- Dashboard Header Card -->
     <div class="card mb-4">
