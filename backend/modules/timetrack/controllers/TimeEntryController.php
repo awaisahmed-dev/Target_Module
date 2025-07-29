@@ -170,6 +170,17 @@ class TimeEntryController extends AdminDefaultController
                         $transaction->commit();   
                         // Set flash message
                         Yii::$app->session->setFlash('success', $successCount.' Time Entries created successfully.');
+                        $addToTimelineCommand = new \common\commands\AddToTimelineCommand([
+                            'category' => 'time-entry',
+                            'parent_id' => Yii::$app->user->organization->id,
+                            'event' => 'processed-scheduled-time-entry',
+                            'data' => [
+                                'id' => $this->owner->id,
+                                'content' => $successCount.' Time Entries created successfully for provider:'.$modelsEntries[0]->provider->title,
+                                'url' => "/time-track/time-entry/"
+                            ]
+                        ]);
+                        Yii::$app->commandBus->handle($addToTimelineCommand);
                         return $this->redirect(['create-multiple']);
                     }
                 } catch (Exception $e) {

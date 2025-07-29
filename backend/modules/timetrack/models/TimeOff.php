@@ -142,4 +142,29 @@ class TimeOff extends \yii\db\ActiveRecord
 
         return parent::beforeSave($insert);
     }
+
+    public function afterSave($insert, $changedAttributes)
+    {
+        $event = 'timeoff-processed';
+        $flashMessage = 'Time Off request processed' . " for:" . $this->provider->title . " by:" . Yii::$app->user->username;
+        if ($insert) {
+            $event = 'timeoff-requested';
+            $flashMessage = 'Time Off request created' . " by:" . Yii::$app->user->username;
+        }
+
+        $addToTimelineCommand = new \common\commands\AddToTimelineCommand([
+            'category' => 'timeoff',
+            'parent_id' => Yii::$app->user->organization->id,
+            'event' => $event,
+            'data' => [
+                'id' => $this->owner->id,
+                'approved' => $this->owner->approved_at ? 1 : 0,
+                'status' => $this->owner->status,
+                'content' => $flashMessage,
+                'url' => "/time-track/time-off/view?id=" . $this->owner->id
+            ]
+        ]);
+        Yii::$app->commandBus->handle($addToTimelineCommand);
+        parent::afterSave($insert, $changedAttributes);
+    }
 }

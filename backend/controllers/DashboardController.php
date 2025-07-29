@@ -10,6 +10,7 @@ use yii\web\Controller;
 use \backend\modules\timetrack\models\Provider;
 use \backend\modules\timetrack\models\Invoice;
 use \backend\modules\timetrack\models\TimeEntry;
+use \backend\modules\timetrack\models\TimeOff;
 use \backend\modules\timetrack\models\DuePayments;
 use \backend\modules\timetrack\models\Credentials;
 use yii\db\Expression;
@@ -405,6 +406,8 @@ $timesheetChartLabels = [];
     $thisMonthschedules = $this->thisSchedules;
     
     $priorMonthTotal = $monthlyTimesheetData[$priorMonth] ?? 0;
+    $pendingTimeoff = Timeoff::find()->where('approved_by is null')->andWhere(['status' =>1])->count();
+
     $view = 'index';
     if(Yii::$app->user->role == 'provider'){
         $view = 'index-provider';
@@ -430,39 +433,46 @@ $timesheetChartLabels = [];
             // 'target'               => $target,
             'barChartData' => json_encode($barChartData),
             'barChartLabels' => json_encode($barChartLabels),
-'feeChartLabels' => $chartData['feeChartLabels'],
-    'feeChartDatasets' => $chartData['feeChartDatasets'],
-    'clientChartLabels'=>$clientChartData['clientChartLabels'],
-    'clientChartDatasets'=>$clientChartData['clientChartDatasets'],
+            'feeChartLabels' => $chartData['feeChartLabels'],
+            'feeChartDatasets' => $chartData['feeChartDatasets'],
+            'clientChartLabels' => $clientChartData['clientChartLabels'],
+            'clientChartDatasets' => $clientChartData['clientChartDatasets'],
 
 
             'totalAmountDuePriorMonth' => $totalAmountDuePriorMonth,
-        'duePaymentsChartLabels' => $duePaymentsChartLabels,
-        'duePaymentsChartData' => $duePaymentsChartData,
+            'duePaymentsChartLabels' => $duePaymentsChartLabels,
+            'duePaymentsChartData' => $duePaymentsChartData,
             // 'period'               => $period,
             // 'clinic'               => $clinic,
             // 'startDate'            => $start->format('Y-m-d'),
             // 'endDate'              => $end->format('Y-m-d'),
             'totalHoursInvoicedPriorMonth' => $totalHoursInvoicedPriorMonth,
-    'hoursInvoicedChartLabels' => $hoursInvoicedChartLabels,
-    'hoursInvoicedChartData' => $hoursInvoicedChartData,
-   'expiryChartLabels' => $expiryChartLabels,
-    'expiryColors' => $expiryColors,
-    'expiryDetails' => $expiryDetails,
-    'expiryChartData' => $expiryChartData ,
-    'timesheetChartLabels' => $timesheetChartLabels,
-        'timesheetChartData' => $timesheetChartData,
-        'priorMonthTotal' => $priorMonthTotal,
-       'providerPerformanceLabels' => $providerPerformanceLabels,
-        'providerPerformanceDatasets' => $providerPerformanceDatasets,
-        'providerPerformanceTableData' => $providerPerformanceTableData,
+            'hoursInvoicedChartLabels' => $hoursInvoicedChartLabels,
+            'hoursInvoicedChartData' => $hoursInvoicedChartData,
+            'expiryChartLabels' => $expiryChartLabels,
+            'expiryColors' => $expiryColors,
+            'expiryDetails' => $expiryDetails,
+            'expiryChartData' => $expiryChartData,
+            'timesheetChartLabels' => $timesheetChartLabels,
+            'timesheetChartData' => $timesheetChartData,
+            'priorMonthTotal' => $priorMonthTotal,
+            'providerPerformanceLabels' => $providerPerformanceLabels,
+            'providerPerformanceDatasets' => $providerPerformanceDatasets,
+            'providerPerformanceTableData' => $providerPerformanceTableData,
 
-        'monthlyReport' => $lastMonthlReport, 'reportBy' => $reportBy, 'lastMonthlReportSUM' => $lastMonthlReportSUM[0],
-          'pastMonthsStats' => $pastMonthsStats, 'pastMonthsProviderStats' => $pastMonthsProviderStats, 'pastMonthsLocationStats' => $pastMonthsLocationStats,
-          'pastMonthsClinicStats' => $pastMonthsClinicStats,
+            'monthlyReport' => $lastMonthlReport,
+            'reportBy' => $reportBy,
+            'lastMonthlReportSUM' => $lastMonthlReportSUM[0],
+            'pastMonthsStats' => $pastMonthsStats,
+            'pastMonthsProviderStats' => $pastMonthsProviderStats,
+            'pastMonthsLocationStats' => $pastMonthsLocationStats,
+            'pastMonthsClinicStats' => $pastMonthsClinicStats,
 
-          'priorMonthschedules' => $priorMonthschedules, 'priortimeEntry' => new TimeEntry(),
-          'schedules' => $thisMonthschedules, 'timeEntry' => new TimeEntry()
+            'priorMonthschedules' => $priorMonthschedules,
+            'priortimeEntry' => new TimeEntry(),
+            'schedules' => $thisMonthschedules,
+            'timeEntry' => new TimeEntry(),
+            'pendingTimeoff' => $pendingTimeoff
         ]);
     }
 
