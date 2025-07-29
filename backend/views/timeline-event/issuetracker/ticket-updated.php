@@ -11,7 +11,7 @@
         <i class="fa fa-clock-o"></i>
         <?php echo Yii::$app->formatter->asRelativeTime($model->created_at) ?>
     </span>
-    <h3 class="timeline-header bg-warning">
+    <h3 class="timeline-header <?php if($thisData['status'] == 1 or $thisData['status'] == 106) : ?> bg-warning <?php elseif($thisData['status'] == 6) : ?> bg-success<?php endif;?>">
         <?php echo Yii::t('backend', 'You have '). $model->event ." in ". ucfirst($model->category) 
         .'#'.$thisData['id'].' with '. Yii::$app->formatter->asprioritylabel(($thisData['priority'])). " priority"
         .' and status '. Yii::$app->formatter->asIssueStatuslabel(($thisData['status']))
