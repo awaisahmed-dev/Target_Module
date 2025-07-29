@@ -19,7 +19,7 @@ use yii\bootstrap4\ActiveForm;
 
     <?php //echo $form->field($model, 'id') ?>
     <?php //echo $form->field($model, 'organization_id') ?>
-    <?php if(Yii::$app->user->role == "trackAdmin"):?>
+    <?php if(Yii::$app->user->role != "provider" and Yii::$app->user->role != "client"):?>
     <div class="row">
         <?php if(Yii::$app->user->role != "provider"):?>
         <div class="col-md-6">
