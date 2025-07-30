@@ -35,7 +35,10 @@ class Expense extends \yii\db\ActiveRecord
     public const STATUS_SUBMITTED = 2;
     public const STATUS_PAID = 3;
 
-    public const TYPES = [0 => 'Client billable', 1 => 'Internal Billable'];
+    // public const TYPES = [0 => 'Client billable', 1 => 'Internal Billable'];
+    public const TYPES = [0 => 'License', 1 => 'Malpractice', 2 =>'DEA Registration', 3=>'Shipping', 4=>'QIC mandated CME Registration',
+    5 =>'BLS Training', 6=>'Other'
+    ];
 
     public $uploadAttr;
 
@@ -73,9 +76,9 @@ class Expense extends \yii\db\ActiveRecord
     {
         return [
             [[ 'subject', 'type', 'date'], 'required'],
-            [['client_id'], 'required', 
+            // [['client_id'], 'required', 
             //'when' => function($model) {return $model->type == 0;},'skipOnEmpty' => true, 'enableClientValidation' => false
-            ],
+            // ],
             
             [['details_description'], 'string'],
             [['client_id','status', 'created_by', 'updated_by', 'created_at', 'updated_at','organization_id'], 'integer'],
@@ -150,8 +153,10 @@ class Expense extends \yii\db\ActiveRecord
             
             if(!isset($this->organization_id) && $insert)
               $this->organization_id = Yii::$app->user->organization->id;
-            if(!isset($this->expense_report_by_user) && $insert)
+            if(Yii::$app->user->role == 'provider' && $insert)
               $this->expense_report_by_user = Yii::$app->user->id;
+
+            $this->client_id = $this->client_id ?? 1; // Set this timebeing to 1 to avoid FK error. later decied about this 
 
         }
 

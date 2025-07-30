@@ -41,15 +41,17 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['class' => 'yii\grid\SerialColumn'],
 
                     'id',
-                    'expense_report_by_user:userlabel',
+                    [ 'attribute' => 'expense_report_by_user', 'format' => 'userlabel',
+                     'label' => 'Provider', 'visible'=> Yii::$app->user->role != "provider"],
                     'subject',
                     // 'details_description:ntext',
                     //['attribute' => 'type', 'value' => function($model) { return $model->types[$model->type]; }],
-                    ['attribute' => 'type', 'value' => function($model) { return Expense::TYPES[$model->type]; }],
+                    ['attribute' => 'type', 'value' => function($model) { return Expense::TYPES[$model->type]; },
+                    'filter' => Expense::TYPES],
 
-                    ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'visible'=> Yii::$app->user->role != "client",
-                    'filter' => ArrayHelper::map(Client::find()->all(), 'id', 'title'),
-                    ],
+                    // ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'visible'=> Yii::$app->user->role != "client",
+                    // 'filter' => ArrayHelper::map(Client::find()->all(), 'id', 'title'),
+                    // ],
                 //'status:expensestatuslabel',
                 [
                     'attribute' => 'status',

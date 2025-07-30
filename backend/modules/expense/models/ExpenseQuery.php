@@ -42,6 +42,9 @@ class ExpenseQuery extends \yii\db\ActiveQuery
                 return parent::prepare($builder);
 			else 
                $this->andWhere(['organization_id' => \Yii::$app->user->identity->organization_id]);
+
+            if(\Yii::$app->user->role == 'provider')
+            $this->andWhere(['expense_report_by_user' => \Yii::$app->user->id]);  
             return parent::prepare($builder);
     }
 }
