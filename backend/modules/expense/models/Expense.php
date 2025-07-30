@@ -156,6 +156,8 @@ class Expense extends \yii\db\ActiveRecord
             if(Yii::$app->user->role == 'provider' && $insert)
               $this->expense_report_by_user = Yii::$app->user->id;
 
+            $this->client_id = $this->client_id ?? 1; // Set this timebeing to 1 to avoid FK error. later decied about this 
+
         }
 
         return parent::beforeSave($insert);
