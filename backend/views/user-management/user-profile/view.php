@@ -12,12 +12,12 @@ use webvimark\modules\UserManagement\UserManagementModule;
 
 /* @var $this yii\web\View */
 /* @var $model app\models\UserProfile */
-
+if($this->title==null){
 $this->title = $model->full_name."'s Profile view";
 $this->params['breadcrumbs'][] = ['label' => 'User Profiles',
     'url' => ['/user-management/user/index']];//'index'
 $this->params['breadcrumbs'][] = $this->title;
-
+}
  $userRole = $model->user->roles[0]->name;
 ?>
 <div class="user-profile-view">
