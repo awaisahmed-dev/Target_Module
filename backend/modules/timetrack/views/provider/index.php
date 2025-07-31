@@ -38,7 +38,9 @@ $this->params['breadcrumbs'][] = $this->title;
                     'id',
                     // 'organization_id',
                     'title',
-                    ['attribute'=> 'user.profile.work_at', 'label'=>'DBA'],
+                    ['attribute'=> 'user.profile.medical_concern', 'label'=>'DBA', 
+                     'value' => function ($model) {
+                        return substr($model->user->profile->medical_concern, 0, 25); }],
                     // 'details:ntext',
                     // 'per_hour_fee:currency',
                     // 'per_occurence_initial_fee:currency',
