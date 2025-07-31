@@ -63,8 +63,9 @@ class ScheduleController extends Controller
         return $this->render($view, [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
-            'clients' => Client::find()->where(['status' => Client::STATUS_ACTIVE])->all(),
-            'providers' => Provider::find()->where(['status' => Provider::STATUS_ACTIVE])->all(),
+            'clients' => Client::find()->where(['status' => Client::STATUS_ACTIVE])->orderBy(['title' => SORT_ASC])->all(),
+            'locations' => Location::find()->where(['status' => Location::STATUS_ACTIVE])->orderBy(['name' => SORT_ASC])->all(),
+            'providers' => Provider::find()->where(['status' => Provider::STATUS_ACTIVE])->orderBy(['title' => SORT_ASC])->all(),
             'contracts' => Contract::find()->where(['status' => Contract::STATUS_ACTIVE])->all(),
             'weekdays' => Schedule::WEEKDAYS, 
         ]);

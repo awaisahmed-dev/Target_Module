@@ -22,7 +22,7 @@ $this->params['breadcrumbs'][] = $this->title;
         </div>
 
         <div class="card-body p-0">
-        <?php  echo $this->render('_search', ['model' => $searchModel, 'clients' => $clients, 'providers' => $providers, 'weekdays'=>$weekdays]); ?>
+        <?php  echo $this->render('_search', ['model' => $searchModel, 'clients' => $clients, 'locations' => $locations, 'contracts' => $contracts, 'providers' => $providers, 'weekdays'=>$weekdays, 'clients' => $clients, 'locations' => $locations, 'providers' => $providers, 'weekdays'=>$weekdays]); ?>
     
             <?php echo GridView::widget([
                 'layout' => "{items}\n{pager}",

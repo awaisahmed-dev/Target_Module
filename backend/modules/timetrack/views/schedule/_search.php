@@ -29,20 +29,26 @@ use yii\bootstrap4\ActiveForm;
         </div>
         <?php if(Yii::$app->user->role != "client"):?>
         <div class="col-md-6">
-    <?php echo $form->field($model, 'client_id')->dropDownList(\yii\helpers\ArrayHelper::map(
-                $clients,                'id',                'title'            ), ['prompt' => 'Select Clinic/Client']) ?>
-        </div>
-        <?php endif; ?>
+        <?php echo $form->field($model, 'client_id')->dropDownList(\yii\helpers\ArrayHelper::map(
+                    $clients,                'id',                'title'            ), ['prompt' => 'Select Clinic/Client']) ?>
+            </div>
+            <?php endif; ?>
     </div>
+    
     <?php endif; ?>
     <?php //echo $form->field($model, 'contract_id') ?>
     <?php  //echo $form->field($model, 'title') ?>
     <?php // echo $form->field($model, 'details') ?>
     <div class="row">
-        <div class="col-md-6">
+        <div class="col-md-4">    
+   
+        <?php echo $form->field($model, 'location_id')->dropDownList(\yii\helpers\ArrayHelper::map(
+                $locations,                'id',                'name'            ), ['prompt' => 'Select Location']) ?>
+        </div>
+        <div class="col-md-4">
         <?php  echo $form->field($model, 'day_of_week')->dropDownList($weekdays, ['prompt' => 'Select Week day']) ?>
         </div>
-        <div class="col-md-6">
+        <div class="col-md-4">
         <?php  echo $form->field($model, 'title')->label("Schedule Title") ?>
         </div>
     </div>

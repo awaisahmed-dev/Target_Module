@@ -23,7 +23,7 @@ $this->params['breadcrumbs'][] = $this->title;
         </div>
 
         <div class="card-body p-0">
-            <?php echo $this->render('_search', ['model' => $searchModel, 'clients' => $clients, 'providers' => $providers, 'weekdays' => $weekdays]); ?>
+            <?php echo $this->render('_search', ['model' => $searchModel, 'clients' => $clients, 'locations' => $locations, 'providers' => $providers, 'weekdays' => $weekdays]); ?>
             
             <!-- Legend -->
             <div class="legend text-center">
@@ -39,6 +39,12 @@ $this->params['breadcrumbs'][] = $this->title;
             </div>
 
             <div id='calendar'></div>
+
+            <div class="dropdown float-right ml-2">
+                <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
+                <i class="fa fa-print"></i> Print 
+                </button>
+            </div>    
 
             <?php echo GridView::widget([
                 'layout' => "{items}\n{pager}",
