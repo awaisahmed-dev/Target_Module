@@ -33,18 +33,17 @@ use backend\modules\issuetracker\models\IssueTracker;
     <div class="row">
         <div class="col-md-4">
         <?php echo $form->field($model, 'type')->dropdownList([
-                            '' => 'Type',
                             0 => 'Issue',
                             1 => 'Question',
                             2 => 'Enhancement',
 
-                        ],) ?>
+                        ], ['prompt' => 'Select']) ?>
         </div>
         <div class="col-md-4">
-            <?php  echo $form->field($model, 'status')->dropdownList(IssueTracker::getStatusOptions()) ?>
+            <?php  echo $form->field($model, 'status')->dropdownList(IssueTracker::getStatusOptions(), ['prompt' => 'Select Status']) ?>
         </div>
         <div class="col-md-4">
-            <?php  echo $form->field($model, 'priority')->dropdownList(IssueTracker::getPriorityOptions()) ?>
+            <?php  echo $form->field($model, 'priority')->dropdownList(IssueTracker::getPriorityOptions(), ['prompt' => 'Select Priority']) ?>
         </div>
     </div>
     <div class="row">
