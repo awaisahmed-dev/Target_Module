@@ -12,10 +12,10 @@ use webvimark\extensions\BootstrapSwitch\BootstrapSwitch;
  * @var yii\bootstrap\ActiveForm $form
  */
 $rolesArray = ['provider'=>'Provider', 'client'=>'Clinic Group'];
-$rolesArray = ['provider'=>'Provider', 'client'=>'Clinic Group', 'operation-assistant-data-entry'=>'Operation Assistant/ Data Entry'];
+$rolesArray = [ 'operation-assistant-data-entry'=>'Operation Assistant/ Data Entry']; //'provider'=>'Provider', 'client'=>'Clinic Group',
 
 if(Yii::$app->user->role =='trackAdmin')
-$rolesArray = [''=>'Select User Type', 'provider'=>'Provider', 'client'=>'Clinic Group', 'operation-assistant-data-entry'=>'Operation Assistant/ Data Entry',
+$rolesArray = [''=>'Select User Type', 'operation-assistant-data-entry'=>'Operation Assistant/ Data Entry',
 'medical-assistant' => 'Medical Assistant', 'office-admin-scheduler' => 'Office Admin/Scheduler', 'manager-submissions'=>'Manager Submissions',
 'finance-manager'=>'Finance Manager', 'executive-manager'=>'Executive Manager'
 ];
