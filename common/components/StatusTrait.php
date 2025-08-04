@@ -11,9 +11,9 @@ trait StatusTrait
         return [
             // '' =>  'Select Status', 
             01 => 'New',
-            12 => 'Development Queue',
+            03 => 'Need More Details',           
             02 => 'Hold-Future Fix',
-            03 => 'Need More Details',
+            12 => 'Development Queue',
             04 => 'In Progress',
             105 => 'Developer QA',
             106 => 'Failed QA',

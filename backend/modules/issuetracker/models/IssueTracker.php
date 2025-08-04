@@ -42,7 +42,6 @@ public const PRIORITY_MEDIUM = 'medium';
 public const PRIORITY_LOW = 'low';
 
 public const PRIORITIES = [
-    "" => 'Select Priority',
     self::PRIORITY_HIGH => 'High',
     self::PRIORITY_MEDIUM => 'Medium',
     self::PRIORITY_LOW => 'Low',
