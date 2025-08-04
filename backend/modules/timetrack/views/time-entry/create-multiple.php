@@ -169,7 +169,8 @@ $this->params['breadcrumbs'][] = $this->title;
                         
                         <div class="col-md-2">      
                             <?php echo date("m-d-Y, H:i", strtotime($modelsEntries[$key]->start_time));// ."-". date("m-d-Y, H:i", strtotime($modelsEntries[$key]->end_time)) ?>
-                            <?php if($modelSchedule["is_exists"] == 1):?> <i class="fa fa-check text-success"></i>
+                            <?php if($modelSchedule["is_exists"] == 1 ):?> <i class="fa fa-check text-success"></i>
+                                <?php if($modelSchedule["is_locked"] == 0) echo Html::a('<i class="fa fa-edit text-white"></i>Update',$modelSchedule['url'], ['target' => '_blank', 'class' => 'text-white'])?>
                                 <?php else: ?> <i class="fa fa-exclamation text-warning"></i>
                                 <?php endif; ?>
                             </div>

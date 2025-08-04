@@ -153,6 +153,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         <div class="col-md-2">      
                             <?php echo date("m-d-Y, H:i", strtotime($modelsFeedcacks[$key]->time_entry_date)) ?>
                             <?php if($modelSchedule["is_exists"] == 1):?> <i class="fa fa-check text-success"></i>
+                                <?php echo Html::a('<i class="fa fa-edit"></i>Update',$modelSchedule['url'], ['target' => '_blank'])?>
                                 <?php else:?><i class="fa fa-exclamation text-warning"></i><?php endif; ?>
                             </div>
                             <div class="col-md-1">
