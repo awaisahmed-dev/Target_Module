@@ -39,6 +39,32 @@ $rolesArray = ['teacher'=>'Teacher', 'user'=>'Student'
 	<?= $form->field($model->loadDefaultValues(), 'status')
 		->dropDownList(User::getStatusList()) ?>
 
+	<div class="row">
+        <div class="col-md-6">
+    <?= $form->field($modelProfile, 'firstname')->textInput(['maxlength' => true,'id' => 'firstname']) ?>    
+                </div>
+                <div class="col-md-6">    
+    <?= $form->field($modelProfile, 'lastname')->textInput(['maxlength' => true,'id' => 'lastname']) ?>    
+                </div>
+   </div>
+   <div class="row">
+                <div class="col-md-6">
+    <?= $form->field($modelProfile, 'surname')->textInput(['maxlength' => true,'id' => 'surname'])->label('Title') ?>    
+               </div>
+                <div class="col-md-6">      
+    <?= $form->field($modelProfile, 'full_name')->textInput(['maxlength' => true,'readonly' => true,'id' => 'full_name']) ?>    
+                </div>
+   </div>
+
+   	<?php if ( User::hasPermission('editUserEmail') ): ?>
+
+		<?= $form->field($model, 'email')->textInput(['maxlength' => 255]) ?>
+		<?= $form->field($model, 'email_confirmed')->checkbox() ?>
+
+	<?php endif; ?>
+
+	<?= $form->field($modelProfile, 'cell_number')->textInput(['maxlength' => 255, 'autocomplete'=>'off']) ?>
+
 	<?= $form->field($model, 'username')->textInput(['maxlength' => 255, 'autocomplete'=>'off']) ?>
 
 	<?php if ( $model->isNewRecord ): ?>
@@ -57,16 +83,6 @@ $rolesArray = ['teacher'=>'Teacher', 'user'=>'Student'
 
 	<?php endif; ?>
 
-	<?php if ( User::hasPermission('editUserEmail') ): ?>
-
-		<?= $form->field($model, 'email')->textInput(['maxlength' => 255]) ?>
-		<?= $form->field($model, 'email_confirmed')->checkbox() ?>
-
-	<?php endif; ?>
-
-
-	
-    
         <?php if ( User::hasPermission('assignRolesToUsers') ): ?>
     
         <div class="form-group">

@@ -19,7 +19,7 @@ $this->params['breadcrumbs'][] = $this->title;
 	
 		<div class="card-body">
 
-			<?= $this->render('_form', compact('model')) ?>
+			<?= $this->render('_form', compact('model', 'modelProfile')) ?>
 		</div>
 	</div>
 

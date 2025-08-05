@@ -23,7 +23,7 @@ $this->params['breadcrumbs'][] = UserManagementModule::t('back', 'Editing');
 	
 		<div class="card-body">
 
-			<?= $this->render('_form', compact('model')) ?>
+			<?= $this->render('_form', compact('model', 'modelProfile')) ?>
 		</div>
 	
 

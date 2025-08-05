@@ -62,16 +62,19 @@ class UserController extends AdminDefaultController
 	public function actionCreate()
 	{
 		$model = new User(['scenario'=>'newUser']);
+		$modelProfile = new UserProfile();
 
 		//if ( $model->load(Yii::$app->request->post()) && $model->save() )
 		if ( $model->load(Yii::$app->request->post()) && $model->save() )
 		{
                     $model->assignRole($model->id, $_POST['user_role']);
                     try{              
-                    $userProfile = new UserProfile;
-                    $userProfile->user_id = $model->id;
-                    $userProfile->full_name = $model->username;
-                    $userProfile->save();
+                    // $userProfile = new UserProfile;
+                    $modelProfile->load(Yii::$app->request->post());
+					$modelProfile->user_id = $model->id;
+                    // $userProfile->full_name = $model->username;
+                    // $userProfile->save();
+					( $modelProfile->load(Yii::$app->request->post()) AND $modelProfile->save());
 
                     } catch (PDOException $e) {
                         echo "DataBase Error: The user could not be added.<br>".$e->getMessage();
@@ -81,7 +84,29 @@ class UserController extends AdminDefaultController
                         return $this->redirect(['view',	'id' => $model->id]);
 		}
 
-		return $this->renderIsAjax('create', compact('model'));
+		return $this->renderIsAjax('create', compact('model', 'modelProfile'));
+	}
+
+	public function actionUpdate($id)
+	{
+		$model = $this->findModel($id);
+
+		$modelProfile = UserProfile::findOne($model->id);
+
+		if ( $this->scenarioOnUpdate )
+		{
+			$model->scenario = $this->scenarioOnUpdate;
+		}
+
+		if ( $model->load(Yii::$app->request->post()) AND $model->save())
+		{	$model->assignRole($model->id, $_POST['user_role']);
+			( $modelProfile->load(Yii::$app->request->post()) AND $modelProfile->save());
+			$redirect = $this->getRedirectPage('update', $model);
+
+			return $redirect === false ? '' : $this->redirect($redirect);
+		}
+
+		return $this->renderIsAjax('update', compact('model', 'modelProfile'));
 	}
 
 	/**
