@@ -178,7 +178,7 @@ trait PaymentCalculation
         $thisMonth = ( date('m', strtotime('this month') ) );        $thisYear = ( date('Y', strtotime('this month') ) );
         TimeEntry::updateAll(['status' => 5], [ 'and',
             ['status'=>1, 'provider_id' => $providerId], 
-            [ '<', 'start_time', date("Y-m-t", strtotime(date('Y-m')." -1 month"))]
+            [ '<=', 'start_time', date("Y-m-t", strtotime(date('Y-m')." -1 month"))]
         ]);
     }
     public function lockTimeEntries()
