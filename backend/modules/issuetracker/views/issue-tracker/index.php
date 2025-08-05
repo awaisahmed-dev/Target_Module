@@ -32,20 +32,11 @@ $this->params['breadcrumbs'][] = $this->title;
                 
                 <div class="collapse" id="collapseIssueHelp">
                 <div class="card card-body">
-                 <?php if(Yii::$app->user->organization->id == 15):?>
+                 <?php //if(Yii::$app->user->organization->id == 15):?>
                     <div class="display-4">Tickets SOP </div>
-                        <ul class="display-4">
-                            <li><?php echo Yii::$app->formatter->asissuestatuslabel(1) ;?>: Client or Admin will create tickets in <?php echo Yii::$app->formatter->asissuestatuslabel(1) ;?></li>
-                            <li><?php echo Yii::$app->formatter->asissuestatuslabel(2) ;?>: Client /Admin will set tickets to <?php echo Yii::$app->formatter->asissuestatuslabel(2) ;?></li>
-                            <li><?php echo Yii::$app->formatter->asissuestatuslabel(3) ;?>: Client /admin will set tickets to <?php echo Yii::$app->formatter->asissuestatuslabel(3) ;?></li>
-                            <li><?php echo Yii::$app->formatter->asissuestatuslabel(4) ;?>: Developer /admin will set tickets to <?php echo Yii::$app->formatter->asissuestatuslabel(4) ;?></li>
-                            <li><?php echo Yii::$app->formatter->asissuestatuslabel(105) ;?>: If Ticket/work is sync on repo and good to test, Developer /QA/admin will set tickets to <?php echo Yii::$app->formatter->asissuestatuslabel(105) ;?></li>
-                            <li><?php echo Yii::$app->formatter->asissuestatuslabel(106) ;?>:  Client/QA/admin will set tickets to <?php echo Yii::$app->formatter->asissuestatuslabel(106) ;?></li>
-                            <li><?php echo Yii::$app->formatter->asissuestatuslabel(5) ;?>: IF Ticket/work is updated on DEV SERVER and good to test by Client QA/admin will set tickets to <?php echo Yii::$app->formatter->asissuestatuslabel(5) ;?></li>
-                            <li><?php echo Yii::$app->formatter->asissuestatuslabel(6) ;?>: Only Client will set tickets to <?php echo Yii::$app->formatter->asissuestatuslabel(6) ;?></li>
-                            <li><?php echo Yii::$app->formatter->asissuestatuslabel(7) ;?>: Client/admin will set tickets to <?php echo Yii::$app->formatter->asissuestatuslabel(7) ;?></li>
-                        </ul>
-                    <?php endif; ?>    
+                    <?php echo IssueTracker::findOne(226)->details;?>
+                        
+                    <?php //endif; ?>    
                 </div>
                 </div>
         </div>
