@@ -123,6 +123,19 @@ class ServiceFeedbackController extends AdminDefaultController
                     if ($flag) {
                         $transaction->commit();   
                         Yii::$app->session->setFlash('success', $successCount.' Feedback(s) created successfully.');
+
+                        $addToTimelineCommand = new \common\commands\AddToTimelineCommand([
+                            'category' => 'service-feedback',
+                            'parent_id' => Yii::$app->user->organization->id,
+                            'event' => 'created-multiple-feedback',
+                            'data' => [
+                                'id' => $this->owner->id,
+                                'content' => $successCount.' Service Feedback created successfully for provider:'.$modelsFeedcacks[0]->provider->title,
+                                'url' => "/time-track/service-feedback/"
+                            ]
+                        ]);
+                        Yii::$app->commandBus->handle($addToTimelineCommand);
+
                         // return $this->redirect(['create-multiple']);
                     }
                 } catch (\Exception $e) {
