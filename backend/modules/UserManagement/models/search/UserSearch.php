@@ -4,18 +4,20 @@ namespace backend\modules\UserManagement\models\search;
 use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use webvimark\modules\UserManagement\models\User;
+// use webvimark\modules\UserManagement\models\User;
+use backend\modules\UserManagement\models\iUser as User;
 
 /**
  * UserSearch represents the model behind the search form about `webvimark\modules\UserManagement\models\User`.
  */
 class UserSearch extends User
 {
+	public $profile_full_name;
 	public function rules()
 	{
 		return [
 			[['id', 'organization_id', 'superadmin', 'status', 'created_at', 'updated_at', 'email_confirmed'], 'integer'],
-			[['username', 'gridRoleSearch', 'registration_ip', 'email'], 'string'],
+			[['username', 'gridRoleSearch', 'registration_ip', 'email', 'profile_full_name'], 'string'],
 		];
 	}
 
@@ -69,8 +71,12 @@ class UserSearch extends User
 			'email_confirmed' => $this->email_confirmed,
 		]);
 
-        	$query->andFilterWhere(['like', 'username', $this->username])
-			->andFilterWhere(['like', 'email', $this->email]);
+		$query->andFilterWhere(['like', 'username', $this->username])
+		->andFilterWhere(['like', 'email', $this->email]);
+
+		$query->leftJoin('user_profile', User::tableName() . '.id = `user_profile`.`user_id`');
+		$query->andFilterWhere(['like', 'user_profile.full_name', $this->profile_full_name]);
+
 
 		return $dataProvider;
 	}

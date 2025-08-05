@@ -3,6 +3,7 @@
 use webvimark\modules\UserManagement\components\GhostHtml;
 use webvimark\modules\UserManagement\models\rbacDB\Role;
 use webvimark\modules\UserManagement\models\User;
+use backend\modules\UserManagement\models\UserProfile;
 use webvimark\modules\UserManagement\UserManagementModule;
 use yii\helpers\Html;
 use yii\helpers\ArrayHelper;
@@ -22,11 +23,11 @@ $this->title = UserManagementModule::t('back', 'Users');
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="user-index">
-
-	<h2 class="lte-hide-title"><?= $this->title ?></h2>
+<div class="card">
+	<!-- <h2 class="lte-hide-title"><?= $this->title ?></h2> -->
 
 	<div class="panel panel-default">
-		<div class="panel-body">
+		<div class="card-body">
 
 			<div class="row">
 				<div class="col-sm-6">
@@ -78,6 +79,15 @@ $this->params['breadcrumbs'][] = $this->title;
 						'visible'=>Yii::$app->user->isSuperadmin,
 					],
 
+					[
+						'attribute'=>'user_profile.full_name',
+						'filter'=>Html::activeInput('text', $searchModel, 'profile_full_name', ['class'=>'form-control']),
+						'label'=>UserManagementModule::t('back', 'Full Name'),
+						'value'=>function(User $model){
+								return Html::a(UserProfile::findOne($model->id)->full_name,['view', 'id'=>$model->id],['data-pjax'=>0]);
+							},
+						'format'=>'raw',
+					],
 					[
 						'attribute'=>'username',
 						'value'=>function(User $model){
@@ -174,5 +184,6 @@ $this->params['breadcrumbs'][] = $this->title;
 			<?php Pjax::end() ?>
 
 		</div>
+	</div>
 	</div>
 </div>

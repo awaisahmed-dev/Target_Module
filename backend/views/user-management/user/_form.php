@@ -9,13 +9,14 @@ use webvimark\extensions\BootstrapSwitch\BootstrapSwitch;
 /**
  * @var yii\web\View $this
  * @var webvimark\modules\UserManagement\models\User $model
- * @var yii\bootstrap\ActiveForm $form
+ * @var yii\bootstrap4\ActiveForm $form
  */
 $rolesArray = ['provider'=>'Provider', 'client'=>'Clinic Group'];
-$rolesArray = [ 'operation-assistant-data-entry'=>'Operation Assistant/ Data Entry']; //'provider'=>'Provider', 'client'=>'Clinic Group',
-
+$rolesArray = ['provider'=>'Provider', 'client'=>'Clinic Group','operation-assistant-data-entry'=>'Operation Assistant/ Data Entry']; //
+if( $model->isNewRecord)
+	$rolesArray = ['operation-assistant-data-entry'=>'Operation Assistant/ Data Entry'];
 if(Yii::$app->user->role =='trackAdmin')
-$rolesArray = [''=>'Select User Type', 'operation-assistant-data-entry'=>'Operation Assistant/ Data Entry',
+$rolesArray = [''=>'Select User Type', 'provider'=>'Provider', 'client'=>'Clinic Group', 'operation-assistant-data-entry'=>'Operation Assistant/ Data Entry',
 'medical-assistant' => 'Medical Assistant', 'office-admin-scheduler' => 'Office Admin/Scheduler', 'manager-submissions'=>'Manager Submissions',
 'finance-manager'=>'Finance Manager', 'executive-manager'=>'Executive Manager'
 ];
@@ -31,7 +32,7 @@ $rolesArray = ['teacher'=>'Teacher', 'user'=>'Student'
 
 	<?php $form = ActiveForm::begin([
 		'id'=>'user',
-		'layout'=>'horizontal',
+		// 'layout'=>'horizontal',
 		'validateOnBlur' => false,
 	]); ?>
 
@@ -69,6 +70,7 @@ $rolesArray = ['teacher'=>'Teacher', 'user'=>'Student'
         <?php if ( User::hasPermission('assignRolesToUsers') ): ?>
     
         <div class="form-group">
+			
             <?php 
                     $role = Yii::$app->request->post('user_role')? 
                             Yii::$app->request->post('user_role'): Yii::$app->request->get('user_role'); 
@@ -81,13 +83,14 @@ $rolesArray = ['teacher'=>'Teacher', 'user'=>'Student'
                     }
             ?>        
                  <?php echo HTML::label('User Type ('.$roleName.')','user_role',['class'=>'control-label col-sm-3']); ?>
-               
+				
 		
                 <?php         echo HTML::dropDownList('user_role',$roleName
-                        ,$rolesArray,['class'=> 'col-sm-6 form-control'], ['prompt' => 'Select User Type']);?>
+                        ,$rolesArray,['class'=> ' form-control'], ['prompt' => 'Select User Type']);?>
 				<?php if(Yii::$app->user->role == 'student-admin'): ?>		
 				<?= $form->field($model, 'user_student_id')->textInput(['maxlength' => 5, 'autocomplete'=>'off']) ?>
 				<?php endif;?>
+       
         </div> 
     <div class="form-group">
 		<div class="col-sm-offset-3 col-sm-9">

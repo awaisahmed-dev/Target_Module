@@ -13,11 +13,11 @@ $this->params['breadcrumbs'][] = ['label' => UserManagementModule::t('back', 'Us
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="user-create">
+	<div class="card">
+	<!-- <h2 class="lte-hide-title"><?= $this->title ?></h2> -->
 
-	<h2 class="lte-hide-title"><?= $this->title ?></h2>
-
-	<div class="panel panel-default">
-		<div class="panel-body">
+	
+		<div class="card-body">
 
 			<?= $this->render('_form', compact('model')) ?>
 		</div>
