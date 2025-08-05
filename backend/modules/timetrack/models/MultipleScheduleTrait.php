@@ -29,6 +29,7 @@ trait MultipleScheduleTrait{
         //for loop through startdate and enddate to get all the days in between
         for($start = new \DateTime($startDay); $start <= new \DateTime($endDay); $start->modify('+1 day')){
            
+              if(strtotime($start->format('Y-m-d')) > time()) return [];// to limit the recorder to not load future time entries
               $this->loadTodayEvents( $start->format('Y-m-d'), $endDay, $existingSchedules); 
              
             
@@ -122,15 +123,17 @@ trait MultipleScheduleTrait{
                     $serviceFeedback = ServiceFeedback::find()->where( [ '(time_entry_date)'=> ($eventsDate." " .$model->start_time.":00") ] )
                             // ->andWhere( [ 'location_id' => $model->location_id ] )
                             ->andWhere( [ 'provider_id' => $model->provider_id ] )->one();
-                    $event['color'] = "SeaGreen";
-                    $event['is_exists'] = 1;
-                    $event['duration'] = $serviceFeedback->duration;
-                    $event['scheduled_patients'] = $serviceFeedback->scheduled_patients;
-                    $event['new_patients'] = $serviceFeedback->new_patients;
-                    $event['cancelled_patients'] = $serviceFeedback->canceled_patients;
-                    $event['follow_up'] = $serviceFeedback->follow_up; $event['no_show_new'] = $serviceFeedback->no_show_new; $event['no_show'] = $serviceFeedback->no_show;
-                    $event['borderColor'] = "LimeGreen";
-                    $event['url'] = "/time-track/service-feedback/update?id=".$serviceFeedback->id;
+                    if($serviceFeedback) {
+                        $event['color'] = "SeaGreen";
+                        $event['is_exists'] = 1;
+                        $event['duration'] = $serviceFeedback->duration;
+                        $event['scheduled_patients'] = $serviceFeedback->scheduled_patients;
+                        $event['new_patients'] = $serviceFeedback->new_patients;
+                        $event['cancelled_patients'] = $serviceFeedback->canceled_patients;
+                        $event['follow_up'] = $serviceFeedback->follow_up; $event['no_show_new'] = $serviceFeedback->no_show_new; $event['no_show'] = $serviceFeedback->no_show;
+                        $event['borderColor'] = "LimeGreen";
+                        $event['url'] = "/time-track/service-feedback/update?id=".$serviceFeedback->id;
+                    }
                     // $event['timeEntry'] = $timeEntry;
                    
                 }

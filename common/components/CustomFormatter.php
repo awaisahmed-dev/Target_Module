@@ -183,6 +183,8 @@ class CustomFormatter extends \yii\i18n\Formatter{
               return 'primary';
           case 1: 
               return 'success';
+          case 12: 
+              return 'success';
           case 2: 
               return 'secondary';
           case 3: 

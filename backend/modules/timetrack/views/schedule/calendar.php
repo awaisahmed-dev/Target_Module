@@ -23,7 +23,7 @@ $this->params['breadcrumbs'][] = $this->title;
         </div>
 
         <div class="card-body p-0">
-            <?php echo $this->render('_search', ['model' => $searchModel, 'clients' => $clients, 'providers' => $providers, 'weekdays' => $weekdays]); ?>
+            <?php echo $this->render('_search', ['model' => $searchModel, 'clients' => $clients, 'locations' => $locations, 'providers' => $providers, 'weekdays' => $weekdays]); ?>
             
             <!-- Legend -->
             <div class="legend text-center">
@@ -39,9 +39,18 @@ $this->params['breadcrumbs'][] = $this->title;
             </div>
 
             <div id='calendar'></div>
+            <div class=" row">
+                <div class="col-md-12 mt-2 mb-2 mr-2">
+                <div class="dropdown float-right ml-2">
+                    <a href="null"class="btn btn-primary grid-print" data= '<?php echo GuzzleHttp\json_encode(array('grid_name'=>'schedule-grid', 'hide_col' => '13,12, 11,10,5',  
+                        'sub_title'=>'Schedule List','logo_image' => Yii::$app->user->organization->id, 'main_title' => Yii::$app->user->organization->title)) ?>' >Print</a>
+                </div>    
+                </div>    
+            </div>    
 
             <?php echo GridView::widget([
                 'layout' => "{items}\n{pager}",
+                'id'=>'schedule-grid',
                 'options' => ['class' => ['gridview', 'table-responsive']],
                 'tableOptions' => ['class' => ['table', 'text-nowrap', 'table-striped', 'table-bordered', 'mb-0']],
                 'dataProvider' => $dataProvider,

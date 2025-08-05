@@ -86,7 +86,7 @@ class ServiceFeedbackController extends AdminDefaultController
         $model = new ServiceFeedback();
 
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
-            return $this->redirect(['view', 'id' => $model->id]);
+            return $this->redirect(['create', 'id' => $model->id]);
         }
         return $this->render('create', [
             'model' => $model,
@@ -123,6 +123,7 @@ class ServiceFeedbackController extends AdminDefaultController
                     if ($flag) {
                         $transaction->commit();   
                         Yii::$app->session->setFlash('success', $successCount.' Feedback(s) created successfully.');
+
                         $addToTimelineCommand = new \common\commands\AddToTimelineCommand([
                             'category' => 'service-feedback',
                             'parent_id' => Yii::$app->user->organization->id,
@@ -134,7 +135,8 @@ class ServiceFeedbackController extends AdminDefaultController
                             ]
                         ]);
                         Yii::$app->commandBus->handle($addToTimelineCommand);
-                        return $this->redirect(['create-multiple']);
+
+                        // return $this->redirect(['create-multiple']);
                     }
                 } catch (\Exception $e) {
                     $transaction->rollBack();

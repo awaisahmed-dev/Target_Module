@@ -19,7 +19,7 @@ class ScheduleSearch extends Schedule
     public function rules()
     {
         return [
-            [['id', 'organization_id', 'provider_id', 'client_id', 'contract_id', 'day_of_week', 'status', 'created_by', 'updated_by'], 'integer'],
+            [['id', 'organization_id', 'provider_id', 'client_id', 'location_id',  'contract_id', 'day_of_week', 'status', 'created_by', 'updated_by'], 'integer'],
             [[ 'created_at', 'updated_at'], 'filter', 'filter' => 'strtotime', 'skipOnEmpty' => true],
             [['created_at', 'updated_at'], 'default', 'value' => null],
             [['title', 'date', 'start_time', 'end_time', 'expiry_date', 'details'], 'safe'],
@@ -71,6 +71,7 @@ class ScheduleSearch extends Schedule
             'organization_id' => $this->organization_id,
             'schedule.provider_id' => $this->provider_id,
             'schedule.client_id' => $this->client_id,
+            'schedule.location_id' => $this->location_id,
             'schedule.contract_id' => $this->contract_id,
             'day_of_week' => $this->day_of_week,
             'date' => $this->date,
