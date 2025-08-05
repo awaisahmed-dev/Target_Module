@@ -51,7 +51,7 @@ $dataProvider = new ArrayDataProvider([
           
               <?php $form = ActiveForm::begin([ 
               'action' => ['/dashboard/progress-feedback-reports?reportBy='.$reportBy.'&selectedLocation='.$selectedLocation], 
-              'method' => 'get',
+              'method' => 'post',
               ]); ?>
                 <?php //echo Html::a('Create Provider', ['create'], ['class' => 'btn btn-success']) ?>
                 <div class="row">
@@ -103,18 +103,21 @@ $dataProvider = new ArrayDataProvider([
                       'id' => 'month'
                   ]); ?>
                   </div>
+                  
                   <div class="col-md-1 ">
                 
-                  <?php 
-                      $selectedQuarter = Yii::$app->request->get('_quarter')? Yii::$app->request->get('_quarter') :'';
-                      $quarters = range(1, 4);
-                  ?>
-                  <?php echo Html::dropDownList('_quarter', $selectedQuarter ?: '', array_combine($quarters, $quarters), [
-                      'prompt' => 'Quarter',  
-                      'class' => 'form-control',
-                      'id' => 'quarter'
-                  ]); ?>
-                  </div>
+                    <?php 
+                        $selectedQuarter = Yii::$app->request->get('_quarter')? Yii::$app->request->get('_quarter') :'';
+                        $quarters = range(1, 4);
+                    ?>
+                    <?php echo Html::listBox('_quarter', $selectedQuarter ?: '', array_combine($quarters, $quarters), [
+                        'multiple' => true,
+                        'prompt' => 'Quarter',  
+                        'class' => 'form-control',
+                        'id' => 'quarter',
+                        'size' => 4, // add this to make the list box visible
+                    ]); ?>
+                    </div>
                   <div class="col-md-1 ">
                   <?php 
                       $selectedYear = Yii::$app->request->get('_year')? Yii::$app->request->get('_year') : date('Y');

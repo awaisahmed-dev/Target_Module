@@ -95,7 +95,7 @@ trait ServiceFeedbackReportsTrait{
             ->where(['provider.status' => 1, 'service_feedback.status' => 1]) 
             ->andFilterWhere(['year(time_entry_date)' => $year])
             ->andFilterWhere(['month(time_entry_date)'=> $month])
-            ->andFilterWhere(['quarter(time_entry_date)' => $quarter])
+            ->andFilterWhere(['in', 'quarter(time_entry_date)', $quarter])
             ->andFilterWhere(['location_id'=> $location_id])
             ->andFilterWhere(['in', 'location_id', $this->getSelectedClinic() ])
             ->andFilterWhere(['provider_id'=> $provider_id])
