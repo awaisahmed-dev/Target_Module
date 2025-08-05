@@ -48,10 +48,10 @@ use yii\web\JsExpression;
                     ]
                 ); ?>
                      <?php if($model->isNewRecord and $model->schedule_id): ?>
-                        <b>Clinic Group: </b> <?php echo $contracts[0]->client->title?>, <b>Site/Location: </b> <?php echo $model->schedule->location->name?>, <b>Provider: </b><?php echo $model->provider->title;?> 
+                        <b>Clinic Group: </b> <?php echo $model->schedule->client->title?>, <b>Site/Location: </b> <?php echo $model->schedule->location->name?>, <b>Provider: </b><?php echo $model->provider->title;?> 
                         <!-- ,<b>Provider Fee:</b> $<?php //echo $model->provider_fee;?>USD        -->
                     <?php else: ?>
-                        <b>Clinic Group: </b> <?php echo $contracts[0]->client->title?>, <b>Site/Location: </b> <?php echo $model->location->name?>, <b>Provider: </b><?php echo $model->provider->title;?> 
+                        <!-- <b>Clinic Group: </b> <?php echo $contracts[0]->client->title?>, <b>Site/Location: </b> <?php echo $model->location->name?>, <b>Provider: </b><?php echo $model->provider->title;?>  -->
                     <?php endif ?>
 
                 <?php echo $form->field($model, 'start_time')->widget(
