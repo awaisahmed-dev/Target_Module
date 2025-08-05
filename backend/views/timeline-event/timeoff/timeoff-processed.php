@@ -11,7 +11,7 @@
         <i class="fa fa-clock-o "></i>
         <?php echo Yii::$app->formatter->asRelativeTime($model->created_at) ?>
     </span>
-    <h3 class="timeline-header bg-primary">
+    <h3 class="timeline-header bg-primary"><i class="fa fa-bell-slash"></i>
         <?php echo Yii::t('backend', 'You have '). $model->event ." in ". ucfirst($model->category) 
         .'#'.$thisData['id'].' with '. ($thisData['approved'] ==1 ? "Approved": "Pending"). " "
         .' and status '. Yii::$app->formatter->asStatuslabel(($thisData['status']))
