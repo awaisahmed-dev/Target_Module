@@ -5,6 +5,7 @@ use yii\grid\GridView;
 use kartik\date\DatePicker;
 use common\widgets\DateRangePicker;
 use backend\modules\issuetracker\models\IssueTracker;
+use common\models\Article;
 
 /**
  * @var yii\web\View $this
@@ -33,8 +34,8 @@ $this->params['breadcrumbs'][] = $this->title;
                 <div class="collapse" id="collapseIssueHelp">
                 <div class="card card-body">
                  <?php //if(Yii::$app->user->organization->id == 15):?>
-                    <div class="display-4">Tickets SOP </div>
-                    <?php echo IssueTracker::findOne(226)->details;?>
+                    
+                    <?php echo common\models\Article::findOne(9)->body;?>
                         
                     <?php //endif; ?>    
                 </div>
