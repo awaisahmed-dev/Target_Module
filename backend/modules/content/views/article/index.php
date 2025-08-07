@@ -1,5 +1,6 @@
 <?php
 
+use backend\modules\timetrack\models\Organization;
 use common\grid\EnumColumn;
 use common\models\Article;
 use common\models\ArticleCategory;
@@ -113,6 +114,12 @@ $this->params['breadcrumbs'][] = $this->title;
                 [
     'class' => \common\widgets\ActionColumn::class,
     'options' => ['style' => 'width: 5%'],
+    'visibleButtons' => [
+                            'update' => function ($model) {
+                                return  Yii::$app->user->role != "provider" and common\models\User::findOne($model->created_by)->organization_id; 
+                            },
+                            
+                        ],
     'template' => in_array(Yii::$app->user->role, ["provider", "finance-manager","client"]) ? '{delete}' : '{update} {delete}',
 ],
             ],
