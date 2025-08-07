@@ -38,4 +38,14 @@ class ArticleQuery extends ActiveQuery
         $this->orderBy('[[year]] DESC, [[month]] DESC');
         return $this;
     }
+
+    public function prepare($builder)
+    {            
+        if(isset(\Yii::$app->user->isSuperadmin) and \Yii::$app->user->isSuperadmin or \Yii::$app->user->identity->organization_id==15)
+            return parent::prepare($builder);
+        else 
+            $this->andWhere(['status' => Article::STATUS_PUBLISHED]);
+        
+        return parent::prepare($builder);
+    }
 }
