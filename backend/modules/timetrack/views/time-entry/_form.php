@@ -79,8 +79,8 @@ use yii\web\JsExpression;
                     <input type="number" id="time-entry-minutes" name="time-entry-minutes" step="15" max="60" min="00" value="<?php echo $entryDuration[1] ? $entryDuration[1]*.6 : '0'?>">:
                     <button class="btn btn-primary btn-md increase duration-calculator">+</button>
                 </div>    
-                <?php echo $form->field($model, 'schedule_id')->textInput(['maxlength' => true])->hint('Leave blank for non-scheduled/or you do not have a schedule') ?>
-                <?php echo $form->field($model, 'duration')->textInput(['maxlength' => true]) ?>
+                <?php echo $form->field($model, 'schedule_id')->hiddenInput(['maxlength' => true])->label(false);//->hint('Leave blank for non-scheduled/or you do not have a schedule') ?>
+                <?php echo $form->field($model, 'duration')->hiddenInput(['maxlength' => true])->label(false) ?>
 
                 <?php echo $form->field($model, 'end_time')->widget(
                     DateTimePicker::class,
@@ -107,7 +107,7 @@ use yii\web\JsExpression;
                 
                 <?php echo $form->field($model, 'provider_id')->hiddenInput()->label(false) ?>
                 <?php echo $form->field($model, 'client_id')->hiddenInput()->label(false) ?>
-                <?php echo $form->field($model, 'title')->textInput(['maxlength' => true])->hint('Leave blank to set this as contract title') ?>
+                <?php if(Yii::$app->user->role != 'provider') echo $form->field($model, 'title')->textInput(['maxlength' => true])->hint('Leave blank to set this as contract title') ?>
                 <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
                 <?php echo $form->field($model, 'remarks')->textarea(['rows' => 3]) ?>
                 <?php echo $form->field($model, 'feedback')->textarea(['rows' => 3]) ?>
@@ -121,7 +121,10 @@ use yii\web\JsExpression;
                 <?php echo $form->field($model, 'initial_count')->textInput() ?>
                 <?php //echo $form->field($model, 'is_locked')->textInput() ?>
                 <?php echo $form->field($model, 'type')->dropdownList(Yii::$app->params['time-entry-types'],['prompt' => 'Select Type'])->hint('Leave blank for scheduled time entry') ?>
-                <?php echo $form->field($model, 'status')->dropdownList(['1' => 'Submitted', '1' => 'Approved', '0' => 'Inactive']) ?>
+                <?php echo (Yii::$app->user->role == 'provider') ? 
+                      $form->field($model, 'status')->dropdownList(['1' => 'Submitted'])
+                     :  $form->field($model, 'status')->dropdownList(['1' => 'Submitted', '5' => 'Approved', '0' => 'Inactive']);
+                     ?>
                 
             </div>
             <div class="card-footer">
