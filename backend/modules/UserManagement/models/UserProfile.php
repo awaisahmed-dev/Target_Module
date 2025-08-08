@@ -65,7 +65,7 @@ class UserProfile extends ActiveRecord
     public function rules()
     {
         return [
-            [['user_id'], 'required'],
+            [['user_id', 'firstname', 'lastname'], 'required'],
             [['state_id'], 'integer'],
         //     ['date_of_birth', 'required'],
         // ['date_of_birth', 'date', 'format' => 'php:Y-m-d'],

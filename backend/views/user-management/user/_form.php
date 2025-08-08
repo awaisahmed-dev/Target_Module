@@ -36,9 +36,6 @@ $rolesArray = ['teacher'=>'Teacher', 'user'=>'Student'
 		'validateOnBlur' => false,
 	]); ?>
 
-	<?= $form->field($model->loadDefaultValues(), 'status')
-		->dropDownList(User::getStatusList()) ?>
-
 	<div class="row">
         <div class="col-md-6">
     <?= $form->field($modelProfile, 'firstname')->textInput(['maxlength' => true,'id' => 'firstname']) ?>    
@@ -57,8 +54,14 @@ $rolesArray = ['teacher'=>'Teacher', 'user'=>'Student'
    </div>
 
    	<?php if ( User::hasPermission('editUserEmail') ): ?>
-
+		<div class="row">
+			<div class="col-md-6">
 		<?= $form->field($model, 'email')->textInput(['maxlength' => 255]) ?>
+			</div>
+			<div class="col-md-6">
+		<?= $form->field($modelProfile, 'email_alternate')->textInput(['maxlength' => 255]) ?>
+			</div>		
+		</div>
 		<?= $form->field($model, 'email_confirmed')->checkbox() ?>
 
 	<?php endif; ?>
@@ -102,10 +105,10 @@ $rolesArray = ['teacher'=>'Teacher', 'user'=>'Student'
 				
 		
                 <?php         echo HTML::dropDownList('user_role',$roleName
-                        ,$rolesArray,['class'=> ' form-control'], ['prompt' => 'Select User Type']);?>
-				<?php if(Yii::$app->user->role == 'student-admin'): ?>		
-				<?= $form->field($model, 'user_student_id')->textInput(['maxlength' => 5, 'autocomplete'=>'off']) ?>
-				<?php endif;?>
+                        ,$rolesArray,['class'=> ' form-control', 'required'=>true], ['prompt' => 'Select User Type']);?>
+				
+
+				<?= $form->field($model->loadDefaultValues(), 'status')->dropDownList(User::getStatusList()) ?>
        
         </div> 
     <div class="form-group">
