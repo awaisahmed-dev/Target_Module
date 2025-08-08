@@ -116,6 +116,7 @@ class TimeEntryController extends AdminDefaultController
                     $model->end_time = $schedule_end; 
                     $model->duration = $model->getDifferenceHours($schedule_start, $schedule_end)[0];
                     $model->schedule_id = $schedule_id;
+                    $model->location_id = $thisSchedule->location_id;
                     // Add here differerence in minutes to load in form $model->getDifferenceHours($schedule_start, $schedule_end)[1];
                 }
             }
