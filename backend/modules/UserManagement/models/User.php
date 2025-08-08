@@ -35,6 +35,13 @@ class iUser
     extends \webvimark\modules\UserManagement\models\User
 {
 	public $organization_id;
+
+	 public function rules()
+    {
+        return [
+            [['user_role'], 'required'],
+		];
+	}	
 	
 	public function beforeSave($insert) {
         

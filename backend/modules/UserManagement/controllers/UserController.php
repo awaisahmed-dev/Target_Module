@@ -15,6 +15,7 @@ use yii\web\NotFoundHttpException;
  */
 class UserController extends AdminDefaultController
 {
+	public $user_role;
 	/**
 	 * @var User
 	 */
