@@ -45,6 +45,8 @@ class ArticleQuery extends ActiveQuery
             return parent::prepare($builder);
         else 
             $this->andWhere(['status' => Article::STATUS_PUBLISHED]);
+        // user is owner of article
+        $this->orWhere(['or', [ '{{%article}}.[[created_by]]' => \Yii::$app->user->identity->id], ['{{%article}}.[[updated_by]]' => \Yii::$app->user->identity->id]]);
         
         return parent::prepare($builder);
     }

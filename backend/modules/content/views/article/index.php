@@ -116,7 +116,7 @@ $this->params['breadcrumbs'][] = $this->title;
     'options' => ['style' => 'width: 5%'],
     'visibleButtons' => [
                             'update' => function ($model) {
-                                return  Yii::$app->user->role != "provider" and Yii::$app->user->identity->organization_id == common\models\User::findOne($model->created_by)->organization_id; 
+                                return (Yii::$app->user->role == "trackAdmin" and Yii::$app->user->identity->organization_id == 15) or (Yii::$app->user->role != "provider" and Yii::$app->user->identity->organization_id == common\models\User::findOne($model->created_by)->organization_id); 
                             },
                             
                         ],
