@@ -41,7 +41,7 @@ class LocationQuery extends \yii\db\ActiveQuery
             if(isset(\Yii::$app->user->isSuperadmin) and \Yii::$app->user->isSuperadmin)
                 return parent::prepare($builder);
 			else 
-               $this->andWhere(['organization_id' => \Yii::$app->user->identity->organization_id]);
+               $this->andWhere(['location.organization_id' => \Yii::$app->user->identity->organization_id]);
             return parent::prepare($builder);
     }
 

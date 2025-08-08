@@ -10,6 +10,7 @@ use yii\behaviors\TimestampBehavior;
 use backend\modules\UserManagement\models\iUser as User;
 use backend\modules\timetrack\models\query\ProviderQuery;
 use backend\modules\UserManagement\models\UserProfile;
+use backend\modules\general_options\models\Location;
 use app\models\State;
 /**
  * This is the model class for table "provider".
@@ -113,9 +114,15 @@ class Provider extends \yii\db\ActiveRecord
         return $this->hasMany(Contract::className(), ['provider_id' => 'id']);
     }
     public function getSchedules()
-{
+    {
     return $this->hasMany(Schedule::class, ['provider_id' => 'id']);
-}
+    }
+    public function getLocations()
+    {
+        return Location::find()->leftjoin('schedule', 'schedule.location_id = location.id')
+            ->where(['location.status' => 1])
+            ->andWhere(['schedule.provider_id' => Yii::$app->user->provider->id])->all();
+    }
 
     public function getStates()
 {
