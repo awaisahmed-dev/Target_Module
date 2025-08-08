@@ -64,7 +64,7 @@ class ScheduleController extends Controller
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
             'clients' => Client::find()->where(['status' => Client::STATUS_ACTIVE])->orderBy(['title' => SORT_ASC])->all(),
-            'locations' => Location::find()->where(['status' => Location::STATUS_ACTIVE])->orderBy(['name' => SORT_ASC])->all(),
+            'locations' => Yii::$app->user->role == 'provider'? Yii::$app->user->provider->locations:Location::find()->where(['status' => Location::STATUS_ACTIVE])->orderBy(['name' => SORT_ASC])->all(),
             'providers' => Provider::find()->where(['status' => Provider::STATUS_ACTIVE])->orderBy(['title' => SORT_ASC])->all(),
             'contracts' => Contract::find()->where(['status' => Contract::STATUS_ACTIVE])->all(),
             'weekdays' => Schedule::WEEKDAYS, 
