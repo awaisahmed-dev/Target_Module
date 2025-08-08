@@ -72,6 +72,8 @@ class ArticleController extends Controller
     public function actionUpdate($id)
     {
         $article = $this->findModel($id);
+        if((Yii::$app->user->role == "trackAdmin" and Yii::$app->user->identity->organization_id == 15) or (Yii::$app->user->role != "provider" and Yii::$app->user->identity->organization_id == \common\models\User::findOne($article->created_by)->organization_id))
+        {
 
         $this->performAjaxValidation($article);
 
@@ -85,6 +87,9 @@ class ArticleController extends Controller
             'model' => $article,
             'categories' => ArticleCategory::find()->active()->all(),
         ]);
+        }else {
+            throw new NotFoundHttpException('The requested page does not exist.');
+        }
     }
 
     /**
