@@ -139,6 +139,7 @@ document.addEventListener('DOMContentLoaded', function() {
             center: 'title',
             right: 'dayGridMonth,timeGridWeek,listWeek'
         },
+        displayEventTime: false,
         allDaySlot: true,
         slotMinTime: "07:00:00",
         slotMaxTime: "20:00:00",

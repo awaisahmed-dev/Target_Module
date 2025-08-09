@@ -279,7 +279,7 @@ class ScheduleController extends Controller
         $timeOffData = TimeOff::find()->andFilterwhere(['provider_id' => $providerId ])->andWhere('approved_at is not null')->andWhere( [ '>=', 'start_time', $startDay ] )
         ->limit(100)->all();
         foreach($timeOffData as $timeOff){
-                $this->events[] = ['title' =>"Time Off from: ".$timeOff->provider->title, 'color' => 'grey', 'start'=>substr($timeOff->start_time,0,10), 'end'=>substr($timeOff->end_time,0, 10), 'url' => "/time-track/time-off/update?id=".$timeOff->id]; 
+                $this->events[] = ['title' =>"Time Off from: ".$timeOff->provider->title, 'color' => 'grey', 'start'=>substr($timeOff->start_time,0,10), 'end'=>($timeOff->end_time), 'url' => "/time-track/time-off/update?id=".$timeOff->id]; 
         }
         
     }
