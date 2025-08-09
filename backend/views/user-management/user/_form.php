@@ -15,17 +15,15 @@ $rolesArray = ['provider'=>'Provider', 'client'=>'Clinic Group'];
 $rolesArray = ['provider'=>'Provider', 'client'=>'Clinic Group','operation-assistant-data-entry'=>'Operation Assistant/ Data Entry']; //
 if( $model->isNewRecord)
 	$rolesArray = ['operation-assistant-data-entry'=>'Operation Assistant/ Data Entry'];
-if(Yii::$app->user->role =='trackAdmin')
-$rolesArray = [''=>'Select User Type', 'provider'=>'Provider', 'client'=>'Clinic Group', 'operation-assistant-data-entry'=>'Operation Assistant/ Data Entry',
+if(Yii::$app->user->role =='trackAdmin' and  $model->isNewRecord)
+$rolesArray = [''=>'Select User Type', 'operation-assistant-data-entry'=>'Operation Assistant/ Data Entry',
 'medical-assistant' => 'Medical Assistant', 'office-admin-scheduler' => 'Office Admin/Scheduler', 'manager-submissions'=>'Manager Submissions',
 'finance-manager'=>'Finance Manager', 'executive-manager'=>'Executive Manager'
 ];
-else if(Yii::$app->user->role =='general-manager')
-$rolesArray = ['teacher'=>'Teacher', 'user'=>'Student'
-    ];
-//if(Yii::$app->user->isSuperadmin or User::hasPermission('assignRolesToUsers')){
-//    $rolesArray = array_merge($rolesArray, ['manager'=> 'manager']);
-//}
+else if(Yii::$app->user->role == 'trackAdmin')$rolesArray = [''=>'Select User Type', 'provider'=>'Provider', 'client'=>'Clinic Group', 'operation-assistant-data-entry'=>'Operation Assistant/ Data Entry',
+'medical-assistant' => 'Medical Assistant', 'office-admin-scheduler' => 'Office Admin/Scheduler', 'manager-submissions'=>'Manager Submissions',
+'finance-manager'=>'Finance Manager', 'executive-manager'=>'Executive Manager'
+];
 ?>
 
 <div class="user-form">
