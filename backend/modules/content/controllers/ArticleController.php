@@ -39,6 +39,11 @@ class ArticleController extends Controller
             'defaultOrder' => ['published_at' => SORT_DESC],
         ];
 
+        $dataProvider->query
+        ->orWhere(['or', [ '{{%article}}.[[created_by]]' => \Yii::$app->user->identity->id],
+            //  ['{{%article}}.[[updated_by]]' => \Yii::$app->user->identity->id]
+            ])->orWhere(['status' => Article::STATUS_PUBLISHED]);;
+
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,

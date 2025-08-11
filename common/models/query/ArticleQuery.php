@@ -43,10 +43,10 @@ class ArticleQuery extends ActiveQuery
     {            
         if(isset(\Yii::$app->user->isSuperadmin) and \Yii::$app->user->isSuperadmin or \Yii::$app->user->identity->organization_id==15)
             return parent::prepare($builder);
-        else 
-            $this->andWhere(['status' => Article::STATUS_PUBLISHED]);
+        // else 
+        //     $this->andWhere(['status' => Article::STATUS_PUBLISHED]);
         // user is owner of article
-        $this->orWhere(['or', [ '{{%article}}.[[created_by]]' => \Yii::$app->user->identity->id], ['{{%article}}.[[updated_by]]' => \Yii::$app->user->identity->id]]);
+        // $this->orWhere(['or', [ '{{%article}}.[[created_by]]' => \Yii::$app->user->identity->id], ['{{%article}}.[[updated_by]]' => \Yii::$app->user->identity->id]]);
         
         return parent::prepare($builder);
     }
