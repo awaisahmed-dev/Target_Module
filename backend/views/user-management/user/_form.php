@@ -56,7 +56,7 @@ $rolesArray = ['teacher'=>'Teacher', 'user'=>'Student'
    	<?php if ( User::hasPermission('editUserEmail') ): ?>
 		<div class="row">
 			<div class="col-md-6">
-		<?= $form->field($model, 'email')->textInput(['maxlength' => 255]) ?>
+		<?= $form->field($model, 'email')->textInput(['maxlength' => 255,  'required'=>true]) ?>
 			</div>
 			<div class="col-md-6">
 		<?= $form->field($modelProfile, 'email_alternate')->textInput(['maxlength' => 255]) ?>
