@@ -111,7 +111,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         'class' => \common\widgets\ActionColumn::class,
                         'visibleButtons' => [
                             'update' => function ($model) {
-                                return Yii::$app->user->role != "client" && Yii::$app->user->role != "provider"; 
+                                return Yii::$app->user->role == "trackAdmin" or Yii::$app->user->role == "executive-manager"; 
                             },
                             'delete' => true, 
                             'view' => true,

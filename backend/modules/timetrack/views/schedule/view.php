@@ -1,6 +1,7 @@
 <?php
 
 use yii\helpers\Html;
+use webvimark\modules\UserManagement\components\GhostHtml;
 use yii\widgets\DetailView;
 
 /**
@@ -17,7 +18,7 @@ $this->params['breadcrumbs'][] = $this->title;
         <div class="card-header">
 
         <?php if (Yii::$app->user->role != "client"): ?>
-    <?php echo Html::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
+    <?php echo GhostHtml::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
     <?php endif; ?>
 
 
