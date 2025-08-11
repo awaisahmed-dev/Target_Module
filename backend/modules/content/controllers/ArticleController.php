@@ -88,7 +88,7 @@ class ArticleController extends Controller
             'categories' => ArticleCategory::find()->active()->all(),
         ]);
         }else {
-            $this->redirect(['view', 'id' => $article->id]);
+            $this->redirect(['view', 'id' => $id]);
         }
     }
 
