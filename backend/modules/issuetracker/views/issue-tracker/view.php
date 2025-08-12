@@ -31,6 +31,12 @@ $this->params['breadcrumbs'][] = $this->title;
                 'model' => $model,
                 'attributes' => [
                     'id',
+                    ['attribute' => 'organization.title',
+                     'label' => 'Organization',
+                     'format' => 'limittext',
+                     'visible' => Yii::$app->user->organization->id == 15,
+
+                    ],
                     'logged_by:userlabel',
                     'subject',
                     'details:html',
