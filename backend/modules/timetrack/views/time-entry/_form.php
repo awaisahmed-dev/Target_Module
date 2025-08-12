@@ -120,7 +120,7 @@ use yii\web\JsExpression;
                 <?php echo $form->field($model, 'count')->textInput() ?>
                 <?php echo $form->field($model, 'initial_count')->textInput() ?>
                 <?php //echo $form->field($model, 'is_locked')->textInput() ?>
-                <?php echo $form->field($model, 'type')->dropdownList(Yii::$app->params['time-entry-types'],['prompt' => 'Select Type'])->hint('Leave blank for scheduled time entry') ?>
+                <?php asort(Yii::$app->params['time-entry-types']);echo $form->field($model, 'type')->dropdownList(Yii::$app->params['time-entry-types'],['prompt' => 'Select Type'])->hint('Leave blank for scheduled time entry') ?>
                 <?php echo (Yii::$app->user->role == 'provider') ? 
                       $form->field($model, 'status')->dropdownList(['1' => 'Submitted'])
                      :  $form->field($model, 'status')->dropdownList(['1' => 'Submitted', '5' => 'Approved', '0' => 'Inactive']);
