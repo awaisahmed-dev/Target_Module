@@ -174,6 +174,8 @@ $this->params['breadcrumbs'][] = $this->title;
 						'value'=>function($model){
 						return Html::a('<span class="fa fa-user"></span>', '/user-management/user/change-to-user?uuid='.$model->id, ['class'=>'btn btn-default btn-xs', 'title'=>UserManagementModule::t('back', 'Login as user'), 'data-pjax'=>0]);
 					}],
+					// 'updated_at:date',
+					['attribute'=>'updated_at', 'value' => function(User $model){return Yii::$app->formatter->asDatetime($model->updated_at);}, 'format' => 'raw', 'options'=>['style'=>' text-align:center;']],
 					[
 						'class' => 'yii\grid\ActionColumn',
 						'contentOptions'=>['style'=>'width:70px; text-align:center;'],
