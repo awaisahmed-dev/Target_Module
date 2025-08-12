@@ -145,6 +145,12 @@ $this->params['breadcrumbs'][] = $this->title;
                         ]),
                     ],
                     // 'details:limittext',
+                    ['attribute' => 'organization.title',
+                     'label' => 'Organization',
+                     'format' => 'limittext',
+                     'visible' =>( Yii::$app->request->get('IssueTrackerSearch')['display_details'] == 1) and Yii::$app->user->organization->id == 15,
+
+                    ],
                     ['attribute' => 'details',
                      'format' => 'limittext',
                      'visible' =>( Yii::$app->request->get('IssueTrackerSearch')['display_details'] == 1),
