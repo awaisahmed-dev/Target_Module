@@ -398,7 +398,7 @@ $timesheetChartLabels = [];
        
     /**Progress feedback reports end*/     
 
-    $this->loadMultipleSchedules(06, 2025); // This will load schedules in thisSchedules
+    $this->loadMultipleSchedules(date('m', strtotime('last month')), date('Y')); // This will load schedules in thisSchedules
     $priorMonthschedules = $this->thisSchedules;
     $this->thisSchedules = null;
      $this->loadMultipleSchedules(Yii::$app->request->get('schedule_month'), Yii::$app->request->get('schedule_year')); // This will load schedules in thisSchedules
