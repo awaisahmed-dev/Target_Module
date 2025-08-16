@@ -115,6 +115,9 @@ class ScheduleController extends Controller
                 $schedule->day_of_week = $day;
                 $schedule->save();
             }
+            if($model->date){ //for one time entry
+                $model->save();
+            }
             
             return $this->redirect(['index', 'calendar' => 1]);
         }
