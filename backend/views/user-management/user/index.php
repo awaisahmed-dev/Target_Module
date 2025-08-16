@@ -95,12 +95,12 @@ $this->params['breadcrumbs'][] = $this->title;
 							},
 						'format'=>'raw',
 					],
-					[
-						'attribute'=>'email',
-						'format'=>'raw',
-						'visible'=>User::hasPermission('viewUserEmail'),
-						'contentOptions'=>['style'=>'width:20px;'],
-					],
+					// [
+					// 	'attribute'=>'email',
+					// 	'format'=>'raw',
+					// 	'visible'=>User::hasPermission('viewUserEmail'),
+					// 	'contentOptions'=>['style'=>'width:20px;'],
+					// ],
 					// [
 					// 	'class'=>'webvimark\components\StatusColumn',
 					// 	'attribute'=>'email_confirmed',
