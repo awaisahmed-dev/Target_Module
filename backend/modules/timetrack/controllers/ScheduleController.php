@@ -181,8 +181,8 @@ class ScheduleController extends Controller
         for($start = new \DateTime($startDay); $start < new \DateTime($endDay); $start->modify('+1 day')){
            
            $this->loadTodayEvents($dataProvider, $start->format('Y-m-d')); 
-            
-        }
+           
+        } //die;
         
         $this->loadRecentTimeOffs( $startDay);
         return $this->events;
@@ -196,11 +196,12 @@ class ScheduleController extends Controller
        $event = [];
 
       
-        foreach ($dataProvider->models as $key=> $model) { 
+        foreach ($dataProvider->models as $key=> $model) {  $event['is_time_off'] = 0;
             
             if( TimeOff::find()->where(['provider_id' => Yii::$app->request->get('ScheduleSearch')['provider_id'] ])
-                     ->andWhere( [ '<=', 'start_time', $eventsDate ] )
-                     ->andWhere( [ '>=', 'end_time', $eventsDate ] )
+                     ->andWhere( [ '<=', 'start_time', $eventsDate." ". $model->start_time ] )
+                     ->andWhere( [ '>=', 'end_time', $eventsDate." ". $model->end_time ] )
+                     ->andWhere('approved_at is not null')
                 ->exists() 
                 )  $event['is_time_off'] = 1;
 
@@ -221,7 +222,7 @@ class ScheduleController extends Controller
                 if(date('Y-m-d', strtotime( $eventsDate)) <= date('Y-m-d') && $model->status != 0 && $event['is_time_off']!=1 ){
                     $event['url'] = "/time-track/time-entry/create?schedule_id=".$model->id."&schedule_start=".$event['start']."&schedule_end=".$event['end'];
                 }
-                // Set event background color in full calendar if $venetsDate is greated than today
+                // Set event background color in full calendar if $venetsDate is greater than today
                 if(date('Y-m-d', strtotime( $eventsDate)) < date('Y-m-d')){
                     $event['color'] = "orange";
                 }
