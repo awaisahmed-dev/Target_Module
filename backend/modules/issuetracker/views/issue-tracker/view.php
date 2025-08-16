@@ -90,7 +90,8 @@ $this->params['breadcrumbs'][] = $this->title;
                     
                             $html .= "</table>";
                             return $html;
-                        }
+                        },
+                        'visible' => Yii::$app->user->organization->id == 15
                     ],
                     
                 ],
