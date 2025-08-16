@@ -166,7 +166,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <div class="col-md-1"> <?php echo $modelSchedule['follow_up']?></div>
                                 <div class="col-md-1"> <?php echo $modelSchedule['no_show_new']?></div>
                                 <div class="col-md-1"> <?php echo $modelSchedule['no_show']?></div>
-                                <div class="col-md-1"> <?php echo $modelSchedule['cancelled']?></div>
+                                <div class="col-md-1"> <?php echo $modelSchedule['canceled_patients']?></div>
                                 
                             
                     </div>
