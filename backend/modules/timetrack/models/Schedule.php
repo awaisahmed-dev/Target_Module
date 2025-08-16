@@ -201,6 +201,12 @@ class Schedule extends \yii\db\ActiveRecord
               $this->organization_id = Yii::$app->user->organization->id;
 
         }
+        if($this->date){//for one time entry
+                $this->day_of_week = date('w', strtotime($this->date));
+                $this->start_date = $this->date;
+                $this->end_date = date('Y-m-d', strtotime($this->date."1 day"));
+                $this->follow_contract_dates = 0;
+            }
 
         return parent::beforeSave($insert);
     }
