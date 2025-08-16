@@ -99,12 +99,13 @@ $this->params['breadcrumbs'][] = $this->title;
 						'attribute'=>'email',
 						'format'=>'raw',
 						'visible'=>User::hasPermission('viewUserEmail'),
+						'contentOptions'=>['style'=>'width:20px;'],
 					],
-					[
-						'class'=>'webvimark\components\StatusColumn',
-						'attribute'=>'email_confirmed',
-						'visible'=>User::hasPermission('viewUserEmail'),
-					],
+					// [
+					// 	'class'=>'webvimark\components\StatusColumn',
+					// 	'attribute'=>'email_confirmed',
+					// 	'visible'=>User::hasPermission('viewUserEmail'),
+					// ],
 					[
 						'attribute'=>'gridRoleSearch',
 						'filter'=>ArrayHelper::map(Role::getAvailableRoles(Yii::$app->user->isSuperAdmin or Yii::$app->user->role =='trackAdmin'),'name', 'description'),
@@ -122,19 +123,19 @@ $this->params['breadcrumbs'][] = $this->title;
 						'format'=>'raw',
 						'visible'=>User::hasPermission('viewRegistrationIp'),
 					],
-					[
-						'value'=>function(User $model){
-								return GhostHtml::a(
-									UserManagementModule::t('back', 'Roles and permissions'),
-									['/user-management/user-permission/set', 'id'=>$model->id],
-									['class'=>'btn btn-sm btn-primary', 'data-pjax'=>0]);
-							},
-						'format'=>'raw',
-						'visible'=>User::canRoute('/user-management/user-permission/set'),
-						'options'=>[
-							'width'=>'10px',
-						],
-					],
+					// [
+					// 	'value'=>function(User $model){
+					// 			return GhostHtml::a(
+					// 				UserManagementModule::t('back', 'Roles and permissions'),
+					// 				['/user-management/user-permission/set', 'id'=>$model->id],
+					// 				['class'=>'btn btn-sm btn-primary', 'data-pjax'=>0]);
+					// 		},
+					// 	'format'=>'raw',
+					// 	'visible'=>User::canRoute('/user-management/user-permission/set'),
+					// 	'options'=>[
+					// 		'width'=>'10px',
+					// 	],
+					// ],
 					[
 						'value'=>function(User $model){
 								return GhostHtml::a(
@@ -175,7 +176,7 @@ $this->params['breadcrumbs'][] = $this->title;
 						return Html::a('<span class="fa fa-user"></span>', '/user-management/user/change-to-user?uuid='.$model->id, ['class'=>'btn btn-default btn-xs', 'title'=>UserManagementModule::t('back', 'Login as user'), 'data-pjax'=>0]);
 					}],
 					// 'updated_at:date',
-					['attribute'=>'updated_at', 'value' => function(User $model){return Yii::$app->formatter->asDatetime($model->updated_at);}, 'format' => 'raw', 'options'=>['style'=>' text-align:center;']],
+					['attribute'=>'updated_at', 'value' => function(User $model){return Yii::$app->formatter->asDate($model->updated_at);}, 'format' => 'raw', 'options'=>['style'=>' text-align:center;']],
 					[
 						'class' => 'yii\grid\ActionColumn',
 						'contentOptions'=>['style'=>'width:70px; text-align:center;'],
