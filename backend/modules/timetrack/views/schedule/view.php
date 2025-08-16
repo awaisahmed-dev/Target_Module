@@ -19,6 +19,7 @@ $this->params['breadcrumbs'][] = $this->title;
 
         <?php if (Yii::$app->user->role != "client"): ?>
     <?php echo GhostHtml::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
+    <?php echo GhostHtml::a('Go to Start', ['index', 'calendar'=>1, 'ScheduleSearch[provider_id]' => $model->provider_id], ['class' => 'btn btn-primary']) ?>
     <?php endif; ?>
 
 
