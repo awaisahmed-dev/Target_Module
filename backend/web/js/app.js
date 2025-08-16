@@ -1053,7 +1053,7 @@ const clientCtx = document.getElementById('clientBreakdownChart')?.getContext('2
             if (chartContainer && parsedDatasets) {
                 const toggleContainer = document.createElement('div');
                 toggleContainer.className = 'provider-toggles mt-3';
-                toggleContainer.innerHTML = '<h5>Toggle Providers</h5>';
+                // toggleContainer.innerHTML = '<h5>Toggle Providers</h5>';
                 
                 parsedDatasets.forEach((dataset, index) => {
                     const btn = document.createElement('button');
@@ -1088,7 +1088,7 @@ const clientCtx = document.getElementById('clientBreakdownChart')?.getContext('2
                     toggleContainer.appendChild(btn);
                 });
                 
-                chartContainer.appendChild(toggleContainer);
+                // chartContainer.appendChild(toggleContainer);
             }
         } else {
             console.error("Canvas element with ID 'providerPerformanceChart' not found.");
