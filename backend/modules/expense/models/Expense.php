@@ -75,11 +75,11 @@ class Expense extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [[ 'subject', 'type', 'date'], 'required'],
+            [[ 'subject', 'type', 'date', 'total_amount'], 'required'],
             // [['client_id'], 'required', 
             //'when' => function($model) {return $model->type == 0;},'skipOnEmpty' => true, 'enableClientValidation' => false
             // ],
-            
+             [['expense_report_by_user','type', 'date'], 'unique', 'targetAttribute' => ['expense_report_by_user', 'type', 'date'], 'message' => 'A similar entry exists for the same type of expense for Date and Type are you sure you want to create/edit this expense entry'],
             [['details_description'], 'string'],
             [['client_id','status', 'created_by', 'updated_by', 'created_at', 'updated_at','organization_id'], 'integer'],
             [['date', 'uploadAttr'], 'safe'],
