@@ -38,6 +38,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'title',
                     'details:ntext',
                     'day_of_week:weekdaylabel',
+                    ['attribute' =>'date', 'format' => 'date', 'visible' => $model->date != ''],
                     'start_time',
                     'end_time',
                     'follow_contract_dates:statuslabel',
