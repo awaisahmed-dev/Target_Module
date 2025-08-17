@@ -182,7 +182,7 @@ class TimeEntryController extends AdminDefaultController
                             ]
                         ]);
                         Yii::$app->commandBus->handle($addToTimelineCommand);
-                        return $this->redirect(['create-multiple']);
+                        // return $this->redirect(['create-multiple']);
                     }
                 } catch (Exception $e) {
                     $transaction->rollBack();
