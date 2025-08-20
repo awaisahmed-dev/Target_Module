@@ -41,9 +41,9 @@ $this->params['breadcrumbs'][] = $this->title;
             <div id='calendar'></div>
             <div class=" row">
                 <div class="col-md-12 mt-2 mb-2 mr-2">
-                <div class="dropdown float-right ml-2">
-                    <a href="null"class="btn btn-primary grid-print" data= '<?php echo GuzzleHttp\json_encode(array('grid_name'=>'schedule-grid', 'hide_col' => '13,12, 11,10,5',  
-                        'sub_title'=>'Schedule List','logo_image' => Yii::$app->user->organization->id, 'main_title' => Yii::$app->user->organization->title)) ?>' >Print</a>
+                <div class="dropdown float-right ml-2 mr-3">
+                    <a href="null"class="btn btn-primary grid-print" data= '<?php echo GuzzleHttp\json_encode(array('grid_name'=>'schedule-grid', 'hide_col' => '7',  
+                        'sub_title'=>'Schedule List','logo_image' => Yii::$app->user->organization->id, 'main_title' => Yii::$app->user->organization->title)) ?>' ><i class="fa fa-print"></i> Print</a>
                 </div>    
                 </div>    
             </div>    
@@ -56,57 +56,59 @@ $this->params['breadcrumbs'][] = $this->title;
                 'dataProvider' => $dataProvider,
                 'columns' => [
                     ['class' => 'yii\grid\SerialColumn'],
-                    'id',
-                    [
-                        'attribute' => 'client_id',
-                        'value' => function ($model) { return Html::encode($model->client->title); },
-                        'visible' => Yii::$app->user->role != "client" && Yii::$app->user->role != "provider"
+                    // 'id',
+                    // [
+                    //     'attribute' => 'client_id',
+                    //     'value' => function ($model) { return Html::encode($model->client->title); },
+                    //     'visible' => Yii::$app->user->role != "client" && Yii::$app->user->role != "provider"
 
-                    ],
-                    [
-                        'attribute' => 'provider_id',
-                        'value' => function ($model) { return Html::encode($model->provider->title); },
-                        'visible' => Yii::$app->user->role != "provider" && Yii::$app->user->role != "client"
-                    ],
-                    [
-                        'attribute' => 'contract_id',
-                        'value' => function ($model) { return Html::encode($model->contract->title); }
-                    ],
-                    'title',
-                    'day_of_week:weekdaylabel',
+                    // ],
+                    // [
+                    //     'attribute' => 'provider_id',
+                    //     'value' => function ($model) { return Html::encode($model->provider->title); },
+                    //     'visible' => Yii::$app->user->role != "provider" && Yii::$app->user->role != "client"
+                    // ],
+                    // [
+                    //     'attribute' => 'contract_id',
+                    //     'value' => function ($model) { return Html::encode($model->contract->title); }
+                    // ],
+                    
                     'start_time',
                     'end_time',
-                    'status:statuslabel',
-                    [
-                        'attribute' => 'created_by',
+                    'day_of_week:weekdaylabel',
+                    'title',
+                    
+                    // 'status:statuslabel',
+                    // [
+                    //     'attribute' => 'created_by',
                         
-                        'label' => 'Created By',
-                        'format'=>'userlabel',
-                        'filter' => \yii\helpers\Html::activeDropDownList($searchModel, 'created_by', $searchModel->getUserList(), [
-                            'prompt' => 'Select User',
-                            'class' => 'form-control',
-                        ]),
-                        'visible' => Yii::$app->user->role != 'provider' && !Yii::$app->user->role != 'client',
-                    ],
-                    //'updated_by:userlabel',
-                    [
-                        'attribute' => 'created_at',
+                    //     'label' => 'Created By',
+                    //     'format'=>'userlabel',
+                    //     'filter' => \yii\helpers\Html::activeDropDownList($searchModel, 'created_by', $searchModel->getUserList(), [
+                    //         'prompt' => 'Select User',
+                    //         'class' => 'form-control',
+                    //     ]),
+                    //     'visible' => Yii::$app->user->role != 'provider' && !Yii::$app->user->role != 'client',
+                    // ],
+                    // //'updated_by:userlabel',
+                    // [
+                    //     'attribute' => 'created_at',
                         
-                        'format' => 'datetime',
-                        'filter' => \common\widgets\DateRangePicker::widget([
-                            'model' => $searchModel,
-                            'attribute' => 'created_at',
-                        ]),
-                    ],
-                    [
-                        'attribute' => 'updated_at',
+                    //     'format' => 'datetime',
+                    //     'filter' => \common\widgets\DateRangePicker::widget([
+                    //         'model' => $searchModel,
+                    //         'attribute' => 'created_at',
+                    //     ]),
+                    // ],
+                    // [
+                    //     'attribute' => 'updated_at',
                         
-                        'format' => 'datetime',
-                        'filter' => \common\widgets\DateRangePicker::widget([
-                            'model' => $searchModel,
-                            'attribute' => 'updated_at',
-                        ]),
-                    ],
+                    //     'format' => 'datetime',
+                    //     'filter' => \common\widgets\DateRangePicker::widget([
+                    //         'model' => $searchModel,
+                    //         'attribute' => 'updated_at',
+                    //     ]),
+                    // ],
                     [
                         'class' => \common\widgets\ActionColumn::class,
                         'visibleButtons' => [
@@ -128,10 +130,11 @@ $this->params['breadcrumbs'][] = $this->title;
 
 <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js'></script>
 <script>
+    var pcalendar;
 document.addEventListener('DOMContentLoaded', function() {
     var calendarEl = document.getElementById('calendar');
 
-    var calendar = new FullCalendar.Calendar(calendarEl, {
+     pcalendar = new FullCalendar.Calendar(calendarEl, {
         initialView: 'timeGridWeek',
         initialDate: '<?php echo date('Y-m-d'); ?>',
         headerToolbar: {
@@ -148,9 +151,64 @@ document.addEventListener('DOMContentLoaded', function() {
             startTime: '08:00',
             endTime: '19:00',
         },
-        events: '<?php echo  yii\helpers\Url::current(["calendar"=>1, "events"=>1])?>', // This will pass query string & calendar parameters
+        //events: '<?php echo  yii\helpers\Url::current(["calendar"=>1, "events"=>1])?>', // This will pass query string & calendar parameters
+        eventSources: [
+        {
+            url: '<?php echo  yii\helpers\Url::current(["calendar"=>1, "events"=>1])?>',
+            type: 'GET',
+            data: {},
+            failure: function() {
+                alert('Failed to load events');
+            },
+            success: function(events) {
+                
+                // events.forEach(ev => console.log(ev.title));
+                const weekday = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+                var table = $('#schedule-grid table tbody');
+                table.html('');
+                var tblLength = table.find('tr').length
+                events.forEach(function(ev, index, arr) {
+                    console.log(ev.title)
+                    //If it is odd then the next one should be even.. 
+
+                    var number = ((table.find('tr').length)%2 === 0)?'odd':'even';
+                    const d = new Date(ev.start);
+                    let day = d.getDay(); day = weekday[d.getDay()];
+                    var schTime = ev.start.split('T')[1]!= undefined? ev.start.split('T')[1] : '';
+                    var schDate = ev.start.split('T')[0].split('-');
+                    schDate = schDate[1] + '-' + schDate[2] + '-' + schDate[0];
+                    var endTime = ev.end.split('T')[1]!= undefined? ev.end.split('T')[1] : '';
+                    var endDate = ev.end.split('T')[0].split('-');
+                    endDate = endDate[1] + '-' + endDate[2] + '-' + endDate[0];
+
+                    var html = '<tr data-key="'+(ev.id!= undefined? ev.id : '')+'"><td>'+(tblLength+index+1)+'</td><td>'+schDate+', '+schTime+'</td><td>'+endDate+', '+endTime+'</td><td>'+day+'</td><td>'+ev.title+'</td><td><a class="btn btn-info btn-xs" href="/time-track/schedule/view?id=341" title="View" aria-label="View" data-pjax="0"><i class="fa-fw fas fa-eye" aria-hidden=""></i></a> <a class="btn btn-warning btn-xs" href="/time-track/schedule/update?id='+ev.id+'" title="Update" aria-label="Update" data-pjax="0"><i class="fa-fw fas fa-edit" aria-hidden=""></i></a> </td></tr>';
+                    //<td>'+(ev.id!= undefined? ev.id : '')+'</td>
+                    table.append(html);  
+                })
+
+            }
+        }
+    ],
+        // loading: function(bool) {
+        //     if (bool){
+        //         alert('I am populating the calendar with events');
+        //         // events = $(this).fullCalendar('clientEvents');
+        //         // for(var i in events)
+        //         // {
+        //         //     console.log(events[i].title);
+        //         // }
+        //     }
+        //     else{
+        //         alert('W00t, I have finished!');
+        //         alert(this.getEvents().length+" events found");
+        //         // bind to all your events here
+        //     }
+        // },
     });
 
-    calendar.render();
+    pcalendar.render();
+    // alert(pcalendar.getEvents().length+" events found");
+    // calendar.next();
+    
 });
 </script>
