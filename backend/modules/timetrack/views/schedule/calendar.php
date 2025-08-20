@@ -41,9 +41,9 @@ $this->params['breadcrumbs'][] = $this->title;
             <div id='calendar'></div>
             <div class=" row">
                 <div class="col-md-12 mt-2 mb-2 mr-2">
-                <div class="dropdown float-right ml-2">
+                <div class="dropdown float-right ml-2 mr-3">
                     <a href="null"class="btn btn-primary grid-print" data= '<?php echo GuzzleHttp\json_encode(array('grid_name'=>'schedule-grid', 'hide_col' => '7',  
-                        'sub_title'=>'Schedule List','logo_image' => Yii::$app->user->organization->id, 'main_title' => Yii::$app->user->organization->title)) ?>' >Print</a>
+                        'sub_title'=>'Schedule List','logo_image' => Yii::$app->user->organization->id, 'main_title' => Yii::$app->user->organization->title)) ?>' ><i class="fa fa-print"></i> Print</a>
                 </div>    
                 </div>    
             </div>    
@@ -56,7 +56,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 'dataProvider' => $dataProvider,
                 'columns' => [
                     ['class' => 'yii\grid\SerialColumn'],
-                    'id',
+                    // 'id',
                     // [
                     //     'attribute' => 'client_id',
                     //     'value' => function ($model) { return Html::encode($model->client->title); },
@@ -72,10 +72,12 @@ $this->params['breadcrumbs'][] = $this->title;
                     //     'attribute' => 'contract_id',
                     //     'value' => function ($model) { return Html::encode($model->contract->title); }
                     // ],
-                    'title',
-                    'day_of_week:weekdaylabel',
+                    
                     'start_time',
                     'end_time',
+                    'day_of_week:weekdaylabel',
+                    'title',
+                    
                     // 'status:statuslabel',
                     // [
                     //     'attribute' => 'created_by',
@@ -159,7 +161,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 alert('Failed to load events');
             },
             success: function(events) {
-                alert('Loaded ' + events.length + ' events');
+                
                 // events.forEach(ev => console.log(ev.title));
                 const weekday = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
                 var table = $('#schedule-grid table tbody');
@@ -172,9 +174,15 @@ document.addEventListener('DOMContentLoaded', function() {
                     var number = ((table.find('tr').length)%2 === 0)?'odd':'even';
                     const d = new Date(ev.start);
                     let day = d.getDay(); day = weekday[d.getDay()];
+                    var schTime = ev.start.split('T')[1]!= undefined? ev.start.split('T')[1] : '';
+                    var schDate = ev.start.split('T')[0].split('-');
+                    schDate = schDate[1] + '-' + schDate[2] + '-' + schDate[0];
+                    var endTime = ev.end.split('T')[1]!= undefined? ev.end.split('T')[1] : '';
+                    var endDate = ev.end.split('T')[0].split('-');
+                    endDate = endDate[1] + '-' + endDate[2] + '-' + endDate[0];
 
-                    var html = '<tr data-key="'+(ev.id!= undefined? ev.id : '')+'"><td>'+(tblLength+index+1)+'</td><td>'+(ev.id!= undefined? ev.id : '')+'</td><td>'+ev.title+'</td><td>'+day+'</td><td>'+ev.start+'</td><td>17:00</td><td><a class="btn btn-info btn-xs" href="/time-track/schedule/view?id=341" title="View" aria-label="View" data-pjax="0"><i class="fa-fw fas fa-eye" aria-hidden=""></i></a> <a class="btn btn-warning btn-xs" href="/time-track/schedule/update?id='+ev.id+'" title="Update" aria-label="Update" data-pjax="0"><i class="fa-fw fas fa-edit" aria-hidden=""></i></a> </td></tr>';
-
+                    var html = '<tr data-key="'+(ev.id!= undefined? ev.id : '')+'"><td>'+(tblLength+index+1)+'</td><td>'+schDate+', '+schTime+'</td><td>'+endDate+', '+endTime+'</td><td>'+day+'</td><td>'+ev.title+'</td><td><a class="btn btn-info btn-xs" href="/time-track/schedule/view?id=341" title="View" aria-label="View" data-pjax="0"><i class="fa-fw fas fa-eye" aria-hidden=""></i></a> <a class="btn btn-warning btn-xs" href="/time-track/schedule/update?id='+ev.id+'" title="Update" aria-label="Update" data-pjax="0"><i class="fa-fw fas fa-edit" aria-hidden=""></i></a> </td></tr>';
+                    //<td>'+(ev.id!= undefined? ev.id : '')+'</td>
                     table.append(html);  
                 })
 
