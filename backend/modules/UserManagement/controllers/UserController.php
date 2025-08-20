@@ -143,7 +143,7 @@ class UserController extends AdminDefaultController
 		} else {
 			$user = User::findOne($uuid);
 			$duration = 0;
-			if(Yii::$app->user->isSuperAdmin or Yii::$app->user->role == 'trackAdmin' or Yii::$app->user->hasPermission('change-2-user'))Yii::$app->session->set('user.idbeforeswitch',$initialId); //Save in the session the id of your admin user.
+			if(Yii::$app->user->isSuperAdmin or Yii::$app->user->role == 'trackAdmin' or Yii::$app->user->can('change-2-user'))Yii::$app->session->set('user.idbeforeswitch',$initialId); //Save in the session the id of your admin user.
 			Yii::$app->user->switchIdentity($user, $duration); //Change the current user.
 			\webvimark\modules\UserManagement\components\AuthHelper::updatePermissions($user);
 			// return $this->render('index'); //redirect to any page you like.
