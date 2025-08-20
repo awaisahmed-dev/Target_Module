@@ -173,7 +173,7 @@ $this->params['breadcrumbs'][] = $this->title;
 					[	'format'=>'raw',
 						'visible'=>Yii::$app->user->isSuperadmin or Yii::$app->user->role =='trackAdmin'  or Yii::$app->user->can('change-2-user'),
 						'value'=>function($model){
-						return Html::a('<span class="fa fa-user"></span>', '/user-management/user/change-to-user?uuid='.$model->id, ['class'=>'btn btn-default btn-xs', 'title'=>UserManagementModule::t('back', 'Login as user'), 'data-pjax'=>0]);
+						return $model->roles[0]->name == 'trackAdmin' ? '' : Html::a('<span class="fa fa-user"></span>', '/user-management/user/change-to-user?uuid='.$model->id, ['class'=>'btn btn-default btn-xs', 'title'=>UserManagementModule::t('back', 'Login as user'), 'data-pjax'=>0]);
 					}],
 					// 'updated_at:date',
 					['attribute'=>'updated_at', 'value' => function(User $model){return Yii::$app->formatter->asDate($model->updated_at);}, 'format' => 'raw', 'options'=>['style'=>' text-align:center;']],
