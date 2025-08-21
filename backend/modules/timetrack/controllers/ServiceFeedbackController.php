@@ -149,7 +149,7 @@ class ServiceFeedbackController extends AdminDefaultController
 
         return $this->render('create-multiple', [
             'model' => $model,
-            'contracts' => Contract::find()->getContractsList()->orderBy(['title' => SORT_ASC])->all(),
+            'contracts' => Contract::find()->getContractsList()->active()->orderBy(['title' => SORT_ASC])->all(),
             'providers' => Provider::find()->active()->orderBy(['title' => SORT_ASC])->all(),
             'schedules' => $this->thisSchedules,
             'modelsFeedcacks' => (empty($modelsFeedcacks)) ? [new ServiceFeedback, new ServiceFeedback, new ServiceFeedback] : $modelsFeedcacks

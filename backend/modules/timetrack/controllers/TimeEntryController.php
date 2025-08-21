@@ -194,7 +194,7 @@ class TimeEntryController extends AdminDefaultController
         $this->loadMultipleSchedules(Yii::$app->request->get('schedule_month'), Yii::$app->request->get('schedule_year')); // This will load schedules in thisSchedules
         return $this->render('create-multiple', [
             'model' => $model,
-            'contracts' => Contract::find()->getContractsList()->orderBy(['title' => SORT_ASC])->all(),
+            'contracts' => Contract::find()->getContractsList()->active()->orderBy(['title' => SORT_ASC])->all(),
             'providers' => Provider::find()->active()->orderBy(['title' => SORT_ASC])->all(),
             'schedules' => $this->thisSchedules,
             'modelsEntries' => (empty($modelsEntries)) ? [new TimeEntry, new TimeEntry, new TimeEntry] : $modelsEntries
@@ -216,7 +216,7 @@ class TimeEntryController extends AdminDefaultController
         }
         return $this->render('update', [
             'model' => $model,
-            'contracts' => Contract::find()->getContractsList()->orderBy(['title' => SORT_ASC])->all()
+            'contracts' => Contract::find()->getContractsList()->active()->orderBy(['title' => SORT_ASC])->all()
         ]);
     }
 
