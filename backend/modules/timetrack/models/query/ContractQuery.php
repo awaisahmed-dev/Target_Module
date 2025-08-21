@@ -21,7 +21,7 @@ class ContractQuery extends \yii\db\ActiveQuery
     
     public function getContractsList()
     {
-        return Yii::$app->user->role == 'provider'??  $this->getProviderContracts() ;
+        return Yii::$app->user->role == 'provider'?  $this->getProviderContracts() : $this;
     }
 
     /**

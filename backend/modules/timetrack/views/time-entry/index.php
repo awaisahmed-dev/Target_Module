@@ -112,7 +112,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             :""
                     ],
                     
-                    ['attribute' => 'contract_id', 'value' => function($model) { return $model->contract->title; }, 'filter' => ArrayHelper::map(Contract::find()->getContractsList()->all(), 'id', 'title'), 'contentOptions' => ['class' => 'non-print'],  'headerOptions' => ['class' => 'non-print'] ,  'footerOptions' => ['class' => 'non-print'],],
+                    ['attribute' => 'contract_id', 'value' => function($model) { return $model->contract->title; }, 'filter' => ArrayHelper::map(Contract::find()->getContractsList()->active()->all(), 'id', 'title'), 'contentOptions' => ['class' => 'non-print'],  'headerOptions' => ['class' => 'non-print'] ,  'footerOptions' => ['class' => 'non-print'],],
                     ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; },'filter' => ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'), 'visible'=> (Yii::$app->user->role != "provider" && Yii::$app->request->get('TimeEntrySearch')['provider_id'] == null),
                     'footer' => Yii::$app->request->get('TimeEntrySearch')['provider_id']?
                     'Provider Total'
