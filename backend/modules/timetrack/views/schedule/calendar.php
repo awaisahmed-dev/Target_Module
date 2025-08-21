@@ -181,7 +181,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     var endDate = ev.end.split('T')[0].split('-');
                     endDate = endDate[1] + '-' + endDate[2] + '-' + endDate[0];
 
-                    var html = '<tr data-key="'+(ev.id!= undefined? ev.id : '')+'"><td>'+(tblLength+index+1)+'</td><td>'+schDate+', '+schTime+'</td><td>'+endDate+', '+endTime+'</td><td>'+day+'</td><td>'+ev.title+'</td><td><a class="btn btn-info btn-xs" href="/time-track/schedule/view?id=341" title="View" aria-label="View" data-pjax="0"><i class="fa-fw fas fa-eye" aria-hidden=""></i></a> <a class="btn btn-warning btn-xs" href="/time-track/schedule/update?id='+ev.id+'" title="Update" aria-label="Update" data-pjax="0"><i class="fa-fw fas fa-edit" aria-hidden=""></i></a> </td></tr>';
+                    var html = '<tr data-key="'+(ev.id!= undefined? ev.id : '')+'"><td>'+(tblLength+index+1)+'</td><td>'+schDate+', '+schTime+'</td><td>'+endDate+', '+endTime+'</td><td>'+day+'</td><td>'+ev.title+'</td><td><a class="btn btn-info btn-xs" href="/time-track/schedule/view?id='+ev.id+'" title="View" aria-label="View" data-pjax="0"><i class="fa-fw fas fa-eye" aria-hidden=""></i></a> <a class="btn btn-warning btn-xs" href="/time-track/schedule/update?id='+ev.id+'" title="Update" aria-label="Update" data-pjax="0"><i class="fa-fw fas fa-edit" aria-hidden=""></i></a> </td></tr>';
                     //<td>'+(ev.id!= undefined? ev.id : '')+'</td>
                     table.append(html);  
                 })
