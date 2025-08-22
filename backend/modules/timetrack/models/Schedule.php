@@ -65,7 +65,7 @@ class Schedule extends \yii\db\ActiveRecord
                 return $('#schedule-date').val()==''; ;
             }" ],
 
-             [['start_date', 'end_date'],'validateDates'],
+             [['start_time', 'end_time'],'validateOverlap'],
 
             [['service_id', 'location_id', 'organization_id', 'provider_id', 'client_id', 'contract_id', 'max_hours_allowed', 'schedule_type', 'follow_contract_dates', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['date', 'expiry_date', 'day_of_week', 'start_date', 'end_date'], 'safe'],
@@ -199,7 +199,7 @@ class Schedule extends \yii\db\ActiveRecord
                 ['<', 'start_time', $this->end_time],
                 ['>', 'end_time', $this->start_time],
             ])
-            ->andWhere(['weekday' => $this->day_of_week])
+            ->andWhere(['day_of_week' => $this->day_of_week])
             ->andWhere(['contract_id' => $this->contract_id]);
 
             if (!$this->isNewRecord) {

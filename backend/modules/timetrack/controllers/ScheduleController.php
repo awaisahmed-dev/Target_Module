@@ -104,6 +104,7 @@ class ScheduleController extends Controller
             $model->follow_contract_dates = 1;
             
         }
+        $redir = 0;
 
         // if ($model->load(Yii::$app->request->post()) && $model->save()) {
         if ($model->load(Yii::$app->request->post()) ) {
@@ -113,16 +114,17 @@ class ScheduleController extends Controller
                 $schedule = new Schedule();
                 $schedule->attributes = $model->attributes;
                 $schedule->day_of_week = $day;
-                $schedule->save();
+                if($schedule->validate()) {$schedule->save(); $redir = 1;}
             }
             if($model->date){ //for one time entry
-                $model->save();
+                $model->save(); $redir = 1;
             }
             
-            return $this->redirect(['index', 'calendar' => 1]);
+            if($redir == 1)
+                return $this->redirect(['index', 'calendar' => 1, 'ScheduleSearch[provider_id]' => $schedule->provider_id]);
         }
         return $this->render('create', [
-            'model' => $model,
+            'model' => $schedule? $schedule : $model,
             'services' => Service::find()->where(['status' => Service::STATUS_ACTIVE])->all(),
             'clients' => Client::find()->where(['status' => Client::STATUS_ACTIVE])->all(),
             'providers' => Provider::find()->where(['status' => Provider::STATUS_ACTIVE])->all(),
