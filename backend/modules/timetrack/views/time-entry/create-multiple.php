@@ -131,7 +131,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         $schedule_start = $modelSchedule['start']; 
                         $schedule_end = $modelSchedule['end'];
 						$modelsEntries[$key]->duration = $modelsEntries[$key]->getDifferenceHours($schedule_start, $schedule_end)[0];
-                        if($modelSchedule["is_exists"] == 1){
+                        if($modelSchedule["is_exists"] == 1 and $modelSchedule["is_time_off"] != 1){
                             
                             $modelsEntries[$key]->duration = $modelSchedule['duration'];//$modelsEntries[$key]->getDifferenceHours($schedule_start, $schedule_end)[0];
                             $modelsEntries[$key]->reason_for_change = $modelSchedule['reason_for_change'];
@@ -141,6 +141,8 @@ $this->params['breadcrumbs'][] = $this->title;
                         }
                         $modelsEntries[$key]->status = 1;
                         
+                        if($modelSchedule["is_exists"] != 1 and $modelSchedule["is_time_off"] != 1):
+                            
                         
                      ?>
                     <?php echo $form->field($modelsEntries[$key], "[{$key}]schedule_id")->hiddenInput()->label(false)?>
@@ -159,6 +161,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     <?php echo $form->field($modelsEntries[$key], "[{$key}]status")->hiddenInput()->label(false)?>   
                     <?php echo $form->field($modelsEntries[$key], "[{$key}]start_time")->hiddenInput()->label(false)?>   
                     
+                    <?php endif;?>
                     
                 <?php if($modelSchedule["is_exists"] == 1 or $modelSchedule["is_time_off"] == 1 ):?>        
                     <div class="row <?php if($modelSchedule["is_exists"] == 1):?> bg-success <?php elseif($modelSchedule["is_time_off"] == 1): ?> bg-gray<?php endif;?>" >
