@@ -406,7 +406,7 @@ $logEntries[] = [
                                     'url' => ['/time-track/time-off/index'],
                                     'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
                                     'active' => Yii::$app->controller->id === 'time-off',
-                                    'badge' => TimeOff::find()->active()->notapproved()->count(),
+                                    'badge' => TimeOff::find()->active()->notapproved()->count() > 0 ?  TimeOff::find()->active()->notapproved()->count():'',
                                     'badgeBgClass' => 'badge-warning',
                                     'visible' => Yii::$app->user->can('manage-timeoff'),
                                 ],
