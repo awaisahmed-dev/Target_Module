@@ -13,9 +13,13 @@ class TimeOffQuery extends \yii\db\ActiveQuery
     {
         return $this->andWhere('[[status]]=1');
     }
-    public function notapproved()
+    public function approved()
     {
         return $this->andWhere('approved_at is not null');
+    }
+    public function notapproved()
+    {
+        return $this->andWhere('approved_at is null');
     }
 
     /**
