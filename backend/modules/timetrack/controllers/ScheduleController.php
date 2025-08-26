@@ -203,7 +203,7 @@ class ScheduleController extends Controller
             if( TimeOff::find()->where(['provider_id' => Yii::$app->request->get('ScheduleSearch')['provider_id'] ])
                      ->andWhere( [ '<=', 'start_time', $eventsDate." ". $model->start_time ] )
                      ->andWhere( [ '>=', 'end_time', $eventsDate." ". $model->end_time ] )
-                     ->andWhere('approved_at is not null')
+                     ->andWhere(['status' => 1])->andWhere('approved_at is not null')
                 ->exists() 
                 )  $event['is_time_off'] = 1;
 
@@ -282,7 +282,7 @@ class ScheduleController extends Controller
 
         if(Yii::$app->user->role == 'provider') $providerId =  Yii::$app->user->provider->id;
         if(Yii::$app->request->get('ScheduleSearch')['provider_id']) $providerId = Yii::$app->request->get('ScheduleSearch')['provider_id'];
-        $timeOffData = TimeOff::find()->andFilterwhere(['provider_id' => $providerId ])->andWhere('approved_at is not null')->andWhere( [ '>=', 'start_time', $startDay ] )
+        $timeOffData = TimeOff::find()->andFilterwhere(['provider_id' => $providerId ])->andWhere(['status' => 1])->andWhere('approved_at is not null')->andWhere( [ '>=', 'start_time', $startDay ] )
         ->limit(100)->all();
         foreach($timeOffData as $timeOff){
                 $this->events[] = ['title' =>"Time Off from: ".$timeOff->provider->title, 'color' => 'grey', 'start'=>substr($timeOff->start_time,0,10), 'end'=>($timeOff->end_time), 'url' => "/time-track/time-off/update?id=".$timeOff->id]; 
