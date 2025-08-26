@@ -9,10 +9,14 @@ namespace backend\modules\timetrack\models\query;
  */
 class TimeOffQuery extends \yii\db\ActiveQuery
 {
-    /*public function active()
+    public function active()
     {
         return $this->andWhere('[[status]]=1');
-    }*/
+    }
+    public function notapproved()
+    {
+        return $this->andWhere('approved_at is not null');
+    }
 
     /**
      * {@inheritdoc}
