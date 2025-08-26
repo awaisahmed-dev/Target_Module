@@ -65,12 +65,13 @@ class Schedule extends \yii\db\ActiveRecord
                 return $('#schedule-date').val()==''; ;
             }" ],
 
-             [['start_date', 'end_date'],'validateDates'],
+             [['start_time', 'end_time'],'validateOverlap'],
 
             [['service_id', 'location_id', 'organization_id', 'provider_id', 'client_id', 'contract_id', 'max_hours_allowed', 'schedule_type', 'follow_contract_dates', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['date', 'expiry_date', 'day_of_week', 'start_date', 'end_date'], 'safe'],
             [['details', 'instructions'], 'string'],
             [['title'], 'string', 'max' => 255],
+            [['start_time', 'end_time', 'approval_date'], 'safe'],
             [['start_time', 'end_time'], 'string', 'max' => 255, 'min' => 5, 'tooShort'=>'Time Should be like HH:MM. (Two digits for Hours)', 'message' => 'Time Should be like HH:MM. (Two digits for Hours)'],
             [['client_id'], 'exist', 'skipOnError' => true, 'targetClass' => Client::className(), 'targetAttribute' => ['client_id' => 'id']],
             [['contract_id'], 'exist', 'skipOnError' => true, 'targetClass' => Contract::className(), 'targetAttribute' => ['contract_id' => 'id']],
@@ -188,6 +189,28 @@ class Schedule extends \yii\db\ActiveRecord
      * {@inheritdoc}
      * @return \backend\modules\timetrack\models\query\ScheduleQuery the active query used by this AR class.
      */
+
+        public function validateOverlap($attribute, $params)
+    {
+        // Skip validation if the model is new and has no ID yet
+        if (!$this->hasErrors() && $this->isNewRecord) {
+            $query = static::find()->where([
+                'and',
+                ['<', 'start_time', $this->end_time],
+                ['>', 'end_time', $this->start_time],
+            ])
+            ->andWhere(['day_of_week' => $this->day_of_week])
+            ->andWhere(['contract_id' => $this->contract_id]);
+
+            if (!$this->isNewRecord) {
+                $query->andWhere(['!=', 'id', $this->id]);
+            }
+
+            if ($query->exists()) {
+                $this->addError($attribute, 'The time range overlaps with an existing event.');
+            }
+        }
+    }
     public static function find()
     {
         return new \backend\modules\timetrack\models\query\ScheduleQuery(get_called_class());

@@ -59,6 +59,7 @@ class TimeEntry extends \yii\db\ActiveRecord
             [['provider_fee', 'client_charge', 'duration', 'per_hour_rate', 'addon_sum', 'total_fee', 'rate',], 'number'],
             [['start_time', 'end_time', 'approval_date'], 'safe'],
             [['title'], 'string', 'max' => 255],
+            ['start_time', 'validateOverlap'],
             [['client_id'], 'exist', 'skipOnError' => true, 'targetClass' => Client::className(), 'targetAttribute' => ['client_id' => 'id']],
             [['organization_id'], 'exist', 'skipOnError' => true, 'targetClass' => Organization::className(), 'targetAttribute' => ['organization_id' => 'id']],
             [['provider_id'], 'exist', 'skipOnError' => true, 'targetClass' => Provider::className(), 'targetAttribute' => ['provider_id' => 'id']],
@@ -210,6 +211,25 @@ class TimeEntry extends \yii\db\ActiveRecord
         return $total;
     }
 
+    public function validateOverlap($attribute, $params)
+{
+    // Skip validation if the model is new and has no ID yet
+    if (!$this->hasErrors() && $this->isNewRecord) {
+        $query = static::find()->where([
+            'and',
+            ['<', 'start_time', $this->end_time],
+            ['>', 'end_time', $this->start_time],
+        ])->andWhere(['contract_id' => $this->contract_id]);
+
+        if (!$this->isNewRecord) {
+            $query->andWhere(['!=', 'id', $this->id]);
+        }
+
+        if ($query->exists()) {
+            $this->addError($attribute, 'The time range overlaps with an existing event.');
+        }
+    }
+}
         /**
      * {@inheritdoc}
      * @return \backend\modules\timetrack\models\query\TimeEntryQuery the active query used by this AR class.
