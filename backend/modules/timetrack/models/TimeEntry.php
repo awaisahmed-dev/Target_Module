@@ -219,7 +219,8 @@ class TimeEntry extends \yii\db\ActiveRecord
             'and',
             ['<', 'start_time', $this->end_time],
             ['>', 'end_time', $this->start_time],
-        ])->andWhere(['contract_id' => $this->contract_id]);
+        ])->andWhere(['contract_id' => $this->contract_id])
+        ->andWhere([ '!=', 'status', Schedule::STATUS_INACTIVE]);
 
         if (!$this->isNewRecord) {
             $query->andWhere(['!=', 'id', $this->id]);

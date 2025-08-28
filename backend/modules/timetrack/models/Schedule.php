@@ -200,7 +200,7 @@ class Schedule extends \yii\db\ActiveRecord
                 ['>', 'end_time', $this->start_time],
             ])
             ->andWhere(['day_of_week' => $this->day_of_week])
-            ->andWhere(['contract_id' => $this->contract_id]);
+            ->andWhere(['contract_id' => $this->contract_id])->andWhere([ '!=', 'status', Schedule::STATUS_INACTIVE]);
 
             if (!$this->isNewRecord) {
                 $query->andWhere(['!=', 'id', $this->id]);
