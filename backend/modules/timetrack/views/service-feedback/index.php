@@ -41,7 +41,7 @@ $this->params['breadcrumbs'][] = $this->title;
             <?php echo $this->render('_search', ['model' => $searchModel]); ?>
 
             <?php echo GridView::widget([
-                'layout' => "{items}\n{pager}",
+                'layout' => "{items}\n{pager}{summary}",
                 'options' => [
                     'class' => ['gridview', 'table-responsive'],
                 ],
@@ -170,7 +170,7 @@ $this->params['breadcrumbs'][] = $this->title;
             ]); ?>
         </div>
         <div class="card-footer">
-            <?php echo getDataProviderSummary($dataProvider) ?>
+            <?php //echo getDataProviderSummary($dataProvider) ?>
         </div>
         <?php yii\widgets\Pjax::end() ?>
     </div>
