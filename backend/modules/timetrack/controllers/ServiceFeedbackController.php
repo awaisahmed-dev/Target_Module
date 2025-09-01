@@ -86,7 +86,7 @@ class ServiceFeedbackController extends AdminDefaultController
         $model = new ServiceFeedback();
 
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
-            return $this->redirect(['create', 'id' => $model->id]);
+            return $this->redirect(['view', 'id' => $model->id]);
         }
         return $this->render('create', [
             'model' => $model,

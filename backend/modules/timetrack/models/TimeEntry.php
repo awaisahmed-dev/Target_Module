@@ -212,25 +212,25 @@ class TimeEntry extends \yii\db\ActiveRecord
     }
 
     public function validateOverlap($attribute, $params)
-{
+    {
     // Skip validation if the model is new and has no ID yet
-    if (!$this->hasErrors() && $this->isNewRecord) {
-        $query = static::find()->where([
-            'and',
-            ['<', 'start_time', $this->end_time],
-            ['>', 'end_time', $this->start_time],
-        ])->andWhere(['contract_id' => $this->contract_id])
-        ->andWhere([ '!=', 'status', Schedule::STATUS_INACTIVE]);
+        if (!$this->hasErrors() && $this->isNewRecord) {
+            $query = static::find()->where([
+                'and',
+                ['<', 'start_time', $this->end_time],
+                ['>', 'end_time', $this->start_time],
+            ])->andWhere(['contract_id' => $this->contract_id])
+            ->andWhere([ '!=', 'status', Schedule::STATUS_INACTIVE]);
 
-        if (!$this->isNewRecord) {
-            $query->andWhere(['!=', 'id', $this->id]);
-        }
+            if (!$this->isNewRecord) {
+                $query->andWhere(['!=', 'id', $this->id]);
+            }
 
-        if ($query->exists()) {
-            $this->addError($attribute, 'The time range overlaps with an existing event.');
+            if ($query->exists()) {
+                $this->addError($attribute, 'The time range overlaps with an existing event.');
+            }
         }
     }
-}
         /**
      * {@inheritdoc}
      * @return \backend\modules\timetrack\models\query\TimeEntryQuery the active query used by this AR class.

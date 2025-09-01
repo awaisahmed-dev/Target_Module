@@ -55,6 +55,7 @@ class ServiceFeedback extends \yii\db\ActiveRecord
             [['time_entry_date'], 'safe'],
             [['duration'], 'number'],
             [['details'], 'string'],
+            ['time_entry_date', 'validateOverlap'],
             [['organization_id'], 'exist', 'skipOnError' => true, 'targetClass' => Organization::className(), 'targetAttribute' => ['organization_id' => 'id']],
             [['provider_id'], 'exist', 'skipOnError' => true, 'targetClass' => Provider::className(), 'targetAttribute' => ['provider_id' => 'id']],
             [['time_entry_id'], 'exist', 'skipOnError' => true, 'targetClass' => TimeEntry::className(), 'targetAttribute' => ['time_entry_id' => 'id']],
@@ -134,6 +135,29 @@ class ServiceFeedback extends \yii\db\ActiveRecord
     public function getTimeEntry()
     {
         return $this->hasOne(TimeEntry::className(), ['id' => 'time_entry_id']);
+    }
+
+    public function validateOverlap($attribute, $params)
+    {
+        // Skip validation if the model is new and has no ID yet
+            if (!$this->hasErrors() && $this->isNewRecord) {
+                $query = static::find()
+                ->where(['time_entry_date' => $this->time_entry_date])
+                // ->where([
+                //     'and',
+                //     ['<', 'start_time', $this->end_time],
+                //     ['>', 'end_time', $this->start_time],
+                // ])
+                ->andWhere([ '!=', 'status', Schedule::STATUS_INACTIVE]);
+
+                if (!$this->isNewRecord) {
+                    $query->andWhere(['!=', 'id', $this->id]);
+                }
+
+                if ($query->exists()) {
+                    $this->addError($attribute, 'The time range overlaps with an existing event.');
+                }
+            }
     }
 
     /**
