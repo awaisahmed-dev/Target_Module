@@ -64,7 +64,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         'attribute' => 'provider_id',
                         'value' => function($model) { return $model->provider->title; },
                         'visible'=> Yii::$app->user->role != "provider",
-                        'filter' => ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'),
+                        'filter' => ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->active()->all(), 'id', 'title'),
                     ],
                     'time_entry_date:timelabel',
                     'duration',

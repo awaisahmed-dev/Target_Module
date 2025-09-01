@@ -41,7 +41,7 @@ use backend\modules\timetrack\models\Client;
     <div class="row">
         <div class="col-md-6">        
         <?php echo $form->field($model, 'provider_id')
-            ->dropdownList(ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'),
+            ->dropdownList(ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->active()->all(), 'id', 'title'),
                 ['prompt' => 'Select Provider'])?>
                     
         </div>

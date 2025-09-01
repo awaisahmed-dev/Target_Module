@@ -73,7 +73,7 @@ $dataProvider = new ArrayDataProvider([
                       <a class="btn btn-success" href="/dashboard/progress-feedback-reports?reportBy=location_id">Location</a> -->
                   </div>
                   <div class="col-md-2">
-                          <?php echo Html::dropDownList('selectedProvider',Yii::$app->request->get('selectedProvider'), ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'),  [
+                          <?php echo Html::dropDownList('selectedProvider',Yii::$app->request->get('selectedProvider'), ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->active()->all(), 'id', 'title'),  [
                           'prompt' => 'Select Provider',
                           'class' => 'form-control',
                           'id' => 'selectedProvider'
@@ -437,7 +437,7 @@ $dataProvider = new ArrayDataProvider([
 
                             return $title;
                             }, 
-                        'filter' => ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'), 
+                        'filter' => ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->active()->all(), 'id', 'title'), 
                         'format' => 'html'], 
                         ['attribute' =>  'selected_month', 'value' => function($model) { return Yii::$app->params['_months'][$model['selected_month']]. " " . $model['selected_year']; }, 
                         'visible'=> 
