@@ -111,7 +111,7 @@ class ServiceFeedbackController extends AdminDefaultController
                 try {
                     $successCount = 0;
                     foreach ($modelsFeedcacks as $key => $thisModel) {
-                        if ($thisModel->scheduled_patients > 0 && $thisModel->follow_up > 0) {
+                        if ($thisModel->scheduled_patients > 0 ) { // removed && $thisModel->follow_up > 0 as requested by business
                             $successCount++;
                             if (!($flag = $thisModel->save(false))) {
                                 $transaction->rollBack();
