@@ -68,7 +68,7 @@ echo GridView::widget([
          ],
         'buttons'=>[                
             'view-entries' => function ($a, $data)  {
-                    $priorMonth = date('Y-m', strtotime('-1 month'));
+                    $priorMonth = date('m', strtotime('-1 month'));
                     $url = Url::to(['/time-track/time-entry/index?_month='.$priorMonth.'&_year=2025&TimeEntrySearch[client_id]='.$data->id]);
                     
                 return Html::a('<span class="fas fa-list"></span> Time Entries', $url, [
