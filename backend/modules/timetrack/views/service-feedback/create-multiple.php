@@ -121,27 +121,11 @@ $this->params['breadcrumbs'][] = $this->title;
                     </div>
                     
                 </div>   
-                <?php foreach($schedules as $key=> $modelSchedule): ?>
-                     <?php 
-                        $modelsFeedcacks[$key] = new backend\modules\timetrack\models\ServiceFeedback();
-                        
-						$modelsFeedcacks[$key]->provider_id = $modelSchedule["schedule"]->provider_id;
-						
-						$modelsFeedcacks[$key]->status = 1;
-						$modelsFeedcacks[$key]->time_entry_date = $modelSchedule['start'];
-						$modelsFeedcacks[$key]->location_id = $modelSchedule['location_id'];
-                        
-                        $modelsFeedcacks[$key]->status = 1;
-                        
-                        
-                     ?>
-                    <?php echo $form->field($modelsFeedcacks[$key], "[{$key}]provider_id")->hiddenInput()->label(false)?>
+                <?php 
+                $key = 0;
+                foreach($schedules as $ikey=> $modelSchedule): ?>
+                     
                     
-                    
-    
-                    <?php echo $form->field($modelsFeedcacks[$key], "[{$key}]status")->hiddenInput()->label(false)?>   
-                    <?php echo $form->field($modelsFeedcacks[$key], "[{$key}]time_entry_date")->hiddenInput()->label(false)?>   
-                    <?php echo $form->field($modelsFeedcacks[$key], "[{$key}]location_id")->hiddenInput()->label(false)?>   
 
                 <?php if($modelSchedule["is_exists"] == 1): ?>   
                     <div class="row <?php if($modelSchedule["is_exists"] == 1) echo "bg-light";?>">
@@ -151,7 +135,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         </div> 
                         
                         <div class="col-md-2">      
-                            <?php echo date("m-d-Y, H:i", strtotime($modelsFeedcacks[$key]->time_entry_date)) ?>
+                            <?php echo date("m-d-Y, H:i", strtotime($modelSchedule['start'])) ?>
                             <?php if($modelSchedule["is_exists"] == 1):?> <i class="fa fa-check text-success"></i>
                                 <?php echo Html::a('<i class="fa fa-edit"></i>Update',$modelSchedule['url'], ['target' => '_blank'])?>
                                 <?php else:?><i class="fa fa-exclamation text-warning"></i><?php endif; ?>
@@ -171,7 +155,28 @@ $this->params['breadcrumbs'][] = $this->title;
                                 
                             
                     </div>
-                <?php else:?>    
+                <?php else:?>   
+                    <?php 
+                        $modelsFeedcacks[$key] = new backend\modules\timetrack\models\ServiceFeedback();
+                        
+						$modelsFeedcacks[$key]->provider_id = $modelSchedule["schedule"]->provider_id;
+						
+						$modelsFeedcacks[$key]->status = 1;
+						$modelsFeedcacks[$key]->time_entry_date = $modelSchedule['start'];
+						$modelsFeedcacks[$key]->location_id = $modelSchedule['location_id'];
+                        
+                        $modelsFeedcacks[$key]->status = 1;
+                        
+                        
+                     ?> 
+
+                    <?php echo $form->field($modelsFeedcacks[$key], "[{$key}]provider_id")->hiddenInput()->label(false)?>
+                    
+                    
+    
+                    <?php echo $form->field($modelsFeedcacks[$key], "[{$key}]status")->hiddenInput()->label(false)?>   
+                    <?php echo $form->field($modelsFeedcacks[$key], "[{$key}]time_entry_date")->hiddenInput()->label(false)?>   
+                    <?php echo $form->field($modelsFeedcacks[$key], "[{$key}]location_id")->hiddenInput()->label(false)?>   
                 
                     <div class="row <?php if($modelSchedule["is_exists"] == 1) echo "bg-light";?>">
                         <div class="col-md-1" style="font-size: 12px;">
@@ -189,7 +194,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         </div> 
                               
                         <div class="col-md-1"> <?php $modelsFeedcacks[$key]->duration = $modelSchedule['schedule']->hours; echo  $form->field($modelsFeedcacks[$key], "[{$key}]duration")->textInput(['maxlength' => true, 'placeholder' => 'Hours'])->label(false)?></div>
-                        <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]scheduled_patients")->textInput(['maxlength' => true, 'placeholder' => 'Sch, Pts'])->label(false)?></div>
+                        <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]scheduled_patients")->textInput(['maxlength' => true, 'placeholder' => 'Sch: Pts.'])->label(false)?></div>
                         <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]new_patients")->textInput(['maxlength' => true, 'placeholder' => 'New Pts.'])->label(false)?></div>
                         <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]follow_up")->textInput(['maxlength' => true, 'placeholder' => 'Follow up'])->label(false)?></div>
                         <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]no_show_new")->textInput(['maxlength' => true, 'placeholder' => 'No Show New'])->label(false)?></div>
@@ -203,7 +208,7 @@ $this->params['breadcrumbs'][] = $this->title;
                  
                  
                
-            <?php endforeach;?>    
+             <?php  if($modelSchedule["is_exists"] != 1 and $modelSchedule["is_time_off"] != 1 ){  $key++;; } endforeach;?>     
             </div>
             <div class="card-footer">
                 <?php echo Html::submitButton($model->isNewRecord ? 'Submit' : 'Update', ['class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
