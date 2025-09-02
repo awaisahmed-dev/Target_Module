@@ -143,6 +143,7 @@ class ServiceFeedback extends \yii\db\ActiveRecord
             if (!$this->hasErrors() && $this->isNewRecord) {
                 $query = static::find()
                 ->where(['time_entry_date' => $this->time_entry_date])
+                ->andWhere(['provider_id' => $this->provider_id])
                 // ->where([
                 //     'and',
                 //     ['<', 'start_time', $this->end_time],
