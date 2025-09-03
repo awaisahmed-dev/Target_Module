@@ -24,7 +24,7 @@ use webvimark\components\AdminDefaultController;
 class TimeEntryController extends AdminDefaultController
 {
     use MultipleScheduleTrait; use PaymentCalculation;
-    public $freeAccessActions = ['create-multiple', 'report', 'grid-page-size'];
+    // public $freeAccessActions = ['create-multiple', 'report', 'grid-page-size'];
     public $thisSchedules; 
 
     /** @inheritdoc */

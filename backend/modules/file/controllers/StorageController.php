@@ -14,7 +14,7 @@ use yii\web\NotFoundHttpException;
 
 class StorageController extends Controller
 {
-    public $freeAccessActions  = ['upload', 'upload-delete', 'upload-imperavi'];
+    // public $freeAccessActions  = ['upload', 'upload-delete', 'upload-imperavi'];
 
     /** @inheritdoc */
     public function behaviors()
