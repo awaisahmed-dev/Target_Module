@@ -33,7 +33,8 @@ trait ServiceFeedbackReportsTrait{
          ->andWhere('provider_id IS NOT NULL and provider_id != "" and duration IS NOT NULL and duration != 0') 
          ->andWhere('location_id IS NOT NULL and location_id != "" and duration IS NOT NULL and duration != 0') 
         ->andFilterWhere(['month(time_entry_date)'=> $month])
-        ->andFilterWhere(['quarter(time_entry_date)'=> $quarter])
+        // ->andFilterWhere(['quarter(time_entry_date)'=> $quarter])
+        ->andFilterWhere([ 'in', 'quarter(time_entry_dsate)', $quarter])
         ->andFilterWhere(['provider_id'=> Yii::$app->request->get('selectedProvider')])
         ->andFilterWhere(['location_id'=> Yii::$app->request->get('selectedLocation')])
         ->andFilterWhere(['in', 'location_id', $this->getSelectedClinic() ])
@@ -42,13 +43,14 @@ trait ServiceFeedbackReportsTrait{
         ->all();
     }
 
-    public function getMonthlyReportSUM($year, $month , $provider_id = null, $location_id = null, $quarter = null){
+    public function getMonthlyReportSUM($year, $month , $provider_id = null, $location_id = null, $quarter = null){ 
             // if(!$year || !$month) return [];
             $lastMonthSum = ServiceFeedback::find()
             ->select(' SUM(duration) hours, SUM(scheduled_patients) scheduled, SUM(new_patients) new, SUM(follow_up) follow_up, SUM(no_show_new) no_show_new, SUM(no_show) no_show, SUM(canceled_patients) canceled')
             ->where(['year(time_entry_date)' => $year,  'status' => 1])
             ->andFilterWhere(['month(time_entry_date)'=> $month])
-            ->andFilterWhere(['quarter(time_entry_date)' => $quarter])
+            // ->andFilterWhere(['quarter(time_entry_date)'=> $quarter])
+        ->andFilterWhere([ 'in', 'quarter(time_entry_date)', Yii::$app->request->post('_quarter')])
             ->andFilterWhere(['provider_id'=> Yii::$app->request->get('selectedProvider')])
             ->andFilterWhere(['location_id'=> Yii::$app->request->get('selectedLocation')])
             ->andFilterWhere(['in', 'location_id', $this->getSelectedClinic() ])
