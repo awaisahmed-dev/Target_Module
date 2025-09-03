@@ -12,7 +12,6 @@ use yii\db\Query;
  * DashboardController implements dashboard actions for Issue Tracker analytics.
  */
 
-
 class DashboardController extends Controller
 {
     /**
@@ -20,8 +19,54 @@ class DashboardController extends Controller
      * @return mixed
     */
     
-    
     public $freeAccess = true;
+
+    /**
+     * Status mapping array
+     * @return array
+     */
+    protected function getStatusMapping()
+    {
+        return [
+            '01' => 'New',
+            '03' => 'Need More Details',           
+            '02' => 'Hold-Future Fix',
+            '12' => 'Development Queue',
+            '04' => 'In Progress',
+            '105' => 'Developer QA',
+            '106' => 'Failed QA',
+            '05' => 'Ready for Testing',
+            '06' => 'Fixed or Completed',
+            '07' => 'Not Required/Out Of Scope',
+        ];
+    }
+
+    /**
+     * Get completed status codes
+     * @return array
+     */
+    protected function getCompletedStatusCodes()
+    {
+        return ['06', '07']; // Fixed or Completed, Not Required/Out Of Scope
+    }
+
+    /**
+     * Get open status codes
+     * @return array
+     */
+    protected function getOpenStatusCodes()
+    {
+        return ['01']; // New
+    }
+
+    /**
+     * Get in progress status codes
+     * @return array
+     */
+    protected function getInProgressStatusCodes()
+    {
+        return ['04', '105', '106', '05']; // In Progress, Developer QA, Failed QA, Ready for Testing
+    }
 
     public function actionIndex()
     {
@@ -53,11 +98,19 @@ class DashboardController extends Controller
      */
     protected function getTicketsByStatus()
     {
-        return (new Query())
+        $statusMapping = $this->getStatusMapping();
+        $results = (new Query())
             ->select(['status', 'COUNT(*) as count'])
             ->from('issue_tracker')
             ->groupBy('status')
             ->all();
+
+        // Map status codes to labels
+        foreach ($results as &$result) {
+            $result['status_label'] = $statusMapping[$result['status']] ?? 'Unknown Status';
+        }
+
+        return $results;
     }
 
     /**
@@ -91,36 +144,30 @@ class DashboardController extends Controller
      * Get completion statistics for different time periods
      * @return array
      */
-    protected function getCompletionStats()
-    {
-        $now = time();
-        $startOfWeek = strtotime('monday this week', $now);
-        $startOfLastWeek = strtotime('monday last week', $now);
-        $startOfMonth = strtotime('first day of this month', $now);
-        $startOfYear = strtotime('first day of january this year', $now);
+   protected function getCompletedTicketsCount($start, $end)
+{
+    return (new \yii\db\Query())
+        ->from('issue_tracker')
+        ->where(['between', 'updated_at', $start, $end])
+        ->count();
+}
 
-        return [
-            'this_week' => $this->getCompletedTicketsCount($startOfWeek, $now),
-            'last_week' => $this->getCompletedTicketsCount($startOfLastWeek, $startOfWeek - 1),
-            'this_month' => $this->getCompletedTicketsCount($startOfMonth, $now),
-            'this_year' => $this->getCompletedTicketsCount($startOfYear, $now),
-        ];
-    }
+protected function getCompletionStats()
+{
+    $now = time();
+    $startOfWeek = strtotime('monday this week', $now);
+    $startOfLastWeek = strtotime('monday last week', $now);
+    $startOfMonth = strtotime('first day of this month', $now);
+    $startOfYear = strtotime('first day of january this year', $now);
 
-    /**
-     * Get count of completed tickets in a time range
-     * @param int $startTime
-     * @param int $endTime
-     * @return int
-     */
-    protected function getCompletedTicketsCount($startTime, $endTime)
-    {
-        return (new Query())
-            ->from('issue_tracker')
-            ->where(['in', 'status', ['completed', 'fixed', 'resolved', 'closed']])
-            ->andWhere(['between', 'updated_at', $startTime, $endTime])
-            ->count();
-    }
+    return [
+        'this_week'  => $this->getCompletedTicketsCount($startOfWeek, $now),
+        'last_week'  => $this->getCompletedTicketsCount($startOfLastWeek, $startOfWeek - 1),
+        'this_month' => $this->getCompletedTicketsCount($startOfMonth, $now),
+        'this_year'  => $this->getCompletedTicketsCount($startOfYear, $now),
+    ];
+}
+
 
     /**
      * Get tickets count grouped by user
@@ -128,14 +175,22 @@ class DashboardController extends Controller
      */
     protected function getTicketsByUser()
     {
+        $completedStatusCodes = $this->getCompletedStatusCodes();
+        $openStatusCodes = $this->getOpenStatusCodes();
+        $inProgressStatusCodes = $this->getInProgressStatusCodes();
+
+        $completedStatusStr = '"' . implode('","', $completedStatusCodes) . '"';
+        $openStatusStr = '"' . implode('","', $openStatusCodes) . '"';
+        $inProgressStatusStr = '"' . implode('","', $inProgressStatusCodes) . '"';
+
         return (new Query())
             ->select([
                 'u.username',
                 'u.id as user_id',
                 'COUNT(it.id) as total_tickets',
-                'SUM(CASE WHEN it.status IN ("completed", "fixed", "resolved", "closed") THEN 1 ELSE 0 END) as completed_tickets',
-                'SUM(CASE WHEN it.status = "open" THEN 1 ELSE 0 END) as open_tickets',
-                'SUM(CASE WHEN it.status = "in_progress" THEN 1 ELSE 0 END) as in_progress_tickets'
+                "SUM(CASE WHEN it.status IN ({$completedStatusStr}) THEN 1 ELSE 0 END) as completed_tickets",
+                "SUM(CASE WHEN it.status IN ({$openStatusStr}) THEN 1 ELSE 0 END) as open_tickets",
+                "SUM(CASE WHEN it.status IN ({$inProgressStatusStr}) THEN 1 ELSE 0 END) as in_progress_tickets"
             ])
             ->from('issue_tracker it')
             ->leftJoin('user u', 'it.created_by = u.id')
@@ -145,26 +200,28 @@ class DashboardController extends Controller
             ->all();
     }
 
-  
-
     /**
      * Get overall statistics
      * @return array
      */
     protected function getOverallStats()
     {
+        $completedStatusCodes = $this->getCompletedStatusCodes();
+        $openStatusCodes = $this->getOpenStatusCodes();
+        $inProgressStatusCodes = $this->getInProgressStatusCodes();
+
         $totalTickets = IssueTracker::find()->count();
-        $openTickets = IssueTracker::find()->where(['status' => 'open'])->count();
-        $inProgressTickets = IssueTracker::find()->where(['status' => 'in_progress'])->count();
+        $openTickets = IssueTracker::find()->where(['in', 'status', $openStatusCodes])->count();
+        $inProgressTickets = IssueTracker::find()->where(['in', 'status', $inProgressStatusCodes])->count();
         $completedTickets = IssueTracker::find()
-            ->where(['in', 'status', ['completed', 'fixed', 'resolved', 'closed']])
+            ->where(['in', 'status', $completedStatusCodes])
             ->count();
 
         // Calculate average resolution time (in days)
         $avgResolutionTime = (new Query())
             ->select(['AVG(updated_at - created_at) / 86400 as avg_days'])
             ->from('issue_tracker')
-            ->where(['in', 'status', ['completed', 'fixed', 'resolved', 'closed']])
+            ->where(['in', 'status', $completedStatusCodes])
             ->scalar();
 
         return [
@@ -198,6 +255,4 @@ class DashboardController extends Controller
         
         return $this->getTicketsByStatus();
     }
-
-   
 }
