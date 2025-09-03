@@ -8,64 +8,48 @@ use backend\modules\issuetracker\models\TimelineEvent;
 use yii\web\Controller;
 use yii\db\Query;
 
-/**
- * DashboardController implements dashboard actions for Issue Tracker analytics.
- */
-
 class DashboardController extends Controller
 {
-    /**
-     * Dashboard index page with various statistics and charts
-     * @return mixed
-    */
     
     public $freeAccess = true;
 
-    /**
-     * Status mapping array
-     * @return array
-     */
-    protected function getStatusMapping()
+   
+    public function getStatusMapping()
     {
         return [
-            '01' => 'New',
-            '03' => 'Need More Details',           
-            '02' => 'Hold-Future Fix',
+            '1' => 'New',
+            '3' => 'Need More Details',           
+            '2' => 'Hold-Future Fix',
             '12' => 'Development Queue',
-            '04' => 'In Progress',
+            '4' => 'In Progress',
             '105' => 'Developer QA',
             '106' => 'Failed QA',
-            '05' => 'Ready for Testing',
-            '06' => 'Fixed or Completed',
-            '07' => 'Not Required/Out Of Scope',
+            '5' => 'Ready for Testing',
+            '6' => 'Fixed or Completed',
+            '7' => 'Not Required/Out Of Scope',
         ];
     }
 
-    /**
-     * Get completed status codes
-     * @return array
-     */
+    
     protected function getCompletedStatusCodes()
     {
-        return ['06', '07']; // Fixed or Completed, Not Required/Out Of Scope
+        return ['6']; // Fixed or Completed
     }
 
-    /**
-     * Get open status codes
-     * @return array
-     */
     protected function getOpenStatusCodes()
     {
-        return ['01']; // New
+        return ['1']; // New
     }
 
-    /**
-     * Get in progress status codes
-     * @return array
-     */
+   
     protected function getInProgressStatusCodes()
     {
-        return ['04', '105', '106', '05']; // In Progress, Developer QA, Failed QA, Ready for Testing
+        return ['4', '105', '12' , '5']; // In Progress, Developer QA, Development Queue, Ready for Testing
+    }
+
+    protected function getPendingStatusCodes()
+    {
+        return ['2', '3']; // Need More Details, Hold-Future Fix
     }
 
     public function actionIndex()
@@ -210,27 +194,24 @@ protected function getCompletionStats()
         $openStatusCodes = $this->getOpenStatusCodes();
         $inProgressStatusCodes = $this->getInProgressStatusCodes();
 
+        $pendingStatusCodes = $this->getPendingStatusCodes();
+
         $totalTickets = IssueTracker::find()->count();
         $openTickets = IssueTracker::find()->where(['in', 'status', $openStatusCodes])->count();
         $inProgressTickets = IssueTracker::find()->where(['in', 'status', $inProgressStatusCodes])->count();
+        $pendingTickets = IssueTracker::find()->where(['in', 'status', $pendingStatusCodes])->count();
         $completedTickets = IssueTracker::find()
             ->where(['in', 'status', $completedStatusCodes])
             ->count();
 
-        // Calculate average resolution time (in days)
-        $avgResolutionTime = (new Query())
-            ->select(['AVG(updated_at - created_at) / 86400 as avg_days'])
-            ->from('issue_tracker')
-            ->where(['in', 'status', $completedStatusCodes])
-            ->scalar();
 
         return [
             'total_tickets' => $totalTickets,
             'open_tickets' => $openTickets,
             'in_progress_tickets' => $inProgressTickets,
+            'pending_tickets' => $pendingTickets,
             'completed_tickets' => $completedTickets,
             'completion_rate' => $totalTickets > 0 ? round(($completedTickets / $totalTickets) * 100, 1) : 0,
-            'avg_resolution_days' => round($avgResolutionTime ?? 0, 1),
         ];
     }
 

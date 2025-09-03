@@ -28,56 +28,78 @@ $this->registerJsFile('https://cdn.jsdelivr.net/npm/chart.js', ['position' => \y
     </div>
 
     <!-- Overall Statistics Cards -->
-    <div class="row mb-4">
-        <div class="col-md-2">
-            <div class="card text-center bg-primary text-white">
+    
+<div class="row mb-4">
+    <div class="col-md-2">
+        <!-- Total Tickets - No filter, show all -->
+        <a href="<?= \yii\helpers\Url::to(['/issuetracker/issue-tracker/index']) ?>" class="text-decoration-none">
+            <div class="card text-center bg-primary text-white card-hover">
                 <div class="card-body">
                     <h2><?= $overallStats['total_tickets'] ?></h2>
                     <p class="card-text">Total Tickets</p>
                 </div>
             </div>
-        </div>
-        <div class="col-md-2">
-            <div class="card text-center bg-warning text-white">
+        </a>
+    </div>
+    
+    <div class="col-md-2">
+        <!-- Open Tickets - Filter by status 'open' -->
+        <a href="<?= \yii\helpers\Url::to(['/issuetracker/issue-tracker/index', 'IssueTrackerSearch' => ['status' => '1']]) ?>" class="text-decoration-none">
+            <div class="card text-center bg-green text-white card-hover">
                 <div class="card-body">
                     <h2><?= $overallStats['open_tickets'] ?></h2>
                     <p class="card-text">Open Tickets</p>
                 </div>
             </div>
-        </div>
-        <div class="col-md-2">
-            <div class="card text-center bg-info text-white">
+        </a>
+    </div>
+    
+    <div class="col-md-2">
+        <!-- In Progress Tickets - Filter by status 'in_progress' -->
+        <a href="<?= \yii\helpers\Url::to(['/issuetracker/issue-tracker/index', 'IssueTrackerSearch' => ['status' => '4,105,12,5']]) ?>" class="text-decoration-none">
+            <div class="card text-center bg-blue text-white card-hover">
                 <div class="card-body">
                     <h2><?= $overallStats['in_progress_tickets'] ?></h2>
                     <p class="card-text">In Progress</p>
                 </div>
             </div>
-        </div>
-        <div class="col-md-2">
-            <div class="card text-center bg-success text-white">
+        </a>
+    </div>
+    
+    <div class="col-md-2">
+        <!-- Pending Tickets - Filter by status 'pending' -->
+        <a href="<?= \yii\helpers\Url::to(['/issuetracker/issue-tracker/index', 'IssueTrackerSearch' => ['status' => '3,2']]) ?>" class="text-decoration-none">
+            <div class="card text-center bg-yellow text-white card-hover">
+                <div class="card-body">
+                    <h2><?= $overallStats['pending_tickets'] ?></h2>
+                    <p class="card-text">Pending</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    
+    <div class="col-md-2">
+        <!-- Completed Tickets - Filter by status 'completed' -->
+        <a href="<?= \yii\helpers\Url::to(['/issuetracker/issue-tracker/index', 'IssueTrackerSearch' => ['status' => '6']]) ?>" class="text-decoration-none">
+            <div class="card text-center bg-success text-white card-hover">
                 <div class="card-body">
                     <h2><?= $overallStats['completed_tickets'] ?></h2>
                     <p class="card-text">Completed</p>
                 </div>
             </div>
-        </div>
-        <div class="col-md-2">
-            <div class="card text-center bg-secondary text-white">
-                <div class="card-body">
-                    <h2><?= $overallStats['completion_rate'] ?>%</h2>
-                    <p class="card-text">Completion Rate</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-2">
-            <div class="card text-center bg-dark text-white">
-                <div class="card-body">
-                    <h2><?= $overallStats['avg_resolution_days'] ?></h2>
-                    <p class="card-text">Avg Resolution (Days)</p>
-                </div>
+        </a>
+    </div>
+    
+    <div class="col-md-2">
+        <!-- Completion Rate - No filter needed -->
+        <div class="card text-center bg-secondary text-white">
+            <div class="card-body">
+                <h2><?= $overallStats['completion_rate'] ?>%</h2>
+                <p class="card-text">Completion Rate</p>
             </div>
         </div>
     </div>
+</div>
 
     <!-- Completion Statistics -->
     <div class="row mb-4">
@@ -247,11 +269,13 @@ $this->registerJsFile('https://cdn.jsdelivr.net/npm/chart.js', ['position' => \y
 }
 </style>
 
+
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     // Status Chart
+
     const statusData = <?= json_encode($ticketsByStatus) ?>;
-    const statusLabels = statusData.map(item => item.status);
+    const statusLabels = statusData.map(item =>   item.status_label);
     const statusCounts = statusData.map(item => parseInt(item.count));
     
     new Chart(document.getElementById('statusChart'), {
@@ -261,11 +285,11 @@ document.addEventListener('DOMContentLoaded', function() {
             datasets: [{
                 data: statusCounts,
                 backgroundColor: [
-                    '#ffc107', // warning - open
-                    '#17a2b8', // info - in progress
-                    '#28a745', // success - completed
-                    '#dc3545', // danger - rejected
-                    '#6c757d'  // secondary - other
+                    '#5fdb7cff', 
+                    '#f6b903ff',
+                    '#007bff', 
+                    '#0b5105ff', 
+                    '#6c757d'  
                 ]
             }]
         },
@@ -325,8 +349,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 label: 'Tickets',
                 data: priorityCounts,
                 backgroundColor: [
+                    '#1a7b2fff', // high - orange
                     '#dc3545', // critical - red
-                    '#fd7e14', // high - orange
                     '#ffc107', // medium - yellow
                     '#28a745', // low - green
                     '#6c757d'  // other - gray
@@ -350,59 +374,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             }
         }
-    });
-
-    // Load and display trend chart
-    fetch('<?= Url::to(['dashboard/trend-chart']) ?>')
-        .then(response => response.json())
-        .then(data => {
-            const trendLabels = data.map(item => item.month);
-            const createdData = data.map(item => item.created);
-            const completedData = data.map(item => item.completed);
-            
-            new Chart(document.getElementById('trendChart'), {
-                type: 'line',
-                data: {
-                    labels: trendLabels,
-                    datasets: [
-                        {
-                            label: 'Created',
-                            data: createdData,
-                            borderColor: '#007bff',
-                            backgroundColor: 'rgba(0, 123, 255, 0.1)',
-                            fill: true
-                        },
-                        {
-                            label: 'Completed',
-                            data: completedData,
-                            borderColor: '#28a745',
-                            backgroundColor: 'rgba(40, 167, 69, 0.1)',
-                            fill: true
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            ticks: {
-                                stepSize: 1
-                            }
-                        }
-                    },
-                    plugins: {
-                        legend: {
-                            position: 'top'
-                        }
-                    }
-                }
-            });
-        })
-        .catch(error => {
-            console.error('Error loading trend data:', error);
-        });
+    });    
 });
 
 setInterval(function() {
