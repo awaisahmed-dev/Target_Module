@@ -107,7 +107,7 @@ $dataProvider = new ArrayDataProvider([
                   <div class="col-md-1 ">
                 
                     <?php 
-                        $selectedQuarter = Yii::$app->request->get('_quarter')? Yii::$app->request->get('_quarter') :'';
+                        $selectedQuarter = Yii::$app->request->post('_quarter')? Yii::$app->request->post('_quarter') :'';
                         $quarters = range(1, 4);
                     ?>
                     <?php echo Html::listBox('_quarter', $selectedQuarter ?: '', array_combine($quarters, $quarters), [
