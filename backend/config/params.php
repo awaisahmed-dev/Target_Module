@@ -29,7 +29,7 @@ return [
     'shortcut_options' =>[
         ['title'=>'Schedules', 'url'=>'/time-track/schedule/index?calendar=1', 'index'=>'', 'icon'=>'clock'],
         ['title'=>'Time Entries', 'url'=>'/time-track/time-entry', 'index'=>'', 'icon'=>'list'],
-        ['title'=>'Expense', 'url'=>'/expense-log/expense/index', 'index'=>'', 'icon'=>'dollar'],
+        ['title'=>'Service Feedback', 'url'=>'/time-track/service-feedback/index', 'index'=>'', 'icon'=>'check-square'],
 		['title'=>'Payments', 'url'=>'/time-track/due-payments/index', 'index'=>'', 'icon'=>'bank'],
 		['title'=>'Contracts', 'url'=>'/time-track/contract/index', 'index'=>'', 'icon'=>'stream'],
 		
