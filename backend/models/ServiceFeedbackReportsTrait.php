@@ -129,9 +129,9 @@ trait ServiceFeedbackReportsTrait{
             $currentM= $_month; $currentY= $_year;
             $lastMonthlReport = $this->getMonthlyReport($currentY, $currentM, $groupBy);
            $lm = $_month-1;
-            $priorM= $lm >0 ?$lm: 01; $priorY= date('Y', strtotime("-$lm month") );
+             $priorM= $lm >0 ?$lm: 01; $priorY= date('Y', strtotime("-$lm month") );
             $priorMonthReport = $this->getMonthlyReport($priorY, $priorM, $groupBy);
-            $priorMonthReport[0]['hours']; 
+           print $priorMonthReport[2]['hours']; 
         }else{  $_year =(Yii::$app->request->get('_year')? Yii::$app->request->get('_year'):date('Y'));
              $lastMonthlReport = $this->getMonthlyReport($_year, null, $groupBy, quarter: $quarter);
         //      $m= 0; $lm = $m-1;
@@ -146,8 +146,8 @@ trait ServiceFeedbackReportsTrait{
         }
         foreach($lastMonthlReport as $key => $value){
                                       
-             $lastMonthlReport[$key]['hours'] =$priorMonthReport[$key]['hours'] <= 0 ? round($value['hours']) : $value['hours']." ". $this->setArrow($value, $priorMonthReport[$key]);
-             $lastMonthlReport[$key]['scheduled'] =$priorMonthReport[$key]['scheduled'] <= 0 ? round($value['scheduled']) : $value['scheduled']." ". $this->setArrow($value, $priorMonthReport[$key], 'scheduled');
+             $lastMonthlReport[$key]['hours'] =$priorMonthReport[$key]['hours'] <= 0 ? round($value['hours']) : $value['hours'].$this->setArrow($value, $this->getProviderReport($priorMonthReport, $lastMonthlReport[$key]['provider_id']));
+             $lastMonthlReport[$key]['scheduled'] =$priorMonthReport[$key]['scheduled'] <= 0 ? round($value['scheduled']) : $value['scheduled']." ". $this->setArrow($value, $this->getProviderReport($priorMonthReport, $lastMonthlReport[$key]['provider_id']), 'scheduled');
              $lastMonthlReport[$key]['current_hours'] = $value['hours'];
         }
          
@@ -214,6 +214,16 @@ trait ServiceFeedbackReportsTrait{
         ->all();
 
         
+    }
+
+    /** get provider report from provided data using provider id */
+    public function getProviderReport($report, $provider_id ){
+
+        foreach($report as $key => $value){
+            if($value['provider_id'] == $provider_id){
+                return $value;
+            }
+        }
     }
 
 
