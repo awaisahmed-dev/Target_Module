@@ -128,10 +128,10 @@ trait ServiceFeedbackReportsTrait{
         if($_month && $_year){
             $currentM= $_month; $currentY= $_year;
             $lastMonthlReport = $this->getMonthlyReport($currentY, $currentM, $groupBy);
-           $lm = $_month-1;
-             $priorM= $lm >0 ?$lm: 01; $priorY= date('Y', strtotime("-$lm month") );
+            $lm = $_month-1;
+            $priorM= $lm >0 ?$lm: 01; $priorY= date('Y', strtotime("-$lm month") );
             $priorMonthReport = $this->getMonthlyReport($priorY, $priorM, $groupBy);
-           print $priorMonthReport[2]['hours']; 
+            $priorMonthReport[2]['hours']; 
         }else{  $_year =(Yii::$app->request->get('_year')? Yii::$app->request->get('_year'):date('Y'));
              $lastMonthlReport = $this->getMonthlyReport($_year, null, $groupBy, quarter: $quarter);
         //      $m= 0; $lm = $m-1;
