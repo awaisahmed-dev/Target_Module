@@ -477,7 +477,14 @@ $timesheetChartLabels = [];
     }
 
     public function actionProgressFeedbackReports($reportBy = 'provider_id', $_month = null, $_year = null, $selectedLocation = null, $selectedProvider = null, $_quarter = null)
-    {    $_year =(Yii::$app->request->get('_year')? Yii::$app->request->get('_year'):date('Y'));
+    {  
+        // As we have to receive data in post for multiple selection.
+        $_year =(Yii::$app->request->post('_year')? Yii::$app->request->post('_year'):date('Y'));
+        $_month =(Yii::$app->request->post('_month')? Yii::$app->request->post('_month'):null);
+        $reportBy =(Yii::$app->request->post('reportBy')? Yii::$app->request->post('reportBy'):'provider_id');
+        $selectedLocation =(Yii::$app->request->post('selectedLocation')? Yii::$app->request->post('selectedLocation'):null);
+        $selectedProvider =(Yii::$app->request->post('selectedProvider')? Yii::$app->request->post('selectedProvider'):null);
+
         $lastMonthlReport = $this->processLastMonthData($reportBy, $_month, $_year, quarter: $_quarter);
         $lastMonthlReportSUM = $this->getMonthlyReportSUM($_year, $_month, quarter: $_quarter);
         $pastMonthsStats = $this->getPastMonthsStats($_year, $_month, $selectedProvider, $selectedLocation, quarter: $_quarter);
