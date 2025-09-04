@@ -35,7 +35,8 @@ return [
 		
     ],
     'shortcut_add_options' =>[
-        ['title'=>'Time Entries', 'url'=>'/time-track/time-entry/create', 'index'=>''],
+        ['title'=>'Process Time Entries', 'url'=>'/time-track/time-entry/create-multiple', 'index'=>''],
+        ['title'=>'Multiple Service Feedback', 'url'=>'/time-track/service-feedback/create-multiple', 'index'=>''],
         ['title'=>'Expense', 'url'=>'/expense-log/expense/create', 'index'=>'' , 'icon'=>'money'],
 		['title'=>'Time Off', 'url'=>'/time-track/time-off/create', 'index'=>'' , 'icon'=>'money'],
     ],
