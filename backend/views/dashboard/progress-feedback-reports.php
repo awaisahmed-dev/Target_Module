@@ -17,6 +17,7 @@ use backend\modules\timetrack\models\Client;
 use backend\modules\general_options\models\Location;
 
 use yii\bootstrap4\ActiveForm;
+use kartik\select2\Select2;
 
 
 if(!$this->title) Yii::t('backend', 'Service Feedback Reports');
@@ -73,12 +74,14 @@ $dataProvider = new ArrayDataProvider([
                       <a class="btn btn-success" href="/dashboard/progress-feedback-reports?reportBy=location_id">Location</a> -->
                   </div>
                   <div class="col-md-2">
-                          <?php echo Html::dropDownList('selectedProvider',Yii::$app->request->post('selectedProvider'), ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->active()->all(), 'id', 'title'),  [
-                          'prompt' => 'Select Provider',
-                          'class' => 'form-control',
-                          'id' => 'selectedProvider',
-                          'multiple' => true,
-                      ]); ?>
+                          <?php 
+                          echo Select2::widget([
+                          'name' => 'selectedProvider',
+                          'value' => Yii::$app->request->post('selectedProvider') ,
+                          'data' => ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->active()->all(), 'id', 'title'),
+                          'options' => ['multiple' => true, 'placeholder' => 'Select Provider']
+                      ]);
+                          ?>
                   </div>
                   <div class="col-md-1">
                           <?php echo Html::dropDownList('selectedClient',Yii::$app->request->post('selectedClient'), ArrayHelper::map(Client::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'), [
@@ -98,13 +101,13 @@ $dataProvider = new ArrayDataProvider([
                   <div class="col-md-2">
 
                   <?php $selectedMonth = Yii::$app->request->post('_month')? Yii::$app->request->post('_month') : '';?>
-                  <?php echo Html::dropDownList('_month', $selectedMonth, Yii::$app->params['_months'], [
-                      'prompt' => 'Month',  //'required' => true,
-                      'multiple' => true,
-                      'class' => 'form-control',
-                      'id' => 'month',
-                      'size' => 4, // add this to make the list box visible
-                  ]); ?>
+                  <?php echo Select2::widget([
+                          'name' => '_month',
+                          'value' => $selectedMonth ,
+                          'data' => Yii::$app->params['_months'],
+                          'options' => ['multiple' => true, 'placeholder' => 'Select Month']
+                      ]);
+                      ?>
                   </div>
                   
                   <div class="col-md-1 ">
@@ -113,13 +116,16 @@ $dataProvider = new ArrayDataProvider([
                         $selectedQuarter = Yii::$app->request->post('_quarter')? Yii::$app->request->post('_quarter') :'';
                         $quarters = range(1, 4);
                     ?>
-                    <?php echo Html::listBox('_quarter', $selectedQuarter ?: '', array_combine($quarters, $quarters), [
-                        'multiple' => true,
-                        'prompt' => 'Quarter',  
-                        'class' => 'form-control',
-                        'id' => 'quarter',
-                        'size' => 4, // add this to make the list box visible
-                    ]); ?>
+                    
+                    <?php 
+                        echo Select2::widget([
+                          'name' => '_quarter',
+                          'value' => $selectedQuarter ?: '',
+                          'data' => array_combine($quarters, $quarters),
+                          'options' => ['multiple' => true, 'placeholder' => 'Select Quarter']
+                      ]);
+                    ?>
+                    
                     </div>
                   <div class="col-md-1 ">
                   <?php 
