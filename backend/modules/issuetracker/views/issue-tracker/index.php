@@ -6,6 +6,7 @@ use kartik\date\DatePicker;
 use common\widgets\DateRangePicker;
 use backend\modules\issuetracker\models\IssueTracker;
 use common\models\Article;
+use webvimark\modules\UserManagement\components\GhostHtml;
 
 /**
  * @var yii\web\View $this
@@ -23,6 +24,12 @@ $this->params['breadcrumbs'][] = $this->title;
             echo Html::a(Yii::t('backend', 'Create {modelClass}', [
                 'modelClass' => 'Issue Tracker',
             ]), ['create', 'related_to' => $relatedToValue], ['class' => 'btn btn-success']); 
+
+            // Add Dashboard link beside create button
+            echo GhostHtml::a('<i class="fas fa-chart-pie"></i> Dashboard', ['/issuetracker/dashboard/index'], [
+                'class' => 'btn btn-info ml-2',
+                'title' => 'View Issue Tracker Dashboard'
+            ]);
             ?>
             <a  class="btn btn-primary float-right"  data-toggle="collapse" href="#collapseIssueSearch" role="button" aria-expanded="false" aria-controls="collapseIssueSearch">Search</a> 
             
