@@ -11,7 +11,7 @@ use yii\db\Query;
 class DashboardController extends Controller
 {
     
-    public $freeAccess = true;
+    // public $freeAccess = true;
 
    
     public function getStatusMapping()

@@ -21,11 +21,7 @@ $this->registerJsFile('https://cdn.jsdelivr.net/npm/chart.js', ['position' => \y
 ?>
 
 <div class="dashboard-index">
-    <div class="row">
-        <div class="col-md-12">
-            <h1><?= Html::encode($this->title) ?></h1>
-        </div>
-    </div>
+    
 
     <!-- Overall Statistics Cards -->
     
