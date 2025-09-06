@@ -164,7 +164,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     <?php endif;?>
                     
                 <?php if($modelSchedule["is_exists"] == 1 or $modelSchedule["is_time_off"] == 1 ):?>        
-                    <div class="row <?php if($modelSchedule["is_exists"] == 1):?> bg-success <?php elseif($modelSchedule["is_time_off"] == 1): ?> bg-gray<?php endif;?>" >
+                    <div class="row <?php if($modelSchedule["is_exists"] == 1 and $modelSchedule["color"] != 'grey') :?> bg-success <?php elseif($modelSchedule["is_time_off"] == 1 or $modelSchedule["color"] == 'grey'): ?> bg-gray<?php endif;?>" >
                         <div class="col-md-2">
                                 <?php  echo $modelSchedule['schedule']->location->name;?>
                         

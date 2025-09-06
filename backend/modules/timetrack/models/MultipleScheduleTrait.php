@@ -102,7 +102,7 @@ trait MultipleScheduleTrait{
                     $timeEntry = TimeEntry::find()->where( [ '>=', 'start_time', $event['start'] ] )
                             ->andWhere( [ '<=', 'start_time', $event['end'] ] )
                             ->andWhere( [ 'provider_id' => $model->provider_id ] )->one();
-                    $event['color'] = "SeaGreen";
+                    $event['color'] = ($timeEntry->status == 0 or $timeEntry->duration == 0)? "grey" : "SeaGreen";
                     $event['is_exists'] = 1;
                     $event['count'] = $timeEntry->count;
                     $event['initial_count'] = $timeEntry->initial_count;
@@ -124,7 +124,7 @@ trait MultipleScheduleTrait{
                             // ->andWhere( [ 'location_id' => $model->location_id ] )
                             ->andWhere( [ 'provider_id' => $model->provider_id ] )->one();
                     if($serviceFeedback) {
-                        $event['color'] = "SeaGreen";
+                        $event['color'] =($timeEntry->status == 0 or $timeEntry->duration == 0) ? "grey" : "SeaGreen";
                         $event['is_exists'] = 1;
                         $event['duration'] = $serviceFeedback->duration;
                         $event['scheduled_patients'] = $serviceFeedback->scheduled_patients;
