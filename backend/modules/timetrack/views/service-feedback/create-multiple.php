@@ -76,8 +76,11 @@ $this->params['breadcrumbs'][] = $this->title;
     <?php $form = ActiveForm::begin(); ?>
     <div class="card">
         <div class="card-header">
-                <b>Clinic Group: </b> <?php echo $schedules[0]['schedule']->contract->client->title?>, <b>Provider: </b><?php echo $schedules[0]['schedule']->provider->title;?>
+               <div class="alert alert-primary float-right"> Provide Hours, scheduled Pts. or new Pts, to create Service Feedback. </div>
+               <h5 class="mt-4"> <b>Clinic Group: </b> <?php echo $schedules[0]['schedule']->contract->client->title?>, <b>Provider: </b><?php echo $schedules[0]['schedule']->provider->title;?>
                 <!-- <b>Provider Fee:</b> $<?php echo $schedules[0]['schedule']->contract->provider_fee?>USD -->
+                </h5>
+                
         </div>
             <div class="card-body">
                 <?php echo $form->errorSummary($model); ?>
@@ -98,7 +101,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     <div class="col-md-1">
                         <b> Hours </b> 
                     </div>
-                    <div class="col-md-1">
+                    <div class="col-md-1 ">
                         <b> Scheduled Pts. </b> 
                     </div>
                     <div class="col-md-1">
