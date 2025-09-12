@@ -138,7 +138,7 @@ class Location extends \yii\db\ActiveRecord
             'county' => 'County',
             'type' => 'Type',
             'dmh_level' => 'DMH Level',
-            'clinic_license' => ' Clinic Pharmacy License: and Dropdown needed',
+            'clinic_license' => ' Clinic Pharmacy License',
             'dea_status' => 'DEA Status',
             'schedule_II_IV' => 'Schedule II IV',
             'emr' => 'EMR',
