@@ -1111,4 +1111,14 @@ const clientCtx = document.getElementById('clientBreakdownChart')?.getContext('2
                 }, 100);
             });
         }
+        if(typeof $('.reason-dd') !== 'undefined') {
+        
+            $('.reason-dd').change(function() {
+                // Get the value of the selected option
+                $(this).parent().parent().find('div.details-box').addClass('d-none');
+                var selectedDivId = $(this).val(); console.log(selectedDivId);
+                if(selectedDivId == 3 ) $(this).parent().parent().find('div.details-box').removeClass('d-none');
+                
+            });
+        }
     });
