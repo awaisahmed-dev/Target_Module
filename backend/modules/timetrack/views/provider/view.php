@@ -121,7 +121,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                     </div>
 
                                     <div class="row border-bottom pb-2 mb-2">
-                                        <div class="col-4"><strong><i class="fas fa-users mr-1"></i> Subordinates</strong></div>
+                                        <div class="col-4"><strong><i class="fas fa-users mr-1"></i> Mid-Level Collaboration</strong></div>
                                         <div class="col-8 text-muted"><?= implode(', ', $model->getSubordinateLinks()) ?? 'N/A' ?></div>
                                     </div>
 
