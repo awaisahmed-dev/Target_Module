@@ -73,8 +73,8 @@ trait MultipleScheduleTrait{
         }
         foreach ($schedules as $key=> $model) { 
             if( TimeOff::find()->where(['provider_id' => $contract? $contract->provider_id: Yii::$app->user->provider->id])
-                     ->andWhere( [ '<=', 'start_time', $eventsDate ] )
-                     ->andWhere( [ '>=', 'end_time', $eventsDate ] )
+                     ->andWhere( [ '<=', 'start_time', $eventsDate." ". $model->start_time ] )
+                     ->andWhere( [ '>=', 'end_time', $eventsDate." ". $model->end_time ] )
                      ->andWhere(['status' => 1])->andWhere( 'approved_at is not null' )
                 ->exists() 
                 )  $event['is_time_off'] = 1;
