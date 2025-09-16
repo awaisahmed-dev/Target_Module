@@ -130,8 +130,8 @@ $this->params['breadcrumbs'][] = $this->title;
                      
                     
 
-                <?php if($modelSchedule["is_exists"] == 1): ?>   
-                    <div class="row <?php if($modelSchedule["is_exists"] == 1) echo "bg-light";?>">
+                <?php if($modelSchedule["is_exists"] == 1 or $modelSchedule["is_time_off"] == 1): ?>   
+                    <div class="row <?php if($modelSchedule["is_exists"] == 1) echo "bg-light"; elseif($modelSchedule["is_time_off"] == 1) echo "bg-gray";      ?>">
                         <div class="col-md-1" style="font-size: 8px;">
                                 <?php echo $key+1 .". "; echo $modelSchedule['schedule']->location->name;?>
                         
