@@ -1121,4 +1121,49 @@ const clientCtx = document.getElementById('clientBreakdownChart')?.getContext('2
                 
             });
         }
+
+        // Service feedback multiple form remove and revert rows
+        if(typeof $('.remove-feedback-entry') !== 'undefined') {
+            $('.remove-feedback-entry').click(function(){
+
+                $(this).parent().parent().find('input').attr('disabled', 'disabled');
+                $(this).parent().parent().addClass('bg-gray')
+                var __id = $(this).data('id');console.log($(this).data('id'));
+                
+                var deletedFeedbacks =  JSON.parse(localStorage.getItem('deletedFeedbacks'));
+                if((deletedFeedbacks) != null) deletedFeedbacks.push($(this).data('id'));
+                else deletedFeedbacks = [$(this).data('id')];
+                localStorage.setItem('deletedFeedbacks', JSON.stringify(deletedFeedbacks));
+
+                $(this).addClass('d-none');
+                $('.re-schedule_'+__id).removeClass('d-none');
+            })
+
+            $('.revert-feedback-entry').click(function(){
+
+                $(this).parent().parent().find('input').removeAttr('disabled');
+                $(this).parent().parent().removeClass('bg-gray')
+                var __id = $(this).data('id'); console.log($(this).data('id'));
+                
+                var deletedFeedbacks =  JSON.parse(localStorage.getItem('deletedFeedbacks'));
+                deletedFeedbacks = $.grep(deletedFeedbacks, function(value) {
+                    return value !== __id; // Return true for elements to keep
+                    });
+                localStorage.setItem('deletedFeedbacks', JSON.stringify(deletedFeedbacks));
+
+                $(this).addClass('d-none');
+                $('.schedule_'+__id).removeClass('d-none');
+                
+            })
+
+            $.each(JSON.parse(localStorage.getItem('deletedFeedbacks')), function(i, e){
+                $('.schedule_'+e).parent().parent().find('input').attr('disabled', 'disabled');
+                $('.schedule_'+e).parent().parent().addClass('bg-gray')
+                $('.schedule_'+e).toggle();
+                $('.re-schedule_'+e).removeClass('d-none');
+                console.log(e);
+                
+            })
+        }
+
     });
