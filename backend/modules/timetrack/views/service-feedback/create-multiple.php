@@ -210,8 +210,8 @@ $this->params['breadcrumbs'][] = $this->title;
                         <?php echo date("m-d-Y, H:i", strtotime($modelsFeedcacks[$key]->time_entry_date)) ?>
                         <?php if($modelSchedule["is_exists"] == 1):?> <i class="fa fa-check text-success"></i>
                             <?php else:?><i class="fa fa-exclamation text-warning"></i>
-                                <?php echo Html::a('<i class="fa fa-times text-danger"></i>',null, ['title'=>'Remove', 'target' => '_blank', 'class' =>'remove-feedback-entry schedule_'.$modelSchedule['schedule']->id, 'data-id' => $modelSchedule['schedule']->id, 'data-date'=>$modelsFeedcacks[$key]->time_entry_date])?>    
-                                <?php echo Html::a('<i class="fa fa-plus text-success"></i>',null, ['title'=>'Revert', 'target' => '_blank', 'class' =>'d-none revert-feedback-entry re-schedule_'.$modelSchedule['schedule']->id, 'data-id' => $modelSchedule['schedule']->id, 'data-date'=>$modelsFeedcacks[$key]->time_entry_date])?>    
+                                <?php echo Html::a('<i class="fa fa-times text-danger"></i>',null, ['title'=>'Remove', 'target' => '_blank', 'style'=>"cursor: pointer;", 'class' =>'remove-feedback-entry schedule_'.$modelSchedule['schedule']->id, 'data-id' => $modelSchedule['schedule']->id, 'data-date'=>$modelsFeedcacks[$key]->time_entry_date])?>    
+                                <?php echo Html::a('<i class="fa fa-plus text-success"></i>',null, ['title'=>'Revert', 'target' => '_blank', 'style'=>"cursor: pointer;", 'class' =>'d-none revert-feedback-entry re-schedule_'.$modelSchedule['schedule']->id, 'data-id' => $modelSchedule['schedule']->id, 'data-date'=>$modelsFeedcacks[$key]->time_entry_date])?>    
                             <?php endif; ?>
                         </div>
                         <div class="col-md-1">
