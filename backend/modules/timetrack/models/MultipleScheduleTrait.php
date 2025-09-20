@@ -113,6 +113,22 @@ trait MultipleScheduleTrait{
                     // $event['timeEntry'] = $timeEntry;
                    
                 }
+
+                // print TimeEntry::find()->where( [ '>=', 'start_time', $event['start'] ] )
+                //             ->andWhere( [ '<=', 'start_time', $event['end'] ] )
+                //             ->andWhere( [ 'provider_id' => $model->provider_id ] )->createCommand()->getRawSql();
+                        $timeEntry = TimeEntry::find()->where( [ '>=', 'start_time', $event['start'] ] )
+                            ->andWhere( [ '<=', 'start_time', $event['end'] ] )
+                            ->andWhere( [ '>', 'status', 0 ] )
+                            ->andWhere( [ 'provider_id' => $model->provider_id,  ] )->one();
+                        if($timeEntry){
+                            $event['is_timeentry_exists'] = 1;
+                            $event['te_duration'] = $timeEntry->duration; 
+                             $event['reason_for_change'] = $timeEntry->reason_for_change;
+                             $event['reason_for_change_label'] = $timeEntry->reasons[$timeEntry->reason_for_change];
+                            
+                        }
+
                 $event['start_date'] = date('Y-m-d', strtotime( $eventsDate));
                 if($existingSchedules == 'ServiceFeedback' && ServiceFeedback::find()->where(['Date(time_entry_date)'=> $event['start_date']])
                             ->exists() ){
@@ -134,7 +150,9 @@ trait MultipleScheduleTrait{
                         $event['follow_up'] = $serviceFeedback->follow_up; $event['no_show_new'] = $serviceFeedback->no_show_new; $event['no_show'] = $serviceFeedback->no_show;
                         $event['borderColor'] = "LimeGreen";
                         $event['url'] = "/time-track/service-feedback/update?id=".$serviceFeedback->id;
+                        
                     }
+                    
                     // $event['timeEntry'] = $timeEntry;
                    
                 }

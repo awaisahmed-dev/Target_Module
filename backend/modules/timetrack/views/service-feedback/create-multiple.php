@@ -99,7 +99,7 @@ $this->params['breadcrumbs'][] = $this->title;
             
             
                     <div class="col-md-1">
-                        <b> Hours </b> 
+                        <b> Sub. Hours </b> 
                     </div>
                     <div class="col-md-1 ">
                         <b> Scheduled Pts. </b> 
@@ -128,7 +128,24 @@ $this->params['breadcrumbs'][] = $this->title;
                 $key = 0;
                 foreach($schedules as $ikey=> $modelSchedule): ?>
                      
-                    
+                <?php if($modelSchedule["is_timeentry_exists"] == 1 and $modelSchedule["te_duration"] == 0): ?>  
+                        <div class="row bg-gray">
+                        <div class="col-md-1" style="font-size: 8px;">
+                                <?php echo $key+1 .". "; echo $modelSchedule['schedule']->location->name;?>
+                        
+                        </div> 
+                        
+                        <div class="col-md-2">      
+                            <?php echo date("m-d-Y, H:i", strtotime($modelSchedule['start'])) ?>
+                        </div>
+                        <div class="col-md-1">
+                                <?php echo $modelSchedule['schedule']->weekday;?>
+                        </div> 
+                        <div class="col-md-1"> <?php echo $modelSchedule['te_duration']?>/<?php echo $modelSchedule['schedule']->hours?></div>
+                        <div class="col-md-5"> <b> ---<?php echo $modelSchedule['reason_for_change_label']?>---</b></div>
+
+                </div>    
+                <?php continue; endif;?>
 
                 <?php if($modelSchedule["is_exists"] == 1 or $modelSchedule["is_time_off"] == 1): ?>   
                     <div class="row <?php if($modelSchedule["is_exists"] == 1) echo "bg-light"; elseif($modelSchedule["is_time_off"] == 1) echo "bg-gray";      ?>">
@@ -201,7 +218,8 @@ $this->params['breadcrumbs'][] = $this->title;
                             <?php echo $modelSchedule['schedule']->weekday;?>
                         </div> 
                               
-                        <div class="col-md-1"> <?php $modelsFeedcacks[$key]->duration = $modelSchedule['schedule']->hours; echo  $form->field($modelsFeedcacks[$key], "[{$key}]duration")->textInput(['maxlength' => true, 'placeholder' => 'Hours'])->label(false)?></div>
+                        <div class="col-md-1"> <?php $modelsFeedcacks[$key]->duration =  $modelSchedule['te_duration']?? $modelSchedule['schedule']->hours; echo  $form->field($modelsFeedcacks[$key], "[{$key}]duration")->textInput(['maxlength' => true, 'placeholder' => 'Hours'])->label(false)?>
+                        <small class="form-text text-muted">Scheduled: <?php echo $modelSchedule['schedule']->hours;?> Hours</small></div>
                         <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]scheduled_patients")->textInput(['maxlength' => true, 'placeholder' => 'Sch: Pts.'])->label(false)?></div>
                         <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]new_patients")->textInput(['maxlength' => true, 'placeholder' => 'New Pts.'])->label(false)?></div>
                         <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]follow_up")->textInput(['maxlength' => true, 'placeholder' => 'Follow up'])->label(false)?></div>
