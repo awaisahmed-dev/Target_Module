@@ -1131,8 +1131,8 @@ const clientCtx = document.getElementById('clientBreakdownChart')?.getContext('2
                 var __id = $(this).data('id');console.log($(this).data('id'));
                 
                 var deletedFeedbacks =  JSON.parse(localStorage.getItem('deletedFeedbacks'));
-                if(deletedFeedbacks!= null && typeof(deletedFeedbacks[parseInt($('#schedule_month').val())]) != undefined) deletedFeedbacks[parseInt($('#schedule_month').val())].push([$(this).data('id'), $(this).data('date')]);
-                else { deletedFeedbacks = []; deletedFeedbacks[parseInt($('#schedule_month').val())] = []; deletedFeedbacks[parseInt($('#schedule_month').val())][0] = [__id, $(this).data('date')] ;}//[$(this).data('id')];
+                if(deletedFeedbacks!= null && (deletedFeedbacks[parseInt($('#schedule_month').val())])!=null && typeof(deletedFeedbacks[parseInt($('#schedule_month').val())]) != undefined) deletedFeedbacks[parseInt($('#schedule_month').val())].push([$(this).data('id'), $(this).data('date')]);
+                else {  if(deletedFeedbacks== null) deletedFeedbacks = []; deletedFeedbacks[parseInt($('#schedule_month').val())] = []; deletedFeedbacks[parseInt($('#schedule_month').val())][0] = [__id, $(this).data('date')] ;}//[$(this).data('id')];
                 localStorage.setItem('deletedFeedbacks', JSON.stringify(deletedFeedbacks));
 
                 $(this).addClass('d-none');
