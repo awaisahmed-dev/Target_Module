@@ -67,7 +67,7 @@ class Schedule extends \yii\db\ActiveRecord
 
              [['start_time', 'end_time'],'validateOverlap'],
 
-            [['service_id', 'location_id', 'organization_id', 'provider_id', 'client_id', 'contract_id', 'max_hours_allowed', 'schedule_type', 'follow_contract_dates', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['service_id', 'location_id', 'organization_id', 'provider_id', 'client_id', 'contract_id', 'max_hours_allowed', 'schedule_type', 'recurrence_interval', 'follow_contract_dates', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['date', 'expiry_date', 'day_of_week', 'start_date', 'end_date'], 'safe'],
             [['details', 'instructions'], 'string'],
             [['title'], 'string', 'max' => 255],
@@ -183,6 +183,7 @@ class Schedule extends \yii\db\ActiveRecord
      * Return the difference in hours between start and end time of this time entry
      *  */ 
     public function getHours() { $hours = round((strtotime($this->end_time) - strtotime($this->start_time))/60/60,2);return  $hours > 0? $hours: "N/A"; }
+    public static function getRepeat() { return [0=>'Day', 1=>'Week', 2=>'Month', 3=>'Year']; }
 
 
     /**

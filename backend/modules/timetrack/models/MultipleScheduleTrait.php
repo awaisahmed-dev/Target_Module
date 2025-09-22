@@ -6,6 +6,8 @@ use backend\modules\timetrack\models\Contract;
 use backend\modules\timetrack\models\Schedule;
 use backend\modules\timetrack\models\TimeEntry;
 use backend\modules\timetrack\models\TimeOff;
+use \DateTime;
+use \DateInterval;
 
 trait MultipleScheduleTrait{
 
@@ -26,12 +28,14 @@ trait MultipleScheduleTrait{
         
         if(strtotime($startDay) > time()) return []; // to restrict future time entries
         $thisSchedules = [];
+        
+        $this->loadRecurringEvents(  $startDay, $endDay);
         //for loop through startdate and enddate to get all the days in between
         for($start = new \DateTime($startDay); $start <= new \DateTime($endDay); $start->modify('+1 day')){
            
               if(strtotime($start->format('Y-m-d')) > time()) return [];// to limit the recorder to not load future time entries
               $this->loadTodayEvents( $start->format('Y-m-d'), $endDay, $existingSchedules); 
-             
+              
             
         }
     }
@@ -161,6 +165,33 @@ trait MultipleScheduleTrait{
             }
         }
 
+    }
+
+    public function loadRecurringEvents($startDay, $endDay = null){
+
+        if(Yii::$app->user->role == 'provider') $providerId =  Yii::$app->user->provider->id;
+        if(Yii::$app->request->get('ScheduleSearch')['provider_id']) $providerId = Yii::$app->request->get('ScheduleSearch')['provider_id'];
+        $recurringData = Schedule::find()->andFilterwhere(['provider_id' => $providerId ])->andWhere(['status' => 1])
+        ->andWhere( 'date is not null and schedule_type is not null and recurrence_interval is not null' )
+        ->limit(100)->orderBy(['date' => SORT_DESC])->all();
+        // print Schedule::find()->andFilterwhere(['provider_id' => $providerId ])->andWhere(['status' => 1])->andWhere( 'date is not null' )
+        // ->createCommand()->getRawSql();
+        foreach($recurringData as $rschedule){
+
+            $date = new DateTime($rschedule->date);
+            $until = $rschedule->follow_contract_dates = 1 ? new DateTime($rschedule->contract->end_date) : new DateTime($rschedule->expiry_date);
+            $interval = new DateInterval('P'.($rschedule->recurrence_interval+1).'W'); // new DateInterval('P' . $row->interval . 'W');
+            //print "<br />foreach:";print $until->format('Y-m-d H:i:s');
+            while ($date <= $until && $date <= new DateTime($endDay)) {//print "\n am in while ".$rschedule->id.">>".$date->format('Y-m-d H:i:s')." < ".Yii::$app->request->get('end');
+                if ($date >= new DateTime($startDay) && $date->format('Y-m-d') != $rschedule->date) {
+                   $this->thisSchedules[] = ['title' =>"Recurring Event: ".$rschedule->title, 'color' => 'purple', 'schedule'=>$rschedule, 
+                   'start'=>$date->format('Y-m-d').'T'.($rschedule->start_time), 'end'=>$date->format('Y-m-d').'T'.($rschedule->end_time), 'url' => "/time-track/time-off/update?id=".$rschedule->id]; 
+                }
+                $date->add($interval); //print $date->format('Y-m-d H:i:s');
+            }
+                
+        }
+        
     }
 
     public function generateTitle($model){
