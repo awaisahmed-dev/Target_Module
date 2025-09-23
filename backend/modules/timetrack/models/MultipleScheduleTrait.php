@@ -76,6 +76,7 @@ trait MultipleScheduleTrait{
             
         }
         foreach ($schedules as $key=> $model) { 
+             if($model->recurrence_interval > 0 ) continue; // skip recurrence events as processed separately
             if( TimeOff::find()->where(['provider_id' => $contract? $contract->provider_id: Yii::$app->user->provider->id])
                      ->andWhere( [ '<=', 'start_time', $eventsDate." ". $model->start_time ] )
                      ->andWhere( [ '>=', 'end_time', $eventsDate." ". $model->end_time ] )
@@ -183,9 +184,9 @@ trait MultipleScheduleTrait{
             $interval = new DateInterval('P'.($rschedule->recurrence_interval+1).'W'); // new DateInterval('P' . $row->interval . 'W');
             //print "<br />foreach:";print $until->format('Y-m-d H:i:s');
             while ($date <= $until && $date <= new DateTime($endDay)) {//print "\n am in while ".$rschedule->id.">>".$date->format('Y-m-d H:i:s')." < ".Yii::$app->request->get('end');
-                if ($date >= new DateTime($startDay) && $date->format('Y-m-d') != $rschedule->date) {
-                   $this->thisSchedules[] = ['title' =>"Recurring Event: ".$rschedule->title, 'color' => 'purple', 'schedule'=>$rschedule, 
-                   'start'=>$date->format('Y-m-d').'T'.($rschedule->start_time), 'end'=>$date->format('Y-m-d').'T'.($rschedule->end_time), 'url' => "/time-track/time-off/update?id=".$rschedule->id]; 
+                if ($date >= new DateTime($startDay) ) {
+                   $this->thisSchedules[] = ['title' =>"Recurring Event: ".$rschedule->title, 'id'=>$rschedule->id, 'color' => 'purple', 'schedule'=>$rschedule, 
+                   'start'=>$date->format('Y-m-d').'T'.($rschedule->start_time), 'end'=>$date->format('Y-m-d').'T'.($rschedule->end_time), 'url' => "/time-track/schedule/update?id=".$rschedule->id]; 
                 }
                 $date->add($interval); //print $date->format('Y-m-d H:i:s');
             }

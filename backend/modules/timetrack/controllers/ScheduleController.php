@@ -202,7 +202,7 @@ class ScheduleController extends Controller
 
       
         foreach ($dataProvider->models as $key=> $model) {  $event['is_time_off'] = 0;
-            
+            if($model->recurrence_interval > 0 ) continue; // skip recurrence events as processed separately
             if( TimeOff::find()->where(['provider_id' => Yii::$app->request->get('ScheduleSearch')['provider_id'] ])
                      ->andWhere( [ '<=', 'start_time', $eventsDate." ". $model->start_time ] )
                      ->andWhere( [ '>=', 'end_time', $eventsDate." ". $model->end_time ] )
@@ -296,7 +296,7 @@ class ScheduleController extends Controller
 
         if(Yii::$app->user->role == 'provider') $providerId =  Yii::$app->user->provider->id;
         if(Yii::$app->request->get('ScheduleSearch')['provider_id']) $providerId = Yii::$app->request->get('ScheduleSearch')['provider_id'];
-        $recurringData = Schedule::find()->andFilterwhere(['provider_id' => $providerId ])->andWhere(['status' => 1])->andWhere( 'date is not null' )
+        $recurringData = Schedule::find()->andFilterwhere(['provider_id' => $providerId ])->andWhere(['status' => 1])->andWhere( 'date is not null and schedule_type is not null and recurrence_interval is not null' )
         ->limit(6)->orderBy(['date' => SORT_DESC])->all();
         // print Schedule::find()->andFilterwhere(['provider_id' => $providerId ])->andWhere(['status' => 1])->andWhere( 'date is not null' )
         // ->createCommand()->getRawSql();
@@ -307,9 +307,9 @@ class ScheduleController extends Controller
             $interval = new DateInterval('P'.($rschedule->recurrence_interval+1).'W'); // new DateInterval('P' . $row->interval . 'W');
             // print "<br />foreach:";print $until->format('Y-m-d H:i:s');
             while ($date <= $until && $date <= new DateTime(Yii::$app->request->get('end'))) {//print "\n am in while ".$rschedule->id.">>".$date->format('Y-m-d H:i:s')." < ".Yii::$app->request->get('end');
-                if ($date >= new DateTime($startDay) && $date->format('Y-m-d') != $rschedule->date) {
-                   $this->events[] = ['title' =>"Recurring Event: ".$rschedule->title, 'color' => 'purple', 
-                   'start'=>$date->format('Y-m-d').'T'.($rschedule->start_time), 'end'=>$date->format('Y-m-d').'T'.($rschedule->end_time), 'url' => "/time-track/time-off/update?id=".$rschedule->id]; 
+                if ($date >= new DateTime($startDay) ) {
+                   $this->events[] = ['title' =>"Recurring Event: ".$rschedule->title, 'id'=>$rschedule->id, 'color' => 'purple', 
+                   'start'=>$date->format('Y-m-d').'T'.($rschedule->start_time), 'end'=>$date->format('Y-m-d').'T'.($rschedule->end_time), 'url' => "/time-track/schedule/update?id=".$rschedule->id]; 
                 }
                 $date->add($interval); //print $date->format('Y-m-d H:i:s');
             }
