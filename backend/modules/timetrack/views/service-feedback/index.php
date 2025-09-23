@@ -22,11 +22,15 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="service-feedback-index">
     <div class="card">
         <div class="card-header"> 
-            <div class="ml-2 mr-2 float-right"><?php echo Html::a('Reports', ['/dashboard/progress-feedback-reports'], ['class' => 'btn btn-primary']) ?>
+            <div class="ml-2 mr-2 float-right">
+                <?php echo Html::a('Reports', ['/dashboard/progress-feedback-reports'], ['class' => 'btn btn-primary']) ?>
+                <a href="null"class="float-right ml-2 mr-2 grid-print btn btn-primary" data= '<?php echo GuzzleHttp\json_encode(array('grid_name'=>'service-feedback-grid', 'hide_col' => '19, 18, 17, 16, 15', 'printType'=>'all', 
+                    'sub_title'=>'Service Feedback List','logo_image' => Yii::$app->user->organization->id, 'main_title' => Yii::$app->user->organization->title)) ?>' ><i class="fa fa-print"></i> Print</a>
             </div>
             <div class="ml-2 mr-2 float-right">
             <?=  webvimark\extensions\GridPageSize\GridPageSize::widget([        'pjaxId'=>'progress-feedback-grid-pjax', 'class'=>'float-right']) ?>
             </div>  
+            
         <?php if (!in_array(Yii::$app->user->role, ["provider", "finance-manager","client"])): ?>
 
             <?php echo GhostHtml::a('Create Service Feedback', ['create'], ['class' => 'btn btn-success']) ?>
