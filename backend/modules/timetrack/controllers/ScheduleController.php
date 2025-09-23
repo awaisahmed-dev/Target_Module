@@ -12,6 +12,8 @@ use backend\modules\timetrack\models\Client;
 use backend\modules\timetrack\models\Provider;
 use backend\modules\timetrack\models\Contract;
 use backend\modules\timetrack\models\search\ScheduleSearch;
+use \DateTime;
+use \DateInterval;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
@@ -187,6 +189,7 @@ class ScheduleController extends Controller
         } //die;
         
         $this->loadRecentTimeOffs( $startDay);
+        $this->loadRecurringEvents( $startDay);
         return $this->events;
     }
 
@@ -199,7 +202,7 @@ class ScheduleController extends Controller
 
       
         foreach ($dataProvider->models as $key=> $model) {  $event['is_time_off'] = 0;
-            
+            if($model->recurrence_interval > 0 ) continue; // skip recurrence events as processed separately
             if( TimeOff::find()->where(['provider_id' => Yii::$app->request->get('ScheduleSearch')['provider_id'] ])
                      ->andWhere( [ '<=', 'start_time', $eventsDate." ". $model->start_time ] )
                      ->andWhere( [ '>=', 'end_time', $eventsDate." ". $model->end_time ] )
@@ -286,6 +289,31 @@ class ScheduleController extends Controller
         ->limit(100)->all();
         foreach($timeOffData as $timeOff){
                 $this->events[] = ['title' =>"Time Off from: ".$timeOff->provider->title, 'color' => 'grey', 'start'=>substr($timeOff->start_time,0,10), 'end'=>($timeOff->end_time), 'url' => "/time-track/time-off/update?id=".$timeOff->id]; 
+        }
+        
+    }
+    public function loadRecurringEvents($startDay, $endDay = null){
+
+        if(Yii::$app->user->role == 'provider') $providerId =  Yii::$app->user->provider->id;
+        if(Yii::$app->request->get('ScheduleSearch')['provider_id']) $providerId = Yii::$app->request->get('ScheduleSearch')['provider_id'];
+        $recurringData = Schedule::find()->andFilterwhere(['provider_id' => $providerId ])->andWhere(['status' => 1])->andWhere( 'date is not null and schedule_type is not null and recurrence_interval is not null' )
+        ->limit(6)->orderBy(['date' => SORT_DESC])->all();
+        // print Schedule::find()->andFilterwhere(['provider_id' => $providerId ])->andWhere(['status' => 1])->andWhere( 'date is not null' )
+        // ->createCommand()->getRawSql();
+        foreach($recurringData as $rschedule){
+
+            $date = new DateTime($rschedule->date);
+            $until = $rschedule->follow_contract_dates = 1 ? new DateTime($rschedule->contract->end_date) : new DateTime($rschedule->expiry_date);
+            $interval = new DateInterval('P'.($rschedule->recurrence_interval+1).'W'); // new DateInterval('P' . $row->interval . 'W');
+            // print "<br />foreach:";print $until->format('Y-m-d H:i:s');
+            while ($date <= $until && $date <= new DateTime(Yii::$app->request->get('end'))) {//print "\n am in while ".$rschedule->id.">>".$date->format('Y-m-d H:i:s')." < ".Yii::$app->request->get('end');
+                if ($date >= new DateTime($startDay) ) {
+                   $this->events[] = ['title' =>"Recurring Event: ".$rschedule->title, 'id'=>$rschedule->id, 'color' => 'purple', 
+                   'start'=>$date->format('Y-m-d').'T'.($rschedule->start_time), 'end'=>$date->format('Y-m-d').'T'.($rschedule->end_time), 'url' => "/time-track/schedule/update?id=".$rschedule->id]; 
+                }
+                $date->add($interval); //print $date->format('Y-m-d H:i:s');
+            }
+                
         }
         
     }
