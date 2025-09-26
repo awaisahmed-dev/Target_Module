@@ -201,6 +201,8 @@ class Schedule extends \yii\db\ActiveRecord
                 ['>', 'end_time', $this->start_time],
             ])
             ->andWhere(['day_of_week' => $this->day_of_week])
+            ->andWhere(['follow_contract_dates' => 1])
+            ->andWhere('recurrence_interval is null')
             ->andWhere(['contract_id' => $this->contract_id])->andWhere([ '!=', 'status', Schedule::STATUS_INACTIVE]);
 
             if (!$this->isNewRecord) {
