@@ -198,7 +198,7 @@ $startOfLastMonth = date('Y-m-01 00:00:00', strtotime('first day of last month')
 $endOfLastMonth = date('Y-m-t 23:59:59', strtotime('last day of last month'));
 $_provider_id = Yii::$app->user->provider->id;
 $pendingTimesheetsCount = TimeEntry::find()
-    ->where(['is_approved' => 0])
+    ->where(['status' => 1])
     ->andWhere(['between', 'start_time', $startOfLastMonth, $endOfLastMonth])
     ->andFilterWhere(['provider_id' => $_provider_id])
     ->count();
@@ -324,7 +324,7 @@ $credentials = (new \yii\db\Query())
     ])
     ->from(['c' => 'credentials'])
     ->leftJoin(['p' => 'provider'], 'c.provider_id = p.id')
-    ->where(['c.organization_id' => 15]) // Specify which table's organization_id
+    ->where(['c.organization_id' => \Yii::$app->user->identity->organization_id]) // Specify which table's organization_id
     ->all();
 
 foreach ($credentials as $credential) {
