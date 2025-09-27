@@ -224,11 +224,12 @@ public function getSupervisor()
     //     return $profile ? $profile->cell_number : 'Not Available';
     // }
     public function getDuePaymentsAmount()
-    {
+    {   $lastMonth = ( date('m', strtotime('-1 month') ) );        $monthYear = ( date('Y', strtotime('-1 month') ) );
         //return $this->activeHours*$this->provider_fee;
         return $this->getNewTimeEntries()
         ->where(['provider_id' => $this->id])
         ->andWhere(['status' => 5, 'is_locked'=>0])
+        ->andWhere(['Month(start_time)' => $lastMonth, 'Year(start_time)' => $monthYear])// Added to filter only last month
         ->sum('total_fee+addon_sum')
         // ->sum('((UNIX_TIMESTAMP(end_time)-UNIX_TIMESTAMP(start_time))/3600)*provider_fee')
         ;
