@@ -325,7 +325,7 @@ $credentials = (new \yii\db\Query())
     ->from(['c' => 'credentials'])
     ->leftJoin(['p' => 'provider'], 'c.provider_id = p.id')
     ->where(['c.organization_id' => \Yii::$app->user->identity->organization_id]) // Specify which table's organization_id
-    ->all();
+    ->orderBy(['c.medical_license_expiration_date' => SORT_ASC])->all();
 
 foreach ($credentials as $credential) {
     $expiryDate = date('Y-m-d', strtotime($credential['medical_license_expiration_date']));
