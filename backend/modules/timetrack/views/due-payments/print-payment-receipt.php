@@ -122,7 +122,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             <td>Add-ons</td>
                             <td>Total</td>
                         </tr>           
-                    <?php foreach($model->getTimeEntries()->orderBy('start_time')->all() as $entry):?>
+                    <?php foreach($model->getTimeEntries()->andWhere('duration > 0' )->orderBy('start_time')->all() as $entry):?>
                         <tr>
                             <?php $ascheduleTotal +=floatval($entry->hours) ?><?php $abilledTotal +=floatval($entry->schedule->hours) ?>
                             <?php $addonTotal += floatval($entry->addon_sum) ?><?php $apatientTotal += floatval($entry->count) ?><?php $ainitail += floatval($entry->initial_count) ?>
