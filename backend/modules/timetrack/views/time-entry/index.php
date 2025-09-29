@@ -258,6 +258,11 @@ $this->params['breadcrumbs'][] = $this->title;
 
                     
                     ],
+                    [
+                        'attribute' => 'in_person',
+                        'label' => 'In Person',
+                        'value' => function($model) { return $model->in_person ? 'Yes' : 'No'; },
+                    ],
                 ],
             ]); ?>
         </div>
