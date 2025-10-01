@@ -164,7 +164,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     <?php endif;?>
                     
                 <?php if($modelSchedule["is_exists"] == 1 or $modelSchedule["is_time_off"] == 1 ):?>        
-                    <div class="row <?php if($modelSchedule["is_exists"] == 1):?> bg-success <?php elseif($modelSchedule["is_time_off"] == 1): ?> bg-gray<?php endif;?>" >
+                    <div class="row <?php if($modelSchedule["is_exists"] == 1 and $modelSchedule["color"] != 'grey') :?> bg-success <?php elseif($modelSchedule["is_time_off"] == 1 or $modelSchedule["color"] == 'grey'): ?> bg-gray<?php endif;?>" >
                         <div class="col-md-2">
                                 <?php  echo $modelSchedule['schedule']->location->name;?>
                         
@@ -221,7 +221,8 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <div class="col-md-1"> <?php echo  $form->field($modelsEntries[$key], "[{$key}]count")->textInput(['maxlength' => true])->label(false)?></div>
                             <?php endif;?>
                             <div class="col-md-2">
-                                <?php echo $form->field($modelsEntries[$key], "[{$key}]reason_for_change")->dropDownList($modelsEntries[$key]->reasons, ['prompt' => 'Select Reason'])->label(false) ?>
+                                <?php echo $form->field($modelsEntries[$key], "[{$key}]reason_for_change")->dropDownList($modelsEntries[$key]->reasons, ['prompt' => 'Select Reason', 'class'=>'reason-dd form-control'])->label(false) ?>
+                                <div class="d-none details-box"><?php echo $form->field($modelsEntries[$key], "[{$key}]details")->textarea(['placeholder' => 'Provide Details', 'class'=>'form-control', 'maxlength' => true])->label(false) ?></div>
                             </div>
                             <div class="col-md-2">
                             <?php if($modelSchedule["is_exists"] == 1): echo ($modelsEntries[$key]->in_person == 1)? "<i class='fa fa-check text-success'></i>" : "<i class='fa fa-exclamation'></i>";

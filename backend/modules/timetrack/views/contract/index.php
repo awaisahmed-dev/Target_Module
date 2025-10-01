@@ -53,12 +53,12 @@ $this->params['breadcrumbs'][] = $this->title;
                     'id',
                     // 'organization_id',
                     ['attribute' => 'service_id', 'value' => function($model) { return $model->service->name; }
-                    ,'filter' => ArrayHelper::map(Service::find()->all(), 'id', 'name'),],
+                    ,'filter' => ArrayHelper::map(Service::find()->active()->all(), 'id', 'name'),],
                     ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'visible'=> Yii::$app->user->role != "client" and Yii::$app->user->role != "provider",
-                    'filter' => ArrayHelper::map(Client::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'),
+                    'filter' => ArrayHelper::map(Client::find()->orderBy(['title' => SORT_ASC])->active()->all(), 'id', 'title'),
                     ],
                     ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }, 'visible'=> Yii::$app->user->role != "provider" and Yii::$app->user->role != "client",
-                    'filter' => ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'),],
+                    'filter' => ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->active()->all(), 'id', 'title'),],
                     'title',
                     
                     // 'details:ntext',

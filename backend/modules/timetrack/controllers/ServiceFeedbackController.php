@@ -24,7 +24,7 @@ class ServiceFeedbackController extends AdminDefaultController
 {
     use MultipleScheduleTrait;
     public $thisSchedules;
-    public $freeAccessActions = ['create-multiple', 'report', 'grid-page-size'];
+    // public $freeAccessActions = ['create-multiple', 'report', 'grid-page-size'];
 
     /** @inheritdoc */
     public function behaviors()
@@ -86,7 +86,7 @@ class ServiceFeedbackController extends AdminDefaultController
         $model = new ServiceFeedback();
 
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
-            return $this->redirect(['create', 'id' => $model->id]);
+            return $this->redirect(['view', 'id' => $model->id]);
         }
         return $this->render('create', [
             'model' => $model,
@@ -111,7 +111,7 @@ class ServiceFeedbackController extends AdminDefaultController
                 try {
                     $successCount = 0;
                     foreach ($modelsFeedcacks as $key => $thisModel) {
-                        if ($thisModel->scheduled_patients > 0 && $thisModel->follow_up > 0) {
+                        if ($thisModel->scheduled_patients > 0 or $thisModel->new_patients > 0 ) { // removed && $thisModel->follow_up > 0 as requested by business
                             $successCount++;
                             if (!($flag = $thisModel->save(false))) {
                                 $transaction->rollBack();

@@ -11,7 +11,7 @@ use backend\modules\timetrack\models\PaymentCalculation;
 class PaymentInvoiceReviewController extends \yii\web\Controller
 {
     use PaymentCalculation;
-    public $freeAccess = true;
+    // public $freeAccess = true;
     public function actionIndex($process = NULL)
     {
         $searchModel = new ProviderSearch();

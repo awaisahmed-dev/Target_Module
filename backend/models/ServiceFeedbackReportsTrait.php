@@ -16,7 +16,7 @@ trait ServiceFeedbackReportsTrait{
             ->where([ 'status' => 1])
              ->andWhere('provider_id IS NOT NULL and provider_id != "" and duration IS NOT NULL and duration != 0') 
              ->andWhere('location_id IS NOT NULL and location_id != "" and duration IS NOT NULL and duration != 0') 
-            ->andFilterWhere(['provider_id'=> Yii::$app->request->get('selectedProvider')])
+            ->andFilterWhere(['provider_id'=> Yii::$app->request->post('selectedProvider')?Yii::$app->request->post('selectedProvider'):Yii::$app->request->get('selectedProvider')])
             ->andFilterWhere(['location_id'=> Yii::$app->request->get('selectedLocation')])
             ->andFilterWhere(['in', 'location_id', $this->getSelectedClinic() ])
             ->andFilterWhere(['quarter(time_entry_date)'=> $quarter])
@@ -32,9 +32,11 @@ trait ServiceFeedbackReportsTrait{
         ->where(['year(time_entry_date)' => $year,  'status' => 1])
          ->andWhere('provider_id IS NOT NULL and provider_id != "" and duration IS NOT NULL and duration != 0') 
          ->andWhere('location_id IS NOT NULL and location_id != "" and duration IS NOT NULL and duration != 0') 
-        ->andFilterWhere(['month(time_entry_date)'=> $month])
-        ->andFilterWhere(['quarter(time_entry_date)'=> $quarter])
-        ->andFilterWhere(['provider_id'=> Yii::$app->request->get('selectedProvider')])
+        // ->andFilterWhere(['month(time_entry_date)'=> $month])
+        ->andFilterWhere(['in', 'month(time_entry_date)', $month])
+        // ->andFilterWhere(['quarter(time_entry_date)'=> $quarter])
+        ->andFilterWhere([ 'in', 'quarter(time_entry_dsate)', $quarter])
+        ->andFilterWhere(['provider_id'=> Yii::$app->request->post('selectedProvider')?Yii::$app->request->post('selectedProvider'):Yii::$app->request->get('selectedProvider')])
         ->andFilterWhere(['location_id'=> Yii::$app->request->get('selectedLocation')])
         ->andFilterWhere(['in', 'location_id', $this->getSelectedClinic() ])
         ->groupBy($groupBy)
@@ -42,20 +44,22 @@ trait ServiceFeedbackReportsTrait{
         ->all();
     }
 
-    public function getMonthlyReportSUM($year, $month , $provider_id = null, $location_id = null, $quarter = null){
+    public function getMonthlyReportSUM($year, $month , $provider_id = null, $location_id = null, $quarter = null){ 
             // if(!$year || !$month) return [];
             $lastMonthSum = ServiceFeedback::find()
             ->select(' SUM(duration) hours, SUM(scheduled_patients) scheduled, SUM(new_patients) new, SUM(follow_up) follow_up, SUM(no_show_new) no_show_new, SUM(no_show) no_show, SUM(canceled_patients) canceled')
             ->where(['year(time_entry_date)' => $year,  'status' => 1])
-            ->andFilterWhere(['month(time_entry_date)'=> $month])
-            ->andFilterWhere(['quarter(time_entry_date)' => $quarter])
-            ->andFilterWhere(['provider_id'=> Yii::$app->request->get('selectedProvider')])
+            // ->andFilterWhere(['month(time_entry_date)'=> $month])
+            ->andFilterWhere(['in', 'month(time_entry_date)', $month])
+            // ->andFilterWhere(['quarter(time_entry_date)'=> $quarter])
+        ->andFilterWhere([ 'in', 'quarter(time_entry_date)', Yii::$app->request->post('_quarter')])
+            ->andFilterWhere(['provider_id'=> Yii::$app->request->post('selectedProvider')?Yii::$app->request->post('selectedProvider'):Yii::$app->request->get('selectedProvider')])
             ->andFilterWhere(['location_id'=> Yii::$app->request->get('selectedLocation')])
             ->andFilterWhere(['in', 'location_id', $this->getSelectedClinic() ])
             ->asArray()
             ->all();
 
-            if($month){$lm = $month-1;
+            if($month){$lm = $month[0]-1;
             $priorM= $lm >0 ?$lm: 01; $priorY= date('Y', strtotime("-$lm month") );}
             $priorMonthSum  = ServiceFeedback::find()
             ->select(' SUM(duration) hours, SUM(scheduled_patients) scheduled, SUM(new_patients) new, SUM(follow_up) follow_up, SUM(no_show_new) no_show_new, SUM(no_show) no_show, SUM(canceled_patients) canceled')
@@ -63,7 +67,7 @@ trait ServiceFeedbackReportsTrait{
             ->andFilterWhere(['month(time_entry_date)'=> $priorM])
         //    ->andFilterWhere(['month(time_entry_date)'=> $month])
             // ->andFilterWhere(['quarter(time_entry_date)' => $quarter])
-            ->andFilterWhere(['provider_id'=> Yii::$app->request->get('selectedProvider')])
+            ->andFilterWhere(['provider_id'=> Yii::$app->request->post('selectedProvider')?Yii::$app->request->post('selectedProvider'):Yii::$app->request->get('selectedProvider')])
             ->andFilterWhere(['location_id'=> Yii::$app->request->get('selectedLocation')])
             ->andFilterWhere(['in', 'location_id', $this->getSelectedClinic() ])
             ->asArray()
@@ -80,7 +84,8 @@ trait ServiceFeedbackReportsTrait{
             ->select(' MONTH(time_entry_date) stat_month, Year(time_entry_date) stat_year, COUNT(DISTINCT(provider_id)) active_provider, COUNT(DISTINCT(location_id)) active_location, SUM(duration) hours, SUM(scheduled_patients) scheduled, SUM(new_patients) new, SUM(follow_up) follow_up, SUM(no_show_new) no_show_new, SUM(no_show) no_show, SUM(canceled_patients) canceled')
             // ->andFilterWhere(['year(time_entry_date)' => $year, 'month(time_entry_date)' => $month, 'service_feedback.status' => 1])
             ->andWhere('provider_id IS NOT NULL and provider_id != "" and duration IS NOT NULL and duration != 0')
-            ->andFilterWhere(['month(time_entry_date)'=> $month])
+            // ->andFilterWhere(['month(time_entry_date)'=> $month])
+            ->andFilterWhere(['in', 'month(time_entry_date)', $month])
             ->andFilterWhere(['quarter(time_entry_date)' => $quarter])
             ->andFilterWhere(['provider_id'=> $provider_id])
             ->andFilterWhere(['location_id'=> $location_id])
@@ -94,8 +99,9 @@ trait ServiceFeedbackReportsTrait{
             ->select(' title, provider_id, SUM(duration) hours, SUM(scheduled_patients) scheduled, SUM(new_patients) new, SUM(follow_up) follow_up, SUM(no_show_new) no_show_new, SUM(no_show) no_show, SUM(canceled_patients) canceled')
             ->where(['provider.status' => 1, 'service_feedback.status' => 1]) 
             ->andFilterWhere(['year(time_entry_date)' => $year])
-            ->andFilterWhere(['month(time_entry_date)'=> $month])
-            ->andFilterWhere(['quarter(time_entry_date)' => $quarter])
+            // ->andFilterWhere(['month(time_entry_date)'=> $month])
+            ->andFilterWhere(['in', 'month(time_entry_date)', $month])
+            ->andFilterWhere(['in', 'quarter(time_entry_date)', $quarter])
             ->andFilterWhere(['location_id'=> $location_id])
             ->andFilterWhere(['in', 'location_id', $this->getSelectedClinic() ])
             ->andFilterWhere(['provider_id'=> $provider_id])
@@ -111,7 +117,8 @@ trait ServiceFeedbackReportsTrait{
          return ServiceFeedback::find()
             ->select(' name, location_id, SUM(duration) hours, SUM(scheduled_patients) scheduled, SUM(new_patients) new, SUM(follow_up) follow_up, SUM(no_show_new) no_show_new, SUM(no_show) no_show, SUM(canceled_patients) canceled')
             ->where(['location.status' => 1,]) 
-            ->andFilterWhere(['year(time_entry_date)' => $year, 'month(time_entry_date)' => $month, 'service_feedback.status' => 1])
+            ->andFilterWhere(['year(time_entry_date)' => $year,'service_feedback.status' => 1])
+            ->andFilterWhere(['in', 'month(time_entry_date)', $month])
             ->andFilterWhere(['quarter(time_entry_date)' => $quarter])
             ->andFilterWhere(['provider_id'=> $provider_id])
             ->andFilterWhere(['location_id'=> $location_id])
@@ -128,10 +135,10 @@ trait ServiceFeedbackReportsTrait{
         if($_month && $_year){
             $currentM= $_month; $currentY= $_year;
             $lastMonthlReport = $this->getMonthlyReport($currentY, $currentM, $groupBy);
-           $lm = $_month-1;
+            $lm = $_month[0]-1;
             $priorM= $lm >0 ?$lm: 01; $priorY= date('Y', strtotime("-$lm month") );
             $priorMonthReport = $this->getMonthlyReport($priorY, $priorM, $groupBy);
-            $priorMonthReport[0]['hours']; 
+            $priorMonthReport[2]['hours']; 
         }else{  $_year =(Yii::$app->request->get('_year')? Yii::$app->request->get('_year'):date('Y'));
              $lastMonthlReport = $this->getMonthlyReport($_year, null, $groupBy, quarter: $quarter);
         //      $m= 0; $lm = $m-1;
@@ -146,8 +153,8 @@ trait ServiceFeedbackReportsTrait{
         }
         foreach($lastMonthlReport as $key => $value){
                                       
-             $lastMonthlReport[$key]['hours'] =$priorMonthReport[$key]['hours'] <= 0 ? round($value['hours']) : $value['hours']." ". $this->setArrow($value, $priorMonthReport[$key]);
-             $lastMonthlReport[$key]['scheduled'] =$priorMonthReport[$key]['scheduled'] <= 0 ? round($value['scheduled']) : $value['scheduled']." ". $this->setArrow($value, $priorMonthReport[$key], 'scheduled');
+             $lastMonthlReport[$key]['hours'] =$priorMonthReport[$key]['hours'] <= 0 ? round($value['hours']) : $value['hours'].$this->setArrow($value, $this->getProviderReport($priorMonthReport, $lastMonthlReport[$key]['provider_id']));
+             $lastMonthlReport[$key]['scheduled'] =$priorMonthReport[$key]['scheduled'] <= 0 ? round($value['scheduled']) : $value['scheduled']." ". $this->setArrow($value, $this->getProviderReport($priorMonthReport, $lastMonthlReport[$key]['provider_id']), 'scheduled');
              $lastMonthlReport[$key]['current_hours'] = $value['hours'];
         }
          
@@ -187,9 +194,10 @@ trait ServiceFeedbackReportsTrait{
         ->where(['year(time_entry_date)' => $year,  'service_feedback.status' => 1])
          ->andWhere('provider_id IS NOT NULL and provider_id != "" and duration IS NOT NULL and duration != 0') 
          ->andWhere('location_id IS NOT NULL and location_id != "" and duration IS NOT NULL and duration != 0') 
-        ->andFilterWhere(['month(time_entry_date)'=> $month])
+        // ->andFilterWhere(['month(time_entry_date)'=> $month])
+        ->andFilterWhere(['in', 'month(time_entry_date)', $month])
         ->andFilterWhere(['quarter(time_entry_date)'=> $quarter])
-        ->andFilterWhere(['provider_id'=> Yii::$app->request->get('selectedProvider')])
+        ->andFilterWhere(['provider_id'=> Yii::$app->request->post('selectedProvider')?Yii::$app->request->post('selectedProvider'):Yii::$app->request->get('selectedProvider')])
         ->andFilterWhere(['location_id'=> Yii::$app->request->get('selectedLocation')])
         ->andFilterWhere(['in', 'location_id', $this->getSelectedClinic() ])
         ->groupBy('MONTH(time_entry_date)')
@@ -204,9 +212,10 @@ trait ServiceFeedbackReportsTrait{
         ->where(['year(time_entry_date)' => $year,  'service_feedback.status' => 1])
          ->andWhere('provider_id IS NOT NULL and provider_id != "" and duration IS NOT NULL and duration != 0') 
          ->andWhere('location_id IS NOT NULL and location_id != "" and duration IS NOT NULL and duration != 0') 
-        ->andFilterWhere(['month(time_entry_date)'=> $month])
+        // ->andFilterWhere(['month(time_entry_date)'=> $month])
+        ->andFilterWhere(['in', 'month(time_entry_date)', $month])
         ->andFilterWhere(['quarter(time_entry_date)'=> $quarter])
-        ->andFilterWhere(['provider_id'=> Yii::$app->request->get('selectedProvider')])
+        ->andFilterWhere(['provider_id'=> Yii::$app->request->post('selectedProvider')?Yii::$app->request->post('selectedProvider'):Yii::$app->request->get('selectedProvider')])
         ->andFilterWhere(['location_id'=> Yii::$app->request->get('selectedLocation')])
         ->andFilterWhere(['in', 'location_id', $this->getSelectedClinic() ])
         ->groupBy($groupBy)
@@ -214,6 +223,16 @@ trait ServiceFeedbackReportsTrait{
         ->all();
 
         
+    }
+
+    /** get provider report from provided data using provider id */
+    public function getProviderReport($report, $provider_id ){
+
+        foreach($report as $key => $value){
+            if($value['provider_id'] == $provider_id){
+                return $value;
+            }
+        }
     }
 
 

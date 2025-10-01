@@ -6,6 +6,8 @@ use backend\modules\timetrack\models\Contract;
 use backend\modules\timetrack\models\Schedule;
 use backend\modules\timetrack\models\TimeEntry;
 use backend\modules\timetrack\models\TimeOff;
+use \DateTime;
+use \DateInterval;
 
 trait MultipleScheduleTrait{
 
@@ -26,12 +28,14 @@ trait MultipleScheduleTrait{
         
         if(strtotime($startDay) > time()) return []; // to restrict future time entries
         $thisSchedules = [];
+        
+        $this->loadRecurringEvents(  $startDay, $endDay);
         //for loop through startdate and enddate to get all the days in between
         for($start = new \DateTime($startDay); $start <= new \DateTime($endDay); $start->modify('+1 day')){
            
               if(strtotime($start->format('Y-m-d')) > time()) return [];// to limit the recorder to not load future time entries
               $this->loadTodayEvents( $start->format('Y-m-d'), $endDay, $existingSchedules); 
-             
+              
             
         }
     }
@@ -72,10 +76,11 @@ trait MultipleScheduleTrait{
             
         }
         foreach ($schedules as $key=> $model) { 
+             if($model->recurrence_interval > 0 ) continue; // skip recurrence events as processed separately
             if( TimeOff::find()->where(['provider_id' => $contract? $contract->provider_id: Yii::$app->user->provider->id])
-                     ->andWhere( [ '<=', 'start_time', $eventsDate ] )
-                     ->andWhere( [ '>=', 'end_time', $eventsDate ] )
-                     ->andWhere( 'approved_at is not null' )
+                     ->andWhere( [ '<=', 'start_time', $eventsDate." ". $model->start_time ] )
+                     ->andWhere( [ '>=', 'end_time', $eventsDate." ". $model->end_time ] )
+                     ->andWhere(['status' => 1])->andWhere( 'approved_at is not null' )
                 ->exists() 
                 )  $event['is_time_off'] = 1;
 
@@ -102,7 +107,7 @@ trait MultipleScheduleTrait{
                     $timeEntry = TimeEntry::find()->where( [ '>=', 'start_time', $event['start'] ] )
                             ->andWhere( [ '<=', 'start_time', $event['end'] ] )
                             ->andWhere( [ 'provider_id' => $model->provider_id ] )->one();
-                    $event['color'] = "SeaGreen";
+                    $event['color'] = ($timeEntry->status == 0 or $timeEntry->duration == 0)? "grey" : "SeaGreen";
                     $event['is_exists'] = 1;
                     $event['count'] = $timeEntry->count;
                     $event['initial_count'] = $timeEntry->initial_count;
@@ -113,6 +118,22 @@ trait MultipleScheduleTrait{
                     // $event['timeEntry'] = $timeEntry;
                    
                 }
+
+                // print TimeEntry::find()->where( [ '>=', 'start_time', $event['start'] ] )
+                //             ->andWhere( [ '<=', 'start_time', $event['end'] ] )
+                //             ->andWhere( [ 'provider_id' => $model->provider_id ] )->createCommand()->getRawSql();
+                        $timeEntry = TimeEntry::find()->where( [ '>=', 'start_time', $event['start'] ] )
+                            ->andWhere( [ '<=', 'start_time', $event['end'] ] )
+                            ->andWhere( [ '>', 'status', 0 ] )
+                            ->andWhere( [ 'provider_id' => $model->provider_id,  ] )->one();
+                        if($timeEntry){
+                            $event['is_timeentry_exists'] = 1;
+                            $event['te_duration'] = $timeEntry->duration; 
+                             $event['reason_for_change'] = $timeEntry->reason_for_change;
+                             $event['reason_for_change_label'] = $timeEntry->reasons[$timeEntry->reason_for_change];
+                            
+                        }
+
                 $event['start_date'] = date('Y-m-d', strtotime( $eventsDate));
                 if($existingSchedules == 'ServiceFeedback' && ServiceFeedback::find()->where(['Date(time_entry_date)'=> $event['start_date']])
                             ->exists() ){
@@ -124,16 +145,19 @@ trait MultipleScheduleTrait{
                             // ->andWhere( [ 'location_id' => $model->location_id ] )
                             ->andWhere( [ 'provider_id' => $model->provider_id ] )->one();
                     if($serviceFeedback) {
-                        $event['color'] = "SeaGreen";
+                        $event['color'] =($timeEntry->status == 0 or $timeEntry->duration == 0) ? "grey" : "SeaGreen";
                         $event['is_exists'] = 1;
                         $event['duration'] = $serviceFeedback->duration;
                         $event['scheduled_patients'] = $serviceFeedback->scheduled_patients;
                         $event['new_patients'] = $serviceFeedback->new_patients;
                         $event['cancelled_patients'] = $serviceFeedback->canceled_patients;
+                        $event['unutilized_time'] = $serviceFeedback->unutilized_time;
                         $event['follow_up'] = $serviceFeedback->follow_up; $event['no_show_new'] = $serviceFeedback->no_show_new; $event['no_show'] = $serviceFeedback->no_show;
                         $event['borderColor'] = "LimeGreen";
                         $event['url'] = "/time-track/service-feedback/update?id=".$serviceFeedback->id;
+                        
                     }
+                    
                     // $event['timeEntry'] = $timeEntry;
                    
                 }
@@ -142,6 +166,33 @@ trait MultipleScheduleTrait{
             }
         }
 
+    }
+
+    public function loadRecurringEvents($startDay, $endDay = null){
+
+        if(Yii::$app->user->role == 'provider') $providerId =  Yii::$app->user->provider->id;
+        if(Yii::$app->request->get('ScheduleSearch')['provider_id']) $providerId = Yii::$app->request->get('ScheduleSearch')['provider_id'];
+        $recurringData = Schedule::find()->andFilterwhere(['provider_id' => $providerId ])->andWhere(['status' => 1])
+        ->andWhere( 'date is not null and schedule_type is not null and recurrence_interval is not null' )
+        ->limit(100)->orderBy(['date' => SORT_DESC])->all();
+        // print Schedule::find()->andFilterwhere(['provider_id' => $providerId ])->andWhere(['status' => 1])->andWhere( 'date is not null' )
+        // ->createCommand()->getRawSql();
+        foreach($recurringData as $rschedule){
+
+            $date = new DateTime($rschedule->date);
+            $until = $rschedule->follow_contract_dates = 1 ? new DateTime($rschedule->contract->end_date) : new DateTime($rschedule->expiry_date);
+            $interval = new DateInterval('P'.($rschedule->recurrence_interval+1).'W'); // new DateInterval('P' . $row->interval . 'W');
+            //print "<br />foreach:";print $until->format('Y-m-d H:i:s');
+            while ($date <= $until && $date <= new DateTime($endDay)) {//print "\n am in while ".$rschedule->id.">>".$date->format('Y-m-d H:i:s')." < ".Yii::$app->request->get('end');
+                if ($date >= new DateTime($startDay) ) {
+                   $this->thisSchedules[] = ['title' =>"Recurring Event: ".$rschedule->title, 'id'=>$rschedule->id, 'color' => 'purple', 'schedule'=>$rschedule, 
+                   'start'=>$date->format('Y-m-d').'T'.($rschedule->start_time), 'end'=>$date->format('Y-m-d').'T'.($rschedule->end_time), 'url' => "/time-track/schedule/update?id=".$rschedule->id]; 
+                }
+                $date->add($interval); //print $date->format('Y-m-d H:i:s');
+            }
+                
+        }
+        
     }
 
     public function generateTitle($model){

@@ -57,6 +57,7 @@ class TimeEntry extends \yii\db\ActiveRecord
             [['organization_id', 'provider_id', 'client_id', 'contract_id', 'service_id', 'schedule_id', 'location_id', 'reason_for_change', 'is_private', 'is_approved', 'approved_by', 'count', 'initial_count', 'is_locked', 'invoice_locked', 'in_person', 'type', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['details', 'remarks', 'feedback'], 'string'],
             [['provider_fee', 'client_charge', 'duration', 'per_hour_rate', 'addon_sum', 'total_fee', 'rate',], 'number'],
+            ['duration', 'validateDurationIfReasonChanged'],
             [['start_time', 'end_time', 'approval_date'], 'safe'],
             [['title'], 'string', 'max' => 255],
             ['start_time', 'validateOverlap'],
@@ -212,24 +213,36 @@ class TimeEntry extends \yii\db\ActiveRecord
     }
 
     public function validateOverlap($attribute, $params)
-{
+    {
     // Skip validation if the model is new and has no ID yet
-    if (!$this->hasErrors() && $this->isNewRecord) {
-        $query = static::find()->where([
-            'and',
-            ['<', 'start_time', $this->end_time],
-            ['>', 'end_time', $this->start_time],
-        ])->andWhere(['contract_id' => $this->contract_id]);
+        if (!$this->hasErrors() && $this->isNewRecord) {
+            $query = static::find()->where([
+                'and',
+                ['<', 'start_time', $this->end_time],
+                ['>', 'end_time', $this->start_time],
+            ])->andWhere(['contract_id' => $this->contract_id])
+            ->andWhere([ '!=', 'status', Schedule::STATUS_INACTIVE]);
 
-        if (!$this->isNewRecord) {
-            $query->andWhere(['!=', 'id', $this->id]);
-        }
+            if (!$this->isNewRecord) {
+                $query->andWhere(['!=', 'id', $this->id]);
+            }
 
-        if ($query->exists()) {
-            $this->addError($attribute, 'The time range overlaps with an existing event.');
+            if ($query->exists()) {
+                $this->addError($attribute, 'The time range overlaps with an existing event.');
+            }
         }
     }
-}
+
+    public function validateDurationIfReasonChanged($attribute, $params)
+    {
+        // Check if reason_of_change is NOT 5 or 7
+        if ($this->reason_for_change != 5 && $this->reason_for_change != 7 && $this->reason_for_change != 9) {
+            // Check if duration is zero or empty
+            if (empty($this->duration) || $this->duration == 0) {
+                $this->addError($attribute, 'Duration cannot be zero when Reason of Change is not Holiday, Sick Day or Requested Off.');
+            }
+        }
+    }
         /**
      * {@inheritdoc}
      * @return \backend\modules\timetrack\models\query\TimeEntryQuery the active query used by this AR class.
