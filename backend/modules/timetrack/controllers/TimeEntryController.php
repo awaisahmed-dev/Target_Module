@@ -24,7 +24,7 @@ use webvimark\components\AdminDefaultController;
 class TimeEntryController extends AdminDefaultController
 {
     use MultipleScheduleTrait; use PaymentCalculation;
-    public $freeAccessActions = ['create-multiple', 'report', 'grid-page-size'];
+    // public $freeAccessActions = ['create-multiple', 'report', 'grid-page-size'];
     public $thisSchedules; 
 
     /** @inheritdoc */
@@ -192,6 +192,7 @@ class TimeEntryController extends AdminDefaultController
             
         }
         $this->loadMultipleSchedules(Yii::$app->request->get('schedule_month'), Yii::$app->request->get('schedule_year')); // This will load schedules in thisSchedules
+        // die;
         return $this->render('create-multiple', [
             'model' => $model,
             'contracts' => Contract::find()->getContractsList()->active()->orderBy(['title' => SORT_ASC])->all(),

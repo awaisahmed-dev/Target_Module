@@ -17,6 +17,7 @@ use backend\modules\timetrack\models\Client;
 use backend\modules\general_options\models\Location;
 
 use yii\bootstrap4\ActiveForm;
+use kartik\select2\Select2;
 
 
 if(!$this->title) Yii::t('backend', 'Service Feedback Reports');
@@ -28,7 +29,7 @@ $icons = [
 ];
 
 $formatter = Yii::$app->formatter;
-// $reportBy = Yii::$app->request->get('reportBy');
+// $reportBy = Yii::$app->request->post('reportBy');
 
 $dataProvider = new ArrayDataProvider([
             'key'=>'id',
@@ -51,7 +52,7 @@ $dataProvider = new ArrayDataProvider([
           
               <?php $form = ActiveForm::begin([ 
               'action' => ['/dashboard/progress-feedback-reports?reportBy='.$reportBy.'&selectedLocation='.$selectedLocation], 
-              'method' => 'get',
+              'method' => 'post',
               ]); ?>
                 <?php //echo Html::a('Create Provider', ['create'], ['class' => 'btn btn-success']) ?>
                 <div class="row">
@@ -73,21 +74,24 @@ $dataProvider = new ArrayDataProvider([
                       <a class="btn btn-success" href="/dashboard/progress-feedback-reports?reportBy=location_id">Location</a> -->
                   </div>
                   <div class="col-md-2">
-                          <?php echo Html::dropDownList('selectedProvider',Yii::$app->request->get('selectedProvider'), ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'),  [
-                          'prompt' => 'Select Provider',
-                          'class' => 'form-control',
-                          'id' => 'selectedProvider'
-                      ]); ?>
+                          <?php 
+                          echo Select2::widget([
+                          'name' => 'selectedProvider',
+                          'value' => Yii::$app->request->post('selectedProvider') ,
+                          'data' => ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->active()->all(), 'id', 'title'),
+                          'options' => ['multiple' => true, 'placeholder' => 'Select Provider']
+                      ]);
+                          ?>
                   </div>
                   <div class="col-md-1">
-                          <?php echo Html::dropDownList('selectedClient',Yii::$app->request->get('selectedClient'), ArrayHelper::map(Client::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'), [
+                          <?php echo Html::dropDownList('selectedClient',Yii::$app->request->post('selectedClient'), ArrayHelper::map(Client::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'), [
                           'prompt' => 'Clinic',
                           'class' => 'form-control',
                           'id' => 'selectedClient'
                       ]); ?>
                   </div>
                   <div class="col-md-1">
-                          <?php echo Html::dropDownList('selectedLocation',Yii::$app->request->get('selectedLocation'), ArrayHelper::map(Location::find()->orderBy(['name' => SORT_ASC])->all(), 'id', 'name'), [
+                          <?php echo Html::dropDownList('selectedLocation',Yii::$app->request->post('selectedLocation'), ArrayHelper::map(Location::find()->orderBy(['name' => SORT_ASC])->all(), 'id', 'name'), [
                           'prompt' => 'Location',
                           'class' => 'form-control',
                           'id' => 'selectedLocation'
@@ -96,28 +100,36 @@ $dataProvider = new ArrayDataProvider([
                   
                   <div class="col-md-2">
 
-                  <?php $selectedMonth = Yii::$app->request->get('_month')? Yii::$app->request->get('_month') : '';?>
-                  <?php echo Html::dropDownList('_month', $selectedMonth, Yii::$app->params['_months'], [
-                      'prompt' => 'Month',  //'required' => true,
-                      'class' => 'form-control',
-                      'id' => 'month'
-                  ]); ?>
+                  <?php $selectedMonth = Yii::$app->request->post('_month')? Yii::$app->request->post('_month') : '';?>
+                  <?php echo Select2::widget([
+                          'name' => '_month',
+                          'value' => $selectedMonth ,
+                          'data' => Yii::$app->params['_months'],
+                          'options' => ['multiple' => true, 'placeholder' => 'Select Month']
+                      ]);
+                      ?>
                   </div>
+                  
                   <div class="col-md-1 ">
                 
-                  <?php 
-                      $selectedQuarter = Yii::$app->request->get('_quarter')? Yii::$app->request->get('_quarter') :'';
-                      $quarters = range(1, 4);
-                  ?>
-                  <?php echo Html::dropDownList('_quarter', $selectedQuarter ?: '', array_combine($quarters, $quarters), [
-                      'prompt' => 'Quarter',  
-                      'class' => 'form-control',
-                      'id' => 'quarter'
-                  ]); ?>
-                  </div>
+                    <?php 
+                        $selectedQuarter = Yii::$app->request->post('_quarter')? Yii::$app->request->post('_quarter') :'';
+                        $quarters = range(1, 4);
+                    ?>
+                    
+                    <?php 
+                        echo Select2::widget([
+                          'name' => '_quarter',
+                          'value' => $selectedQuarter ?: '',
+                          'data' => array_combine($quarters, $quarters),
+                          'options' => ['multiple' => true, 'placeholder' => 'Select Quarter']
+                      ]);
+                    ?>
+                    
+                    </div>
                   <div class="col-md-1 ">
                   <?php 
-                      $selectedYear = Yii::$app->request->get('_year')? Yii::$app->request->get('_year') : date('Y');
+                      $selectedYear = Yii::$app->request->post('_year')? Yii::$app->request->post('_year') : date('Y');
                       $years = range(2022, 2025);
                   ?>
                   <?php echo Html::dropDownList('_year', $selectedYear ?: '', array_combine($years, $years), [
@@ -135,12 +147,12 @@ $dataProvider = new ArrayDataProvider([
         </div>
           <?php endif; ?>
         <div class="card-body p-0">
-          <?php //if(!Yii::$app->request->get('selectedProvider') and !Yii::$app->request->get('selectedLocation')): ?>    
+          <?php //if(!Yii::$app->request->post('selectedProvider') and !Yii::$app->request->post('selectedLocation')): ?>    
             <div class="row m-3">
               <?php if(
-                        (!Yii::$app->request->get('selectedProvider') and Yii::$app->request->get('reportBy') == 'provider_id')
+                        (!Yii::$app->request->post('selectedProvider') and Yii::$app->request->post('reportBy') == 'provider_id')
                         or
-                        (!Yii::$app->request->get('selectedLocation') and Yii::$app->request->get('reportBy') == 'location_id')
+                        (!Yii::$app->request->post('selectedLocation') and Yii::$app->request->post('reportBy') == 'location_id')
 
                       ): ?> 
                 <div class="col-lg-4 col-md-6 col-12">
@@ -149,7 +161,7 @@ $dataProvider = new ArrayDataProvider([
                   <div class="inner">
                     <h3><?php echo count($monthlyReport);?></h3>
 
-                    <p>Active <?php echo $reportBy=='provider_id'?'Providers':'Locations'?> in <?php echo  Yii::$app->request->get('_month')? date('F Y', strtotime("01-".Yii::$app->request->get('_month')."-". Yii::$app->request->get('_year'))): (Yii::$app->request->get('_year')? Yii::$app->request->get('_year'):date('Y'));?></p>
+                    <p>Active <?php echo $reportBy=='provider_id'?'Providers':'Locations'?> in <?php echo  Yii::$app->request->post('_month')? date('F Y', strtotime("01-".Yii::$app->request->post('_month')."-". Yii::$app->request->post('_year'))): (Yii::$app->request->post('_year')? Yii::$app->request->post('_year'):date('Y'));?></p>
                   </div>
                   <div class="icon">
                     <i class="ion ion-stats-bars"></i>
@@ -164,7 +176,7 @@ $dataProvider = new ArrayDataProvider([
                   <div class="inner">
                     <h3><?php echo $lastMonthlReportSUM['hours'];?></h3>
 
-                    <p>Hours in <?php  echo  Yii::$app->request->get('_month')? date('F Y', strtotime("01-".Yii::$app->request->get('_month')."-". Yii::$app->request->get('_year'))): (Yii::$app->request->get('_year')? Yii::$app->request->get('_year'):date('Y'));?></p>
+                    <p>Hours in <?php  echo  Yii::$app->request->post('_month')? date('F Y', strtotime("01-".Yii::$app->request->post('_month')."-". Yii::$app->request->post('_year'))): (Yii::$app->request->post('_year')? Yii::$app->request->post('_year'):date('Y'));?></p>
                   </div>
                   <div class="icon">
                     <i class="ion ion-stats-bars"></i>
@@ -178,7 +190,7 @@ $dataProvider = new ArrayDataProvider([
                   <div class="inner">
                     <h3><?php echo $lastMonthlReportSUM['scheduled'];?></h3>
 
-                    <p>Scheduled Patients in <?php echo  Yii::$app->request->get('_month')? date('F Y', strtotime("01-".Yii::$app->request->get('_month')."-". Yii::$app->request->get('_year'))): (Yii::$app->request->get('_year')? Yii::$app->request->get('_year'):date('Y'));?></p>
+                    <p>Scheduled Patients in <?php echo  Yii::$app->request->post('_month')? date('F Y', strtotime("01-".Yii::$app->request->post('_month')."-". Yii::$app->request->post('_year'))): (Yii::$app->request->post('_year')? Yii::$app->request->post('_year'):date('Y'));?></p>
                   </div>
                   <div class="icon">
                     <i class="ion ion-stats-bars"></i>
@@ -319,7 +331,7 @@ $dataProvider = new ArrayDataProvider([
             </div>
             <?php endif;?>
           <!-- clinic stats start here -->
-          <?php if( Yii::$app->request->get('reportBy') == null or $reportBy == '' or $reportBy == 'clinic_id'): ?>
+          <?php if( Yii::$app->request->post('reportBy') == null or $reportBy == '' or $reportBy == 'clinic_id'): ?>
             <div class="row">
             <div class="col-lg-12">
               <div class="card">
@@ -363,7 +375,7 @@ $dataProvider = new ArrayDataProvider([
             </div>
           <?php endif; ?>
           <!-- location stats start here -->
-          <?php if( Yii::$app->request->get('reportBy') == null or $reportBy == '' or $reportBy == 'location_id'): ?>
+          <?php if( Yii::$app->request->post('reportBy') == null or $reportBy == '' or $reportBy == 'location_id'): ?>
             <div class="row">
             <div class="col-lg-12">
               <div class="card">
@@ -437,12 +449,12 @@ $dataProvider = new ArrayDataProvider([
 
                             return $title;
                             }, 
-                        'filter' => ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'), 
+                        'filter' => ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->active()->all(), 'id', 'title'), 
                         'format' => 'html'], 
                         ['attribute' =>  'selected_month', 'value' => function($model) { return Yii::$app->params['_months'][$model['selected_month']]. " " . $model['selected_year']; }, 
                         'visible'=> 
-                        (Yii::$app->request->get('selectedProvider')!="" and $reportBy == 'provider_id')
-                        or (Yii::$app->request->get('selectedClient')!="" and $reportBy == 'clinic_id')
+                        (Yii::$app->request->post('selectedProvider')!="" and $reportBy == 'provider_id')
+                        or (Yii::$app->request->post('selectedClient')!="" and $reportBy == 'clinic_id')
                         ],
                         'hours:html',
                         'scheduled:html',

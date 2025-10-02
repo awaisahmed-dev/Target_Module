@@ -122,10 +122,10 @@ $this->params['breadcrumbs'][] = $this->title;
                             <td>Add-ons</td>
                             <td>Total</td>
                         </tr>           
-                    <?php foreach($model->getTimeEntries()->orderBy('start_time')->all() as $entry):?>
+                    <?php foreach($model->getTimeEntries()->andWhere('duration > 0' )->orderBy('start_time')->all() as $entry):?>
                         <tr>
-                            <?php $ascheduleTotal +=$entry->hours ?><?php $abilledTotal +=$entry->schedule->hours ?>
-                            <?php $addonTotal += $entry->addon_sum ?><?php $apatientTotal += $entry->count ?><?php $ainitail += $entry->initial_count ?>
+                            <?php $abilledTotal +=floatval($entry->hours) ?><?php $ascheduleTotal +=floatval($entry->schedule->hours) ?>
+                            <?php $addonTotal += floatval($entry->addon_sum) ?><?php $apatientTotal += floatval($entry->count) ?><?php $ainitail += floatval($entry->initial_count) ?>
                             <td><?php echo Yii::$app->formatter->asTimelabel($entry->start_time);?></td>
                             <td><?php echo Yii::$app->formatter->asTimelabel($entry->end_time);?></td>
                             <td><?php echo $entry->schedule->hours;?></td>

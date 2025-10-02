@@ -1111,4 +1111,63 @@ const clientCtx = document.getElementById('clientBreakdownChart')?.getContext('2
                 }, 100);
             });
         }
+        if(typeof $('.reason-dd') !== 'undefined') {
+        
+            $('.reason-dd').change(function() {
+                // Get the value of the selected option
+                $(this).parent().parent().find('div.details-box').addClass('d-none');
+                var selectedDivId = $(this).val(); console.log(selectedDivId);
+                if(selectedDivId == 3 ) $(this).parent().parent().find('div.details-box').removeClass('d-none');
+                
+            });
+        }
+
+        // Service feedback multiple form remove and revert rows. This will store delete in the local storage in month arrays
+        if(typeof $('.remove-feedback-entry') !== 'undefined') {
+            $('.remove-feedback-entry').click(function(){
+
+                $(this).parent().parent().find('input').attr('disabled', 'disabled');
+                $(this).parent().parent().addClass('bg-gray')
+                var __id = $(this).data('id');console.log($(this).data('id'));
+                
+                var deletedFeedbacks =  JSON.parse(localStorage.getItem('deletedFeedbacks'));
+                if(deletedFeedbacks!= null && (deletedFeedbacks[parseInt($('#schedule_month').val())])!=null && typeof(deletedFeedbacks[parseInt($('#schedule_month').val())]) != undefined) deletedFeedbacks[parseInt($('#schedule_month').val())].push([$(this).data('id'), $(this).data('date')]);
+                else {  if(deletedFeedbacks== null) deletedFeedbacks = []; deletedFeedbacks[parseInt($('#schedule_month').val())] = []; deletedFeedbacks[parseInt($('#schedule_month').val())][0] = [__id, $(this).data('date')] ;}//[$(this).data('id')];
+                localStorage.setItem('deletedFeedbacks', JSON.stringify(deletedFeedbacks));
+
+                $(this).addClass('d-none');
+                $(this).parent().find('.re-schedule_'+__id).removeClass('d-none');//$('.re-schedule_'+__id).removeClass('d-none');
+            })
+
+            $('.revert-feedback-entry').click(function(){
+
+                $(this).parent().parent().find('input').removeAttr('disabled');
+                $(this).parent().parent().removeClass('bg-gray')
+                var __id = $(this).data('id'); var thisItem = $(this); console.log($(this).data('id'));
+                
+                var deletedFeedbacks =  JSON.parse(localStorage.getItem('deletedFeedbacks'));
+                deletedFeedbacks[parseInt($('#schedule_month').val())] = $.grep(deletedFeedbacks[parseInt($('#schedule_month').val())], function(value) {
+                    return value[1] != thisItem.data('date'); // Return true for elements to keep
+                    });
+                localStorage.setItem('deletedFeedbacks', JSON.stringify(deletedFeedbacks));
+
+                $(this).addClass('d-none');
+                $(this).parent().find('.schedule_'+__id).removeClass('d-none');//$('.schedule_'+__id).removeClass('d-none');
+                
+            })
+
+            $.each(JSON.parse(localStorage.getItem('deletedFeedbacks'))[parseInt($('#schedule_month').val())], function(i, e){
+                $.each($('.schedule_'+e[0]), function(ii,ee){            
+                    if($(this).data('date')== e[1]){
+                            $(this).parent().parent().find('input').attr('disabled', 'disabled');
+                            $(this).parent().parent().addClass('bg-gray')
+                            $(this).addClass('d-none');
+                            $(this).parent().find('.re-schedule_'+e[0]).removeClass('d-none');
+                            console.log( $('.schedule_'+e[0]).data('date')+"----"+e[1]);
+                            }
+                            
+                }); 
+            })
+        }
+
     });

@@ -13,6 +13,9 @@ use webvimark\extensions\GridBulkActions\GridBulkActions;
 use webvimark\extensions\GridPageSize\GridPageSize;
 use yii\grid\GridView;
 
+
+
+
 /**
  * @var yii\web\View $this
  * @var yii\data\ActiveDataProvider $dataProvider
@@ -23,13 +26,9 @@ $this->title = UserManagementModule::t('back', 'Users');
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="user-index">
-<div class="card">
-	<!-- <h2 class="lte-hide-title"><?= $this->title ?></h2> -->
-
-	<div class="panel panel-default">
-		<div class="card-body">
-
-			<div class="row">
+    <div class="card">
+        <div class="card-header">
+            <div class="row">
 				<div class="col-sm-6">
 					<p>
 						<?= GhostHtml::a(
@@ -44,23 +43,25 @@ $this->params['breadcrumbs'][] = $this->title;
 					<?= GridPageSize::widget(['pjaxId'=>'user-grid-pjax']) ?>
 				</div>
 			</div>
-
-
-			<?php Pjax::begin([
+        </div>
+		<?php Pjax::begin([
 				'id'=>'user-grid-pjax',
 			]) ?>
 
-			<?= GridView::widget([
-				'id'=>'user-grid',
-				'dataProvider' => $dataProvider,
-				'pager'=>[
-					'options'=>['class'=>'pagination pagination-sm'],
-					'hideOnSinglePage'=>true,
-					'lastPageLabel'=>'>>',
-					'firstPageLabel'=>'<<',
-				],
-				'filterModel' => $searchModel,
-				'layout'=>'{items}<div class="row"><div class="col-sm-8">{pager}</div><div class="col-sm-4 text-right">{summary}'.GridBulkActions::widget([
+        <div class="card-body p-0">
+            <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
+							
+            <?php echo GridView::widget([
+                
+                'options' => [
+                    'class' => ['gridview', 'table-responsive'],
+                ],
+                'tableOptions' => [
+                    'class' => ['table', 'text-nowrap', 'table-striped', 'table-bordered', 'mb-0'],
+                ],
+                'dataProvider' => $dataProvider,
+                'filterModel' => $searchModel,
+				'layout'=>'{items}<div class="row"><div class="col-sm-8">{pager}{summary}</div><div class="col-sm-4 text-right">'.GridBulkActions::widget([
 						'gridId'=>'user-grid',
 						'actions'=>[
 							Url::to(['bulk-activate', 'attribute'=>'status'])=>GridBulkActions::t('app', 'Activate'),
@@ -70,7 +71,7 @@ $this->params['breadcrumbs'][] = $this->title;
 							],
 						],
 					]).'</div></div>',
-				'columns' => [
+                'columns' => [
 					['class' => 'yii\grid\SerialColumn', 'options'=>['style'=>'width:10px'] ],
 
 					[
@@ -182,11 +183,11 @@ $this->params['breadcrumbs'][] = $this->title;
 						'contentOptions'=>['style'=>'width:70px; text-align:center;'],
 					],
 				],
-			]); ?>
+            ]); ?>
+			
+    
+        </div><?php Pjax::end() ?>
+        
+    </div>
 
-			<?php Pjax::end() ?>
-
-		</div>
-	</div>
-	</div>
 </div>

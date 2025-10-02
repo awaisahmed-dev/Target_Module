@@ -17,7 +17,7 @@ return [
                       'september'=>'September', 'october'=>'October', 'november'=>'November',
                       'december'=>'December',  ],
     '_months'=>   [01=>'January', 02=>'Feburary', 03 =>'March', 04=>'April',
-                      05=>'May', 06=>'June', 07=>'July', "08"=>'August',  
+                      05=>'May', 06=>'June', 07=>'July', 8=>'August',  
                       "09"=>'September', 10=>'October', 11=>'November',
                       12=>'December',  ],
     '_years' => $yearOptions,
@@ -29,13 +29,14 @@ return [
     'shortcut_options' =>[
         ['title'=>'Schedules', 'url'=>'/time-track/schedule/index?calendar=1', 'index'=>'', 'icon'=>'clock'],
         ['title'=>'Time Entries', 'url'=>'/time-track/time-entry', 'index'=>'', 'icon'=>'list'],
-        ['title'=>'Expense', 'url'=>'/expense-log/expense/index', 'index'=>'', 'icon'=>'dollar'],
+        ['title'=>'Service Feedback', 'url'=>'/time-track/service-feedback/index', 'index'=>'', 'icon'=>'check-square'],
 		['title'=>'Payments', 'url'=>'/time-track/due-payments/index', 'index'=>'', 'icon'=>'bank'],
 		['title'=>'Contracts', 'url'=>'/time-track/contract/index', 'index'=>'', 'icon'=>'stream'],
 		
     ],
     'shortcut_add_options' =>[
-        ['title'=>'Time Entries', 'url'=>'/time-track/time-entry/create', 'index'=>''],
+        ['title'=>'Process Time Entries', 'url'=>'/time-track/time-entry/create-multiple', 'index'=>''],
+        ['title'=>'Multiple Service Feedback', 'url'=>'/time-track/service-feedback/create-multiple', 'index'=>''],
         ['title'=>'Expense', 'url'=>'/expense-log/expense/create', 'index'=>'' , 'icon'=>'money'],
 		['title'=>'Time Off', 'url'=>'/time-track/time-off/create', 'index'=>'' , 'icon'=>'money'],
     ],

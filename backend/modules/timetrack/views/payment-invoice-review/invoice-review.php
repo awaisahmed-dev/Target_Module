@@ -68,14 +68,16 @@ echo GridView::widget([
          ],
         'buttons'=>[                
             'view-entries' => function ($a, $data)  {
-                    $url = Url::to(['/time-track/time-entry/index?_month=2&_year=2025&TimeEntrySearch[client_id]='.$data->id]);
+                    $priorMonth = date('m', strtotime('-1 month'));
+                    $url = Url::to(['/time-track/time-entry/index?_month='.$priorMonth.'&_year=2025&TimeEntrySearch[client_id]='.$data->id]);
                     
                 return Html::a('<span class="fas fa-list"></span> Time Entries', $url, [
                           'target'=>'_blank',  'title' => Yii::t('app', 'List Time Entries') , 'class'=>'btn btn-success btn-xs  text-white', 'data-pjax' => 0
                 ]);
             },
             'view-invoice' => function ($a, $data)  {
-                    $url = Url::to(['/time-track/invoice/index?_month=2&_year=2025&InvoiceSearch[client_id]='.$data->id]);
+                    $priorMonth = date('m', strtotime('-1 month'));
+                    $url = Url::to(['/time-track/invoice/index?_month='.$priorMonth.'&_year=2025&InvoiceSearch[client_id]='.$data->id]);
                     
                 return Html::a('<span class="fas fa-dollar-sign"></span>Invoice', $url, [
                           'target'=>'_blank',  'title' => Yii::t('app', 'Invoice') , 'class'=>'btn btn-success btn-xs  text-white', 'data-pjax' => 0

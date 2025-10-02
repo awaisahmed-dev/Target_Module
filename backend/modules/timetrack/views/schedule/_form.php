@@ -46,7 +46,8 @@ use yii\web\JsExpression;
                 $locations,                'id',                'name'            ), ['prompt' => 'Select Location']) ?>
 
                   
-                     <a class="btn btn-primary float-right mb-2" data-toggle="collapse" href="#collapseRepeate" role="button" aria-expanded="false" aria-controls="collapseRepeate">    Or Set One time date  </a> 
+                     
+                     <a class="btn btn-primary float-right mb-2" data-toggle="collapse" href="#collapseRepeate" role="button" aria-expanded="false" aria-controls="collapseRepeate">    Or Set Custom Schedule/Recurrence  </a> 
                      <div class="collapse" id="collapseRepeate">
                         <div class="card card-body">
                             <?php echo $form->field($model, 'date')->widget(
@@ -65,6 +66,21 @@ use yii\web\JsExpression;
                                     ]
                                 ]
                             )->hint(" Set for one time or non repeating schedule") ?>
+
+                            <!-- Custom Recurrence dropdowns -->
+                            <?php $repeat = \backend\modules\timetrack\models\Schedule::getRepeat();?>
+                            <?php $interval = range(1, 12); // 1 to 12 array?>
+                            <div class="card card-body">
+                                <div class="row">
+                                <div class="col-md-6">
+                            <?php echo $form->field($model, 'recurrence_interval')->inline()->dropDownList($interval, ['prompt' => 'Select Interval', 'id' => 'interval'])->hint(" Set for custom repeating  schedule") ?> 
+                                </div>
+                                <div class="col-md-6">
+                            <?php echo $form->field($model, 'schedule_type')->inline()->dropDownList($repeat, ['prompt' => 'Select Type', 'id' => 'repeat'])->hint(" Set for custom repeating schedule") ?> 
+                                </div>
+                            </div>
+                            </div>
+                        <!-- Custom Recurrence dropdowns End-->
                     </div>
                  </div>
                  <?php if($model->isNewRecord):
