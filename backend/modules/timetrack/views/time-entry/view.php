@@ -43,11 +43,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     
                     'details:ntext',
                     ['attribute'=> 'is_locked', 'format' => 'locklabel'],
-                    [
-                        'attribute' => 'in_person',
-                        'label' => 'In Person',
-                        'value' => function($model) { return $model->in_person ? 'Yes' : 'No'; },
-                    ],
+                    'in_person:statuslabel',
                     'type',
                     'status:testatuslabel',
                     'created_by:userlabel',
