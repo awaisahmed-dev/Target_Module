@@ -162,8 +162,9 @@ $this->params['breadcrumbs'][] = $this->title;
                     [
                         'class' => \common\widgets\ActionColumn::class,
                         'visibleButtons' => [
-                            'update' => function ($model, $key, $index) {
-                                return !in_array(Yii::$app->user->role, ["finance-manager", "client"]); 
+                            'update' => function ($model, $key, $index) {// Do not display update button for 45 days older records
+                                return  Yii::$app->user->role == 'trackAdmin' or ((time()-strtotime($model->time_entry_date))/ (60 * 60 * 24) <= 45) 
+                                 && !in_array(Yii::$app->user->role, ["finance-manager", "client"]); 
                             },
                             'delete' => function ($model, $key, $index) {
                                 return Yii::$app->user->role !== "finance-manager"; 

@@ -56,6 +56,7 @@ class ServiceFeedback extends \yii\db\ActiveRecord
             [['duration'], 'number'],
             [['details'], 'string'],
             ['time_entry_date', 'validateOverlap'],
+            ['time_entry_date', 'limitOlderDates'],
             [['organization_id'], 'exist', 'skipOnError' => true, 'targetClass' => Organization::className(), 'targetAttribute' => ['organization_id' => 'id']],
             [['provider_id'], 'exist', 'skipOnError' => true, 'targetClass' => Provider::className(), 'targetAttribute' => ['provider_id' => 'id']],
             [['time_entry_id'], 'exist', 'skipOnError' => true, 'targetClass' => TimeEntry::className(), 'targetAttribute' => ['time_entry_id' => 'id']],
@@ -159,6 +160,12 @@ class ServiceFeedback extends \yii\db\ActiveRecord
                     $this->addError($attribute, 'The time range overlaps with an existing event.');
                 }
             }
+    }
+
+    public function limitOlderDates($attribute, $params)
+    {
+        if(Yii::$app->user->role != 'trackAdmin' && ((time()-strtotime($this->time_entry_date))/ (60 * 60 * 24) >= 45))
+            $this->addError($attribute, 'Date cannot be older than 45 days.');
     }
 
     /**
