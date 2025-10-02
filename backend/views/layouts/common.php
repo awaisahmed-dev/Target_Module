@@ -22,6 +22,7 @@ use rmrevin\yii\fontawesome\FAR;
 use rmrevin\yii\fontawesome\FAS;
 use common\components\keyStorage\FormModel;
 use common\components\keyStorage\FormWidget;
+use backend\modules\timetrack\models\TimeOff;
 
 $bundle = BackendAsset::register($this);
 Yii::info(Yii::$app->components["i18n"]["translations"]['*']['class'], 'test');
@@ -405,6 +406,8 @@ $logEntries[] = [
                                     'url' => ['/time-track/time-off/index'],
                                     'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
                                     'active' => Yii::$app->controller->id === 'time-off',
+                                    'badge' => TimeOff::find()->active()->notapproved()->count() > 0 ?  TimeOff::find()->active()->notapproved()->count():'',
+                                    'badgeBgClass' => 'badge-warning',
                                     'visible' => Yii::$app->user->can('manage-timeoff'),
                                 ],
                                 [

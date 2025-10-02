@@ -40,8 +40,11 @@ $this->params['breadcrumbs'][] = $this->title;
                     // 'start_time:datetime',
                     // 'end_time:datetime',
                     'count',
+                    ['attribute' => 'reason_for_change', 'value' => function($model) { return $model->reasons[$model->reason_for_change]; }],
                     
                     'details:ntext',
+                    'feedback:ntext',
+                    'remarks:ntext',
                     ['attribute'=> 'is_locked', 'format' => 'locklabel'],
                     [
                         'attribute' => 'in_person',

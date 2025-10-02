@@ -75,8 +75,8 @@ use yii\web\JsExpression;
                 <label>Hrs. Worked: </label>   <?php $entryDuration = explode('.', $model->duration);  ?>
                 <div>
                     <button class="btn btn-primary btn-md decrease duration-calculator">-</button>
-                    <input type="number" id="time-entry-hours" name="time-entry-hours" step="1" max="8" min="1" value="<?php echo $entryDuration[0] ? $entryDuration[0] : '0'?>">:
-                    <input type="number" id="time-entry-minutes" name="time-entry-minutes" step="15" max="60" min="00" value="<?php echo $entryDuration[1] ? $entryDuration[1]*.6 : '0'?>">:
+                    <input type="number" id="time-entry-hours" name="time-entry-hours" step="1" max="8" min="0" value="<?php echo $entryDuration[0] ? $entryDuration[0] : '0'?>">:
+                    <input type="number" id="time-entry-minutes" name="time-entry-minutes" step="15" max="60" min="00" value="<?php echo $entryDuration[1] ? ($entryDuration[1]/10)*60 : '0';?>">
                     <button class="btn btn-primary btn-md increase duration-calculator">+</button>
                 </div>    
                 <?php echo $form->field($model, 'schedule_id')->hiddenInput(['maxlength' => true])->label(false);//->hint('Leave blank for non-scheduled/or you do not have a schedule') ?>
