@@ -15,7 +15,7 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="service-feedback-view">
     <div class="card">
         <div class="card-header">
-        <?php if (!in_array(Yii::$app->user->role, ["finance-manager","client"])): ?>
+        <?php if (Yii::$app->user->role == 'trackAdmin' or !in_array(Yii::$app->user->role, ["finance-manager","client"]) and ((time()-strtotime($model->time_entry_date))/ (60 * 60 * 24) <= 45)): ?>
             <?php echo Html::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
             <?php endif; ?>
         </div>
