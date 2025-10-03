@@ -49,7 +49,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'remarks:ntext',
                     ['attribute'=> 'is_locked', 'format' => 'locklabel'],
                     'in_person:statuslabel',
-                    ['attribute' => 'type', 'value' => function($model) { return Yii::$app->params['time-entry-types'][$model->type]; }],
+                    'type',
                     'status:testatuslabel',
                     'created_by:userlabel',
                     'updated_by:userlabel',

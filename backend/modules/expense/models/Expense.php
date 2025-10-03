@@ -57,10 +57,14 @@ class Expense extends \yii\db\ActiveRecord
     ];
 
     
-    public static function getStatusOptions()
-    {
-        return self::STATUSES;
+    public static function getStatusOptions(){
+        $statuses = self::STATUSES;
+        if (Yii::$app->user->role === 'provider' || Yii::$app->user->role === 'ma') {
+            unset($statuses[self::STATUS_PAID]);
+        }
+        return $statuses;
     }
+
     /**
      * {@inheritdoc}
      */
