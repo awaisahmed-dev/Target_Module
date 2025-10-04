@@ -30,6 +30,29 @@ class DashboardController extends Controller
         ];
     }
 
+    public function getTypeMapping()
+    {
+        return [
+            '0' => 'Issue',
+            '1' => 'Question',
+            '2' => 'Enhancement',
+        ];
+    }
+
+    protected function getIssueTypeCodes()
+    {
+        return ['0']; // Issue
+    }
+
+    protected function getQuestionTypeCodes()
+    {
+        return ['1']; // Question
+    }
+    protected function getEnhancementTypeCodes()
+    {
+        return ['2']; // Enhancement
+    }
+
     
     protected function getCompletedStatusCodes()
     {
@@ -103,11 +126,20 @@ class DashboardController extends Controller
      */
     protected function getTicketsByType()
     {
-        return (new Query())
+        $typeMapping = $this->getTypeMapping();
+        
+        $results = (new Query())
             ->select(['type', 'COUNT(*) as count'])
             ->from('issue_tracker')
             ->groupBy('type')
             ->all();
+
+        // Map type codes to labels
+        foreach ($results as &$result) {
+            $result['type_label'] = $typeMapping[$result['type']] ?? 'Unknown Type';
+        }
+
+        return $results;
     }
 
     /**
