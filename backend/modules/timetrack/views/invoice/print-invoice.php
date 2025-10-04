@@ -43,7 +43,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                   font-size: 16px; font-weight:bolder; }
             table.voucher_inner td:first-child  {text-align: left}
             .font8 {font-size: 10px;}            .font10 {font-size: 10px;} .font12 {font-size: 12px;}
-            .school-titlle{text-align: center; padding: 15px 0 0 0}
+            .school-titlle{text-align: center; padding: 5px 0 0 0}
             .textright{ text-align: right;}
             .titles{margin-left: 5%;}
             
@@ -80,7 +80,8 @@ $this->params['breadcrumbs'][] = $this->title;
     </head>
 
     <body>
-    <script type="text/javascript"> window.print(); 
+    <script type="text/javascript"> 
+    window.print(); 
 		window.onafterprint = function(){ 
 		  window.onfocus = function(){  
 			window.close();
@@ -91,8 +92,19 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="due-payments-view">
     <div class="card">
                 <div class="card-body">
-                <h3 class="school-titlle">PSYCHIATRIC MEDICAL PRACTITIONERS, INC</h3>
-                <h5 class="school-titlle">Confidential Service Invoice</h5>
+                <div class= "">
+                <table><tr><td width="250px;">
+                    <img src="/img/organization/<?php echo  $model->organization->id;?>.png" width="250px;">
+                    </td>
+                    <td>
+                    <h3 class="school-titlle"><?php echo  $model->organization->title;?></h3>
+                    <h4 class="school-titlle">Confidential Service Invoice</h4>
+                    </td>
+                    <td>&nbsp;</td>
+                    </tr></table>
+                </div>
+                
+                
                 <div class=" titles"><p>
                     <?php //echo $model->provider->title;?>
                     Clinic/Client: <?php echo $model->client->title;?><br />
@@ -104,6 +116,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     <p>Invoice Month: <?php echo date('F', strtotime($model->date. "- 1 month"));?></p>
                     <p>Invoice Year: <?php echo date('Y', strtotime($model->date. "- 1 month"));?></p>
                     <p>Invoice date: <?php echo Yii::$app->formatter->asDate($model->date);?></p>
+                    <p>Invoice #: <?php echo $model->id;?></p>
 
 
                     <table class="voucher">
@@ -139,7 +152,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <td>Total</td>
                             </tr>           
                         <?php $shours = 0; $dhours = 0; 
-                            foreach($model->getTimeEntries()->orderBy('start_time')->all()  as $entry):?>
+                            foreach($model->getTimeEntries()->andWhere('duration > 0' )->orderBy('start_time')->all()  as $entry):?>
                             <tr>
                                 
                                 <td><?php echo Yii::$app->formatter->asTimelabel($entry->start_time);?></td>
@@ -164,17 +177,17 @@ $this->params['breadcrumbs'][] = $this->title;
                             <td  class="no-bottom-border"><strong><?php echo Yii::$app->formatter->asCurrency($model->getTimeEntries()->sum('addon_sum+rate'));?></strong></td>
                         </tr>
                     </table>
-                    <?php if($model->getTimeEntries()->orderBy('start_time')->count() == 0) echo "No records to list for this site.";?>    
+                    <?php if($model->getTimeEntries()->andWhere('duration > 0' )->orderBy('start_time')->count() == 0) echo "No records to list for this site.";?>    
                      
 
                     <?php else:?> <!-- Site based template -->   
 
                         <?php foreach($model->client->locations as $site):?>
                         <p>Site: <?php echo $site->name;?></p>
-                        <?php $providers = $model->getTimeEntries()->select('provider_id')->distinct()->all(); ?>
+                        <?php $providers = $model->getTimeEntries()->andWhere('duration > 0' )->select('provider_id')->distinct()->all(); ?>
                         
                         <?php foreach($providers as $pr):?>
-                            <?php if($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->orderBy('start_time')->count() == 0) continue;?>    
+                            <?php if($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->andWhere('duration > 0' )->orderBy('start_time')->count() == 0) continue;?>    
                         <p>Provider: <?php print($pr->provider->title); ?></p>
                         
                     
@@ -190,7 +203,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <td>Total</td>
                             </tr>           
                         <?php $shours = 0; $dhours = 0; 
-                            foreach($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->orderBy('start_time')->all()  as $entry):?>
+                            foreach($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->andWhere('duration > 0' )->orderBy('start_time')->all()  as $entry):?>
                             <tr>
                                 
                                 <td><?php echo Yii::$app->formatter->asTimelabel($entry->start_time);?></td>
@@ -213,7 +226,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             <td  class="no-bottom-border"><strong><?php echo Yii::$app->formatter->asCurrency($model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->sum('addon_sum+rate'));?></strong></td>
                         </tr>
                     </table>
-                    <?php if($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->orderBy('start_time')->count() == 0) echo "No records to list for this site.";?>    
+                    <?php if($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->andWhere('duration > 0' )->orderBy('start_time')->count() == 0) echo "No records to list for this site.";?>    
                     <?php endforeach;?> 
                     
                     <?php endforeach ?>
@@ -221,6 +234,14 @@ $this->params['breadcrumbs'][] = $this->title;
                 <?php endif?>
 
                 <!-- end site based invoice template -->
+
+                <div>
+                    <h4>Contractor Signature: <img src="/img/organization/signature_<?php echo  $model->organization->id;?>.png" width="150px;" style="border-bottom: 2px solid gray ;"></h4>
+                    <span style="margin-left: 150px;"> Jagdeep S. Garewal, MD</span>
+                </div>
+                <Address style="margin-top: 15px;"> <?php echo $model->organization->details; ?></Address>
+                
+                
                 </div>  
 
 
