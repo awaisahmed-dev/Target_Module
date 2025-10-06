@@ -73,7 +73,7 @@ trait ServiceFeedbackReportsTrait{
             ->asArray()
             ->all();
 
-           $lastMonthSum[0]['hours']= $priorMonthSum[0]['hours'] <= 0 ? round($lastMonthSum[0]['hours'],2) : $lastMonthSum[0]['hours']." ". $this->setArrow($lastMonthSum[0], $priorMonthSum[0]);
+           $lastMonthSum[0]['hours']= $priorMonthSum[0]['hours'] <= 0 ? round($lastMonthSum[0]['hours'],2) : round($lastMonthSum[0]['hours'],2)." ". $this->setArrow($lastMonthSum[0], $priorMonthSum[0]);
            $lastMonthSum[0]['scheduled']= $priorMonthSum[0]['scheduled']<= 0 ? round($lastMonthSum[0]['scheduled'],2): $lastMonthSum[0]['scheduled']." ". $this->setArrow($lastMonthSum[0], $priorMonthSum[0], 'scheduled');
            
             return $lastMonthSum;
