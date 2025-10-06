@@ -301,8 +301,9 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Type Chart
+    
     const typeData = <?= json_encode($ticketsByType) ?>;
-    const typeLabels = typeData.map(item => item.type);
+    const typeLabels = typeData.map(item => item.type_label);
     const typeCounts = typeData.map(item => parseInt(item.count));
     
     new Chart(document.getElementById('typeChart'), {
@@ -312,12 +313,9 @@ document.addEventListener('DOMContentLoaded', function() {
             datasets: [{
                 data: typeCounts,
                 backgroundColor: [
-                    '#007bff', // primary
-                    '#28a745', // success
-                    '#ffc107', // warning
-                    '#dc3545', // danger
-                    '#17a2b8', // info
-                    '#6f42c1'  // purple
+                    '#007bff', 
+                    '#28a745',
+                    '#ffc107',
                 ]
             }]
         },
@@ -329,10 +327,11 @@ document.addEventListener('DOMContentLoaded', function() {
                     position: 'bottom'
                 }
             }
-        }
+        }   
     });
 
     // Priority Chart
+
     const priorityData = <?= json_encode($ticketsByPriority) ?>;
     const priorityLabels = priorityData.map(item => item.priority);
     const priorityCounts = priorityData.map(item => parseInt(item.count));
