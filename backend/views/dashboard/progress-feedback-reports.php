@@ -176,7 +176,7 @@ $dataProvider = new ArrayDataProvider([
                   <div class="inner">
                     <h3><?php echo $lastMonthlReportSUM['hours'];?></h3>
 
-                    <p>Hours in <?php  echo  Yii::$app->request->post('_month')? date('F Y', strtotime("01-".Yii::$app->request->post('_month')."-". Yii::$app->request->post('_year'))): (Yii::$app->request->post('_year')? Yii::$app->request->post('_year'):date('Y'));?></p>
+                    <p>Hours in <?php  echo  Yii::$app->request->post('_month')? date('F Y', strtotime("01-".Yii::$app->request->post('_month')[0]."-". Yii::$app->request->post('_year'))): (Yii::$app->request->post('_year')? Yii::$app->request->post('_year'):date('Y'));?></p>
                   </div>
                   <div class="icon">
                     <i class="ion ion-stats-bars"></i>
@@ -190,7 +190,7 @@ $dataProvider = new ArrayDataProvider([
                   <div class="inner">
                     <h3><?php echo $lastMonthlReportSUM['scheduled'];?></h3>
 
-                    <p>Scheduled Patients in <?php echo  Yii::$app->request->post('_month')? date('F Y', strtotime("01-".Yii::$app->request->post('_month')."-". Yii::$app->request->post('_year'))): (Yii::$app->request->post('_year')? Yii::$app->request->post('_year'):date('Y'));?></p>
+                    <p>Scheduled Patients in <?php echo  Yii::$app->request->post('_month')? date('F Y', strtotime("01-".Yii::$app->request->post('_month')[0]."-". Yii::$app->request->post('_year'))): (Yii::$app->request->post('_year')? Yii::$app->request->post('_year'):date('Y'));?></p>
                   </div>
                   <div class="icon">
                     <i class="ion ion-stats-bars"></i>
