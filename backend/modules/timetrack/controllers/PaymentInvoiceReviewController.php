@@ -18,6 +18,7 @@ class PaymentInvoiceReviewController extends \yii\web\Controller
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
         // set dataprovide length to 100
         $dataProvider->pagination->pageSize = 100;
+         $dataProvider->query->where(['status' => 1]);
 
         if($process and $process== 1){ 
             Yii::$app->session->setFlash('success', 'Provider Payments Processed successfully.');
