@@ -53,8 +53,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         'label' => 'In Person',
                         'value' => function($model) { return $model->in_person ? 'Yes' : 'No'; },
                     ],
-                    
-                    'type',
+                    ['attribute' =>'type', 'value' => function($model) { return Yii::$app->params['time-entry-types'][$model->type]; }],
                     'status:testatuslabel',
                     'created_by:userlabel',
                     'updated_by:userlabel',

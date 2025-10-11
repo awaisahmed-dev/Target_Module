@@ -184,6 +184,9 @@ class TimeEntry extends \yii\db\ActiveRecord
         if($this->contract->type == 1){
             $totalFee = ( ( (int) $this->count + (int) $this->initial_count) * $this->provider_fee);
         }
+        if($this->type == 110){ //NP Supervision/Mo
+            $totalFee = $this->provider->np_supervision_fee;  ;
+        }
         return $totalFee;
     }
     public function calculateTotalRate(){
@@ -191,6 +194,10 @@ class TimeEntry extends \yii\db\ActiveRecord
         $totalFee = ($this->duration * $this->client_charge);
         if($this->contract->type == 1){
             $totalFee = ( ( (int) $this->count + (int) $this->initial_count) * $this->client_charge);
+        }
+
+         if($this->type == 110){ //NP Supervision/Mo
+            $totalFee = $this->provider->np_supervision_fee;  ;
         }
         return $totalFee;
     }
