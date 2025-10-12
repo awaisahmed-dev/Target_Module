@@ -43,6 +43,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'visible'=> Yii::$app->user->role != "client",
                     'filter' => ArrayHelper::map(Client::find()->active()->all(), 'id', 'title'),
                     ],
+                    'type',
                     'new_eval_time',
                     'follow_up_time',
                     'hours_standard',
