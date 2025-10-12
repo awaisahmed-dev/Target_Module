@@ -14,7 +14,6 @@ use yii\filters\VerbFilter;
  */
 class ClientController extends Controller
 {
-
     /** @inheritdoc */
     public function behaviors()
     {
@@ -52,7 +51,7 @@ class ClientController extends Controller
     {
         $model = $this->findModel($id);
         $contracts = $model->contracts;
-    $schedules = $model->schedules;
+    $schedules = $model->getSchedules()->andWhere(['status' => 1])->all();
     $locations = $model->locations; // Fetch related locations
     $invoices = $model->invoices; 
 
@@ -99,6 +98,19 @@ class ClientController extends Controller
         return $this->render('update', [
             'model' => $model,
         ]);
+    }
+
+    /**
+     * In Activate an existing Client Schedules.
+     * If successful, the browser will be redirected to the 'view' page. /in-active-schedules?id=7
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionInActiveSchedules($id)
+    { 
+        $this->findModel($id)->inActiveSchedules();
+
+        return $this->redirect(['view', 'id' => $id]);
     }
 
     /**

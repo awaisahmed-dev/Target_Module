@@ -251,6 +251,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                         <div class="active tab-pane" id="schedules">
                                             <div class="card">
                                                 <div class="card-body">
+                                                    <?php if($model->getSchedules()->where(['status' => 1])->exists()): ?><a class="btn btn-danger float-right" href="/time-track/client/in-active-schedules?id=<?= $model->id ?>" >Disable Schedules</a><?php endif;?>
                                                     <?php if (!empty($schedules)): ?>
                                                         <table class="table table-striped table-hover">
                                                             <thead>

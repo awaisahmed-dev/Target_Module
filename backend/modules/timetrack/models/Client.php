@@ -289,6 +289,10 @@ public function getState()
     {
         return $this->hasOne(User::className(), ['id' => 'client_user_id']);
     }
+    public function inActiveSchedules()
+    {
+        return Schedule::updateAll(['status' => 0], ['client_id' => $this->id]);
+    }
 
     /**
      * {@inheritdoc}
