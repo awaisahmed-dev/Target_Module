@@ -52,7 +52,7 @@ class ClientController extends Controller
         $model = $this->findModel($id);
         $contracts = $model->contracts;
     $schedules = $model->getSchedules()->andWhere(['status' => 1])->all();
-    $locations = $model->locations; // Fetch related locations
+    $locations = $model->getLocations()->andWhere(['status' => 1])->all(); // Fetch related locations
     $invoices = $model->invoices; 
 
         return $this->render('view', [
@@ -109,6 +109,25 @@ class ClientController extends Controller
     public function actionInActiveSchedules($id)
     { 
         $this->findModel($id)->inActiveSchedules();
+
+        return $this->redirect(['view', 'id' => $id]);
+    }
+    /**
+     * In Activate an existing Client Schedules.
+     * If successful, the browser will be redirected to the 'view' page. /in-active-schedules?id=7
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionInActiveClientChilds($id, $child)
+    { 
+        if($child == 'contracts')   $this->findModel($id)->inActiveContracts();
+        if($child == 'locations')   $this->findModel($id)->inActiveLocations();
+
+        return $this->redirect(['view', 'id' => $id]);
+    }
+    public function actionActivateClientChilds($id, $child)
+    { 
+        if($child == 'locations')   $this->findModel($id)->ActivateChilds();
 
         return $this->redirect(['view', 'id' => $id]);
     }
