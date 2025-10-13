@@ -91,8 +91,8 @@ class ClientController extends Controller
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-
-        if ($model->load(Yii::$app->request->post()) && $model->save()) {
+        if($model->load(Yii::$app->request->post()) && $model->status == 0 && ($model->getContracts()->andWhere(['status' => 1])->exists() || $model->getSchedules()->andWhere(['status' => 1])->exists())) $model->addError('status', 'Client with active contracts/schedules cannot be in activated. Please disable all active associated schedules and contracts before in active this client.');
+        else if ($model->load(Yii::$app->request->post()) && $model->save()) {
             return $this->redirect(['view', 'id' => $model->id]);
         }
         return $this->render('update', [
@@ -123,11 +123,21 @@ class ClientController extends Controller
         if($child == 'contracts')   $this->findModel($id)->inActiveContracts();
         if($child == 'locations')   $this->findModel($id)->inActiveLocations();
 
+        Yii::$app->session->setFlash('alert', [
+                'body' => \Yii::t('backend', 'Client associated records have been successfully disabled'),
+                'options' => ['class' => 'alert-success'],
+            ]);
+
         return $this->redirect(['view', 'id' => $id]);
     }
     public function actionActivateClientChilds($id, $child)
     { 
         if($child == 'locations')   $this->findModel($id)->ActivateChilds();
+
+        Yii::$app->session->setFlash('alert', [
+                'body' => \Yii::t('backend', 'Client associated records have been successfully activated'),
+                'options' => ['class' => 'alert-success'],
+            ]);
 
         return $this->redirect(['view', 'id' => $id]);
     }
