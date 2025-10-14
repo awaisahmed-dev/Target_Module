@@ -289,6 +289,26 @@ public function getState()
     {
         return $this->hasOne(User::className(), ['id' => 'client_user_id']);
     }
+    public function inActiveSchedules()
+    {
+        return Schedule::updateAll(['status' => 0], ['client_id' => $this->id]);
+    }
+    public function inActiveContracts()
+    {
+        $this->inActiveSchedules();
+        return Contract::updateAll(['status' => 0], ['client_id' => $this->id]);
+    }
+    public function inActiveLocations()
+    {
+        $this->inActiveContracts();
+        return Location::updateAll(['status' => 0], ['client_id' => $this->id]);
+    }
+    public function ActivateChilds()
+    {
+        Location::updateAll(['status' => 1], ['client_id' => $this->id]);
+        Contract::updateAll(['status' => 1], ['client_id' => $this->id]);
+        Schedule::updateAll(['status' => 1], ['client_id' => $this->id]);
+    }
 
     /**
      * {@inheritdoc}

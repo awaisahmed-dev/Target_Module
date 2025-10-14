@@ -14,7 +14,6 @@ use yii\filters\VerbFilter;
  */
 class ClientController extends Controller
 {
-
     /** @inheritdoc */
     public function behaviors()
     {
@@ -52,8 +51,8 @@ class ClientController extends Controller
     {
         $model = $this->findModel($id);
         $contracts = $model->contracts;
-    $schedules = $model->schedules;
-    $locations = $model->locations; // Fetch related locations
+    $schedules = $model->getSchedules()->andWhere(['status' => 1])->all();
+    $locations = $model->getLocations()->andWhere(['status' => 1])->all(); // Fetch related locations
     $invoices = $model->invoices; 
 
         return $this->render('view', [
@@ -92,13 +91,55 @@ class ClientController extends Controller
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
-
-        if ($model->load(Yii::$app->request->post()) && $model->save()) {
+        if($model->load(Yii::$app->request->post()) && $model->status == 0 && ($model->getContracts()->andWhere(['status' => 1])->exists() || $model->getSchedules()->andWhere(['status' => 1])->exists())) $model->addError('status', 'Client with active contracts/schedules cannot be in activated. Please disable all active associated schedules and contracts before in active this client.');
+        else if ($model->load(Yii::$app->request->post()) && $model->save()) {
             return $this->redirect(['view', 'id' => $model->id]);
         }
         return $this->render('update', [
             'model' => $model,
         ]);
+    }
+
+    /**
+     * In Activate an existing Client Schedules.
+     * If successful, the browser will be redirected to the 'view' page. /in-active-schedules?id=7
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionInActiveSchedules($id)
+    { 
+        $this->findModel($id)->inActiveSchedules();
+
+        return $this->redirect(['view', 'id' => $id]);
+    }
+    /**
+     * In Activate an existing Client Schedules.
+     * If successful, the browser will be redirected to the 'view' page. /in-active-schedules?id=7
+     * @param integer $id
+     * @return mixed
+     */
+    public function actionInActiveClientChilds($id, $child)
+    { 
+        if($child == 'contracts')   $this->findModel($id)->inActiveContracts();
+        if($child == 'locations')   $this->findModel($id)->inActiveLocations();
+
+        Yii::$app->session->setFlash('alert', [
+                'body' => \Yii::t('backend', 'Client associated records have been successfully disabled'),
+                'options' => ['class' => 'alert-success'],
+            ]);
+
+        return $this->redirect(['view', 'id' => $id]);
+    }
+    public function actionActivateClientChilds($id, $child)
+    { 
+        if($child == 'locations')   $this->findModel($id)->ActivateChilds();
+
+        Yii::$app->session->setFlash('alert', [
+                'body' => \Yii::t('backend', 'Client associated records have been successfully activated'),
+                'options' => ['class' => 'alert-success'],
+            ]);
+
+        return $this->redirect(['view', 'id' => $id]);
     }
 
     /**

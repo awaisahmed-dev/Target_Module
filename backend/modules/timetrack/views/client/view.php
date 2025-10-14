@@ -251,6 +251,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                         <div class="active tab-pane" id="schedules">
                                             <div class="card">
                                                 <div class="card-body">
+                                                    <?php if($model->getSchedules()->where(['status' => 1])->exists()): ?><a class="btn btn-danger float-right" onclick="return confirm('Are you sure you want to clear all schedules of this client?');" href="/time-track/client/in-active-schedules?id=<?= $model->id ?>" > <i class="fa fa-trash"></i> Disable Schedules</a><?php endif;?>
                                                     <?php if (!empty($schedules)): ?>
                                                         <table class="table table-striped table-hover">
                                                             <thead>
@@ -330,6 +331,8 @@ $this->params['breadcrumbs'][] = $this->title;
                 <div class="card">
                     <div class="card-body">
                         <h4>Locations</h4>
+                        <?php if($model->getLocations()->where(['status' => 1])->exists()): ?><a class="btn btn-danger float-right" onclick="return confirm('Are you sure you want to clear all schedules, contracts and locations of this client?');" href="/time-track/client/in-active-client-childs?child=locations&id=<?= $model->id ?>" > <i class="fa fa-trash"></i> Disable Locations</a><?php endif;?>
+                        <?php if($model->getLocations()->where(['status' => 0])->exists()): ?><a class="btn btn-success float-right" onclick="return confirm('Are you sure you want to reset all schedules, contracts and locations of this client?');" href="/time-track/client/activate-client-childs?child=locations&id=<?= $model->id ?>" > <i class="fa fa-refresh"></i>Reset Locations</a><?php endif;?>
                         <?php if (!empty($locations)): ?>
                             <table class="table table-striped table-hover">
                                 <thead>
@@ -372,6 +375,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                         <div class="tab-pane" id="contracts">
                                             <div class="card">
                                                 <div class="card-body">
+                                                    <?php if($model->getContracts()->where(['status' => 1])->exists()): ?><a class="btn btn-danger float-right" onclick="return confirm('Are you sure you want to clear all schedules and contracts of this client?');" href="/time-track/client/in-active-client-childs?child=contracts&id=<?= $model->id ?>" > <i class="fa fa-trash"></i> Disable Contracts</a><?php endif;?>
                                                     <?php if (!empty($contracts)): ?>
                                                         <table class="table table-striped table-hover">
                                                             <thead>
