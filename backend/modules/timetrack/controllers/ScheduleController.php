@@ -202,7 +202,7 @@ class ScheduleController extends Controller
 
       
         foreach ($dataProvider->models as $key=> $model) {  $event['is_time_off'] = 0;
-            if($model->recurrence_interval > 0 ) continue; // skip recurrence events as processed separately
+            if($model->recurrence_interval !=null ) continue; // skip recurrence events as processed separately
             if( TimeOff::find()->where(['provider_id' => Yii::$app->request->get('ScheduleSearch')['provider_id'] ])
                      ->andWhere( [ '<=', 'start_time', $eventsDate." ". $model->start_time ] )
                      ->andWhere( [ '>=', 'end_time', $eventsDate." ". $model->end_time ] )
@@ -302,16 +302,28 @@ class ScheduleController extends Controller
         // ->createCommand()->getRawSql();
         foreach($recurringData as $rschedule){
 
-            $date = new DateTime($rschedule->date);
+            $date = new DateTime($rschedule->date); $stDate= new DateTime($startDay);
             $until = $rschedule->follow_contract_dates = 1 ? new DateTime($rschedule->contract->end_date) : new DateTime($rschedule->expiry_date);
             $interval = new DateInterval('P'.($rschedule->recurrence_interval+1).'W'); // new DateInterval('P' . $row->interval . 'W');
             // print "<br />foreach:";print $until->format('Y-m-d H:i:s');
-            while ($date <= $until && $date <= new DateTime(Yii::$app->request->get('end'))) {//print "\n am in while ".$rschedule->id.">>".$date->format('Y-m-d H:i:s')." < ".Yii::$app->request->get('end');
-                if ($date >= new DateTime($startDay) ) {
+            
+            if($rschedule->instructions != null){   $interval = $stDate->diff(new DateTime($endDay))->format('%d');
+                $rschedule->instructions = str_replace('1st', 'first', $rschedule->instructions);$rschedule->instructions = str_replace('2nd', 'second', $rschedule->instructions);$rschedule->instructions = str_replace('3rd', 'third', $rschedule->instructions);$rschedule->instructions = str_replace('4th', 'fourth', $rschedule->instructions);
+                if($interval > 5) { $dt = $rschedule->instructions." of ".date('F Y', strtotime($startDay ." 1 month") ) ; } else $dt = $rschedule->instructions." of ".date('F', strtotime($startDay) ) ; 
+                $date = new DateTime($dt);
+                if ($date >= $stDate ) {
                    $this->events[] = ['title' =>"Recurring Event: ".$rschedule->title, 'id'=>$rschedule->id, 'color' => 'purple', 
                    'start'=>$date->format('Y-m-d').'T'.($rschedule->start_time), 'end'=>$date->format('Y-m-d').'T'.($rschedule->end_time), 'url' => "/time-track/schedule/update?id=".$rschedule->id]; 
                 }
-                $date->add($interval); //print $date->format('Y-m-d H:i:s');
+                // continue;
+            }else if($rschedule->instructions == null){
+                while ($date <= $until && $date <= new DateTime(Yii::$app->request->get('end'))) {//print "\n am in while ".$rschedule->id.">>".$date->format('Y-m-d H:i:s')." < ".Yii::$app->request->get('end');
+                    if ($date >= new DateTime($startDay) ) {
+                    $this->events[] = ['title' =>"Recurring Event: ".$rschedule->title, 'id'=>$rschedule->id, 'color' => 'purple', 
+                    'start'=>$date->format('Y-m-d').'T'.($rschedule->start_time), 'end'=>$date->format('Y-m-d').'T'.($rschedule->end_time), 'url' => "/time-track/schedule/update?id=".$rschedule->id]; 
+                    }
+                    $date->add($interval); //print $date->format('Y-m-d H:i:s');
+                }
             }
                 
         }
