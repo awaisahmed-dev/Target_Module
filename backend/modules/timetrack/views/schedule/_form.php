@@ -78,16 +78,19 @@ use yii\web\JsExpression;
                                 <div class="col-md-6">
                             <?php echo $form->field($model, 'schedule_type')->inline()->dropDownList($repeat, ['prompt' => 'Select Type', 'id' => 'repeat'])->hint(" Set for custom repeating schedule") ?> 
                                 </div>
+                                <div class="custom-control custom-checkbox repeat-string m-3"></div>
                             </div>
                             </div>
                         <!-- Custom Recurrence dropdowns End-->
                     </div>
                  </div>
+                 <div class="weekdays_selection">
                  <?php if($model->isNewRecord):
                         echo $form->field($model, 'day_of_week')->inline()->checkBoxList($weekdays, ['prompt' => 'Select Date']) ; // Display checkbox for multiple days selection
                      else: 
                         echo $form->field($model, 'day_of_week')->inline()->dropDownList($weekdays, ['prompt' => 'Select Date']); // Display dropdown for single week day
                 endif ?> 
+                 </div>
                 <?php echo $form->field($model, 'start_time')->textInput()->hint("Enter Time in 24 hours like 12:12 or 18:00") ?>
                 <?php echo $form->field($model, 'end_time')->textInput()->hint("Enter Time in 24 hours like 12:12 or 18:00") ?>
                 <div class="row">
