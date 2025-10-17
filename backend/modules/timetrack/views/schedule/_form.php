@@ -48,7 +48,7 @@ use yii\web\JsExpression;
                   
                      
                      <a class="btn btn-primary float-right mb-2" data-toggle="collapse" href="#collapseRepeate" role="button" aria-expanded="false" aria-controls="collapseRepeate">    Or Set Custom Schedule/Recurrence  </a> 
-                     <div class="collapse" id="collapseRepeate">
+                     <div class="<?php if($model->date):?>collapsed collapse show<?php else:?>collapsed collapse<?php endif;?>" id="collapseRepeate">
                         <div class="card card-body">
                             <?php echo $form->field($model, 'date')->widget(
                                 DateTimePicker::class,
@@ -78,7 +78,9 @@ use yii\web\JsExpression;
                                 <div class="col-md-6">
                             <?php echo $form->field($model, 'schedule_type')->inline()->dropDownList($repeat, ['prompt' => 'Select Type', 'id' => 'repeat'])->hint(" Set for custom repeating schedule") ?> 
                                 </div>
-                                <div class="custom-control custom-checkbox repeat-string m-3"></div>
+                                <div class="custom-control custom-checkbox repeat-string m-3">
+                                    <input id ="schdeule-instructions" type="checkbox" name="Schedule[instructions]" class="custom-control-input" value ="<?php echo $model->instructions?>"  checked/> <label class="custom-control-label" for="schdeule-instructions">Repeat every month  <?php echo $model->instructions?></label>
+                                </div>
                             </div>
                             </div>
                         <!-- Custom Recurrence dropdowns End-->
