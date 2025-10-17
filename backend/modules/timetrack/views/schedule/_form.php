@@ -79,7 +79,7 @@ use yii\web\JsExpression;
                             <?php echo $form->field($model, 'schedule_type')->inline()->dropDownList($repeat, ['prompt' => 'Select Type', 'id' => 'repeat'])->hint(" Set for custom repeating schedule") ?> 
                                 </div>
                                 <div class="custom-control custom-checkbox repeat-string m-3">
-                                    <input id ="schdeule-instructions" type="checkbox" name="Schedule[instructions]" class="custom-control-input" value ="<?php echo $model->instructions?>"  checked/> <label class="custom-control-label" for="schdeule-instructions">Repeat every month  <?php echo $model->instructions?></label>
+                                    <?php if( $model->instructions):?><input id ="schdeule-instructions" type="checkbox" name="Schedule[instructions]" class="custom-control-input" value ="<?php echo $model->instructions?>"  checked/> <label class="custom-control-label" for="schdeule-instructions">Repeat every month  <?php echo $model->instructions?></label><?php endif;?>
                                 </div>
                             </div>
                             </div>
