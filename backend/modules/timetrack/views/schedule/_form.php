@@ -48,7 +48,7 @@ use yii\web\JsExpression;
                   
                      
                      <a class="btn btn-primary float-right mb-2" data-toggle="collapse" href="#collapseRepeate" role="button" aria-expanded="false" aria-controls="collapseRepeate">    Or Set Custom Schedule/Recurrence  </a> 
-                     <div class="collapse" id="collapseRepeate">
+                     <div class="<?php if($model->date):?>collapsed collapse show<?php else:?>collapsed collapse<?php endif;?>" id="collapseRepeate">
                         <div class="card card-body">
                             <?php echo $form->field($model, 'date')->widget(
                                 DateTimePicker::class,
@@ -78,16 +78,21 @@ use yii\web\JsExpression;
                                 <div class="col-md-6">
                             <?php echo $form->field($model, 'schedule_type')->inline()->dropDownList($repeat, ['prompt' => 'Select Type', 'id' => 'repeat'])->hint(" Set for custom repeating schedule") ?> 
                                 </div>
+                                <div class="custom-control custom-checkbox repeat-string m-3">
+                                    <?php if( $model->instructions):?><input id ="schdeule-instructions" type="checkbox" name="Schedule[instructions]" class="custom-control-input" value ="<?php echo $model->instructions?>"  checked/> <label class="custom-control-label" for="schdeule-instructions">Repeat every month  <?php echo $model->instructions?></label><?php endif;?>
+                                </div>
                             </div>
                             </div>
                         <!-- Custom Recurrence dropdowns End-->
                     </div>
                  </div>
+                 <div class="weekdays_selection">
                  <?php if($model->isNewRecord):
                         echo $form->field($model, 'day_of_week')->inline()->checkBoxList($weekdays, ['prompt' => 'Select Date']) ; // Display checkbox for multiple days selection
                      else: 
                         echo $form->field($model, 'day_of_week')->inline()->dropDownList($weekdays, ['prompt' => 'Select Date']); // Display dropdown for single week day
                 endif ?> 
+                 </div>
                 <?php echo $form->field($model, 'start_time')->textInput()->hint("Enter Time in 24 hours like 12:12 or 18:00") ?>
                 <?php echo $form->field($model, 'end_time')->textInput()->hint("Enter Time in 24 hours like 12:12 or 18:00") ?>
                 <div class="row">

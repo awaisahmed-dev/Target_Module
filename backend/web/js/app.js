@@ -1170,4 +1170,26 @@ const clientCtx = document.getElementById('clientBreakdownChart')?.getContext('2
             })
         }
 
+        $('#repeat').change(function(){
+            var d = new Date($('#schedule-date').val());
+            weekOfMonth= nthDate(d);
+            // alert(weekOfMonth+1);
+            if($('#repeat').val() == 2)
+                $('.repeat-string').html('<input id ="schdeule-instructions" type="checkbox" name="Schedule[instructions]" class="custom-control-input" value ="'+weekOfMonth+'" /> <label class="custom-control-label" for="schdeule-instructions"> Repeat every month on ' + weekOfMonth + '</label> <br />');
+            $('.weekdays_selection').toggle()    
+        })
+
     });
+
+    function ordinal(n) {
+        var s = ["th", "st", "nd", "rd"];
+        var v = n%100;
+        return n + (s[(v-20)%10] || s[v] || s[0]);
+    }
+
+function nthDate(date = new Date()) {
+  let dayname = date.toLocaleString('en', {weekday: 'long'});
+  let nth = Math.ceil(date.getDate() / 7);
+  nth += ["st", "nd", "rd"][((nth + 90) % 100 - 10) % 10 - 1] || "th";
+  return `${nth} ${dayname}`;
+}
