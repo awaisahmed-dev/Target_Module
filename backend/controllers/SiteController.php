@@ -2,6 +2,8 @@
 
 namespace backend\controllers;
 
+use common\commands\SendEmailCommand;
+use yii\helpers\Url;
 use Yii;
 
 /**
@@ -9,6 +11,7 @@ use Yii;
  */
 class SiteController extends \yii\web\Controller
 {
+    public $freeAccess = true;
     /**
      * @inheritdoc
      */
@@ -20,6 +23,23 @@ class SiteController extends \yii\web\Controller
             ],
         ];
     }
+
+    public function actionTestEmail($target){
+		if ($target == 786){
+			print Yii::$app->params['robotEmail'];
+			Yii::$app->commandBus->handle(new SendEmailCommand([
+						'mailer' =>'mailer_student_portal',
+						'subject' => Yii::t('frontend', 'PMPI Time Track Notification'),
+						'body' => 'This email will be sent to Jawwad Ahmed',
+						'to' => ['jawwad.software@gmail.com'=> 'Jawwad Ahmed'],
+						'from' => [Yii::$app->params['robotEmail'] => 'PMPI Time Track' ],
+						'params' => [
+							'url' => Url::to(['/studentms/application-detail/view/', 'id' => 'someid', 'ten'=>54], true),
+							//'model' => $model
+						]
+					]));
+		}		
+	}
 
     public function beforeAction($action)
     {
