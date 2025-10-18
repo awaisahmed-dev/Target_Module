@@ -16,19 +16,19 @@ $config = [
 			'transport' => [
 				'class' => 'Swift_SmtpTransport',
 				'host' => 'smtp.gmail.com',
-				'username' => 'No-reply@mihe.ac.uk',	   
-				'password' => 'emdavlfkjzfbvdwz',
+				'username' => 'noreply.pmpi.timetrack@gmail.com',	   
+				'password' => 'lvbaqsrfcnvlpjoy',
 				'port' => '465',
 				'encryption' => 'ssl',
 				],
 		],   
-		'mailer_student_portal' => [
+		'mailer_timetrack_portal' => [
 			'class' => 'yii\swiftmailer\Mailer',
 			'transport' => [
 				'class' => 'Swift_SmtpTransport',
 				'host' => 'smtp.gmail.com',
-				'username' => 'Student-portal@mihe.ac.uk',	   
-				'password' => 'ndushruamgwknmud',
+				'username' => 'S',	   
+				'password' => '',
 				'port' => '465',
 				'encryption' => 'ssl',
 				],
