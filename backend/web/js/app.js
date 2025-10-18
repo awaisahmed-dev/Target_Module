@@ -1170,8 +1170,8 @@ const clientCtx = document.getElementById('clientBreakdownChart')?.getContext('2
             })
         }
 
-        $('#repeat').change(function(){
-            var d = new Date($('#schedule-date').val());
+        $('#repeat, #schedule-date').change(function(){
+            var d = new Date($('#schedule-date').val().split('-'));
             weekOfMonth= nthDate(d);
             // alert(weekOfMonth+1);
             if($('#repeat').val() == 2)

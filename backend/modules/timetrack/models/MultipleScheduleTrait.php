@@ -186,9 +186,9 @@ trait MultipleScheduleTrait{
             
             if($rschedule->instructions != null){ 
                 $rschedule->instructions = str_replace('1st', 'first', $rschedule->instructions);$rschedule->instructions = str_replace('2nd', 'second', $rschedule->instructions);$rschedule->instructions = str_replace('3rd', 'third', $rschedule->instructions);$rschedule->instructions = str_replace('4th', 'fourth', $rschedule->instructions);
-                print $dt = $rschedule->instructions." of ".date('F', strtotime($startDay) ) ; 
+                $dt = $rschedule->instructions." of ".date('F', strtotime($startDay) ) ; 
                 $date = new DateTime($dt); 
-                if ($date >= new DateTime($startDay) ) {print $date->format('Y-m-d');
+                if ($date >= new DateTime($startDay) ) {
                    $this->thisSchedules[] = ['title' =>"Recurring Event: ".$rschedule->title, 'id'=>$rschedule->id, 'color' => 'purple', 'schedule'=> $rschedule,
                    'start'=>$date->format('Y-m-d').'T'.($rschedule->start_time), 'end'=>$date->format('Y-m-d').'T'.($rschedule->end_time), 'url' => "/time-track/schedule/update?id=".$rschedule->id]; 
                 }
