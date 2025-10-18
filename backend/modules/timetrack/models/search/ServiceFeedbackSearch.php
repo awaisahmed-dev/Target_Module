@@ -63,6 +63,11 @@ class ServiceFeedbackSearch extends ServiceFeedback
             ':month' => str_pad(Yii::$app->request->get('_month'), 2, '0', STR_PAD_LEFT),
         ]);
         }
+        if(Yii::$app->request->get('_year') != null){
+            $query->andWhere(new \yii\db\Expression('DATE_FORMAT(time_entry_date, "%Y") = :year'), [
+            ':year' => str_pad(Yii::$app->request->get('_year'), 2, '0', STR_PAD_LEFT),
+        ]);
+        }
        
         if (!($this->load($params) && $this->validate())) {
             return $dataProvider;
