@@ -77,7 +77,6 @@ class HolidayController extends Controller
             $transaction = Yii::$app->db->beginTransaction();
             try {
                 if ($model->save()) {
-                    // Process exceptions
                     $this->processExceptions($model->id, Yii::$app->request->post());
                     
                     $transaction->commit();
@@ -104,6 +103,7 @@ class HolidayController extends Controller
             'clients' => $clients,
             'providers' => $providers,
             'states' => $states,
+            'existingExceptions' => [],
         ]);
     }
 
@@ -115,7 +115,6 @@ class HolidayController extends Controller
             throw new \Exception('Organization not found for current user.');
         }
         
-        // Process state exceptions
         if (isset($postData['state_exceptions'])) {
             foreach ($postData['state_exceptions'] as $stateId) {
                 $exception = new HolidayException();
@@ -129,7 +128,6 @@ class HolidayController extends Controller
             }
         }
 
-        // Process client exceptions
         if (isset($postData['client_exceptions'])) {
             foreach ($postData['client_exceptions'] as $clientId) {
                 $exception = new HolidayException();
@@ -143,7 +141,6 @@ class HolidayController extends Controller
             }
         }
 
-        // Process location exceptions
         if (isset($postData['location_exceptions'])) {
             foreach ($postData['location_exceptions'] as $locationId) {
                 $exception = new HolidayException();
@@ -157,7 +154,6 @@ class HolidayController extends Controller
             }
         }
 
-        // Process provider exceptions
         if (isset($postData['provider_exceptions'])) {
             foreach ($postData['provider_exceptions'] as $providerId) {
                 $exception = new HolidayException();
@@ -193,14 +189,13 @@ class HolidayController extends Controller
 
         $states = State::find()->where(['status' => 1])->all();
 
-        // Get existing exceptions
         $existingExceptions = [];
         $exceptions = HolidayException::find()
             ->where(['holiday_id' => $id])
             ->all();
 
         foreach ($exceptions as $exception) {
-            $key = $exception->entity_type . '_' . $exception->entity_id;
+            $key = $exception->entity_type . '_' . $exception->getEntityId();
             $existingExceptions[$key] = $exception;
         }
 
@@ -208,7 +203,6 @@ class HolidayController extends Controller
             $transaction = Yii::$app->db->beginTransaction();
             try {
                 if ($model->save()) {
-                    // Delete existing exceptions and create new ones
                     HolidayException::deleteAll(['holiday_id' => $id]);
                     $this->processExceptions($model->id, Yii::$app->request->post());
                     

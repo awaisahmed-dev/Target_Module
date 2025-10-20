@@ -67,11 +67,6 @@ class Holiday extends \yii\db\ActiveRecord
         return $this->hasMany(HolidayException::className(), ['holiday_id' => 'id']);
     }
 
-    public static function find()
-    {
-        return new \backend\modules\timetrack\models\query\HolidayQuery(get_called_class());
-    }
-
     public function beforeSave($insert)
     {
         if (parent::beforeSave($insert)) {
@@ -97,31 +92,6 @@ class Holiday extends \yii\db\ActiveRecord
             return true;
         }
         return false;
-    }
-
-    public function isHolidayForEntity($entityType, $entityId, $organizationId = null)
-    {
-        if (!$organizationId) {
-            $organizationId = $this->organization_id;
-        }
-
-        $exception = HolidayException::find()
-            ->where(['holiday_id' => $this->id])
-            ->andWhere(['entity_type' => $entityType])
-            ->andWhere(["{$entityType}_id" => $entityId])
-            ->andWhere(['organization_id' => $organizationId])
-            ->exists();
-
-        return !$exception;
-    }
-
-    public static function isDateHoliday($date, $organizationId = null, $entityType = null, $entityId = null)
-    {
-        if (!$organizationId) {
-            $organizationId = Yii::$app->user->organization->id ?? null;
-        }
-
-        return self::find()->isHoliday($date, $organizationId, $entityType, $entityId);
     }
 
     public function getStatusText()

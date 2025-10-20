@@ -45,17 +45,7 @@ class HolidayException extends \yii\db\ActiveRecord
             [['location_id'], 'exist', 'skipOnError' => true, 'targetClass' => Location::className(), 'targetAttribute' => ['location_id' => 'id']],
             [['provider_id'], 'exist', 'skipOnError' => true, 'targetClass' => Provider::className(), 'targetAttribute' => ['provider_id' => 'id']],
             [['state_id'], 'exist', 'skipOnError' => true, 'targetClass' => State::className(), 'targetAttribute' => ['state_id' => 'id']],
-            [['entity_type'], 'validateEntityId'],
         ];
-    }
-
-    public function validateEntityId($attribute, $params)
-    {
-        $entityField = $this->entity_type . '_id';
-        
-        if (empty($this->$entityField)) {
-            $this->addError($entityField, 'Entity ID is required based on selected entity type.');
-        }
     }
 
     public function attributeLabels()
@@ -117,16 +107,6 @@ class HolidayException extends \yii\db\ActiveRecord
         return false;
     }
 
-    public static function getEntityTypes()
-    {
-        return [
-            self::ENTITY_STATE => 'State',
-            self::ENTITY_CLIENT => 'Client Group',
-            self::ENTITY_LOCATION => 'Location',
-            self::ENTITY_PROVIDER => 'Provider',
-        ];
-    }
-
     public function getEntityName()
     {
         switch ($this->entity_type) {
@@ -140,6 +120,22 @@ class HolidayException extends \yii\db\ActiveRecord
                 return $this->provider ? $this->provider->title : '';
             default:
                 return '';
+        }
+    }
+
+    public function getEntityId()
+    {
+        switch ($this->entity_type) {
+            case self::ENTITY_STATE:
+                return $this->state_id;
+            case self::ENTITY_CLIENT:
+                return $this->client_id;
+            case self::ENTITY_LOCATION:
+                return $this->location_id;
+            case self::ENTITY_PROVIDER:
+                return $this->provider_id;
+            default:
+                return null;
         }
     }
 }
