@@ -11,6 +11,7 @@ use backend\modules\timetrack\models\TimeOff;
 use backend\modules\timetrack\models\Client;
 use backend\modules\timetrack\models\Provider;
 use backend\modules\timetrack\models\Contract;
+use backend\modules\timetrack\models\Holiday;
 use backend\modules\timetrack\models\search\ScheduleSearch;
 use \DateTime;
 use \DateInterval;
@@ -190,6 +191,7 @@ class ScheduleController extends Controller
         
         $this->loadRecentTimeOffs( $startDay);
         $this->loadRecurringEvents( $startDay);
+        $this->loadHolidays( $startDay);
         return $this->events;
     }
 
@@ -203,6 +205,7 @@ class ScheduleController extends Controller
       
         foreach ($dataProvider->models as $key=> $model) {  $event['is_time_off'] = 0;
             if($model->recurrence_interval !=null ) continue; // skip recurrence events as processed separately
+            if(Holiday::find()->where(['status' => 1])->andWhere(['date' => $eventsDate])->exists() ) continue; // skip scheduls on holidays
             if( TimeOff::find()->where(['provider_id' => Yii::$app->request->get('ScheduleSearch')['provider_id'] ])
                      ->andWhere( [ '<=', 'start_time', $eventsDate." ". $model->start_time ] )
                      ->andWhere( [ '>=', 'end_time', $eventsDate." ". $model->end_time ] )
@@ -289,6 +292,18 @@ class ScheduleController extends Controller
         ->limit(100)->all();
         foreach($timeOffData as $timeOff){
                 $this->events[] = ['title' =>"Time Off from: ".$timeOff->provider->title, 'color' => 'grey', 'start'=>substr($timeOff->start_time,0,10), 'end'=>($timeOff->end_time), 'url' => "/time-track/time-off/update?id=".$timeOff->id]; 
+        }
+        
+    }
+    public function loadHolidays($startDay, $endDay = null){
+
+        if(Yii::$app->user->role == 'provider') $providerId =  Yii::$app->user->provider->id;
+        if(Yii::$app->request->get('ScheduleSearch')['provider_id']) $providerId = Yii::$app->request->get('ScheduleSearch')['provider_id'];
+        $stDate = new \DateTime(date('Y-m-d', strtotime($startDay.'+ 1 week'))); $stMOnth = $stDate->format('m') ;$stDay = $stDate->format('d') ;
+        $holidayData = Holiday::find()->Where(['status' => 1])        ->andWhere( [  'Month(date)'=> $stMOnth])
+        ->limit(100)->all();
+        foreach($holidayData as $holiday){
+                $this->events[] = ['title' =>"Holiday: ".$holiday->name, 'color' => 'grey', 'start'=>substr($holiday->date,0,10), 'end'=>($holiday->date), 'url' => "/time-track/holiday/update?id=".$holiday->id]; 
         }
         
     }
