@@ -166,7 +166,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 <?php if($modelSchedule["is_exists"] == 1 or $modelSchedule["is_time_off"] == 1 ):?>        
                     <div class="row <?php if($modelSchedule["is_exists"] == 1 and $modelSchedule["color"] != 'grey') :?> bg-success <?php elseif($modelSchedule["is_time_off"] == 1 or $modelSchedule["color"] == 'grey'): ?> bg-gray<?php endif;?>" >
                         <div class="col-md-2">
-                                <?php  echo $modelSchedule['schedule']->location->name;?>
+                                <?php  echo $modelSchedule["is_time_off"].$modelSchedule['schedule']->location->name;?>
                         
                         </div> 
                         
@@ -181,7 +181,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <?php echo $modelSchedule['schedule']->weekday;?>
                             </div> 
                             <?php if($modelSchedule['schedule']->contract->type == 0): ?>
-                                <div class="col-md-2">  <?php if($modelSchedule["is_time_off"] == 1) echo "Time Off"; else {echo $modelsEntries[$key]->duration?> / <?php echo $modelSchedule['schedule']->hours; ?> Hours <?php }?></div>
+                                <div class="col-md-2">  <?php if($modelSchedule["is_time_off"] == 1) echo "Time Off / Holiday"; else {echo $modelsEntries[$key]->duration?> / <?php echo $modelSchedule['schedule']->hours; ?> Hours <?php }?></div>
                             <?php endif;?>
                             <?php if($modelSchedule['schedule']->contract->type == 1):  ?>
                                 <div class="col-md-1"> <?php echo $modelsEntries[$key]->initial_count;?> </div>

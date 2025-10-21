@@ -78,15 +78,19 @@ trait MultipleScheduleTrait{
         }
         foreach ($schedules as $key=> $model) { 
              if($model->recurrence_interval > 0 ) continue; // skip recurrence events as processed separately
-             if(Holiday::find()->where(['status' => 1])->andWhere(['date' => $eventsDate])->exists() ) continue; // skip scheduls on holidays
-            if( TimeOff::find()->where(['provider_id' => $contract? $contract->provider_id: Yii::$app->user->provider->id])
+
+             if( TimeOff::find()->where(['provider_id' => $contract? $contract->provider_id: Yii::$app->user->provider->id])
                      ->andWhere( [ '<=', 'start_time', $eventsDate." ". $model->start_time ] )
                      ->andWhere( [ '>=', 'end_time', $eventsDate." ". $model->end_time ] )
                      ->andWhere(['status' => 1])->andWhere( 'approved_at is not null' )
                 ->exists() 
                 )  $event['is_time_off'] = 1;
-
-
+            
+                 $stDate = new \DateTime(date('Y-m-d', strtotime($eventsDate))); $stMOnth = $stDate->format('m') ;$stDay = $stDate->format('d') ;
+                if(Holiday::find()->where(['status' => 1])->andWhere(['Month(date)' => $stMOnth, 'Day(date)' => $stDay])->exists() ){ 
+                $event['is_time_off'] = 1; // skip scheduls on holidays
+                
+            }
             if($model->day_of_week == $dayOfWeek){ 
 
                 
@@ -98,7 +102,7 @@ trait MultipleScheduleTrait{
                 $event['end'] = date('Y-m-d', strtotime( $eventsDate)). "T". $model->end_time;
                 $event['contract_id'] = $model->contract->id;
                 $event['location_id'] = $model->location_id;
-                $event['is_exists'] = 0;
+                $event['is_exists'] = 0; //print($event['start'].">>".$event['is_time_off']."------");
                 // $event['contract'] = $model->contract;
                 // if( TimeEntry::find()->where( [ '>=', 'start_time', $event['start'] ] )
                 //             ->andWhere( [ '<=', 'start_time', $event['end'] ] )
@@ -162,7 +166,7 @@ trait MultipleScheduleTrait{
                     
                     // $event['timeEntry'] = $timeEntry;
                    
-                }
+                } 
 
                 $this->thisSchedules[] = $event;
             }
@@ -174,8 +178,12 @@ trait MultipleScheduleTrait{
 
         if(Yii::$app->user->role == 'provider') $providerId =  Yii::$app->user->provider->id;
         if(Yii::$app->request->get('ScheduleSearch')['provider_id']) $providerId = Yii::$app->request->get('ScheduleSearch')['provider_id'];
-        $recurringData = Schedule::find()->andFilterwhere(['provider_id' => $providerId ])->andWhere(['status' => 1])
-        ->andWhere( 'date is not null and schedule_type is not null and recurrence_interval is not null' )
+
+        if(Yii::$app->request->get('schedule_contract'))
+            $contract = Contract::findOne(Yii::$app->request->get('schedule_contract'));
+        
+        $recurringData = Schedule::find()->andFilterwhere(['provider_id' => $contract? $contract->provider_id: Yii::$app->user->provider->id ])->andWhere(['status' => 1])
+        ->andFilterwhere(['contract_id' => $contract->id])->andWhere( 'date is not null and schedule_type is not null and recurrence_interval is not null' )
         ->limit(100)->orderBy(['date' => SORT_DESC])->all();
         // print Schedule::find()->andFilterwhere(['provider_id' => $providerId ])->andWhere(['status' => 1])->andWhere( 'date is not null' )
         // ->createCommand()->getRawSql();
@@ -186,19 +194,34 @@ trait MultipleScheduleTrait{
             $interval = new DateInterval('P'.($rschedule->recurrence_interval+1).'W'); // new DateInterval('P' . $row->interval . 'W');
             //print "<br />foreach:";print $until->format('Y-m-d H:i:s');
             
-            if($rschedule->instructions != null){ 
+            if($rschedule->instructions != null){ // 
                 $rschedule->instructions = str_replace('1st', 'first', $rschedule->instructions);$rschedule->instructions = str_replace('2nd', 'second', $rschedule->instructions);$rschedule->instructions = str_replace('3rd', 'third', $rschedule->instructions);$rschedule->instructions = str_replace('4th', 'fourth', $rschedule->instructions); $rschedule->instructions = str_replace('5th', 'fifth', $rschedule->instructions);
                 $dt = $rschedule->instructions." of ".date('F', strtotime($startDay) ) ; 
                 try{$date = new DateTime($dt); 
                 if ($date >= new DateTime($startDay) ) {
-                   $this->thisSchedules[] = ['title' =>"Recurring Event: ".$rschedule->title, 'id'=>$rschedule->id, 'color' => 'purple', 'schedule'=> $rschedule,
+
+                    if( TimeOff::find()->where(['provider_id' => $contract? $contract->provider_id: Yii::$app->user->provider->id])
+                     ->andWhere( [ '<=', 'start_time', $date->format('Y-m-d')." ". $rschedule->start_time ] )
+                     ->andWhere( [ '>=', 'end_time', $date->format('Y-m-d')." ". $rschedule->end_time ] )
+                     ->andWhere(['status' => 1])->andWhere( 'approved_at is not null' )
+                ->exists() 
+                ) $is_time_off = 1;
+
+
+                   $this->thisSchedules[] = ['is_time_off'=>$is_time_off, 'title' =>"Recurring Event: ".$rschedule->title, 'id'=>$rschedule->id, 'color' => 'purple', 'schedule'=> $rschedule,
                    'start'=>$date->format('Y-m-d').'T'.($rschedule->start_time), 'end'=>$date->format('Y-m-d').'T'.($rschedule->end_time), 'url' => "/time-track/schedule/update?id=".$rschedule->id]; 
                 }}catch(\Exception $e){;}
                 // continue;
-            }else if($rschedule->instructions == null){
+            }else if($rschedule->instructions == null){ // monthly recurring
                 while ($date <= $until && $date <= new DateTime(Yii::$app->request->get('end'))) {//print "\n am in while ".$rschedule->id.">>".$date->format('Y-m-d H:i:s')." < ".Yii::$app->request->get('end');
                     if ($date >= new DateTime($startDay) ) {
-                    $this->thisSchedules[] = ['title' =>"Recurring Event: ".$rschedule->title, 'id'=>$rschedule->id, 'color' => 'purple', 'schedule'=> $rschedule,
+                         if( TimeOff::find()->where(['provider_id' => $rschedule->provider_id])
+                     ->andWhere( [ '<=', 'start_time', $date->format('Y-m-d')." ". $rschedule->start_time ] )
+                     ->andWhere( [ '>=', 'end_time', $date->format('Y-m-d')." ". $rschedule->end_time ] )
+                     ->andWhere(['status' => 1])->andWhere( 'approved_at is not null' )
+                ->exists() 
+                )  $is_time_off = 1;
+                    $this->thisSchedules[] = ['is_time_off'=>$is_time_off, 'title' =>"Recurring Event: ".$rschedule->title, 'id'=>$rschedule->id, 'color' => 'purple', 'schedule'=> $rschedule,
                     'start'=>$date->format('Y-m-d').'T'.($rschedule->start_time), 'end'=>$date->format('Y-m-d').'T'.($rschedule->end_time), 'url' => "/time-track/schedule/update?id=".$rschedule->id]; 
                     }
                     $date->add($interval); //print $date->format('Y-m-d H:i:s');
@@ -213,7 +236,7 @@ trait MultipleScheduleTrait{
         if(Yii::$app->user->role == 'provider') $providerId =  Yii::$app->user->provider->id;
         if(Yii::$app->request->get('ScheduleSearch')['provider_id']) $providerId = Yii::$app->request->get('ScheduleSearch')['provider_id'];
         $stDate = new \DateTime(date('Y-m-d', strtotime($startDay.'+ 1 week'))); $stMOnth = $stDate->format('m') ;$stDay = $stDate->format('d') ;
-        $holidayData = Holiday::find()->Where(['status' => 1])        ->andWhere( [  'Month(date)'=> $stMOnth])
+        $holidayData = Holiday::find()->Where(['status' => 1])      ->andWhere(['Month(date)' => $stMOnth, 'Day(date)' => $stDay])
         ->limit(100)->all();
         foreach($holidayData as $holiday){//, 'url' => "/time-track/holiday/update?id=".$holiday->id
                 $this->thisSchedules[] = ['title' =>"Holiday: ".$holiday->name, 'color' => 'grey', 'start'=>substr($holiday->date,0,10), 'end'=>($holiday->date)]; 

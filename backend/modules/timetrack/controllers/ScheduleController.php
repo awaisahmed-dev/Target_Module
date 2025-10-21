@@ -205,7 +205,9 @@ class ScheduleController extends Controller
       
         foreach ($dataProvider->models as $key=> $model) {  $event['is_time_off'] = 0;
             if($model->recurrence_interval !=null ) continue; // skip recurrence events as processed separately
-            if(Holiday::find()->where(['status' => 1])->andWhere(['date' => $eventsDate])->exists() ) continue; // skip scheduls on holidays
+
+            $stDate = new \DateTime(date('Y-m-d', strtotime($eventsDate.'+ 1 week'))); $stMOnth = $stDate->format('m') ;$stDay = $stDate->format('d') ;
+            if(Holiday::find()->where(['status' => 1])->andWhere(['Month(date)' => $stMOnth, 'Day(date)' => $stDay])->exists() ) continue; // skip scheduls on holidays
             if( TimeOff::find()->where(['provider_id' => Yii::$app->request->get('ScheduleSearch')['provider_id'] ])
                      ->andWhere( [ '<=', 'start_time', $eventsDate." ". $model->start_time ] )
                      ->andWhere( [ '>=', 'end_time', $eventsDate." ". $model->end_time ] )
