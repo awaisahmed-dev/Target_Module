@@ -310,7 +310,7 @@ $logEntries[] = [
                             'active' => 'general-options' === Yii::$app->controller->module->id ||
                                 ('category' === Yii::$app->controller->id || 'service' === Yii::$app->controller->id 
                                 || 'location' === Yii::$app->controller->id  || 'client' === Yii::$app->controller->id || 'provider' === Yii::$app->controller->id
-                                || 'credentials' === Yii::$app->controller->id
+                                || 'credentials' === Yii::$app->controller->id || 'holiday' === Yii::$app->controller->id
                                 ),
                             'visible' => Yii::$app->user->can('view-general_options'),
 
@@ -357,6 +357,13 @@ $logEntries[] = [
                                     'active' => Yii::$app->controller->id === 'provider',
                                     'visible' => Yii::$app->user->can('manageProvider'),
                                 ],
+                                [
+                                    'label' => Yii::t('backend', 'Holidays'),
+                                    'url' => ['/time-track/holiday/index'],
+                                    'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
+                                    'active' => Yii::$app->controller->id === 'holiday',
+                                    'visible' => Yii::$app->user->can('manage-timeoff'),
+                                ],
                             ]
                         ],
                         [
@@ -366,7 +373,7 @@ $logEntries[] = [
                             'options' => ['class' => 'nav-item has-treeview'],
                             'active' => 'time-track' === Yii::$app->controller->module->id &&
                                 ('contract' === Yii::$app->controller->id || 'schedule' === Yii::$app->controller->id || 'time-off' === Yii::$app->controller->id
-                                || 'time-entry' === Yii::$app->controller->id || 'service-feedback' === Yii::$app->controller->id || 'holiday' === Yii::$app->controller->id
+                                || 'time-entry' === Yii::$app->controller->id || 'service-feedback' === Yii::$app->controller->id 
                                 // || 'invoice' === Yii::$app->controller->id || 'due-payments' === Yii::$app->controller->id
                                 ),
                             // 'active' =>true,    
@@ -408,13 +415,6 @@ $logEntries[] = [
                                     'active' => Yii::$app->controller->id === 'time-off',
                                     'badge' => TimeOff::find()->active()->notapproved()->count() > 0 ?  TimeOff::find()->active()->notapproved()->count():'',
                                     'badgeBgClass' => 'badge-warning',
-                                    'visible' => Yii::$app->user->can('manage-timeoff'),
-                                ],
-                                [
-                                    'label' => Yii::t('backend', 'Holidays'),
-                                    'url' => ['/time-track/holiday/index'],
-                                    'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
-                                    'active' => Yii::$app->controller->id === 'holiday',
                                     'visible' => Yii::$app->user->can('manage-timeoff'),
                                 ],
                                 [
