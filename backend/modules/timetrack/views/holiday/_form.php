@@ -188,7 +188,7 @@ use kartik\date\DatePicker;
             <?= Html::submitButton($model->isNewRecord ? 'Create Holiday' : 'Update Holiday', [
                 'class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary'
             ]) ?>
-            <?= Html::a('Cancel', ['index'], ['class' => 'btn btn-outline-secondary ml-2']) ?>
+            <?php Html::a('Cancel', ['index'], ['class' => 'btn btn-outline-secondary ml-2']) ?>
         </div>
     </div>
     <?php ActiveForm::end(); ?>

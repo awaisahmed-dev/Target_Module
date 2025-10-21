@@ -99,21 +99,21 @@ $this->params['breadcrumbs'][] = $this->title;
                                     ]
                                 );
                             },
-                            'delete' => function ($url, $model, $key) {
-                                return Html::a(
-                                    '<i class="fa fa-trash"></i>',
-                                    ['delete', 'id' => $model->id],
-                                    [
-                                        'title' => 'Delete',
-                                        'class' => 'btn btn-sm btn-danger',
-                                        'data' => [
-                                            'confirm' => 'Are you sure you want to delete this holiday?',
-                                            'method' => 'post',
-                                            'pjax' => '0'
-                                        ],
-                                    ]
-                                );
-                            },
+                            // 'delete' => function ($url, $model, $key) {
+                            //     return Html::a(
+                            //         '<i class="fa fa-trash"></i>',
+                            //         ['delete', 'id' => $model->id],
+                            //         [
+                            //             'title' => 'Delete',
+                            //             'class' => 'btn btn-sm btn-danger',
+                            //             'data' => [
+                            //                 'confirm' => 'Are you sure you want to delete this holiday?',
+                            //                 'method' => 'post',
+                            //                 'pjax' => '0'
+                            //             ],
+                            //         ]
+                            //     );
+                            // },
                         ],
                     ],
                 ],

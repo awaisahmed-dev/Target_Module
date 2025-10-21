@@ -15,6 +15,7 @@ use yii\filters\VerbFilter;
 
 class HolidayController extends Controller
 {
+    // public $freeAccess = true;
     public function behaviors()
     {
         return [
