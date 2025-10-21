@@ -308,7 +308,7 @@ class ScheduleController extends Controller
             // print "<br />foreach:";print $until->format('Y-m-d H:i:s');
             
             if($rschedule->instructions != null){   $interval = $stDate->diff(new DateTime($endDay))->format('%d');
-                $rschedule->instructions = str_replace('1st', 'first', $rschedule->instructions);$rschedule->instructions = str_replace('2nd', 'second', $rschedule->instructions);$rschedule->instructions = str_replace('3rd', 'third', $rschedule->instructions);$rschedule->instructions = str_replace('4th', 'fourth', $rschedule->instructions);
+                $rschedule->instructions = str_replace('1st', 'first', $rschedule->instructions);$rschedule->instructions = str_replace('2nd', 'second', $rschedule->instructions);$rschedule->instructions = str_replace('3rd', 'third', $rschedule->instructions);$rschedule->instructions = str_replace('4th', 'fourth', $rschedule->instructions); $rschedule->instructions = str_replace('5th', 'fifth', $rschedule->instructions);
                 if($interval > 5) { $dt = $rschedule->instructions." of ".date('F Y', strtotime($startDay ." 1 month") ) ; } else $dt = $rschedule->instructions." of ".date('F', strtotime($startDay) ) ; 
                 $date = new DateTime($dt);
                 if ($date >= $stDate ) {
