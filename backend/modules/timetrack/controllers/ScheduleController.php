@@ -302,8 +302,8 @@ class ScheduleController extends Controller
         $stDate = new \DateTime(date('Y-m-d', strtotime($startDay.'+ 1 week'))); $stMOnth = $stDate->format('m') ;$stDay = $stDate->format('d') ;
         $holidayData = Holiday::find()->Where(['status' => 1])        ->andWhere( [  'Month(date)'=> $stMOnth])
         ->limit(100)->all();
-        foreach($holidayData as $holiday){
-                $this->events[] = ['title' =>"Holiday: ".$holiday->name, 'color' => 'grey', 'start'=>substr($holiday->date,0,10), 'end'=>($holiday->date), 'url' => "/time-track/holiday/update?id=".$holiday->id]; 
+        foreach($holidayData as $holiday){//, 'url' => "/time-track/holiday/update?id=".$holiday->id
+                $this->events[] = ['title' =>"Holiday: ".$holiday->name, 'color' => 'grey', 'start'=>substr($holiday->date,0,10), 'end'=>($holiday->date)]; 
         }
         
     }
