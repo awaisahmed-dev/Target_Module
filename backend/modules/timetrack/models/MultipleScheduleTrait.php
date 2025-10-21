@@ -30,6 +30,7 @@ trait MultipleScheduleTrait{
         $thisSchedules = [];
         
         $this->loadRecurringEvents(  $startDay, $endDay);
+        // $this->loadHolidays($startDay);
         //for loop through startdate and enddate to get all the days in between
         for($start = new \DateTime($startDay); $start <= new \DateTime($endDay); $start->modify('+1 day')){
            
@@ -77,6 +78,7 @@ trait MultipleScheduleTrait{
         }
         foreach ($schedules as $key=> $model) { 
              if($model->recurrence_interval > 0 ) continue; // skip recurrence events as processed separately
+             if(Holiday::find()->where(['status' => 1])->andWhere(['date' => $eventsDate])->exists() ) continue; // skip scheduls on holidays
             if( TimeOff::find()->where(['provider_id' => $contract? $contract->provider_id: Yii::$app->user->provider->id])
                      ->andWhere( [ '<=', 'start_time', $eventsDate." ". $model->start_time ] )
                      ->andWhere( [ '>=', 'end_time', $eventsDate." ". $model->end_time ] )
@@ -203,6 +205,18 @@ trait MultipleScheduleTrait{
                 }
             }
                 
+        }
+        
+    }
+    public function loadHolidays($startDay, $endDay = null){
+
+        if(Yii::$app->user->role == 'provider') $providerId =  Yii::$app->user->provider->id;
+        if(Yii::$app->request->get('ScheduleSearch')['provider_id']) $providerId = Yii::$app->request->get('ScheduleSearch')['provider_id'];
+        $stDate = new \DateTime(date('Y-m-d', strtotime($startDay.'+ 1 week'))); $stMOnth = $stDate->format('m') ;$stDay = $stDate->format('d') ;
+        $holidayData = Holiday::find()->Where(['status' => 1])        ->andWhere( [  'Month(date)'=> $stMOnth])
+        ->limit(100)->all();
+        foreach($holidayData as $holiday){//, 'url' => "/time-track/holiday/update?id=".$holiday->id
+                $this->thisSchedules[] = ['title' =>"Holiday: ".$holiday->name, 'color' => 'grey', 'start'=>substr($holiday->date,0,10), 'end'=>($holiday->date)]; 
         }
         
     }
