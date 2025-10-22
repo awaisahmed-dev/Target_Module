@@ -274,7 +274,7 @@
                             <tr>
                               <td align="left" style="font-size:0px;padding:10px 25px;word-break:break-word;">
                                 <div style="font-family:Quattrocento;font-size:18px;font-weight:400;line-height:24px;text-align:left;color:#000000;">
-                                  <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700;">PMPI: Time Track Email Notification</h1>
+                                  <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700;"><?php echo $ticket->subject;?></h1>
                                 </div>
                               </td>
                             </tr>
