@@ -162,7 +162,7 @@ public static function getPriorityOptions()
                     'subject' => Yii::t('frontend', 'New ticket created | #'.$this->id),
                     'view' => 'ticket-created',
                     'to' => ['ITSupport@pmpitelemed.com'=> 'PMPITeleMed IT Support '],
-                    'bcc' => [ 'jawwad.euro@gmail.com'=> 'Jawwad Euro', 'garewalmd@pmpitelemed.com'=>'Jagdeep Garewal', 'Sanskriti Walia'=> 'sanskriti.w@pmpitelemed.com'],
+                    'bcc' => [ 'jawwad.euro@gmail.com'=> 'Jawwad Euro', 'garewalmd@pmpitelemed.com'=>'Jagdeep Garewal', 'sanskriti.w@pmpitelemed.com'=>'Sanskriti Walia'],
                     'from' => [Yii::$app->params['robotEmail'] => 'PMPI Time Track' ],
                     'params' => [ 'ticket' => $this
                     ]
