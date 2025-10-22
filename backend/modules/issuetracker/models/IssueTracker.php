@@ -159,7 +159,7 @@ public static function getPriorityOptions()
             
             Yii::$app->commandBus->handle(new SendEmailCommand([
 					//'mailer' =>'mailer_student_portal',
-                    'subject' => Yii::t('frontend', 'PMPI Time Track Notification | NEW ticket created | #'.$this->id),
+                    'subject' => Yii::t('frontend', 'New ticket created | #'.$this->id),
                     'view' => 'ticket-created',
                     'to' => ['ITSupport@pmpitelemed.com'=> 'PMPITeleMed IT Support '],
                     'bcc' => [ 'jawwad.euro@gmail.com'=> 'Jawwad Euro', 'garewalmd@pmpitelemed.com'=>'Jagdeep Garewal', 'Sanskriti Walia'=> 'sanskriti.w@pmpitelemed.com'],
