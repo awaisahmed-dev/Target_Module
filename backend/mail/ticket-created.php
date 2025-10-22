@@ -94,7 +94,7 @@
 </head>
 
 <body style="background-color:#f6ab0c;">
-  <div style="display:none;font-size:1px;color:#ffffff;line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;"> Preview - Welcome to Coded Mails </div>
+  <div style="display:none;font-size:1px;color:#ffffff;line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;">  </div>
   <div style="background-color:#f6ab0c;">
     <!--[if mso | IE]>
       <table
