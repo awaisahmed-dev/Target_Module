@@ -5,6 +5,12 @@
   <!--<![endif]-->
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link href="<?php echo Yii::$app->homeUrl;?>/assets/3c3aed81/css/bootstrap.css?v=1752130892" rel="stylesheet">
+<link href="<?php echo Yii::$app->homeUrl;?>/assets/fb72cbaa/css/all.min.css?v=1752130874" rel="stylesheet">
+<link href="<?php echo Yii::$app->homeUrl;?>/fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic" rel="stylesheet">
+<link href="<?php echo Yii::$app->homeUrl;?>/assets/d1e656df/css/adminlte.min.css?v=1752130894" rel="stylesheet">
+</head>
   <style type="text/css">
     #outlook a {
       padding: 0;
@@ -179,7 +185,7 @@
                                   <tbody>
                                     <tr>
                                       <td style="width:150px;">
-                                        <img alt="Logo" height="auto" src="https://codedmails.com/images/logo.png" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:14px;" width="150" />
+                                        <img alt="Logo" height="auto" src="<?php echo Yii::$app->homeUrl;?>/img/organization/<?php echo \Yii::$app->user->identity->organization_id;?>.png" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:14px;" width="150" />
                                       </td>
                                     </tr>
                                   </tbody>
@@ -257,7 +263,7 @@
                                 <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:collapse;border-spacing:0px;">
                                   <tbody>
                                     <tr>
-                                      <td style="width:200px;">
+                                      <td style="width:200px; display: none;">
                                         <img alt="welcome image" height="auto" src="https://ouch-cdn.icons8.com/preview/502/94e54321-c4bd-44b0-801a-3540daecbc23.png" style="border:0;display:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:14px;" width="200" />
                                       </td>
                                     </tr>
@@ -268,14 +274,14 @@
                             <tr>
                               <td align="left" style="font-size:0px;padding:10px 25px;word-break:break-word;">
                                 <div style="font-family:Quattrocento;font-size:18px;font-weight:400;line-height:24px;text-align:left;color:#000000;">
-                                  <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700;">Email Notification</h1>
+                                  <h1 style="margin: 0; font-size: 32px; line-height: 40px; font-weight: 700;">PMPI: Time Track Email Notification</h1>
                                 </div>
                               </td>
                             </tr>
                             <tr>
                               <td align="left" style="font-size:0px;padding:10px 25px;word-break:break-word;">
                                 <div style="font-family:Quattrocento;font-size:18px;font-weight:400;line-height:24px;text-align:left;color:#000000;">
-                                  <p style="margin: 0;">Seems like you have a new notification from coded mails. </p>
+                                  <p style="margin: 0;">New ticket created in Issue Tracker. </p>
                                 </div>
                               </td>
                             </tr>
@@ -338,64 +344,7 @@
         <tr>
           <td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;">
       <![endif]-->
-              <div style="background:#FFD738;background-color:#FFD738;margin:0px auto;border-radius:4px;max-width:560px;">
-                <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#FFD738;background-color:#FFD738;width:100%;border-radius:4px;">
-                  <tbody>
-                    <tr>
-                      <td style="direction:ltr;font-size:0px;padding:0px;text-align:center;">
-                        <!--[if mso | IE]>
-                  <table role="presentation" border="0" cellpadding="0" cellspacing="0">
-                
-        <tr>
-      
-            <td
-               class="" style="vertical-align:top;width:560px;"
-            >
-          <![endif]-->
-                        <div class="mj-column-per-100 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;">
-                          <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%">
-                            <tbody><tr>
-                              <td align="left" style="font-size:0px;padding:10px 25px;word-break:break-word;">
-                                <div style="font-family:Quattrocento;font-size:18px;font-weight:bold;line-height:24px;text-align:left;color:#6B3902;">
-                                  <p class="date" style="margin: 0; margin-bottom: 5px; font-size: 16px;">WARNING</p>
-                                  <h2 style="margin: 0; font-size: 24px; font-weight: bold; line-height: 24px;">Item Missing</h2>
-                                </div>
-                              </td>
-                            </tr>
-                            <tr>
-                              <td align="left" style="font-size:0px;padding:10px 25px;word-break:break-word;">
-                                <div style="font-family:Quattrocento;font-size:18px;font-weight:400;line-height:24px;text-align:left;color:#6B3902;">
-                                  <p style="margin: 0;">Your item might be out of stock. We will send it as soon as possible. </p>
-                                </div>
-                              </td>
-                            </tr>
-                            <tr>
-                              <td align="right" vertical-align="middle" style="font-size:0px;padding:10px 25px;word-break:break-word;">
-                                <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:separate;line-height:100%;">
-                                  <tbody><tr>
-                                    <td align="center" bgcolor="#7A5A0A" role="presentation" style="border:none;border-radius:3px;cursor:auto;mso-padding-alt:10px 25px;background:#7A5A0A;" valign="middle">
-                                      <a href="https://google.com" style="display: inline-block; background: #7A5A0A; color: #FFD738; font-family: Quattrocento; font-size: 14px; font-weight: bold; line-height: 30px; margin: 0; text-decoration: none; text-transform: uppercase; padding: 10px 25px; mso-padding-alt: 0px; border-radius: 3px;" target="_blank">
-                                        <strong>more details</strong>
-                                      </a>
-                                    </td>
-                                  </tr>
-                                </tbody></table>
-                              </td>
-                            </tr>
-                          </tbody></table>
-                        </div>
-                        <!--[if mso | IE]>
-            </td>
-          
-        </tr>
-      
-                  </table>
-                <![endif]-->
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
+              
               <!--[if mso | IE]>
           </td>
         </tr>
@@ -415,51 +364,7 @@
         <tr>
           <td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;">
       <![endif]-->
-              <div style="margin:0px auto;max-width:560px;">
-                <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;">
-                  <tbody>
-                    <tr>
-                      <td style="direction:ltr;font-size:0px;padding:0;text-align:center;">
-                        <!--[if mso | IE]>
-                  <table role="presentation" border="0" cellpadding="0" cellspacing="0">
-                
-        <tr>
-      
-            <td
-               class="" style="vertical-align:top;width:560px;"
-            >
-          <![endif]-->
-                        <div class="mj-column-per-100 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;">
-                          <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%">
-                            <tbody><tr>
-                              <td style="font-size:0px;word-break:break-word;">
-                                <!--[if mso | IE]>
-    
-        <table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td height="20" style="vertical-align:top;height:20px;">
-      
-    <![endif]-->
-                                <div style="height:20px;">   </div>
-                                <!--[if mso | IE]>
-    
-        </td></tr></table>
-      
-    <![endif]-->
-                              </td>
-                            </tr>
-                          </tbody></table>
-                        </div>
-                        <!--[if mso | IE]>
-            </td>
-          
-        </tr>
-      
-                  </table>
-                <![endif]-->
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
+              
               <!--[if mso | IE]>
           </td>
         </tr>
@@ -479,64 +384,7 @@
         <tr>
           <td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;">
       <![endif]-->
-              <div style="background:#FF595C;background-color:#FF595C;margin:0px auto;border-radius:4px;max-width:560px;">
-                <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#FF595C;background-color:#FF595C;width:100%;border-radius:4px;">
-                  <tbody>
-                    <tr>
-                      <td style="direction:ltr;font-size:0px;padding:0px;text-align:center;">
-                        <!--[if mso | IE]>
-                  <table role="presentation" border="0" cellpadding="0" cellspacing="0">
-                
-        <tr>
-      
-            <td
-               class="" style="vertical-align:top;width:560px;"
-            >
-          <![endif]-->
-                        <div class="mj-column-per-100 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;">
-                          <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%">
-                            <tbody><tr>
-                              <td align="left" style="font-size:0px;padding:10px 25px;word-break:break-word;">
-                                <div style="font-family:Quattrocento;font-size:18px;font-weight:bold;line-height:24px;text-align:left;color:#ffffff;">
-                                  <p class="date" style="margin: 0; margin-bottom: 5px; font-size: 16px;">ALERT</p>
-                                  <h2 style="margin: 0; font-size: 24px; font-weight: bold; line-height: 24px;">Delivery Cancelled</h2>
-                                </div>
-                              </td>
-                            </tr>
-                            <tr>
-                              <td align="left" style="font-size:0px;padding:10px 25px;word-break:break-word;">
-                                <div style="font-family:Quattrocento;font-size:18px;font-weight:400;line-height:24px;text-align:left;color:#ffffff;">
-                                  <p style="margin: 0;">Your order could not be completed and has been cancelled. Your account has not been charged and we apologize for the inconvenience. </p>
-                                </div>
-                              </td>
-                            </tr>
-                            <tr>
-                              <td align="right" vertical-align="middle" style="font-size:0px;padding:10px 25px;word-break:break-word;">
-                                <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:separate;line-height:100%;">
-                                  <tbody><tr>
-                                    <td align="center" bgcolor="#7A1137" role="presentation" style="border:none;border-radius:3px;cursor:auto;mso-padding-alt:10px 25px;background:#7A1137;" valign="middle">
-                                      <a href="https://google.com" style="display: inline-block; background: #7A1137; color: #ffffff; font-family: Quattrocento; font-size: 14px; font-weight: bold; line-height: 30px; margin: 0; text-decoration: none; text-transform: uppercase; padding: 10px 25px; mso-padding-alt: 0px; border-radius: 3px;" target="_blank">
-                                        <strong>more details</strong>
-                                      </a>
-                                    </td>
-                                  </tr>
-                                </tbody></table>
-                              </td>
-                            </tr>
-                          </tbody></table>
-                        </div>
-                        <!--[if mso | IE]>
-            </td>
-          
-        </tr>
-      
-                  </table>
-                <![endif]-->
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
+              
               <!--[if mso | IE]>
           </td>
         </tr>
@@ -556,51 +404,7 @@
         <tr>
           <td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;">
       <![endif]-->
-              <div style="margin:0px auto;max-width:560px;">
-                <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;">
-                  <tbody>
-                    <tr>
-                      <td style="direction:ltr;font-size:0px;padding:0;text-align:center;">
-                        <!--[if mso | IE]>
-                  <table role="presentation" border="0" cellpadding="0" cellspacing="0">
-                
-        <tr>
-      
-            <td
-               class="" style="vertical-align:top;width:560px;"
-            >
-          <![endif]-->
-                        <div class="mj-column-per-100 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;">
-                          <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%">
-                            <tbody><tr>
-                              <td style="font-size:0px;word-break:break-word;">
-                                <!--[if mso | IE]>
-    
-        <table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td height="20" style="vertical-align:top;height:20px;">
-      
-    <![endif]-->
-                                <div style="height:20px;">   </div>
-                                <!--[if mso | IE]>
-    
-        </td></tr></table>
-      
-    <![endif]-->
-                              </td>
-                            </tr>
-                          </tbody></table>
-                        </div>
-                        <!--[if mso | IE]>
-            </td>
-          
-        </tr>
-      
-                  </table>
-                <![endif]-->
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
+              
               <!--[if mso | IE]>
           </td>
         </tr>
@@ -620,64 +424,7 @@
         <tr>
           <td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;">
       <![endif]-->
-              <div style="background:#A4E246;background-color:#A4E246;margin:0px auto;border-radius:4px;max-width:560px;">
-                <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#A4E246;background-color:#A4E246;width:100%;border-radius:4px;">
-                  <tbody>
-                    <tr>
-                      <td style="direction:ltr;font-size:0px;padding:0px;text-align:center;">
-                        <!--[if mso | IE]>
-                  <table role="presentation" border="0" cellpadding="0" cellspacing="0">
-                
-        <tr>
-      
-            <td
-               class="" style="vertical-align:top;width:560px;"
-            >
-          <![endif]-->
-                        <div class="mj-column-per-100 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;">
-                          <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%">
-                            <tbody><tr>
-                              <td align="left" style="font-size:0px;padding:10px 25px;word-break:break-word;">
-                                <div style="font-family:Quattrocento;font-size:18px;font-weight:bold;line-height:24px;text-align:left;color:#155705;">
-                                  <p class="date" style="margin: 0; margin-bottom: 5px; font-size: 16px;">SUCCESS</p>
-                                  <h2 style="margin: 0; font-size: 24px; font-weight: bold; line-height: 24px;">Delivery Complete</h2>
-                                </div>
-                              </td>
-                            </tr>
-                            <tr>
-                              <td align="left" style="font-size:0px;padding:10px 25px;word-break:break-word;">
-                                <div style="font-family:Quattrocento;font-size:18px;font-weight:400;line-height:24px;text-align:left;color:#155705;">
-                                  <p style="margin: 0;">Your order has been delivered. If you have any question feel free to get in touch with us. We will be happy to assist you. </p>
-                                </div>
-                              </td>
-                            </tr>
-                            <tr>
-                              <td align="right" vertical-align="middle" style="font-size:0px;padding:10px 25px;word-break:break-word;">
-                                <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:separate;line-height:100%;">
-                                  <tbody><tr>
-                                    <td align="center" bgcolor="#155705" role="presentation" style="border:none;border-radius:3px;cursor:auto;mso-padding-alt:10px 25px;background:#155705;" valign="middle">
-                                      <a href="https://google.com" style="display: inline-block; background: #155705; color: #A4E246; font-family: Quattrocento; font-size: 14px; font-weight: bold; line-height: 30px; margin: 0; text-decoration: none; text-transform: uppercase; padding: 10px 25px; mso-padding-alt: 0px; border-radius: 3px;" target="_blank">
-                                        <strong>more details</strong>
-                                      </a>
-                                    </td>
-                                  </tr>
-                                </tbody></table>
-                              </td>
-                            </tr>
-                          </tbody></table>
-                        </div>
-                        <!--[if mso | IE]>
-            </td>
-          
-        </tr>
-      
-                  </table>
-                <![endif]-->
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
+              
               <!--[if mso | IE]>
           </td>
         </tr>
@@ -697,51 +444,7 @@
         <tr>
           <td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;">
       <![endif]-->
-              <div style="margin:0px auto;max-width:560px;">
-                <table align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;">
-                  <tbody>
-                    <tr>
-                      <td style="direction:ltr;font-size:0px;padding:0;text-align:center;">
-                        <!--[if mso | IE]>
-                  <table role="presentation" border="0" cellpadding="0" cellspacing="0">
-                
-        <tr>
-      
-            <td
-               class="" style="vertical-align:top;width:560px;"
-            >
-          <![endif]-->
-                        <div class="mj-column-per-100 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;">
-                          <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%">
-                            <tbody><tr>
-                              <td style="font-size:0px;word-break:break-word;">
-                                <!--[if mso | IE]>
-    
-        <table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td height="20" style="vertical-align:top;height:20px;">
-      
-    <![endif]-->
-                                <div style="height:20px;">   </div>
-                                <!--[if mso | IE]>
-    
-        </td></tr></table>
-      
-    <![endif]-->
-                              </td>
-                            </tr>
-                          </tbody></table>
-                        </div>
-                        <!--[if mso | IE]>
-            </td>
-          
-        </tr>
-      
-                  </table>
-                <![endif]-->
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
+              
               <!--[if mso | IE]>
           </td>
         </tr>
@@ -780,15 +483,15 @@
                             <tbody><tr>
                               <td align="left" style="font-size:0px;padding:10px 25px;word-break:break-word;">
                                 <div style="font-family:Quattrocento;font-size:18px;font-weight:bold;line-height:24px;text-align:left;color:#ffffff;">
-                                  <p class="date" style="margin: 0; margin-bottom: 5px; font-size: 16px;">INFO</p>
-                                  <h2 style="margin: 0; font-size: 24px; font-weight: bold; line-height: 24px;">Item Dispatched</h2>
+                                  <p class="date" style="margin: 0; margin-bottom: 5px; font-size: 16px;"><?php echo date('m-d-Y' ,strtotime($ticket->date_created));?> | <?php echo Yii::$app->formatter->asPrioritylabel($ticket->priority);?> | <?php echo Yii::$app->formatter->asIssuetypelabel($ticket->type);?> | <?php echo Yii::$app->formatter->asIssuestatuslabel($ticket->status);?> | <?php echo Yii::$app->formatter->asUserlabel($ticket->created_by);?></p></p>
+                                  <h2 style="margin: 0; font-size: 24px; font-weight: bold; line-height: 24px;"><?php echo $ticket->subject;?></h2>
                                 </div>
                               </td>
                             </tr>
                             <tr>
                               <td align="left" style="font-size:0px;padding:10px 25px;word-break:break-word;">
                                 <div style="font-family:Quattrocento;font-size:18px;font-weight:400;line-height:24px;text-align:left;color:#ffffff;">
-                                  <p style="margin: 0;">Your item left our warehouse. You should receive it soon. </p>
+                                  <p style="margin: 0;"><?php echo $ticket->details;?> </p>
                                 </div>
                               </td>
                             </tr>
@@ -797,7 +500,7 @@
                                 <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:separate;line-height:100%;">
                                   <tbody><tr>
                                     <td align="center" bgcolor="#ffffff" role="presentation" style="border:none;border-radius:3px;cursor:auto;mso-padding-alt:10px 25px;background:#ffffff;" valign="middle">
-                                      <a href="https://google.com" style="display: inline-block; background: #ffffff; color: #30A2FF; font-family: Quattrocento; font-size: 14px; font-weight: bold; line-height: 30px; margin: 0; text-decoration: none; text-transform: uppercase; padding: 10px 25px; mso-padding-alt: 0px; border-radius: 3px;" target="_blank">
+                                      <a href="<?php echo Yii::$app->homeUrl;?>/issuetracker/issue-tracker/view?id=<?php echo $ticket->id;?>" style="display: inline-block; background: #ffffff; color: #30A2FF; font-family: Quattrocento; font-size: 14px; font-weight: bold; line-height: 30px; margin: 0; text-decoration: none; text-transform: uppercase; padding: 10px 25px; mso-padding-alt: 0px; border-radius: 3px;" target="_blank">
                                         <strong>more details</strong>
                                       </a>
                                     </td>
@@ -882,7 +585,7 @@
                           <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%">
                             <tbody><tr>
                               <td align="center" style="font-size:0px;padding:10px 25px;word-break:break-word;">
-                                <div style="font-family:Quattrocento;font-size:16px;font-weight:400;line-height:24px;text-align:center;color:#333333;">Have questions or need help? Email us at <a href="#" style="color: #428dfc; text-decoration: none; font-weight: bold;"> hello@codedmails.com </a></div>
+                                <div style="font-family:Quattrocento;font-size:16px;font-weight:400;line-height:24px;text-align:center;color:#333333;">Have questions or need help? Email us at <a href="#" style="color: #428dfc; text-decoration: none; font-weight: bold;"> hello@pmpimed.com </a></div>
                               </td>
                             </tr>
                           </tbody></table>
@@ -943,16 +646,16 @@
                 <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%">
                   <tbody><tr>
                     <td align="center" style="font-size:0px;padding:10px 25px;word-break:break-word;">
-                      <div style="font-family:Quattrocento;font-size:16px;font-weight:400;line-height:24px;text-align:center;color:#333333;"><a class="footer-link" href="#" style="text-decoration: none; color: #000; font-weight: 400;">Support</a>   |   <a class="footer-link" href="#" style="text-decoration: none; color: #000; font-weight: 400;">Forums</a>   |  <a class="footer-link" href="#" style="text-decoration: none; color: #000; font-weight: 400;">Contact</a>   |  <a class="footer-link" href="#" style="text-decoration: none; color: #000; font-weight: 400;">Log In</a></div>
+                      <div style="font-family:Quattrocento;font-size:16px;font-weight:400;line-height:24px;text-align:center;color:#333333;"><a class="footer-link" href="#" style="text-decoration: none; color: #000; font-weight: 400;">Issue Tracker</a>   |   <a class="footer-link" href="#" style="text-decoration: none; color: #000; font-weight: 400;">Time Track</a>   |  <a class="footer-link" href="#" style="text-decoration: none; color: #000; font-weight: 400;">Dashboard</a>   |  <a class="footer-link" href="#" style="text-decoration: none; color: #000; font-weight: 400;">Log In</a></div>
                     </td>
                   </tr>
                   <tr>
                     <td align="center" style="font-size:0px;padding:10px 25px;word-break:break-word;">
-                      <div style="font-family:Quattrocento;font-size:16px;font-weight:400;line-height:24px;text-align:center;color:#333333;">123 Medalling Jr., Suite 100, Parrot Park, CA 12345<br /> © 2020 [Coded Mails] Inc.</div>
+                      <div style="font-family:Quattrocento;font-size:16px;font-weight:400;line-height:24px;text-align:center;color:#333333;"><?php echo Yii::$app->homeUrl;?><br /> ---</div>
                     </td>
                   </tr>
                   <tr>
-                    <td align="center" style="font-size:0px;padding:10px 25px;word-break:break-word;">
+                    <td align="center" style="font-size:0px;padding:10px 25px;word-break:break-word; display: none;">
                       <!--[if mso | IE]>
       <table
          align="center" border="0" cellpadding="0" cellspacing="0" role="presentation"
@@ -1045,7 +748,7 @@
                     </td>
                   </tr>
                   <tr>
-                    <td align="center" style="font-size:0px;padding:10px 25px;word-break:break-word;">
+                    <td align="center" style="font-size:0px;padding:10px 25px;word-break:break-word; display: none;">
                       <div style="font-family:Quattrocento;font-size:16px;font-weight:400;line-height:24px;text-align:center;color:#333333;">Update your <a class="footer-link" href="https://google.com" style="text-decoration: none; color: #000; font-weight: 400;">email preferences</a> to choose the types of emails you receive, or you can <a class="footer-link" href="https://google.com" style="text-decoration: none; color: #000; font-weight: 400;"> unsubscribe </a>from all future emails.</div>
                     </td>
                   </tr>
