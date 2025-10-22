@@ -156,13 +156,13 @@ public static function getPriorityOptions()
 
     public function sendEmailNotification() {
          try{         
-            $toemails =  [[['jawwad.software@gmail.com'=> 'Jawwad Ahmed'], ['jawwad.euro@gmail.com'=> 'Jawwad Euro'] ]]   ;     
+            
             Yii::$app->commandBus->handle(new SendEmailCommand([
 					//'mailer' =>'mailer_student_portal',
                     'subject' => Yii::t('frontend', 'PMPI Time Track Notification | NEW ticket created | #'.$this->id),
                     'view' => 'ticket-created',
-                    'to' => ['jawwad.software@gmail.com'=> 'Jawwad Ahmed'],
-                    'bcc' => [ 'jawwad.euro@gmail.com'=> 'Jawwad Euro'],
+                    'to' => ['ITSupport@pmpitelemed.com'=> 'PMPITeleMed IT Support '],
+                    'bcc' => [ 'jawwad.euro@gmail.com'=> 'Jawwad Euro', 'garewalmd@pmpitelemed.com'=>'Jagdeep Garewal', 'Sanskriti Walia'=> 'sanskriti.w@pmpitelemed.com'],
                     'from' => [Yii::$app->params['robotEmail'] => 'PMPI Time Track' ],
                     'params' => [ 'ticket' => $this
                     ]
