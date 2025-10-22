@@ -19,6 +19,8 @@ class SendEmailCommand extends BaseObject implements SelfHandlingCommand
      * @var mixed
      */
     public $to;
+    public $cc;
+    public $bcc;
     /**
      * @var string
      */
@@ -68,6 +70,8 @@ class SendEmailCommand extends BaseObject implements SelfHandlingCommand
         }
         $message->setFrom($command->from);
         $message->setTo($command->to ?: \Yii::$app->params['robotEmail']);
+        if($command->cc)$message->setCC($command->cc );
+        if($command->bcc)$message->setBCC($command->bcc );
         $message->setSubject($command->subject);
         return $message->send();
     }

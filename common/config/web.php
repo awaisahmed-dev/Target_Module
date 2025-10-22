@@ -13,6 +13,7 @@ $config = [
         ], 
 		'mailer' => [
 			'class' => 'yii\swiftmailer\Mailer',
+            'useFileTransport' => env('SMTP_HOST') == 'mailcatcher', //true,
 			'transport' => [
 				'class' => 'Swift_SmtpTransport',
 				'host' => 'smtp.gmail.com',
