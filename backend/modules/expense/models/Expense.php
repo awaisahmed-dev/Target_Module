@@ -24,6 +24,9 @@ use Yii;
  * @property string|null $upload_receipt
  * @property int|null $created_by
  * @property int|null $updated_by
+ * @property int|null $is_approved
+ * @property string|null $approval_date
+ * @property int|null $approved_by
  * @property int|null $created_at
  * @property int|null $updated_at
  * @property string $TYPES
@@ -85,7 +88,7 @@ class Expense extends \yii\db\ActiveRecord
             // ],
              [['expense_report_by_user','type', 'date'], 'unique', 'targetAttribute' => ['expense_report_by_user', 'type', 'date'], 'message' => 'A similar entry exists for the same type of expense for Date and Type are you sure you want to create/edit this expense entry'],
             [['details_description'], 'string'],
-            [['client_id','status', 'created_by', 'updated_by', 'created_at', 'updated_at','organization_id'], 'integer'],
+            [['client_id','status', 'created_by', 'updated_by', 'created_at', 'updated_at','organization_id', 'is_approved', 'approved_by'], 'integer'],
             [['date', 'uploadAttr'], 'safe'],
             [['total_amount'], 'number'],
             [['expense_report_by_user', 'subject', 'type', 'upload_receipt', 'upload_receipt_base_url'], 'string', 'max' => 255],
@@ -122,6 +125,9 @@ class Expense extends \yii\db\ActiveRecord
             'uploadAttr' =>  'Upload Receipt',
             'upload_receipt' =>  'Upload Receipt',
             'created_by' => 'Created By',
+            'approved_by' => 'Approved By',
+            'approval_date' => 'Approval Date',
+            'is_approved' => 'Is Approved',
             'updated_by' => 'Updated By',
             'created_at' => 'Created At',
             'updated_at' => 'Updated At',
@@ -141,7 +147,6 @@ class Expense extends \yii\db\ActiveRecord
     {
         return $this->hasOne(Client::className(), ['id' => 'client_id']);
     }
-
     public function getOrganization()
     {
         return $this->hasOne(Organization::className(), ['id' => 'organization_id']);

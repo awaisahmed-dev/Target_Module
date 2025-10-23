@@ -101,9 +101,8 @@ use backend\modules\expense\models\Expense;
                    'url' => ['/file/storage/upload'],
                 ]
                 ) ?>
-
-                
-                
+                <?php if(Yii::$app->user->role != 'provider')
+                    echo $form->field($model, 'is_approved')->checkbox() ?>    
             </div>
             <div class="card-footer">
                 <?php echo Html::submitButton($model->isNewRecord ? Yii::t('backend', 'Create') : Yii::t('backend', 'Update'), ['class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
