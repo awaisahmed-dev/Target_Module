@@ -281,7 +281,7 @@
                             <tr>
                               <td align="left" style="font-size:0px;padding:10px 25px;word-break:break-word;">
                                 <div style="font-family:Quattrocento;font-size:18px;font-weight:400;line-height:24px;text-align:left;color:#000000;">
-                                  <p style="margin: 0;">New ticket created in Issue Tracker. </p>
+                                  <p style="margin: 0;">Ticket created/processed in Issue Tracker. </p>
                                 </div>
                               </td>
                             </tr>

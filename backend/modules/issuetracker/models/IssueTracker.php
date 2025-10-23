@@ -156,17 +156,32 @@ public static function getPriorityOptions()
 
     public function sendEmailNotification() {
          try{         
-            
+            if($this->isNewRecord)
             Yii::$app->commandBus->handle(new SendEmailCommand([
 					//'mailer' =>'mailer_student_portal',
                     'subject' => Yii::t('frontend', 'New ticket created | #'.$this->id),
                     'view' => 'ticket-created',
-                    'to' => ['ITSupport@pmpitelemed.com'=> 'PMPITeleMed IT Support '],
+                    'to' => ['hgarewal@diginovis.com'=> 'PMPI IT'],
                     'bcc' => [ 'jawwad.euro@gmail.com'=> 'Jawwad Euro', 'garewalmd@pmpitelemed.com'=>'Jagdeep Garewal', 'sanskriti.w@pmpitelemed.com'=>'Sanskriti Walia'],
                     'from' => [Yii::$app->params['robotEmail'] => 'PMPI Time Track' ],
                     'params' => [ 'ticket' => $this
                     ]
                 ]));
+            else{
+                if($this->status == 5 ){ $to = ['sanskriti.w@pmpitelemed.com'=>'Sanskriti Walia']; } //ready for testing
+                if($this->status == 51 ){ $to = ['hgarewal@diginovis.com'=> 'PMPI IT']; } //Testing Complete
+                if($this->status == 12 ){ $to = ['jawwad.euro@gmail.com'=> 'Jawwad Euro']; } //Development Queue
+                Yii::$app->commandBus->handle(new SendEmailCommand([
+					//'mailer' =>'mailer_student_portal',
+                    'subject' => Yii::t('frontend', 'Ticket Processed | #'.$this->id),
+                    'view' => 'ticket-created',
+                    'to' => $to,
+                    'bcc' => [  'garewalmd@pmpitelemed.com'=>'Jagdeep Garewal'],
+                    'from' => [Yii::$app->params['robotEmail'] => 'PMPI Time Track' ],
+                    'params' => [ 'ticket' => $this
+                    ]
+                ]));
+            }    
            }catch(\Exception $e){;}
     }
 
@@ -188,8 +203,7 @@ public static function getPriorityOptions()
 
     public function afterSave($insert, $changedAttributes)
     {
-        if($insert)
-                $this->sendEmailNotification();
+         $this->sendEmailNotification();
          parent::afterSave($insert, $changedAttributes);
     }    
 
