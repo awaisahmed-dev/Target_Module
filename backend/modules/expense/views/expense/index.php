@@ -63,6 +63,12 @@ $this->params['breadcrumbs'][] = $this->title;
                     ],
                     'format' => 'expensestatuslabel', 
                 ],
+                [
+                    'attribute' => 'is_approved',
+                    'format' => 'boolean',
+                    'filter' => [0 => 'No', 1 => 'Yes'],
+                ],
+                
                 'date:date',
                 'total_amount:currency',
                 [
