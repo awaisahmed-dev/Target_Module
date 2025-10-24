@@ -106,4 +106,13 @@ class Holiday extends \yii\db\ActiveRecord
             self::STATUS_ACTIVE => 'Active',
         ];
     }
+
+    /**
+     * {@inheritdoc}
+     * @return \backend\modules\timetrack\models\query\HolidayQuery the active query used by this AR class.
+     */
+    public static function find()
+    {
+        return new \backend\modules\timetrack\models\query\HolidayQuery(get_called_class());
+    }
 }
