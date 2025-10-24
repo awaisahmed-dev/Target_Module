@@ -101,7 +101,7 @@ use backend\modules\expense\models\Expense;
                    'url' => ['/file/storage/upload'],
                 ]
                 ) ?>
-                <?php if(Yii::$app->user->role == 'trackAdmin' or Yii::$app->user->role != 'executive-manager')
+                <?php if((Yii::$app->user->role == 'trackAdmin' or Yii::$app->user->role != 'executive-manager') and $model->status == 2)
                     echo $form->field($model, 'is_approved')->checkbox() ?>    
             </div>
             <div class="card-footer">
