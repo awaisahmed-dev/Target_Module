@@ -171,6 +171,7 @@ public static function getPriorityOptions()
                 if($this->status == 5 ){ $to = ['sanskriti.w@pmpitelemed.com'=>'Sanskriti Walia']; } //ready for testing
                 if($this->status == 51 ){ $to = ['hgarewal@diginovis.com'=> 'PMPI IT']; } //Testing Complete
                 if($this->status == 12 ){ $to = ['jawwad.euro@gmail.com'=> 'Jawwad Euro']; } //Development Queue
+                if($to != null) // do not send email if receiver is not set.
                 Yii::$app->commandBus->handle(new SendEmailCommand([
 					//'mailer' =>'mailer_student_portal',
                     'subject' => Yii::t('frontend', 'Ticket Processed | #'.$this->id. '| '. strip_tags(Yii::$app->formatter->asIssuestatuslabel($this->status))),
