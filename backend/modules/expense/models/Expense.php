@@ -127,7 +127,7 @@ class Expense extends \yii\db\ActiveRecord
             'created_by' => 'Created By',
             'approved_by' => 'Approved By',
             'approval_date' => 'Approval Date',
-            'is_approved' => 'Is Approved',
+            'is_approved' => 'Approved',
             'updated_by' => 'Updated By',
             'created_at' => 'Created At',
             'updated_at' => 'Updated At',
