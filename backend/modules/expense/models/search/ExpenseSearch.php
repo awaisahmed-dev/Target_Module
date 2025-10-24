@@ -19,7 +19,7 @@ class ExpenseSearch extends Expense
     public function rules()
     {
         return [
-            [['id', 'status', 'created_by', 'updated_by'], 'integer'],
+            [['id', 'status', 'created_by', 'updated_by', 'is_approved', 'approved_by'], 'integer'],
             [[ 'created_at', 'updated_at'], 'filter', 'filter' => 'strtotime', 'skipOnEmpty' => true],
             [['created_at', 'updated_at'], 'default', 'value' => null],
             [['expense_report_by_user', 'subject', 'details_description', 'type', 'client', 'date', 'upload_receipt'], 'safe'],
@@ -71,6 +71,8 @@ class ExpenseSearch extends Expense
         $query->andFilterWhere([
             'id' => $this->id,
             'status' => $this->status,
+            'is_approved' => $this->is_approved,
+            'approved_by' => $this->approved_by,
             'date' => $this->date,
             'total_amount' => $this->total_amount,
             
