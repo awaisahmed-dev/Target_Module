@@ -173,7 +173,7 @@ public static function getPriorityOptions()
                 if($this->status == 12 ){ $to = ['jawwad.euro@gmail.com'=> 'Jawwad Euro']; } //Development Queue
                 Yii::$app->commandBus->handle(new SendEmailCommand([
 					//'mailer' =>'mailer_student_portal',
-                    'subject' => Yii::t('frontend', 'Ticket Processed | #'.$this->id),
+                    'subject' => Yii::t('frontend', 'Ticket Processed | #'.$this->id. '| '. strip_tags(Yii::$app->formatter->asIssuestatuslabel($this->status))),
                     'view' => 'ticket-created',
                     'to' => $to,
                     'bcc' => [  'garewalmd@pmpitelemed.com'=>'Jagdeep Garewal'],
