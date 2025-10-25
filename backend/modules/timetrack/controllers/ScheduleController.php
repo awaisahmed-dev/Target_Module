@@ -60,6 +60,9 @@ class ScheduleController extends Controller
             // return $this->asJson($array);
             Yii::$app->response->format = Response::FORMAT_JSON;
             $eventsData = $this->formatEvents($dataProvider); //custom function to format schedules for calendar
+            usort($eventsData, function($a, $b) {
+             return strtotime($a['start']) - strtotime($b['start']);
+        }); // Added to sort the array with start
             return $eventsData;
 
         }
