@@ -98,7 +98,7 @@ class ContractController extends Controller
                 if ($model->type == 0) {
                     $model->provider_fee = $provider->per_hour_fee;
                 } elseif ($model->type == 1) {
-                    $model->provider_fee = $provider->per_occurence_initial_fee;
+                    $model->provider_fee = $provider->per_occurence_follow_up_fee;
                 }
                
             }
@@ -151,7 +151,7 @@ class ContractController extends Controller
                 if ($model->type == 0) {
                     $model->provider_fee = $provider->per_hour_fee;
                 } elseif ($model->type == 1 ) {
-                    $model->provider_fee = $provider->per_occurence_initial_fee;
+                    $model->provider_fee = $provider->per_occurence_follow_up_fee;
                 }
                 elseif ($model->type == 2) {
                     $model->provider_fee = $provider->per_day_fee;
