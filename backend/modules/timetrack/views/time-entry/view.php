@@ -43,7 +43,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     // 'end_time:datetime',
                     'count',
                     ['attribute' => 'reason_for_change', 'value' => function($model) { return $model->reasons[$model->reason_for_change]; }],
-                    
+                    'total_fee:currency',
                     'details:ntext',
                     'feedback:ntext',
                     'remarks:ntext',
