@@ -18,6 +18,7 @@ $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="expense-index">
     <div class="card">
+        
         <div class="card-header">
             <?php echo Html::a(Yii::t('backend', 'Create {modelClass}', [
     'modelClass' => 'Expense',
@@ -25,7 +26,7 @@ $this->params['breadcrumbs'][] = $this->title;
         </div>
 
         <div class="card-body p-0">
-            <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
+            <?php echo $this->render('_search', ['model' => $searchModel]); ?>
     
             <?php echo GridView::widget([
                 'layout' => "{items}\n{pager}",
@@ -42,7 +43,8 @@ $this->params['breadcrumbs'][] = $this->title;
 
                     'id',
                     [ 'attribute' => 'expense_report_by_user', 'format' => 'userlabel',
-                     'label' => 'Provider', 'visible'=> Yii::$app->user->role != "provider"],
+                     'label' => 'Provider', 'visible'=> Yii::$app->user->role != "provider",
+                    'filter' => ArrayHelper::map(Provider::find()->all(), 'id', 'title'),],
                     'subject',
                     // 'details_description:ntext',
                     //['attribute' => 'type', 'value' => function($model) { return $model->types[$model->type]; }],
