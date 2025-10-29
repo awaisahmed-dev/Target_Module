@@ -156,7 +156,7 @@ public static function getPriorityOptions()
 
     public function sendEmailNotification() {
          try{         
-            if($this->isNewRecord)
+            if($this->status == 1 && $this->updated_at == $this->created_at){ 
             Yii::$app->commandBus->handle(new SendEmailCommand([
 					//'mailer' =>'mailer_student_portal',
                     'subject' => Yii::t('frontend', 'New ticket created | #'.$this->id),
@@ -167,9 +167,9 @@ public static function getPriorityOptions()
                     'params' => [ 'ticket' => $this
                     ]
                 ]));
-            else{
+            }else{
                 if($this->status == 5 ){ $to = ['sanskriti.w@pmpitelemed.com'=>'Sanskriti Walia']; } //ready for testing
-                if($this->status == 51 ){ $to = ['hgarewal@diginovis.com'=> 'PMPI IT']; } //Testing Complete
+                if($this->status == 51 or $this->status == 11 ){ $to = ['hgarewal@diginovis.com'=> 'PMPI IT']; } //Testing Complete or Design Review
                 if($this->status == 12 ){ $to = ['jawwad.euro@gmail.com'=> 'Jawwad Euro']; } //Development Queue
                 if($to != null) // do not send email if receiver is not set.
                 Yii::$app->commandBus->handle(new SendEmailCommand([
