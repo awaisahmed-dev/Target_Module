@@ -88,9 +88,13 @@ trait MultipleScheduleTrait{
             
                  $stDate = new \DateTime(date('Y-m-d', strtotime($eventsDate))); $stMOnth = $stDate->format('m') ;$stDay = $stDate->format('d') ;
                 if(Holiday::find()->where(['status' => 1])->andWhere(['Month(date)' => $stMOnth, 'Day(date)' => $stDay])->exists() ){ 
-                $event['is_time_off'] = 1; // skip scheduls on holidays
+                    $holiday = Holiday::find()->where(['status' => 1])->andWhere(['Month(date)' => $stMOnth, 'Day(date)' => $stDay])->one();
+                    
+                    if( !HolidayException::find()->where(['holiday_id' => $holiday->id])
+                    ->andWhere(['or', ['provider_id' => $model->provider_id],['client_id' => $model->client_id] ,['location_id' => $model->location_id] ] ) ->exists() )
+                    $event['is_time_off'] = 1; // skip scheduls on holidays
                 
-            }
+                }
             if($model->day_of_week == $dayOfWeek){ 
 
                 

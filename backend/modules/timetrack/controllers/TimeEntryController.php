@@ -192,9 +192,11 @@ class TimeEntryController extends AdminDefaultController
             
         }
         $this->loadMultipleSchedules(Yii::$app->request->get('schedule_month'), Yii::$app->request->get('schedule_year')); // This will load schedules in thisSchedules
-        usort($this->thisSchedules, function($a, $b) {
+        if( is_array($this->thisSchedules) ) { 
+            usort($this->thisSchedules, function($a, $b) {
              return strtotime($a['start']) - strtotime($b['start']);
-        }); // Added to sort the array with start
+            }); // Added to sort the array with start
+        }
 
         // print_r($this->thisSchedules); die;
         return $this->render('create-multiple', [
