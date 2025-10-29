@@ -91,7 +91,7 @@ trait MultipleScheduleTrait{
                     $holiday = Holiday::find()->where(['status' => 1])->andWhere(['Month(date)' => $stMOnth, 'Day(date)' => $stDay])->one();
                     
                     if( !HolidayException::find()->where(['holiday_id' => $holiday->id])
-                    ->andWhere(['or', ['provider_id' => 10],['client_id' => 6] ] ) ->exists() )
+                    ->andWhere(['or', ['provider_id' => $model->provider_id],['client_id' => $model->client_id] ,['location_id' => $model->location_id] ] ) ->exists() )
                     $event['is_time_off'] = 1; // skip scheduls on holidays
                 
                 }
