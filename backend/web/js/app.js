@@ -1171,13 +1171,15 @@ const clientCtx = document.getElementById('clientBreakdownChart')?.getContext('2
             })
         }
         
-        $('#repeat, #schedule-date').change(function(){alert(11);
+        $('#repeat, #schedule-date').change(function(){
             var d = new Date($('#schedule-date').val().split('-'));
             weekOfMonth= nthDate(d);
             // alert(weekOfMonth+1);
-            if($('#repeat').val() == 2)
+            $('.repeat-string').html(''); $('.weekdays_selection').show()
+            if($('#repeat').val() == 2){
                 $('.repeat-string').html('<input id ="schdeule-instructions" type="checkbox" name="Schedule[instructions]" class="custom-control-input" value ="'+weekOfMonth+'" /> <label class="custom-control-label" for="schdeule-instructions"> Repeat every month on ' + weekOfMonth + '</label> <br />');
-            $('.weekdays_selection').toggle()    
+            $('.weekdays_selection').hide()    
+            }
         })
 
     });

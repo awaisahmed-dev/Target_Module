@@ -38,7 +38,7 @@ use backend\modules\UserManagement\models\iUser as User;
                 <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
                 <?php echo $form->field($model, 'type')->inline(true)->radioList($types,['id' => 'contract-type','onchange' => 'highlightSelectedType()']) ?>
                  <!-- Fields to display provider details -->
-                 <div class="provider-details" style="display: none;">
+                 
                  <div class="provider-details" style="display: none;">
     <div class="provider-details-card card">
         <div class="provider-details-card-header card-header">
@@ -77,7 +77,7 @@ use backend\modules\UserManagement\models\iUser as User;
         </div>
     </div>
 </div>
-</div>
+
 
                 <?php echo $form->field($model, 'provider_fee')->textInput(['id' => 'provider-fee'])->hint('Leave Blank to follow contract type defaults.')//->label(false) ?>
 
