@@ -212,8 +212,8 @@ function updateTitle() {
 }
 
 document.addEventListener('DOMContentLoaded', function () {
-  document.getElementById('client-dropdown').addEventListener('change', updateTitle);
-  document.getElementById('provider-dropdown').addEventListener('change', updateTitle);
+  if(document.getElementById('client-dropdown')) document.getElementById('client-dropdown').addEventListener('change', updateTitle);
+  if(document.getElementById('provider-dropdown')) document.getElementById('provider-dropdown').addEventListener('change', updateTitle);
 });
 
 $(document).ready(function () {
@@ -576,7 +576,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const contractDropdown = document.getElementById('contract-id-dropdown');
     const locationDropdown = document.getElementById('location-id-dropdown');
 
-    contractDropdown.addEventListener('change', function () {
+    if(document.getElementById('contract-id-dropdown'))contractDropdown.addEventListener('change', function () {
         const selectedOption = this.options[this.selectedIndex];
         const locationDataEncoded = selectedOption.getAttribute('data-locations');
         console.log('Encoded Data:', locationDataEncoded); // Debugging
@@ -643,7 +643,8 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 
-document.addEventListener('DOMContentLoaded', function () {
+if(window.chartData){
+    document.addEventListener('DOMContentLoaded', function () {
     // Retrieve chart data from the global variable
     const { stateData, stateCounts, titleData, titleCounts } = window.chartData;
 
@@ -1094,7 +1095,7 @@ const clientCtx = document.getElementById('clientBreakdownChart')?.getContext('2
             console.error("Canvas element with ID 'providerPerformanceChart' not found.");
         }
     });
-    
+}
     $(document).ready(function() {
         // Check if dashboard tabs exist on the page
         if ($('#dashboardTabs').length > 0) {
@@ -1123,7 +1124,7 @@ const clientCtx = document.getElementById('clientBreakdownChart')?.getContext('2
         }
 
         // Service feedback multiple form remove and revert rows. This will store delete in the local storage in month arrays
-        if(typeof $('.remove-feedback-entry') !== 'undefined') {
+        if(typeof $('.remove-feedback-entry') !== 'undefined' &&  $('.remove-feedback-entry').length > 0) {
             $('.remove-feedback-entry').click(function(){
 
                 $(this).parent().parent().find('input').attr('disabled', 'disabled');
@@ -1169,14 +1170,16 @@ const clientCtx = document.getElementById('clientBreakdownChart')?.getContext('2
                 }); 
             })
         }
-
+        
         $('#repeat, #schedule-date').change(function(){
             var d = new Date($('#schedule-date').val().split('-'));
             weekOfMonth= nthDate(d);
             // alert(weekOfMonth+1);
-            if($('#repeat').val() == 2)
+            $('.repeat-string').html(''); $('.weekdays_selection').show()
+            if($('#repeat').val() == 2){
                 $('.repeat-string').html('<input id ="schdeule-instructions" type="checkbox" name="Schedule[instructions]" class="custom-control-input" value ="'+weekOfMonth+'" /> <label class="custom-control-label" for="schdeule-instructions"> Repeat every month on ' + weekOfMonth + '</label> <br />');
-            $('.weekdays_selection').toggle()    
+            $('.weekdays_selection').hide()    
+            }
         })
 
     });
