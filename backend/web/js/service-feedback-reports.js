@@ -13,7 +13,10 @@ $(function () {
   var monthsLabel = [0, 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   var active_providers = [], active_locations = [], hours = [], scheduled = [], newPatients = [], followupPatients = [], stat_months = [] ; 
-    var statsData = JSON.parse($('#pastMonthsStats').val());
+  if(typeof $('#pastMonthsStats').val()!= undefined && $('#pastMonthsStats').val()!= null){
+      
+  
+  var statsData = JSON.parse($('#pastMonthsStats').val());
     $.each(statsData, function(index, st){
         console.log(st.active_providers);
         active_providers.push(st.active_provider); 
@@ -675,5 +678,6 @@ $(function () {
         }
         }
     })
+}// end if to verify the existence of data and service feedacks div.
 
   })
