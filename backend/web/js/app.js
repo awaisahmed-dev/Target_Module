@@ -1182,7 +1182,17 @@ const clientCtx = document.getElementById('clientBreakdownChart')?.getContext('2
             }
         })
 
-    });
+        $('#servicefeedback-provider_id').change(function(){
+            if($('#servicefeedback-provider_id>option:selected').data('locations') != undefined)
+                {$('#servicefeedback-location_id>option').hide() // hide all locations
+                    $.each($('#servicefeedback-provider_id>option:selected').data('locations'), function(i,v){ //loop to provider locations  //console.log(v.name+v.id);
+                        $.each( $('#servicefeedback-location_id>option'), function(ii, vv){ // loop to locations dd
+                            if(vv.value == v) $(this).show(); }) ;
+                    })
+                } 
+        })
+
+    }); // end reday
 
     function ordinal(n) {
         var s = ["th", "st", "nd", "rd"];
