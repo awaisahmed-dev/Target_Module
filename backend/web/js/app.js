@@ -1176,7 +1176,7 @@ const clientCtx = document.getElementById('clientBreakdownChart')?.getContext('2
             weekOfMonth= nthDate(d);
             // alert(weekOfMonth+1);
             $('.repeat-string').html(''); $('.weekdays_selection').show()
-            if($('#repeat').val() == 2){
+            if($('#repeat').val() == 2 && $('#schedule-date').val() != ''){
                 $('.repeat-string').html('<input id ="schdeule-instructions" type="checkbox" name="Schedule[instructions]" class="custom-control-input" value ="'+weekOfMonth+'" /> <label class="custom-control-label" for="schdeule-instructions"> Repeat every month on ' + weekOfMonth + '</label> <br />');
             $('.weekdays_selection').hide()    
             }
