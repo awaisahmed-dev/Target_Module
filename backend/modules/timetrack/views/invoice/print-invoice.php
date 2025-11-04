@@ -1,5 +1,6 @@
 <?php
 
+use api\modules\v1\models\definitions\Article;
 use yii\helpers\Html;
 use yii\widgets\DetailView;
 
@@ -16,11 +17,15 @@ $this->params['breadcrumbs'][] = $this->title;
     <head>
         <style type="text/css">
             @page {
-          size: A4 landscape;
+          size: A4 ; /* landscape */
           margin: 1cm;          
         }
         @media print {
             -webkit-print-color-adjust: exact;
+            
+        }
+          .my-page-break-element {
+            page-break-before: always;
         }
         body{ margin: 0;  -webkit-print-color-adjust: exact;}
         table { font-size: 14px;page-break-inside:auto; width: 98%; }
@@ -226,9 +231,19 @@ $this->params['breadcrumbs'][] = $this->title;
                             <td  class="no-bottom-border"><strong><?php echo Yii::$app->formatter->asCurrency($model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->sum('addon_sum+rate'));?></strong></td>
                         </tr>
                     </table>
-                    <?php if($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->andWhere('duration > 0' )->orderBy('start_time')->count() == 0) echo "No records to list for this site.";?>    
-                    <?php endforeach;?> 
                     
+                    <?php endforeach;?> 
+                    <?php if($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->andWhere('duration > 0' )->orderBy('start_time')->count() == 0) echo "No records to list for this site.";?>    
+                    <?php if($site->id == 21):?>
+                    <div class="my-page-break-element">
+
+                    <p>
+                    <?php 
+                    print $content = \common\models\Article::findOne(15)->body;
+                    ?>
+                    </p>
+                    </div>
+                    <?php endif;?>
                     <?php endforeach ?>
 
                 <?php endif?>
@@ -241,10 +256,8 @@ $this->params['breadcrumbs'][] = $this->title;
                 </div>
                 <Address style="margin-top: 15px;"> <?php echo $model->organization->details; ?></Address>
                 
-                
                 </div>  
-
-
+                        
             <?php  DetailView::widget([
                 'model' => $model,
                 'attributes' => [
