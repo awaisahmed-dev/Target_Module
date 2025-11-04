@@ -1,5 +1,6 @@
 <?php
 
+use api\modules\v1\models\definitions\Article;
 use yii\helpers\Html;
 use yii\widgets\DetailView;
 
@@ -16,11 +17,15 @@ $this->params['breadcrumbs'][] = $this->title;
     <head>
         <style type="text/css">
             @page {
-          size: A4 landscape;
+          size: A4 ; /* landscape */
           margin: 1cm;          
         }
         @media print {
             -webkit-print-color-adjust: exact;
+            
+        }
+          .my-page-break-element {
+            page-break-before: always;
         }
         body{ margin: 0;  -webkit-print-color-adjust: exact;}
         table { font-size: 14px;page-break-inside:auto; width: 98%; }
@@ -241,10 +246,17 @@ $this->params['breadcrumbs'][] = $this->title;
                 </div>
                 <Address style="margin-top: 15px;"> <?php echo $model->organization->details; ?></Address>
                 
-                
                 </div>  
+                    <div class="my-page-break-element">
 
+                    <p>
+                    <?php 
+                    print $content = \common\models\Article::findOne(7)->body;
+                    ?>
+                    </p>
+                </div>
 
+                                
             <?php  DetailView::widget([
                 'model' => $model,
                 'attributes' => [
