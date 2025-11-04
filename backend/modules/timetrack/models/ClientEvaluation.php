@@ -113,4 +113,16 @@ class ClientEvaluation extends \yii\db\ActiveRecord
     {
         return new \backend\modules\timetrack\models\query\ClientEvaluationQuery(get_called_class());
     }
+
+    public function beforeSave($insert) {
+        
+        if (parent::beforeSave($insert)) {
+            
+            if(!isset($this->organization_id) && $insert)
+              $this->organization_id = Yii::$app->user->organization->id;
+
+        }
+
+        return parent::beforeSave($insert);
+    }
 }

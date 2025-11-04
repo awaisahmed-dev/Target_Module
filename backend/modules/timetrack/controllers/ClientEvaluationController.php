@@ -15,8 +15,6 @@ use yii\filters\VerbFilter;
  */
 class ClientEvaluationController extends Controller
 {
-    public $freeAccess = true;
-
     /** @inheritdoc */
     public function behaviors()
     {
