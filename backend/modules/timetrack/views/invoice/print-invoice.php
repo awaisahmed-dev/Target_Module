@@ -231,9 +231,19 @@ $this->params['breadcrumbs'][] = $this->title;
                             <td  class="no-bottom-border"><strong><?php echo Yii::$app->formatter->asCurrency($model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->sum('addon_sum+rate'));?></strong></td>
                         </tr>
                     </table>
-                    <?php if($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->andWhere('duration > 0' )->orderBy('start_time')->count() == 0) echo "No records to list for this site.";?>    
-                    <?php endforeach;?> 
                     
+                    <?php endforeach;?> 
+                    <?php if($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->andWhere('duration > 0' )->orderBy('start_time')->count() == 0) echo "No records to list for this site.";?>    
+                    <?php if($site->id == 21):?>
+                    <div class="my-page-break-element">
+
+                    <p>
+                    <?php 
+                    print $content = \common\models\Article::findOne(15)->body;
+                    ?>
+                    </p>
+                    </div>
+                    <?php endif;?>
                     <?php endforeach ?>
 
                 <?php endif?>
@@ -247,16 +257,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 <Address style="margin-top: 15px;"> <?php echo $model->organization->details; ?></Address>
                 
                 </div>  
-                    <div class="my-page-break-element">
-
-                    <p>
-                    <?php 
-                    print $content = \common\models\Article::findOne(7)->body;
-                    ?>
-                    </p>
-                </div>
-
-                                
+                        
             <?php  DetailView::widget([
                 'model' => $model,
                 'attributes' => [
