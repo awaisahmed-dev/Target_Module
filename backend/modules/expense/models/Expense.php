@@ -5,7 +5,9 @@ use trntv\filekit\behaviors\UploadBehavior;
 use yii\behaviors\TimestampBehavior;
 use yii\behaviors\BlameableBehavior;
 use backend\modules\timetrack\models\Client;
+use backend\modules\timetrack\models\Contract;
 use backend\modules\timetrack\models\Organization;
+use common\models\User;
 
 use Yii;
 
@@ -42,6 +44,12 @@ class Expense extends \yii\db\ActiveRecord
     public const TYPES = [0 => 'License', 1 => 'Malpractice', 2 =>'DEA Registration', 3=>'Shipping', 4=>'QIC mandated CME Registration',
     5 =>'BLS Training', 6=>'Other'
     ];
+    
+    public const BILLABLE_CLIENT = 'client';
+    public const BILLABLE_PMPI = 'pmpi';
+    
+    public const PMPI_EXPENSE_TYPES = [0, 1, 2, 3, 4, 6]; // License, Malpractice, DEA, Shipping, QIC CME, Other
+    public const CLIENT_EXPENSE_TYPES = [5, 6]; // BLS Training, Other
 
     public $uploadAttr;
 
@@ -67,18 +75,22 @@ class Expense extends \yii\db\ActiveRecord
         }
         return $statuses;
     }
-
-    /**
-     * {@inheritdoc}
-     */
+    
+   
+    public function getBillableCategory()
+    {
+        return ($this->type == 5 || $this->type === '5') ? self::BILLABLE_CLIENT : self::BILLABLE_PMPI;
+    }
+    public function isClientBillable()
+    {
+        return $this->getBillableCategory() === self::BILLABLE_CLIENT;
+    }
     public static function tableName()
     {
         return 'expense';
     }
 
-    /**
-     * {@inheritdoc}
-     */
+    
     public function rules()
     {
         return [
@@ -147,6 +159,14 @@ class Expense extends \yii\db\ActiveRecord
     {
         return $this->hasOne(Client::className(), ['id' => 'client_id']);
     }
+    
+    public function getContract()
+    {
+        return $this->hasOne(Contract::className(), ['client_id' => 'client_id'])
+            ->andWhere(['contract.status' => Contract::STATUS_ACTIVE])
+            ->orderBy(['contract.id' => SORT_DESC]);
+    }
+    
     public function getOrganization()
     {
         return $this->hasOne(Organization::className(), ['id' => 'organization_id']);

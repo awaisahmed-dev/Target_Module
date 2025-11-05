@@ -45,13 +45,31 @@ $this->params['breadcrumbs'][] = $this->title;
                      'label' => 'Provider', 'visible'=> Yii::$app->user->role != "provider"],
                     'subject',
                     // 'details_description:ntext',
-                    //['attribute' => 'type', 'value' => function($model) { return $model->types[$model->type]; }],
-                    ['attribute' => 'type', 'value' => function($model) { return Expense::TYPES[$model->type]; },
-                    'filter' => Expense::TYPES],
-
-                    // ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'visible'=> Yii::$app->user->role != "client",
-                    // 'filter' => ArrayHelper::map(Client::find()->all(), 'id', 'title'),
-                    // ],
+                    [
+                        'attribute' => 'type',
+                        'label' => 'Billable',
+                        'value' => function($model) {
+                            return $model->isClientBillable() ? 'Client Billable' : 'Internal Billable (PMPI)';
+                        },
+                        'filter' => [
+                            'client' => 'Client Billable',
+                            'pmpi' => 'Internal Billable (PMPI)',
+                        ],
+                        'filterInputOptions' => ['prompt' => 'All', 'class' => 'form-control'],
+                    ],
+                    [
+                        'attribute' => 'type',
+                        'label' => 'Expense Type',
+                        'value' => function($model) { return Expense::TYPES[$model->type]; },
+                        'filter' => Expense::TYPES
+                    ],
+                    [
+                        'label' => 'Contract',
+                        'value' => function($model) {
+                            return $model->contract ? $model->contract->title : '-';
+                        },
+                        'visible' => Yii::$app->user->role != "client",
+                    ],
                 //'status:expensestatuslabel',
                 [
                     'attribute' => 'status',

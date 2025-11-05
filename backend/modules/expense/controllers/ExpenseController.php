@@ -9,6 +9,7 @@ use backend\modules\timetrack\models\Client;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
+use backend\modules\timetrack\models\Contract;
 
 /**
  * ExpenseController implements the CRUD actions for expense model.
@@ -64,12 +65,17 @@ class ExpenseController extends Controller
     {
         $model = new Expense();
 
-        if ($model->load(Yii::$app->request->post()) && $model->save()) {
-            return $this->redirect(['view', 'id' => $model->id]);
+        if ($model->load(Yii::$app->request->post())) {
+            $this->mapContractToClient($model);
+            if ($model->save()) {
+                return $this->redirect(['view', 'id' => $model->id]);
+            }
         }
+
         return $this->render('create', [
             'model' => $model,
             'clients' => Client::find()->where(['status' => Client::STATUS_ACTIVE])->all(),
+            'contracts' => $this->getActiveContracts(),
         ]);
     }
 
@@ -83,13 +89,17 @@ class ExpenseController extends Controller
     {
         $model = $this->findModel($id);
 
-        if ($model->load(Yii::$app->request->post()) && $model->save()) {
-            return $this->redirect(['view', 'id' => $model->id]);
+        if ($model->load(Yii::$app->request->post())) {
+            $this->mapContractToClient($model);
+            if ($model->save()) {
+                return $this->redirect(['view', 'id' => $model->id]);
+            }
         }
+
         return $this->render('update', [
             'model' => $model,
             'clients' => Client::find()->where(['status' => Client::STATUS_ACTIVE])->all(),
-
+            'contracts' => $this->getActiveContracts(),
         ]);
     }
 
@@ -119,5 +129,20 @@ class ExpenseController extends Controller
             return $model;
         }
         throw new NotFoundHttpException('The requested page does not exist.');
+    }
+
+    
+    protected function mapContractToClient($model)
+    {
+        $contractId = Yii::$app->request->post('contract_id');
+        if ($contractId && $contract = Contract::findOne($contractId)) {
+            $model->client_id = $contract->client_id;
+        } elseif (!$model->client_id) {
+            $model->client_id = 1;
+        }
+    }
+    protected function getActiveContracts()
+    {
+        return Contract::find()->active()->getContractsList()->orderBy(['title' => SORT_ASC])->all();
     }
 }

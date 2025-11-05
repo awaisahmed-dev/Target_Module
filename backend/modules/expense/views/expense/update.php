@@ -17,6 +17,7 @@ $this->params['breadcrumbs'][] = Yii::t('backend', 'Update');
     <?php echo $this->render('_form', [
         'model' => $model,
         'clients' => $clients,
+        'contracts' => $contracts ?? [],
     ]) ?>
 
 </div>
