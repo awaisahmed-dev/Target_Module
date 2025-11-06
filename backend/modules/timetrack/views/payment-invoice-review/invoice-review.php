@@ -34,6 +34,7 @@ echo GridView::widget([
                 return $data->InvoiceAmount; // $data['name'] for array data, e.g. using SqlDataProvider.
             },
         ],
+        
         [
             'label'=>'Hours',
             'class' => 'yii\grid\DataColumn', // can be omitted, as it is the default
@@ -56,6 +57,15 @@ echo GridView::widget([
             'format'=>'decimal',
             'value' => function ($data) {
                 return $data->getNewTimeEntries()->sum('count'); 
+            },
+        ],
+
+        [
+            'label'=>'Monthly Contracts',
+            'class' => 'yii\grid\DataColumn', // can be omitted, as it is the default
+            
+            'value' => function ($data) {
+                return $data->getContracts()->where(['type_client_contract'=>4])->count(); // $data['name'] for array data, e.g. using SqlDataProvider.
             },
         ],
         
