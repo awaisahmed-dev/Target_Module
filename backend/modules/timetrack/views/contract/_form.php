@@ -94,6 +94,8 @@ use backend\modules\UserManagement\models\iUser as User;
                     </div>
                 </div>
 
+                <?php echo $form->field($model, 'type_client_contract')->inline(true)->radioList($types) ?>
+
                 <!-- New fields to display client charges -->
                 <div class="client-details" style="display: none;">
                 

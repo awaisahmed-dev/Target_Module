@@ -67,7 +67,7 @@ class Contract extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [[ 'client_id', 'provider_id', 'type','in_person_charge_method'], 'required'],
+            [[ 'client_id', 'provider_id', 'type', 'type_client_contract', 'in_person_charge_method'], 'required'],
             [['organization_id', 'service_id',  'client_id', 'provider_id', 'type', 'currency', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['details'], 'string'],
             [['provider_fee', 'additional_fee', 'client_charges', 'threshold', 'per_occurence_initial_fee'], 'number'],
@@ -113,7 +113,8 @@ class Contract extends \yii\db\ActiveRecord
             'provider_id' => 'Provider',
             'title' => 'Contract Title',
             'details' => 'Details',
-            'type' => 'Type',
+            'type' => 'Clinet Contract Type',
+            'type_client_contract' => 'Type',
             'provider_fee' => 'Provider Fee',
             'additional_fee_label' => 'Additional Fee Label',
             'additional_fee' => 'Additional Fee',
