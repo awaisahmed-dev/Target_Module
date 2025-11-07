@@ -513,9 +513,9 @@ $(document).ready(function() {
         var lastName = $('#lastname').val();
         var surname = $('#surname').val();
 
-        var fullName = firstName + ' , ' + lastName;
+        var fullName = firstName + ' ' + lastName;
         if (surname) {
-            fullName += ', ' + surname;
+            fullName += ' ' + surname;
         }
         return fullName;
     }
