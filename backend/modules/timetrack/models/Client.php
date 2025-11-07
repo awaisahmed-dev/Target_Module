@@ -251,12 +251,14 @@ public function getState()
     public function getInvoiceAmount()
     {
         // return $this->activeHours*$this->client_charges;
-        return $this->getNewTimeEntries()
+        $timeEntryRate = $this->getNewTimeEntries()
         ->where(['client_id' => $this->id])
         ->andWhere(['status' => 5, 'invoice_locked'=>0])
         ->sum('rate')
         // ->sum('((UNIX_TIMESTAMP(end_time)-UNIX_TIMESTAMP(start_time))/3600)*client_charge')
         ;
+        $monthlyContractFee = $this->getContracts()->sum('client_charges');
+        return $timeEntryRate+$monthlyContractFee;
     }
 
     public function getRateSum()

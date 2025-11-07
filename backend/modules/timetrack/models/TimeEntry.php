@@ -192,8 +192,13 @@ class TimeEntry extends \yii\db\ActiveRecord
     public function calculateTotalRate(){
         
         $totalFee = ($this->duration * $this->client_charge);
-        if($this->contract->type == 1){
-            $totalFee = ( ( (int) $this->count + (int) $this->initial_count) * $this->client_charge);
+        if($this->contract->type == 1 && ($this->contract->type_client_contract == 1 or $this->contract->type_client_contract == null)){
+            $totalFee = ( ( (int) $this->count + (int) $this->initial_count) * $this->client_charge); // per hour
+        }else{
+            if($this->contract->type_client_contract == 4 or $this->contract->type_client_contract == 3){ // per month, do not set rate
+                $totalFee = null;
+            }
+
         }
 
          if($this->type == 110){ //NP Supervision/Mo

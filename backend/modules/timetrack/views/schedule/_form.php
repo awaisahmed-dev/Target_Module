@@ -1,6 +1,7 @@
 <?php
 
 use yii\helpers\Html;
+use webvimark\modules\UserManagement\components\GhostHtml;
 use yii\bootstrap4\ActiveForm;
 use kartik\datetime\DateTimePicker;
 use yii\web\JsExpression;
@@ -41,7 +42,7 @@ use yii\web\JsExpression;
                 <p><strong>Title:</strong> <?= $model->title ?></p>
                 
                 <?php echo $form->field($model, 'details')->textarea(['rows' => 6]) ?>
-
+                <?php echo GhostHtml::a('Add New Location', '/general-options/location/create', ['target' => '_blank', 'class'=>'float-right']); ?>
                 <?php echo $form->field($model, 'location_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                 $locations,                'id',                'name'            ), ['prompt' => 'Select Location']) ?>
 
