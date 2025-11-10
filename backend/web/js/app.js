@@ -535,7 +535,7 @@ $(document).ready(function () {
     function highlightSelectedType() {
        
         $('#per-hr-container, #initial-visit-container, #per-day-container').css('background-color', '');
-        $('#per-hour-charge-container, #monthly-charge-container, #fix-charge-container, #per-pt-charge-container').css('background-color', '');
+        // $('#per-hour-charge-container, #monthly-charge-container, #fix-charge-container, #per-pt-charge-container').css('background-color', '');
 
         // Get selected type
         var selectedType = $('#contract-type input:checked').val();
@@ -549,6 +549,30 @@ $(document).ready(function () {
         else if (selectedType == "2") {
             $('#per-day-container').css('background-color', '#d4edda');
         }
+
+
+         // Highlight client details based on type
+        //  if (selectedType == "0") { // Per Hour Charge
+        //     $('#per-hour-charge-container').css('background-color', '#d4edda');
+        // } else if (selectedType == "1") { // Per-Pt Charge
+        //     $('#per-pt-charge-container').css('background-color', '#d4edda');
+        // } else if (selectedType == "2") { // Fix Charge
+        //     $('#fix-charge-container').css('background-color', '#d4edda');
+        // } 
+        // else if (selectedType == "4") { // Per-MONTH Charge
+        //     $('#monthly-charge-container').css('background-color', '#d4edda');
+        // } 
+        
+    }
+    function highlightSelectedTypeClient() {
+      
+        
+        $('#per-hour-charge-container, #monthly-charge-container, #fix-charge-container, #per-pt-charge-container').css('background-color', '');
+
+        // Get selected type
+        var selectedType = $('#contract-client-type input:checked').val();
+        // $('.client-details').show()
+         //alert(selectedType)
 
 
          // Highlight client details based on type
@@ -567,6 +591,7 @@ $(document).ready(function () {
 
     
     $('#contract-type input').on('change', highlightSelectedType);
+    $('#contract-client-type input').on('change', highlightSelectedTypeClient);
 
   
     highlightSelectedType();

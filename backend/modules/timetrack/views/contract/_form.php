@@ -94,7 +94,7 @@ use backend\modules\UserManagement\models\iUser as User;
                     </div>
                 </div>
 
-                <?php echo $form->field($model, 'type_client_contract')->inline(true)->radioList($types) ?>
+                <?php echo $form->field($model, 'type_client_contract')->inline(true)->radioList($types,['id' => 'contract-client-type']) ?>
 
                 <!-- New fields to display client charges -->
                 <div class="client-details" style="display: none;">
@@ -122,12 +122,12 @@ use backend\modules\UserManagement\models\iUser as User;
         </div>
         </div>
 
-    <div class="row" style="border-top: 1px solid #ddd; padding-top: 10px;">
+    <!-- <div class="row hide" style="border-top: 1px solid #ddd; padding-top: 10px;">
         <div id="in-person-container" class="col-md-3" style="border-right: 1px solid #ddd; padding: 10px;" id="in-person-container">
             <p><strong>In-Person:</strong> <span id="in-personc">N/A</span></p>
         </div>
        
-    </div>
+    </div> -->
 </div>
                 </div>
 </div>
