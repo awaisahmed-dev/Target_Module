@@ -508,7 +508,7 @@ $logEntries[] = [
                                 ],
                             ],
                             // 'visible' => Yii::$app->user->can('administrator'),
-                            'visible' => Yii::$app->user->can('manage-articles'),
+                            // 'visible' => Yii::$app->user->can('manage-articles'),
                         ],
                         [
                             'label' => Yii::t('backend', 'Widgets'),
