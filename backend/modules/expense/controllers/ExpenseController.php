@@ -24,6 +24,7 @@ class ExpenseController extends Controller
                 'class' => VerbFilter::class,
                 'actions' => [
                     'delete' => ['post'],
+                    'get-provider-contracts' => ['get'],
                 ],
             ],
         ];
@@ -116,13 +117,6 @@ class ExpenseController extends Controller
         return $this->redirect(['index']);
     }
 
-    /**
-     * Finds the expense model based on its primary key value.
-     * If the model is not found, a 404 HTTP exception will be thrown.
-     * @param integer $id
-     * @return expense the loaded model
-     * @throws NotFoundHttpException if the model cannot be found
-     */
     protected function findModel($id)
     {
         if (($model = Expense::findOne($id)) !== null) {
@@ -144,5 +138,41 @@ class ExpenseController extends Controller
     protected function getActiveContracts()
     {
         return Contract::find()->active()->getContractsList()->orderBy(['title' => SORT_ASC])->all();
+    }
+
+    public function actionGetProviderContracts($providerId)
+    {
+        \Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+        
+        if (!$providerId) {
+            return ['contracts' => []];
+        }
+        
+        
+        $provider = \backend\modules\timetrack\models\Provider::find()
+            ->where(['user_id' => $providerId])
+            ->one();
+            
+        if (!$provider) {
+            return ['contracts' => []];
+        }
+        
+        $contracts = Contract::find()
+            ->active()
+            ->getContractsList()
+            ->where(['provider_id' => $provider->id])
+            ->orderBy(['title' => SORT_ASC])
+            ->all();
+        
+        $contractsData = [];
+        foreach ($contracts as $contract) {
+            $contractsData[] = [
+                'id' => $contract->id,
+                'title' => $contract->title,
+                'client_id' => $contract->client_id
+            ];
+        }
+        
+        return ['contracts' => $contractsData];
     }
 }

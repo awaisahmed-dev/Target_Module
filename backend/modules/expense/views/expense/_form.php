@@ -58,6 +58,7 @@ use yii\helpers\ArrayHelper;
             'select' => new JsExpression("function( event, ui ) {
                 console.log('>>'+ui.item.class)
                 $('.expense-expense_report_by_user').val(ui.item.id);//#user_id is the id of hiddenInput.
+                $('.expense-expense_report_by_user').trigger('change'); // Trigger change to update contracts
                 $('#hash-button').click(); //$('form')[1].submit();
              }")
 
@@ -120,7 +121,9 @@ use yii\helpers\ArrayHelper;
                         <option value="">Select Contract</option>
                         <?php if (!empty($contracts)):
                             foreach ($contracts as $c): ?>
-                                <option value="<?= Html::encode($c->id) ?>" <?= ($selectedContractId == $c->id) ? 'selected' : '' ?>>
+                                <option value="<?= Html::encode($c->id) ?>" 
+                                        data-client-id="<?= Html::encode($c->client_id) ?>" 
+                                        <?= ($selectedContractId == $c->id) ? 'selected' : '' ?>>
                                     <?= Html::encode($c->title) ?>
                                 </option>
                             <?php endforeach; endif; ?>
@@ -165,16 +168,18 @@ use yii\helpers\ArrayHelper;
 
 <?php
 use yii\helpers\Json;
-
+use yii\helpers\Url;
 
 $pmpiJson = Json::htmlEncode($pmpiOptions);
 $clientJson = Json::htmlEncode($clientOptions);
 $mapJson = Json::htmlEncode($contractClientMap);
+$providerContractsUrl = Url::to(['get-provider-contracts']);
 
 $js = <<<JS
 window.expenseFormData = {
     opts: { pmpi: $pmpiJson, client: $clientJson },
-    map: $mapJson
+    map: $mapJson,
+    providerContractsUrl: '$providerContractsUrl'
 };
 JS;
 

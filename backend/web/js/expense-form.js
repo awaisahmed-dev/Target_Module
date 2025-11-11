@@ -4,11 +4,14 @@ class ExpenseForm {
     constructor(options) {
         this.opts = options.opts || { pmpi: {}, client: {} };
         this.map = options.map || {};
+        this.providerContractsUrl = options.providerContractsUrl || '';
         this.form = $('#expense-form');
         this.billable = $('#billable-select');
         this.contract = $('#contract-select');
         this.typeSelect = $('#expense-type-select');
         this.clientId = $('#expense-client_id');
+        this.providerField = $('.expense-expense_report_by_user');
+        this.initialContractId = this.contract.val();
         
         this.init();
     }
@@ -16,9 +19,21 @@ class ExpenseForm {
     init() {
         this.initTypes();
         this.bindEvents();
+        this.initializeProviderContracts();
         this.billable.trigger('change');
         if (this.contract.val()) {
             this.clientId.val(this.map[this.contract.val()] || '');
+        }
+    }
+    
+    initializeProviderContracts() {
+        const providerId = this.providerField.val();
+        const billableType = this.billable.val();
+        
+        if (providerId && billableType === 'client') {
+            this.loadProviderContracts(providerId, this.initialContractId);
+        } else if (billableType === 'client' && !providerId) {
+            this.disableContractDropdown('Select a provider first');
         }
     }
     
@@ -73,7 +88,14 @@ class ExpenseForm {
             if (val === 'pmpi') {
                 this.contract.val('');
                 this.clientId.val('');
-            } else if (!isClient) {
+            } else if (isClient) {
+                const providerId = this.providerField.val();
+                if (providerId) {
+                    this.loadProviderContracts(providerId);
+                } else {
+                    this.disableContractDropdown('Select a provider first');
+                }
+            } else {
                 this.contract.val('');
             }
             
@@ -81,7 +103,17 @@ class ExpenseForm {
         });
         
         this.contract.change(() => {
-            this.clientId.val(this.map[this.contract.val()] || '');
+            const selectedOption = this.contract.find('option:selected');
+            const clientId = selectedOption.data('client-id');
+            this.clientId.val(clientId || '');
+        });
+        
+        this.providerField.on('change', () => {
+            const providerId = this.providerField.val();
+            const billableType = this.billable.val();
+            if (providerId && billableType === 'client') {
+                this.loadProviderContracts(providerId);
+            }
         });
         
         this.form.on('beforeSubmit', () => {
@@ -106,7 +138,10 @@ class ExpenseForm {
                 return false;
             }
             
-            this.clientId.val(this.map[contVal] || '');
+            const selectedOption = this.contract.find('option:selected');
+            const clientId = selectedOption.data('client-id');
+            this.clientId.val(clientId || '');
+            
             if (!this.clientId.val()) {
                 alert('Invalid contract selection.');
                 return false;
@@ -114,6 +149,71 @@ class ExpenseForm {
         }
         
         return true;
+    }
+    
+   
+    loadProviderContracts(providerId, selectContractId = null) {
+        if (!providerId || !this.providerContractsUrl) {
+            this.resetContractDropdown();
+            return;
+        }
+        
+        this.contract.html('<option value="">Loading...</option>').prop('disabled', true);
+        
+        $.ajax({
+            url: this.providerContractsUrl,
+            type: 'GET',
+            data: { providerId: providerId },
+            success: (response) => {
+                this.handleContractsLoaded(response, selectContractId);
+            },
+            error: () => {
+                this.contract.html('<option value="">Error loading contracts</option>').prop('disabled', true);
+            }
+        });
+    }
+    
+    
+    handleContractsLoaded(response, selectContractId = null) {
+        this.contract.html('<option value="">Select Contract</option>');
+        
+        if (response.contracts && response.contracts.length > 0) {
+            response.contracts.forEach((contract) => {
+                const option = $('<option>', {
+                    value: contract.id,
+                    text: contract.title,
+                    'data-client-id': contract.client_id
+                });
+                
+                if (selectContractId && contract.id == selectContractId) {
+                    option.prop('selected', true);
+                }
+                
+                this.contract.append(option);
+            });
+            
+            this.contract.prop('disabled', false);
+            
+            response.contracts.forEach((contract) => {
+                this.map[contract.id] = contract.client_id;
+            });
+            
+            if (selectContractId) {
+                this.contract.trigger('change');
+            }
+        } else {
+            this.disableContractDropdown('No contracts available for this provider');
+        }
+    }
+    
+    
+    disableContractDropdown(message) {
+        this.contract.html(`<option value="">${message}</option>`).prop('disabled', true);
+    }
+    
+   
+    resetContractDropdown() {
+        this.contract.html('<option value="">Select Contract</option>').prop('disabled', false);
     }
 }
 
