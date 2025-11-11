@@ -166,84 +166,17 @@ use yii\helpers\ArrayHelper;
 <?php
 use yii\helpers\Json;
 
+
 $pmpiJson = Json::htmlEncode($pmpiOptions);
 $clientJson = Json::htmlEncode($clientOptions);
 $mapJson = Json::htmlEncode($contractClientMap);
 
 $js = <<<JS
-(() => {
-    const opts = { pmpi: $pmpiJson, client: $clientJson };
-    const map = $mapJson;
-    const form = $('#expense-form');
-    const billable = $('#billable-select');
-    const contract = $('#contract-select');
-    const typeSelect = $('#expense-type-select');
-    const clientId = $('#expense-client_id');
-
-    const initTypes = () => {
-        typeSelect.empty().append($('<option>', { value: '', text: 'Select Expense Type' }));
-        $.each(opts.client, (k, x) => typeSelect.append($('<option>', { value: k, text: x, class: 'client-type' })));
-        $.each(opts.pmpi, (k, x) => typeSelect.append($('<option>', { value: k, text: x, class: 'pmpi-type' })));
-    };
-
-    initTypes();
-
-    const updateTypes = () => {
-        const val = billable.val();
-        const current = typeSelect.val();
-        typeSelect.find('option:not(:first)').hide();
-        if (val === 'client') {
-            typeSelect.find('.client-type').show();
-        } else if (val === 'pmpi') {
-            typeSelect.find('.pmpi-type').show();
-        }
-        if (typeSelect.find(`option[value="${current}"]:visible`).length === 0) {
-            typeSelect.val('');
-        }
-    };
-
-    billable.change(() => {
-        const val = billable.val();
-        const isClient = val === 'client';
-        $('#contract-wrapper').toggle(isClient);
-        contract.prop('required', isClient);
-        if (val === 'pmpi') {
-            contract.val('');
-            clientId.val('');
-        } else if (!isClient) {
-            contract.val('');
-        }
-        updateTypes();
-    });
-
-    contract.change(() => clientId.val(map[contract.val()] || ''));
-
-    form.on('beforeSubmit', () => {
-        const billVal = billable.val();
-        if (!billVal) {
-            alert('Please select a Billable type.');
-            billable.focus();
-            return false;
-        }
-        if (billVal === 'client') {
-            const contVal = contract.val();
-            if (!contVal) {
-                alert('Please select a Clinic Group Contract.');
-                contract.focus();
-                return false;
-            }
-            clientId.val(map[contVal] || '');
-            if (!clientId.val()) {
-                alert('Invalid contract selection.');
-                return false;
-            }
-        }
-        return true;
-    });
-
-    billable.trigger('change');
-    if (contract.val()) clientId.val(map[contract.val()] || '');
-})();
+window.expenseFormData = {
+    opts: { pmpi: $pmpiJson, client: $clientJson },
+    map: $mapJson
+};
 JS;
-$this->registerJs($js, \yii\web\View::POS_READY);
+
+$this->registerJs($js, \yii\web\View::POS_HEAD);
 ?>
