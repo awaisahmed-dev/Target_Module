@@ -23,7 +23,7 @@ public $end_date;
     public function rules()
     {
         return [
-            [['id', 'organization_id', 'service_id', 'client_id', 'provider_id', 'type', 'currency', 'status', 'created_by', 'updated_by'], 'integer'],
+            [['id', 'organization_id', 'service_id', 'client_id', 'provider_id', 'type', 'type_client_contract', 'currency', 'status', 'created_by', 'updated_by'], 'integer'],
             [[ 'created_at', 'updated_at'], 'filter', 'filter' => 'strtotime', 'skipOnEmpty' => true],
             [['created_at', 'updated_at'], 'default', 'value' => null],
             [['title', 'details', 'additional_fee_label','start_date', 'end_date'], 'safe'],
@@ -99,6 +99,7 @@ public $end_date;
             'client_id' => $this->client_id,
             'provider_id' => $this->provider_id,
             'type' => $this->type,
+            'type_client_contract' => $this->type_client_contract,
             'provider_fee' => $this->provider_fee,
             'additional_fee' => $this->additional_fee,
             'client_charges' => $this->client_charges,
