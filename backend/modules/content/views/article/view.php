@@ -26,7 +26,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 'attributes' => [
                     // 'id',
                     // 'organization_id',
-                    'category.title',
+                   [ 'attribute'=> 'category_id', 'value' => function($model) { return $model->category->title; }],
                     'title',
                     'body:html',
                     'published_at:date',
