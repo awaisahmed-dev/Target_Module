@@ -87,7 +87,7 @@ $this->params['breadcrumbs'][] = $this->title;
 
     <body>
     <script type="text/javascript"> 
-    //window.print(); 
+    window.print(); 
 		window.onafterprint = function(){ 
 		  window.onfocus = function(){  
 			window.close();
