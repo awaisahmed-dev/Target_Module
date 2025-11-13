@@ -49,6 +49,7 @@ trait MultipleScheduleTrait{
         $schedules = Schedule::find()
         ->joinWith('contract')
         ->where(["<=", 'schedule.start_date', $start])
+        ->andWhere("schedule.schedule_type is null")
         ->andWhere(["<=", 'schedule.start_date', $end])
         ->andWhere([">=", 'schedule.end_date',  $start])
         

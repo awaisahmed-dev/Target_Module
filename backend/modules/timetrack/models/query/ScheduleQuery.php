@@ -18,6 +18,7 @@ class ScheduleQuery extends \yii\db\ActiveQuery
         return $this
         ->joinWith('contract')
         ->andWhere(['contract.status' => 1])
+        ->andWhere("schedule.schedule_type is null")
         ->andWhere(['or',
            [ 'and', ['follow_contract_dates'=> 1], ['<=', 'contract.start_date', $end],['>', 'contract.end_date', $start]],
            [ 'and', ['follow_contract_dates'=> 1], ['<=', 'contract.start_date', $start],[ 'contract.end_date'=>null]],
