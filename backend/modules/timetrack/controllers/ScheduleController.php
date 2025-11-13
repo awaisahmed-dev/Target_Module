@@ -338,15 +338,16 @@ class ScheduleController extends Controller
                    'start'=>$date->format('Y-m-d').'T'.($rschedule->start_time), 'end'=>$date->format('Y-m-d').'T'.($rschedule->end_time), 'url' => "/time-track/schedule/update?id=".$rschedule->id]; 
                 }}catch(\Exception $e){;}
                 // continue;
-            }else if($rschedule->instructions == null){
-                while ($date <= $until && $date <= new DateTime(Yii::$app->request->get('end'))) {//print "\n am in while ".$rschedule->id.">>".$date->format('Y-m-d H:i:s')." < ".Yii::$app->request->get('end');
-                    if ($date >= new DateTime($startDay) ) {
-                    $this->events[] = ['title' =>"Recurring Event: ".$rschedule->title, 'id'=>$rschedule->id, 'color' => 'purple', 
-                    'start'=>$date->format('Y-m-d').'T'.($rschedule->start_time), 'end'=>$date->format('Y-m-d').'T'.($rschedule->end_time), 'url' => "/time-track/schedule/update?id=".$rschedule->id]; 
-                    }
-                    $date->add($interval); //print $date->format('Y-m-d H:i:s');
-                }
             }
+            // else if($rschedule->instructions == null){
+            //     while ($date <= $until && $date <= new DateTime(Yii::$app->request->get('end'))) {//print "\n am in while ".$rschedule->id.">>".$date->format('Y-m-d H:i:s')." < ".Yii::$app->request->get('end');
+            //         if ($date >= new DateTime($startDay) ) {
+            //         $this->events[] = ['title' =>"Recurring Event: ".$rschedule->title, 'id'=>$rschedule->id, 'color' => 'purple', 
+            //         'start'=>$date->format('Y-m-d').'T'.($rschedule->start_time), 'end'=>$date->format('Y-m-d').'T'.($rschedule->end_time), 'url' => "/time-track/schedule/update?id=".$rschedule->id]; 
+            //         }
+            //         $date->add($interval); //print $date->format('Y-m-d H:i:s');
+            //     }
+            // }
                 
         }
         
