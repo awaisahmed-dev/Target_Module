@@ -212,9 +212,14 @@ trait MultipleScheduleTrait{
                 ->exists() 
                 ) $is_time_off = 1;
 
+                if( TimeEntry::find()->where(["start_time"=>($date->format('Y-m-d')." ". $rschedule->start_time), "contract_id"=>$contract->id])
+                            ->exists() ){ $is_exists = 1;
+                        $timeEntry = TimeEntry::find()->where(["start_time"=>($date->format('Y-m-d')." ". $rschedule->start_time), "contract_id"=>$contract->id])->one();
+                 }
 
-                   $this->thisSchedules[] = ['is_time_off'=>$is_time_off, 'title' =>"Recurring Event: ".$rschedule->title, 'id'=>$rschedule->id, 'color' => 'purple', 'schedule'=> $rschedule,
-                   'start'=>$date->format('Y-m-d').'T'.($rschedule->start_time), 'end'=>$date->format('Y-m-d').'T'.($rschedule->end_time), 'url' => "/time-track/schedule/update?id=".$rschedule->id]; 
+
+                   $this->thisSchedules[] = ['is_exists'=>$is_exists, 'is_time_off'=>$is_time_off, 'title' =>"Recurring Event: ".$rschedule->title, 'id'=>$rschedule->id, 'color' => 'purple', 'schedule'=> $rschedule,
+                   'start'=>$date->format('Y-m-d').'T'.($rschedule->start_time), 'end'=>$date->format('Y-m-d').'T'.($rschedule->end_time), 'url' => "/time-track/time-entry/update?id=".$timeEntry->id]; 
                 }}catch(\Exception $e){;}
                 // continue;
             }else if($rschedule->instructions == null){ // monthly recurring
