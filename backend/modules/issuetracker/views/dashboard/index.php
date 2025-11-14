@@ -39,8 +39,7 @@ $this->registerJsFile('https://cdn.jsdelivr.net/npm/chart.js', ['position' => \y
     </div>
     
     <div class="col-md-2">
-        <!-- Open Tickets - Filter by status 'open' -->
-        <a href="<?= \yii\helpers\Url::to(['/issuetracker/issue-tracker/index', 'IssueTrackerSearch' => ['status' => '1']]) ?>" class="text-decoration-none">
+        <a href="<?= \yii\helpers\Url::to(['/issuetracker/issue-tracker/index', 'status' => '1']) ?>" class="text-decoration-none">
             <div class="card text-center bg-green text-white card-hover">
                 <div class="card-body">
                     <h2><?= $overallStats['open_tickets'] ?></h2>
@@ -51,8 +50,7 @@ $this->registerJsFile('https://cdn.jsdelivr.net/npm/chart.js', ['position' => \y
     </div>
     
     <div class="col-md-2">
-        <!-- In Progress Tickets - Filter by status 'in_progress' -->
-        <a href="<?= \yii\helpers\Url::to(['/issuetracker/issue-tracker/index', 'IssueTrackerSearch' => ['status' => '4,105,12,5']]) ?>" class="text-decoration-none">
+        <a href="<?= \yii\helpers\Url::to(['/issuetracker/issue-tracker/index', 'status' => '4,105,12,5']) ?>" class="text-decoration-none">
             <div class="card text-center bg-blue text-white card-hover">
                 <div class="card-body">
                     <h2><?= $overallStats['in_progress_tickets'] ?></h2>
@@ -63,8 +61,7 @@ $this->registerJsFile('https://cdn.jsdelivr.net/npm/chart.js', ['position' => \y
     </div>
     
     <div class="col-md-2">
-        <!-- Pending Tickets - Filter by status 'pending' -->
-        <a href="<?= \yii\helpers\Url::to(['/issuetracker/issue-tracker/index', 'IssueTrackerSearch' => ['status' => '3,2']]) ?>" class="text-decoration-none">
+        <a href="<?= \yii\helpers\Url::to(['/issuetracker/issue-tracker/index', 'status' => '3,2']) ?>" class="text-decoration-none">
             <div class="card text-center bg-yellow text-white card-hover">
                 <div class="card-body">
                     <h2><?= $overallStats['pending_tickets'] ?></h2>
@@ -75,8 +72,7 @@ $this->registerJsFile('https://cdn.jsdelivr.net/npm/chart.js', ['position' => \y
     </div>
     
     <div class="col-md-2">
-        <!-- Completed Tickets - Filter by status 'completed' -->
-        <a href="<?= \yii\helpers\Url::to(['/issuetracker/issue-tracker/index', 'IssueTrackerSearch' => ['status' => '6']]) ?>" class="text-decoration-none">
+        <a href="<?= \yii\helpers\Url::to(['/issuetracker/issue-tracker/index', 'status' => '6']) ?>" class="text-decoration-none">
             <div class="card text-center bg-success text-white card-hover">
                 <div class="card-body">
                     <h2><?= $overallStats['completed_tickets'] ?></h2>
