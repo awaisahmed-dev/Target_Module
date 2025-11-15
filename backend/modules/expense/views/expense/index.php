@@ -62,7 +62,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     ],
                     [
                         'attribute' => 'contract_id',
-                        'label' => 'Contract',
+                        'label' => 'Clinic Group Contract',
                         'value' => function($model) {
                             return $model->contract ? $model->contract->title : '-';
                         },

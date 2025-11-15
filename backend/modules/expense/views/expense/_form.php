@@ -93,7 +93,7 @@ use yii\helpers\ArrayHelper;
 
                 <div id="contract-wrapper" style="display: <?= $model->billable_to === Expense::BILLABLE_CLIENT ? 'block' : 'none' ?>;">
                     <div class="form-group">
-                        <label class="control-label" for="expense-contract_id">Contract <span class="text-danger">*</span></label>
+                        <label class="control-label" for="expense-contract_id">Clinic Group Contract <span class="text-danger">*</span></label>
                         <select id="expense-contract_id" name="Expense[contract_id]" class="form-control">
                             <option value="">Select Contract</option>
                             <?php if (!empty($contracts)): foreach ($contracts as $contract): ?>
