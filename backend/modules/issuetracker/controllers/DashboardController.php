@@ -20,11 +20,13 @@ class DashboardController extends Controller
             '1' => 'New',
             '3' => 'Need More Details',           
             '2' => 'Hold-Future Fix',
+            '11' => 'Design Review',
             '12' => 'Development Queue',
             '4' => 'In Progress',
             '105' => 'Developer QA',
             '106' => 'Failed QA',
             '5' => 'Ready for Testing',
+            '51' => 'Testing Complete',
             '6' => 'Fixed or Completed',
             '7' => 'Not Required/Out Of Scope',
         ];

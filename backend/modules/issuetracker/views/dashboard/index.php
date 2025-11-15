@@ -265,10 +265,27 @@ $this->registerJsFile('https://cdn.jsdelivr.net/npm/chart.js', ['position' => \y
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     // Status Chart
-
     const statusData = <?= json_encode($ticketsByStatus) ?>;
-    const statusLabels = statusData.map(item =>   item.status_label);
+    const statusLabels = statusData.map(item => item.status_label);
     const statusCounts = statusData.map(item => parseInt(item.count));
+    
+    // Color mapping for all statuses
+    const statusColorMap = {
+        'New': '#28a745',                           
+        'Need More Details': '#ffc107',            
+        'Hold-Future Fix': '#ffc107',               
+        'Not Required/Out Of Scope': '#ffc107',   
+        'Design Review': '#007bff',                 
+        'Development Queue': '#007bff',            
+        'In Progress': '#007bff',                   
+        'Developer QA': '#007bff',                  
+        'Ready for Testing': '#007bff',            
+        'Testing Complete': '#007bff',              
+        'Fixed or Completed': '#0b5105',            
+        'Failed QA': '#dc3545',                     
+    };
+    
+    const statusColors = statusLabels.map(label => statusColorMap[label] || '#6c757d');
     
     new Chart(document.getElementById('statusChart'), {
         type: 'doughnut',
@@ -276,13 +293,7 @@ document.addEventListener('DOMContentLoaded', function() {
             labels: statusLabels,
             datasets: [{
                 data: statusCounts,
-                backgroundColor: [
-                    '#5fdb7cff', 
-                    '#f6b903ff',
-                    '#007bff', 
-                    '#0b5105ff', 
-                    '#6c757d'  
-                ]
+                backgroundColor: statusColors
             }]
         },
         options: {
