@@ -46,28 +46,32 @@ $this->params['breadcrumbs'][] = $this->title;
                     'subject',
                     // 'details_description:ntext',
                     [
-                        'attribute' => 'type',
-                        'label' => 'Billable',
+                        'attribute' => 'billable_to',
+                        'label' => 'Billable To',
                         'value' => function($model) {
-                            return $model->isClientBillable() ? 'Client Billable' : 'Internal Billable (PMPI)';
+                            return Expense::getBillableOptions()[$model->billable_to] ?? $model->billable_to;
                         },
-                        'filter' => [
-                            'client' => 'Client Billable',
-                            'pmpi' => 'Internal Billable (PMPI)',
-                        ],
+                        'filter' => Expense::getBillableOptions(),
                         'filterInputOptions' => ['prompt' => 'All', 'class' => 'form-control'],
                     ],
                     [
                         'attribute' => 'type',
                         'label' => 'Expense Type',
-                        'value' => function($model) { return Expense::TYPES[$model->type]; },
+                        'value' => function($model) { return Expense::TYPES[$model->type] ?? 'Unknown'; },
                         'filter' => Expense::TYPES
                     ],
                     [
+                        'attribute' => 'contract_id',
                         'label' => 'Contract',
                         'value' => function($model) {
                             return $model->contract ? $model->contract->title : '-';
                         },
+                        'filter' => \yii\helpers\ArrayHelper::map(
+                            \backend\modules\timetrack\models\Contract::find()->active()->orderBy(['title' => SORT_ASC])->all(),
+                            'id',
+                            'title'
+                        ),
+                        'filterInputOptions' => ['prompt' => 'All', 'class' => 'form-control'],
                         'visible' => Yii::$app->user->role != "client",
                     ],
                 //'status:expensestatuslabel',

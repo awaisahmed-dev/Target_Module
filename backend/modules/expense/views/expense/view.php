@@ -25,15 +25,26 @@ $this->params['breadcrumbs'][] = $this->title;
                     'id',
                     'expense_report_by_user:userlabel',
                     'subject',
-                    
+                    [
+                        'attribute' => 'billable_to',
+                        'value' => function($model) {
+                            return backend\modules\expense\models\Expense::getBillableOptions()[$model->billable_to] ?? $model->billable_to;
+                        },
+                    ],
                     [
                         'attribute' => 'type',
                         'value' => function($model) {
                             return backend\modules\expense\models\Expense::TYPES[$model->type] ?? 'Unknown';
                         },
                     ],
+                    [
+                        'attribute' => 'contract_id',
+                        'value' => function($model) {
+                            return $model->contract ? $model->contract->title : '-';
+                        },
+                        'visible' => $model->billable_to === backend\modules\expense\models\Expense::BILLABLE_CLIENT,
+                    ],
                     'details_description:ntext',
-                    // 'client.title',
                     'status:expensestatuslabel',
                     'date:date',
                     'total_amount:currency',

@@ -74,66 +74,45 @@ use yii\helpers\ArrayHelper;
                 <?php echo $form->field($model, 'expense_report_by_user')->hiddenInput(['maxlength' => true, 'class'=> 'form-control expense-expense_report_by_user'])->label(false) ?>
                 <?php echo $form->field($model, 'subject')->textInput(['maxlength' => true]) ?>
 
-                <?php
-                $isBLS = in_array($model->type, [5, '5']);
-                $initialBillable = $isBLS ? 'client' : 'pmpi';
-                $pmpiOptions = array_intersect_key(Expense::TYPES, array_flip(Expense::PMPI_EXPENSE_TYPES));
-                $clientOptions = array_intersect_key(Expense::TYPES, array_flip(Expense::CLIENT_EXPENSE_TYPES));
-                $contractClientMap = ArrayHelper::map($contracts ?? [], 'id', 'client_id');
-                
-                $selectedContractId = null;
-                if (!$model->isNewRecord && $isBLS && $model->client_id) {
-                    foreach ($contracts as $c) {
-                        if ($c->client_id == $model->client_id) {
-                            $selectedContractId = $c->id;
-                            break;
-                        }
-                    }
-                }
-                ?>
+                <?php echo $form->field($model, 'billable_to')->dropDownList(
+                    Expense::getBillableOptions(),
+                    [
+                        'prompt' => 'Select Billable To',
+                        'id' => 'expense-billable_to',
+                        'value' => $model->billable_to ?: Expense::BILLABLE_INTERNAL
+                    ]
+                ) ?>
 
-                <div class="form-group">
-                    <label class="control-label" for="billable-select">Billable</label>
-                    <select id="billable-select" class="form-control">
-                        <option value="">Select Billable</option>
-                        <option value="client" <?= $initialBillable==='client'?'selected':''; ?>>Client Billable</option>
-                        <option value="pmpi" <?= $initialBillable==='pmpi'?'selected':''; ?>>Internal Billable (PMPI)</option>
-                    </select>
-                </div>
-
-                <?php
-                // Expense Type uses existing model attribute `type`
-                echo $form->field($model, 'type')->label('Expense Type')->dropDownList(
-                    $initialBillable==='client' ? $clientOptions : $pmpiOptions,
+                <?php echo $form->field($model, 'type')->dropDownList(
+                    Expense::TYPES,
                     [
                         'prompt' => 'Select Expense Type',
-                        'id' => 'expense-type-select'
+                        'id' => 'expense-type'
                     ]
-                );
-                ?>
+                ) ?>
 
-                <!-- Hidden client_id to be set from selected contract when Client Billable -->
-                <?php echo $form->field($model, 'client_id')->hiddenInput()->label(false) ?>
-
-                <div id="contract-wrapper" class="form-group" style="display: <?= $initialBillable==='client' ? 'block' : 'none' ?>;">
-                    <label class="control-label" for="contract-select">Clinic Group Contract <span class="text-danger">*</span></label>
-                    <select id="contract-select" name="contract_id" class="form-control">
-                        <option value="">Select Contract</option>
-                        <?php if (!empty($contracts)):
-                            foreach ($contracts as $c): ?>
-                                <option value="<?= Html::encode($c->id) ?>" 
-                                        data-client-id="<?= Html::encode($c->client_id) ?>" 
-                                        <?= ($selectedContractId == $c->id) ? 'selected' : '' ?>>
-                                    <?= Html::encode($c->title) ?>
+                <div id="contract-wrapper" style="display: <?= $model->billable_to === Expense::BILLABLE_CLIENT ? 'block' : 'none' ?>;">
+                    <div class="form-group">
+                        <label class="control-label" for="expense-contract_id">Contract <span class="text-danger">*</span></label>
+                        <select id="expense-contract_id" name="Expense[contract_id]" class="form-control">
+                            <option value="">Select Contract</option>
+                            <?php if (!empty($contracts)): foreach ($contracts as $contract): ?>
+                                <option value="<?= Html::encode($contract->id) ?>" 
+                                        data-client-id="<?= Html::encode($contract->client_id) ?>"
+                                        data-provider-id="<?= Html::encode($contract->provider ? $contract->provider->user_id : '') ?>"
+                                        <?= $model->contract_id == $contract->id ? 'selected' : '' ?>>
+                                    <?= Html::encode($contract->title) ?>
                                 </option>
                             <?php endforeach; endif; ?>
-                    </select>
+                        </select>
+                        <p class="help-block help-block-error"></p>
+                    </div>
                 </div>
+
+                <?php echo $form->field($model, 'client_id')->hiddenInput()->label(false) ?>
                 <?php echo $form->field($model, 'details_description')->textarea(['rows' => 6]) ?>
-                <?php //echo $form->field($model, 'client_id')->dropDownList(\yii\helpers\ArrayHelper::map(
-                //$clients,                'id',                'title'            ), ['prompt' => 'Select Client']) ?>
        
-        <?php echo $form->field($model, 'status')->dropDownList(Expense::getStatusOptions(), ['prompt' => 'Select Status','value' => $model->status ?? Expense::STATUS_DRAFT, ]) ?>
+                <?php echo $form->field($model, 'status')->dropDownList(Expense::getStatusOptions(), ['prompt' => 'Select Status','value' => $model->status ?? Expense::STATUS_DRAFT, ]) ?>
 
                 <?php echo $form->field($model, 'date')->widget(
                     DateTimePicker::class,
@@ -167,21 +146,8 @@ use yii\helpers\ArrayHelper;
 </div>
 
 <?php
-use yii\helpers\Json;
-use yii\helpers\Url;
-
-$pmpiJson = Json::htmlEncode($pmpiOptions);
-$clientJson = Json::htmlEncode($clientOptions);
-$mapJson = Json::htmlEncode($contractClientMap);
-$providerContractsUrl = Url::to(['get-provider-contracts']);
-
-$js = <<<JS
-window.expenseFormData = {
-    opts: { pmpi: $pmpiJson, client: $clientJson },
-    map: $mapJson,
-    providerContractsUrl: '$providerContractsUrl'
-};
-JS;
-
-$this->registerJs($js, \yii\web\View::POS_HEAD);
+$this->registerJsFile(
+    '@web/js/expense-form.js',
+    ['depends' => [\yii\web\JqueryAsset::class]]
+);
 ?>
