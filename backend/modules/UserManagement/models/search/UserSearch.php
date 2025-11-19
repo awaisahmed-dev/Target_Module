@@ -50,6 +50,13 @@ class UserSearch extends User
 			],
 		]);
 
+		$dataProvider->sort->attributes['profile_full_name'] = [
+        // The tables are the ones our relation are configured to
+        // in my case they are prefixed with "tbl_"
+        'asc' => ['user_profile.full_name' => SORT_ASC],
+        'desc' => ['user_profile.full_name' => SORT_DESC],
+    	];
+
 		if (!($this->load($params) && $this->validate())) {
 			return $dataProvider;
 		}
