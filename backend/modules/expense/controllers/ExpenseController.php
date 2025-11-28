@@ -9,6 +9,7 @@ use backend\modules\timetrack\models\Client;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
+use backend\modules\timetrack\models\Contract;
 
 /**
  * ExpenseController implements the CRUD actions for expense model.
@@ -67,9 +68,10 @@ class ExpenseController extends Controller
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
             return $this->redirect(['view', 'id' => $model->id]);
         }
+
         return $this->render('create', [
             'model' => $model,
-            'clients' => Client::find()->where(['status' => Client::STATUS_ACTIVE])->all(),
+            'contracts' => $this->getActiveContracts(),
         ]);
     }
 
@@ -86,10 +88,10 @@ class ExpenseController extends Controller
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
             return $this->redirect(['view', 'id' => $model->id]);
         }
+
         return $this->render('update', [
             'model' => $model,
-            'clients' => Client::find()->where(['status' => Client::STATUS_ACTIVE])->all(),
-
+            'contracts' => $this->getActiveContracts(),
         ]);
     }
 
@@ -106,18 +108,16 @@ class ExpenseController extends Controller
         return $this->redirect(['index']);
     }
 
-    /**
-     * Finds the expense model based on its primary key value.
-     * If the model is not found, a 404 HTTP exception will be thrown.
-     * @param integer $id
-     * @return expense the loaded model
-     * @throws NotFoundHttpException if the model cannot be found
-     */
     protected function findModel($id)
     {
         if (($model = Expense::findOne($id)) !== null) {
             return $model;
         }
         throw new NotFoundHttpException('The requested page does not exist.');
+    }
+
+    protected function getActiveContracts()
+    {
+        return Contract::find()->active()->getContractsList()->orderBy(['title' => SORT_ASC])->all();
     }
 }
