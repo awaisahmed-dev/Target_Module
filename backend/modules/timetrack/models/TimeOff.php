@@ -6,6 +6,7 @@ use Yii;
 use yii\behaviors\BlameableBehavior;
 use yii\behaviors\SluggableBehavior;
 use yii\behaviors\TimestampBehavior;
+use common\commands\SendEmailCommand;
 
 /**
  * This is the model class for table "time_off".
@@ -143,8 +144,31 @@ class TimeOff extends \yii\db\ActiveRecord
         return parent::beforeSave($insert);
     }
 
+    public function sendEmailNotification() {
+        $keyStorage = Yii::$app->keyStorage;
+        try {
+            // Only send email when a new time off request is created (not on updates)
+            if ($this->isNewRecord || ($this->updated_at == $this->created_at)) {
+                Yii::$app->commandBus->handle(new SendEmailCommand([
+                    'subject' => Yii::t('frontend', 'New Time Off Request | #' . $this->id . ' | ' . $this->provider->title),
+                    'view' => 'timeoff-requested',
+                    'to' => json_decode($keyStorage->get('timetrack.timeoff.notificartion_to')) ,
+                    'from' => [Yii::$app->params['robotEmail'] => 'PMPI Time Track'],
+                    'params' => [
+                        'timeoff' => $this
+                    ]
+                ]));
+            }
+        } catch (\Exception $e) {
+            // Silent fail - don't block the save operation if email fails
+        }
+    }
+
     public function afterSave($insert, $changedAttributes)
     {
+        // Send email notification for new time off requests
+        $this->sendEmailNotification();
+
         $event = 'timeoff-processed';
         $flashMessage = 'Time Off request processed' . " for:" . $this->provider->title . " by:" . Yii::$app->user->username;
         if ($insert) {
