@@ -491,8 +491,8 @@
                             <tr>
                               <td align="left" style="font-size:0px;padding:10px 25px;word-break:break-word;">
                                 <div style="font-family:Quattrocento;font-size:18px;font-weight:400;line-height:24px;text-align:left;color:#ffffff;">
-                                  <p style="margin: 0; margin-bottom: 10px;"><strong>Start:</strong> <?php echo Yii::$app->formatter->asDatetime($timeoff->start_time);?></p>
-                                  <p style="margin: 0; margin-bottom: 10px;"><strong>End:</strong> <?php echo Yii::$app->formatter->asDatetime($timeoff->end_time);?></p>
+                                  <p style="margin: 0; margin-bottom: 10px;"><strong>Start:</strong> <?php echo Yii::$app->formatter->asDate($timeoff->start_time);?></p>
+                                  <p style="margin: 0; margin-bottom: 10px;"><strong>End:</strong> <?php echo Yii::$app->formatter->asDate($timeoff->end_time);?></p>
                                   <?php if($timeoff->details): ?>
                                   <p style="margin: 0; margin-bottom: 10px;"><strong>Details:</strong> <?php echo nl2br($timeoff->details);?></p>
                                   <?php endif; ?>
