@@ -43,7 +43,13 @@ class IssueTrackerController extends Controller
         $queryParams["IssueTrackerSearch"]["created_by"] = 
                  !Yii::$app->user->isSuperadmin ? Yii::$app->user->id:'';
 
-        $dataProvider = $searchModel->search($queryParams);                 
+        $dataProvider = $searchModel->search($queryParams);
+        
+        $Status = Yii::$app->request->get('status');
+        if ($Status) {
+            $statusArray = array_map('trim', explode(',', $Status));
+            $dataProvider->query->andFilterWhere(['in', 'status', $statusArray]);
+        }
 
         return $this->render('index', [
             'searchModel' => $searchModel,
