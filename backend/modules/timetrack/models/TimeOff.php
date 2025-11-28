@@ -146,13 +146,14 @@ class TimeOff extends \yii\db\ActiveRecord
 
     public function sendEmailNotification() {
         $keyStorage = Yii::$app->keyStorage;
+        
         try {
             // Only send email when a new time off request is created (not on updates)
             if ($this->isNewRecord || ($this->updated_at == $this->created_at)) {
                 Yii::$app->commandBus->handle(new SendEmailCommand([
                     'subject' => Yii::t('frontend', 'New Time Off Request | #' . $this->id . ' | ' . $this->provider->title),
                     'view' => 'timeoff-requested',
-                    'to' => json_decode($keyStorage->get('timetrack.timeoff.notificartion_to')) ,
+                    'to' => json_decode($keyStorage->get('timetrack.'.\Yii::$app->user->identity->organization_id.'.timeoff.notificartion_to')) ,
                     'from' => [Yii::$app->params['robotEmail'] => 'PMPI Time Track'],
                     'params' => [
                         'timeoff' => $this
