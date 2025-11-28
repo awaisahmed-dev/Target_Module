@@ -2,13 +2,14 @@
 
 use yii\helpers\Html;
 use yii\widgets\DetailView;
+use webvimark\modules\UserManagement\components\GhostHtml;
 
 /**
  * @var yii\web\View $this
  * @var backend\modules\timetrack\models\TimeOff $model
  */
 
-$this->title = $model->id;
+$this->title = $model->title;
 $this->params['breadcrumbs'][] = ['label' =>  Yii::t('backend', 'Articles'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
@@ -16,18 +17,18 @@ $this->params['breadcrumbs'][] = $this->title;
     <div class="card">
         <div class="card-header">
         <?php if (Yii::$app->user->role != "client"): ?>
-            <?php echo Html::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
+            <?php echo GhostHtml::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
             <?php endif; ?>
         </div>
         <div class="card-body">
             <?php echo DetailView::widget([
                 'model' => $model,
                 'attributes' => [
-                    'id',
+                    // 'id',
                     // 'organization_id',
-                    'category.title',
+                   [ 'attribute'=> 'category_id', 'value' => function($model) { return $model->category->title; }],
                     'title',
-                    'body:html',
+                    'body:raw',
                     'published_at:date',
                     
                     'status:statuslabel',

@@ -172,9 +172,9 @@ public function beforeSave($insert)
             $this->date_of_birth = date('Y-m-d', strtotime($this->date_of_birth));
         }
 
-        $this->full_name = $this->firstname . ',' . $this->lastname;
+        $this->full_name = $this->firstname . ' ' . $this->lastname;
         if ($this->surname) {
-            $this->full_name .= ', ' . $this->surname;
+            $this->full_name .= ' ' . $this->surname;
         }
         return true;
     }

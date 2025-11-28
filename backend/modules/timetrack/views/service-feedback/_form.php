@@ -17,9 +17,25 @@ use yii\web\JsExpression;
             <div class="card-body">
                 <?php echo $form->errorSummary($model); ?>
 
-                
+                <?php 
+                // Prepare the contract dropdown options with data attributes
+                $providerOptions = [];
+                foreach ($providers as $provider) { 
+                    $plocations = $provider->getLocations(); // Assuming client has related locations
+                     
+                    $locationData = [];
+                    foreach ($plocations as $location) {
+                        $locationData[] = $location->id;
+                    }
+                    $providerOptions[$provider->id] = [
+                        'value' => $provider->id,
+                        'data-locations' => (json_encode($locationData)),
+                    ];
+                }
+                // print_r($locationData); die;
+                ?>                
                 <?php echo $form->field($model, 'provider_id')->dropDownList(\yii\helpers\ArrayHelper::map(
-                $providers,                'id',                'title'            ), ['prompt' => 'Select Provider']) ?>
+                $providers,                'id',                'title'            ), ['options' => $providerOptions, 'prompt' => 'Select Provider']) ?>
                 <?php echo $form->field($model, 'location_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                 $locations,                'id',                'name'            ), ['prompt' => 'Select Location']) ?>
                 <?php //echo $form->field($model, 'time_entry_id')->textInput() ?>

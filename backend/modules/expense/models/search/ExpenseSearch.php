@@ -56,6 +56,17 @@ class ExpenseSearch extends Expense
             'sort'=>['defaultOrder'=>['id'=>SORT_DESC,],]
         ]);
 
+         if(Yii::$app->request->get('_month') != null){
+            $query->andWhere(new \yii\db\Expression('DATE_FORMAT(date, "%m") = :month'), [
+            ':month' => str_pad(Yii::$app->request->get('_month'), 2, '0', STR_PAD_LEFT),
+        ]);
+        }
+        if(Yii::$app->request->get('_year') != null){
+            $query->andWhere(new \yii\db\Expression('DATE_FORMAT(date, "%Y") = :year'), [
+            ':year' => str_pad(Yii::$app->request->get('_year'), 2, '0', STR_PAD_LEFT),
+        ]);
+        }
+
         if (!($this->load($params) && $this->validate())) {
             return $dataProvider;
         }
@@ -77,6 +88,8 @@ class ExpenseSearch extends Expense
             'total_amount' => $this->total_amount,
             'billable_to' => $this->billable_to,
             'contract_id' => $this->contract_id,
+
+            
         ]);
 
         $query->andFilterWhere(['like', 'expense_report_by_user', $this->expense_report_by_user])

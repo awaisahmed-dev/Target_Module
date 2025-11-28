@@ -85,12 +85,14 @@ class ContractController extends Controller
             
             // Check if the client exists and assign client charges based on type
             if ($client !== null and $model->client_charges == null) {
-                if ($model->type == 0) {
+                if ($model->type_client_contract == 0) {
                     $model->client_charges = $client->per_hour_charge;
-                } elseif ($model->type == 1) {
+                } elseif ($model->type_client_contract == 1) {
                     $model->client_charges = $client->per_pt;
-                } elseif ($model->type == 2) {
+                } elseif ($model->type_client_contract == 2) {
                     $model->client_charges = $client->fix_charge;
+                } elseif ($model->type_client_contract == 4) {
+                    $model->client_charges = $client->monthly_charge;
                 }
             }
 

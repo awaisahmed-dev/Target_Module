@@ -146,9 +146,11 @@ class ServiceFeedbackController extends AdminDefaultController
         }
 
         $this->loadMultipleSchedules(Yii::$app->request->get('schedule_month'), Yii::$app->request->get('schedule_year'), existingSchedules: 'ServiceFeedback');
-        usort($this->thisSchedules, function($a, $b) {
+        if( is_array($this->thisSchedules) ) { 
+            usort($this->thisSchedules, function($a, $b) {
              return strtotime($a['start']) - strtotime($b['start']);
-        }); // Added to sort the array with start
+            }); // Added to sort the array with start
+        }
         return $this->render('create-multiple', [
             'model' => $model,
             'contracts' => Contract::find()->getContractsList()->active()->orderBy(['title' => SORT_ASC])->all(),

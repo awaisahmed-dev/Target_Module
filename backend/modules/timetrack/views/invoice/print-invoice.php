@@ -1,5 +1,7 @@
 <?php
 
+use api\modules\v1\models\definitions\Article;
+use backend\modules\timetrack\models\Contract;
 use yii\helpers\Html;
 use yii\widgets\DetailView;
 
@@ -16,11 +18,15 @@ $this->params['breadcrumbs'][] = $this->title;
     <head>
         <style type="text/css">
             @page {
-          size: A4 landscape;
+          size: A4 ; /* landscape */
           margin: 1cm;          
         }
         @media print {
             -webkit-print-color-adjust: exact;
+            
+        }
+          .my-page-break-element {
+            page-break-before: always;
         }
         body{ margin: 0;  -webkit-print-color-adjust: exact;}
         table { font-size: 14px;page-break-inside:auto; width: 98%; }
@@ -117,6 +123,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     <p>Invoice Year: <?php echo date('Y', strtotime($model->date. "- 1 month"));?></p>
                     <p>Invoice date: <?php echo Yii::$app->formatter->asDate($model->date);?></p>
                     <p>Invoice #: <?php echo $model->id;?></p>
+                    <h3>Sites</h3>
 
 
                     <table class="voucher">
@@ -125,8 +132,9 @@ $this->params['breadcrumbs'][] = $this->title;
                             <td>Billed Hours</td>
                             <td>Total</td>
                             
-                        </tr>    
-                    <?php foreach($model->client->locations as $site):?>
+                        </tr>
+                            
+                    <?php foreach($model->client->locations as $site):?>                        
                         <tr>
                             <td><?php echo $site->name;?></td>
                             <td><?php echo $model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->sum('duration');?></td>
@@ -187,7 +195,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         <?php $providers = $model->getTimeEntries()->andWhere('duration > 0' )->select('provider_id')->distinct()->all(); ?>
                         
                         <?php foreach($providers as $pr):?>
-                            <?php if($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->andWhere('duration > 0' )->orderBy('start_time')->count() == 0) continue;?>    
+                            <?php if($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->andWhere('duration > 0 and rate is not null' )->orderBy('start_time')->count() == 0) continue;?>    
                         <p>Provider: <?php print($pr->provider->title); ?></p>
                         
                     
@@ -203,7 +211,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <td>Total</td>
                             </tr>           
                         <?php $shours = 0; $dhours = 0; 
-                            foreach($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->andWhere('duration > 0' )->orderBy('start_time')->all()  as $entry):?>
+                            foreach($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->andWhere('duration > 0 and rate is not null' )->orderBy('start_time')->all()  as $entry):?>
                             <tr>
                                 
                                 <td><?php echo Yii::$app->formatter->asTimelabel($entry->start_time);?></td>
@@ -226,14 +234,45 @@ $this->params['breadcrumbs'][] = $this->title;
                             <td  class="no-bottom-border"><strong><?php echo Yii::$app->formatter->asCurrency($model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->sum('addon_sum+rate'));?></strong></td>
                         </tr>
                     </table>
-                    <?php if($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->andWhere('duration > 0' )->orderBy('start_time')->count() == 0) echo "No records to list for this site.";?>    
-                    <?php endforeach;?> 
                     
+                    <?php endforeach;?> 
+                    <?php if($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->andWhere('duration > 0 and rate is not null' )->orderBy('start_time')->count() == 0) echo "No records to list for this site.";?>    
+                    <?php if($site->id == 21):?>
+                    <div class="my-page-break-element">
+
+                    <p>
+                    <?php 
+                    print $content = \common\models\Article::findOne(15)->body;
+                    ?>
+                    </p>
+                    </div>
+                    <?php endif;?>
                     <?php endforeach ?>
 
                 <?php endif?>
 
                 <!-- end site based invoice template -->
+
+                <?php if(Contract::find()
+                            ->where(['client_id' => $model->client_id, 'type_client_contract' => 4, 'status' => Contract::STATUS_ACTIVE])->exists()):?>
+                    <h3>Monthly Contracts</h3>
+                    <table class="voucher">
+                        <tr>
+                            <td>Title</td>
+                            <td>Amount</td>
+                        </tr>
+                    <?php $monthlyContracts = Contract::find()
+                            ->where(['client_id' => $model->client_id, 'type_client_contract' => 4, 'status' => Contract::STATUS_ACTIVE])->all();
+                        foreach($monthlyContracts as $contract):    
+                            ?>
+                            <tr>
+                            <td><?php echo $contract->title;?></td>
+                            <td><?php echo Yii::$app->formatter->asCurrency($contract->client_charges);?></td>
+                            </tr>
+                        <?php endforeach?>
+                    </table>    
+
+                    <?php endif;?>
 
                 <div>
                     <h4>Contractor Signature: <img src="/img/organization/signature_<?php echo  $model->organization->id;?>.png" width="150px;" style="border-bottom: 2px solid gray ;"></h4>
@@ -241,10 +280,8 @@ $this->params['breadcrumbs'][] = $this->title;
                 </div>
                 <Address style="margin-top: 15px;"> <?php echo $model->organization->details; ?></Address>
                 
-                
                 </div>  
-
-
+                        
             <?php  DetailView::widget([
                 'model' => $model,
                 'attributes' => [

@@ -358,6 +358,13 @@ $logEntries[] = [
                                     'visible' => Yii::$app->user->can('manageProvider'),
                                 ],
                                 [
+                                    'label' => Yii::t('backend', 'Client Evaluation'),
+                                    'url' => ['/time-track/client-evaluation/index'],
+                                    'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
+                                    'active' => Yii::$app->controller->id === 'provider',
+                                    'visible' => Yii::$app->user->can('manage-client-evaluation'),
+                                ],
+                                [
                                     'label' => Yii::t('backend', 'Holidays'),
                                     'url' => ['/time-track/holiday/index'],
                                     'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
@@ -501,7 +508,7 @@ $logEntries[] = [
                                 ],
                             ],
                             // 'visible' => Yii::$app->user->can('administrator'),
-                            'visible' => Yii::$app->user->can('manage-articles'),
+                            // 'visible' => Yii::$app->user->can('manage-articles'),
                         ],
                         [
                             'label' => Yii::t('backend', 'Widgets'),

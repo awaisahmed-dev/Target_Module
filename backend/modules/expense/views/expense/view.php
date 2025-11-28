@@ -48,6 +48,8 @@ $this->params['breadcrumbs'][] = $this->title;
                     'status:expensestatuslabel',
                     'date:date',
                     'total_amount:currency',
+                    'is_approved:boolean',
+                    'approved_by:userlabel',
                     ['attribute'=>'upload_receipt',
                     'format' =>'raw', 
                         'value'=>function($model){

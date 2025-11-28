@@ -49,6 +49,7 @@ trait MultipleScheduleTrait{
         $schedules = Schedule::find()
         ->joinWith('contract')
         ->where(["<=", 'schedule.start_date', $start])
+        ->andWhere("schedule.schedule_type is null")
         ->andWhere(["<=", 'schedule.start_date', $end])
         ->andWhere([">=", 'schedule.end_date',  $start])
         
@@ -88,9 +89,13 @@ trait MultipleScheduleTrait{
             
                  $stDate = new \DateTime(date('Y-m-d', strtotime($eventsDate))); $stMOnth = $stDate->format('m') ;$stDay = $stDate->format('d') ;
                 if(Holiday::find()->where(['status' => 1])->andWhere(['Month(date)' => $stMOnth, 'Day(date)' => $stDay])->exists() ){ 
-                $event['is_time_off'] = 1; // skip scheduls on holidays
+                    $holiday = Holiday::find()->where(['status' => 1])->andWhere(['Month(date)' => $stMOnth, 'Day(date)' => $stDay])->one();
+                    
+                    if( !HolidayException::find()->where(['holiday_id' => $holiday->id])
+                    ->andWhere(['or', ['provider_id' => $model->provider_id],['client_id' => $model->client_id] ,['location_id' => $model->location_id] ] ) ->exists() )
+                    $event['is_time_off'] = 1; // skip scheduls on holidays
                 
-            }
+                }
             if($model->day_of_week == $dayOfWeek){ 
 
                 
@@ -207,9 +212,14 @@ trait MultipleScheduleTrait{
                 ->exists() 
                 ) $is_time_off = 1;
 
+                if( TimeEntry::find()->where(["start_time"=>($date->format('Y-m-d')." ". $rschedule->start_time), "contract_id"=>$contract->id])
+                            ->exists() ){ $is_exists = 1;
+                        $timeEntry = TimeEntry::find()->where(["start_time"=>($date->format('Y-m-d')." ". $rschedule->start_time), "contract_id"=>$contract->id])->one();
+                 }
 
-                   $this->thisSchedules[] = ['is_time_off'=>$is_time_off, 'title' =>"Recurring Event: ".$rschedule->title, 'id'=>$rschedule->id, 'color' => 'purple', 'schedule'=> $rschedule,
-                   'start'=>$date->format('Y-m-d').'T'.($rschedule->start_time), 'end'=>$date->format('Y-m-d').'T'.($rschedule->end_time), 'url' => "/time-track/schedule/update?id=".$rschedule->id]; 
+
+                   $this->thisSchedules[] = ['is_exists'=>$is_exists, 'is_time_off'=>$is_time_off, 'title' =>"Recurring Event: ".$rschedule->title, 'id'=>$rschedule->id, 'color' => 'purple', 'schedule'=> $rschedule,
+                   'start'=>$date->format('Y-m-d').'T'.($rschedule->start_time), 'end'=>$date->format('Y-m-d').'T'.($rschedule->end_time), 'url' => "/time-track/time-entry/update?id=".$timeEntry->id]; 
                 }}catch(\Exception $e){;}
                 // continue;
             }else if($rschedule->instructions == null){ // monthly recurring

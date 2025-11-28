@@ -72,6 +72,15 @@ $this->params['breadcrumbs'][] = $this->title;
                         'filter' => \backend\modules\timetrack\models\Contract::TYPES, 
                         
                     ],
+                    [
+                        'attribute' => 'type_client_contract',
+                        'value' => function($model) {
+                            return $model->type_client_contract? $model->types[$model->type_client_contract]: $model->types[$model->type];
+                        },
+                        'label' => 'Client Contract',
+                        'filter' => \backend\modules\timetrack\models\Contract::TYPES, 
+                        
+                    ],
                     
                    
 
