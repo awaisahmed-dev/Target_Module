@@ -12,6 +12,7 @@ use backend\modules\timetrack\models\query\ProviderQuery;
 use backend\modules\UserManagement\models\UserProfile;
 use backend\modules\general_options\models\Location;
 use app\models\State;
+use backend\modules\expense\models\Expense;
 /**
  * This is the model class for table "provider".
  *
@@ -174,6 +175,15 @@ public function getSupervisor()
     public function getDuePayments()
     {
         return $this->hasMany(DuePayments::className(), ['provider_id' => 'id']);
+    }
+    /**
+     * Gets query for [[Expense]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getExpenses()
+    {
+        return $this->hasMany(Expense::className(), ['expense_report_by_user' => 'user_id']);
     }
 
     /**

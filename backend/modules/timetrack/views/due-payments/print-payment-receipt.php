@@ -2,6 +2,7 @@
 
 use yii\helpers\Html;
 use yii\widgets\DetailView;
+use backend\modules\expense\models\Expense;
 
 /**
  * @var yii\web\View $this
@@ -152,6 +153,50 @@ $this->params['breadcrumbs'][] = $this->title;
                         <td colspan="6" class="no-bottom-border float-right"><strong><?php echo Yii::$app->formatter->asCurrency($model->total_amount);?></strong></td>
                     </tr>
                 </table>
+                <!-- Expenses/Reimbursements Start	-->
+                <h4> Expenses/Reimbursements - PMPI Billable	</h4>
+
+                <table class="voucher">
+                    <tr>
+                        <td>Date</td>
+                        
+                        <td>Type</td>
+                        
+                        <td>Amount</td>
+                    </tr>
+                    <?php foreach($model->provider->getExpenses()->where(['billable_to' => 'inernal', 'status'=>2, 'is_approved'=>1])->all() as $expense):?>
+                        <tr>
+                            <td><?php echo Yii::$app->formatter->asDate($expense->date);?></td>
+                            
+                            <td><?php echo Expense::TYPES[$expense->type];?></td>
+                            
+                            <td><?php echo Yii::$app->formatter->asCurrency($expense->total_amount);?></td>
+                        </tr>
+                    <?php endforeach;?>    
+                </table>
+                
+                <h4> Expenses/Reimbursements - Clinic Billable	</h4>
+
+                <table class="voucher">
+                    <tr>
+                        <td>Date</td>
+                        <td>Client</td>
+                        <td>Type</td>
+                        
+                        <td>Amount</td>
+                    </tr>
+                    <?php foreach($model->provider->getExpenses()->where(['billable_to' => 'client', 'status'=>2, 'is_approved'=>1])->all() as $expense):?>
+                        <tr>
+                            <td><?php echo Yii::$app->formatter->asDate($expense->date);?></td>
+                            <td><?php echo $expense->client->title;?></td>
+                            <td><?php echo Expense::TYPES[$expense->type];?></td>
+                            
+                            <td><?php echo Yii::$app->formatter->asCurrency($expense->total_amount);?></td>
+                        </tr>
+                    <?php endforeach;?>    
+                </table>
+
+                <!-- Expenses/Reimbursements End	-->
 
 
             <?php  DetailView::widget([
