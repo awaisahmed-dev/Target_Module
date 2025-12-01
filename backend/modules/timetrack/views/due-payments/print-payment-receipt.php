@@ -164,7 +164,8 @@ $this->params['breadcrumbs'][] = $this->title;
                         
                         <td>Amount</td>
                     </tr>
-                    <?php foreach($model->provider->getExpenses()->where(['billable_to' => 'inernal', 'status'=>2, 'is_approved'=>1])->all() as $expense):?>
+                    <?php foreach($model->provider->getExpenses() // submisted and approved internal expense
+                        ->where(['billable_to' => 'internal', 'status'=>2, 'is_approved'=>1])->all() as $expense):?>
                         <tr>
                             <td><?php echo Yii::$app->formatter->asDate($expense->date);?></td>
                             

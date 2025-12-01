@@ -5,6 +5,7 @@ use yii\grid\GridView;
 use backend\modules\expense\models\Expense; 
 use backend\modules\timetrack\models\Client;
 use backend\modules\timetrack\models\Provider;
+use backend\modules\UserManagement\models\iUser as User;
 use yii\helpers\ArrayHelper;
 
 /**
@@ -44,7 +45,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'id',
                     [ 'attribute' => 'expense_report_by_user', 'format' => 'userlabel',
                      'label' => 'Provider', 'visible'=> Yii::$app->user->role != "provider",
-                    'filter' => ArrayHelper::map(Provider::find()->all(), 'id', 'title'),],
+                    'filter' => ArrayHelper::map(User::find()->all(), 'id', 'username'),],
                     'subject',
                     // 'details_description:ntext',
                     [
