@@ -203,7 +203,7 @@ trait MultipleScheduleTrait{
                 $rschedule->instructions = str_replace('1st', 'first', $rschedule->instructions);$rschedule->instructions = str_replace('2nd', 'second', $rschedule->instructions);$rschedule->instructions = str_replace('3rd', 'third', $rschedule->instructions);$rschedule->instructions = str_replace('4th', 'fourth', $rschedule->instructions); $rschedule->instructions = str_replace('5th', 'fifth', $rschedule->instructions);
                 $dt = $rschedule->instructions." of ".date('F', strtotime($startDay) ) ; 
                 try{$date = new DateTime($dt); 
-                if ($date >= new DateTime($startDay) ) {
+                if ($date >= new DateTime($startDay) && $date->format('Y-m-d') <= date('Y-m-d') ){
 
                     if( TimeOff::find()->where(['provider_id' => $contract? $contract->provider_id: Yii::$app->user->provider->id])
                      ->andWhere( [ '<=', 'start_time', $date->format('Y-m-d')." ". $rschedule->start_time ] )
