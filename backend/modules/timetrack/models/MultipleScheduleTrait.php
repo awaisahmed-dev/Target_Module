@@ -78,7 +78,7 @@ trait MultipleScheduleTrait{
             
         }
         foreach ($schedules as $key=> $model) { 
-             if($model->recurrence_interval > 0 ) continue; // skip recurrence events as processed separately
+             if($model->schedule_type > 0 ) continue; // skip recurrence events as processed separately
 
              if( TimeOff::find()->where(['provider_id' => $contract? $contract->provider_id: Yii::$app->user->provider->id])
                      ->andWhere( [ '<=', 'start_time', $eventsDate." ". $model->start_time ] )
