@@ -119,9 +119,10 @@ class Provider extends \yii\db\ActiveRecord
     }
     public function getLocations()
     {
-        return Location::find()->leftjoin('schedule', 'schedule.location_id = location.id')
+        // return Location::find()->leftjoin('schedule', 'schedule.location_id = location.id')
+        return Location::find()->leftjoin('contract', 'contract.client_id = location.client_id')
             ->where(['location.status' => 1])
-            ->andWhere(['schedule.provider_id' => Yii::$app->user->provider? Yii::$app->user->provider->id: $this->id])->all();
+            ->andWhere(['contract.provider_id' => Yii::$app->user->provider? Yii::$app->user->provider->id: $this->id])->all();
     }
 
     public function getStates()
