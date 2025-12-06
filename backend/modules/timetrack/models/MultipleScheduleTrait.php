@@ -26,7 +26,7 @@ trait MultipleScheduleTrait{
             $endDay = $year.'-'.$month.'-'.cal_days_in_month(CAL_GREGORIAN,$month,$year);
         }
         
-        if(strtotime($startDay) > time() or (time()-strtotime($startDay))/ (60 * 60 * 24) >= 45) return []; // to restrict future time entries
+        if(strtotime($startDay) > time() or (time()-strtotime($startDay))/ (60 * 60 * 24) >= 46) return []; // to restrict future & past time entries
         $thisSchedules = [];
         
         $this->loadRecurringEvents(  $startDay, $endDay);
@@ -78,7 +78,7 @@ trait MultipleScheduleTrait{
             
         }
         foreach ($schedules as $key=> $model) { 
-             if($model->recurrence_interval > 0 ) continue; // skip recurrence events as processed separately
+             if($model->schedule_type > 0 ) continue; // skip recurrence events as processed separately
 
              if( TimeOff::find()->where(['provider_id' => $contract? $contract->provider_id: Yii::$app->user->provider->id])
                      ->andWhere( [ '<=', 'start_time', $eventsDate." ". $model->start_time ] )
@@ -203,7 +203,7 @@ trait MultipleScheduleTrait{
                 $rschedule->instructions = str_replace('1st', 'first', $rschedule->instructions);$rschedule->instructions = str_replace('2nd', 'second', $rschedule->instructions);$rschedule->instructions = str_replace('3rd', 'third', $rschedule->instructions);$rschedule->instructions = str_replace('4th', 'fourth', $rschedule->instructions); $rschedule->instructions = str_replace('5th', 'fifth', $rschedule->instructions);
                 $dt = $rschedule->instructions." of ".date('F', strtotime($startDay) ) ; 
                 try{$date = new DateTime($dt); 
-                if ($date >= new DateTime($startDay) ) {
+                if ($date >= new DateTime($startDay) && $date->format('Y-m-d') <= date('Y-m-d') && $date->format('Y-m-d') <= $endDay ){
 
                     if( TimeOff::find()->where(['provider_id' => $contract? $contract->provider_id: Yii::$app->user->provider->id])
                      ->andWhere( [ '<=', 'start_time', $date->format('Y-m-d')." ". $rschedule->start_time ] )
@@ -224,7 +224,7 @@ trait MultipleScheduleTrait{
                 // continue;
             }else if($rschedule->instructions == null){ // monthly recurring
                 while ($date <= $until && $date <= new DateTime(Yii::$app->request->get('end'))) {//print "\n am in while ".$rschedule->id.">>".$date->format('Y-m-d H:i:s')." < ".Yii::$app->request->get('end');
-                    if ($date >= new DateTime($startDay) ) {
+                    if ($date >= new DateTime($startDay) && $date->format('Y-m-d') <= date('Y-m-d') && $date->format('Y-m-d') <= $endDay ){
                          if( TimeOff::find()->where(['provider_id' => $rschedule->provider_id])
                      ->andWhere( [ '<=', 'start_time', $date->format('Y-m-d')." ". $rschedule->start_time ] )
                      ->andWhere( [ '>=', 'end_time', $date->format('Y-m-d')." ". $rschedule->end_time ] )

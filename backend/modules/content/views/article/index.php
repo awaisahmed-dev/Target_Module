@@ -53,7 +53,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 [
                     'attribute' => 'title',
                     'value' => function ($model) {
-                        if((Yii::$app->user->role == "trackAdmin" and Yii::$app->user->identity->organization_id == 15) or (Yii::$app->user->role != "provider" and Yii::$app->user->identity->organization_id == \common\models\User::findOne($model->created_by)->organization_id))
+                        if((Yii::$app->user->role == "trackAdmin" and Yii::$app->user->identity->organization_id == 15) or (!in_array(Yii::$app->user->role, ["provider", "medical-assistant","office-admin-scheduler"])  and Yii::$app->user->identity->organization_id == \common\models\User::findOne($model->created_by)->organization_id))
                             return Html::a(Html::encode($model->title), ['update', 'id' => $model->id]);
                         else
                         return Html::a(Html::encode($model->title), ['view', 'id' => $model->id]);
@@ -77,12 +77,24 @@ $this->params['breadcrumbs'][] = $this->title;
                     },
                 ],
                 [
-                    'class' => EnumColumn::class,
-                    'attribute' => 'status',
-                    'options' => ['style' => 'width: 10%'],
-                    'enum' => Article::statuses(),
-                    'filter' => Article::statuses(),
-                ],
+                        'attribute' => 'status',
+                        
+                        'filter' =>  Article::statuses(),
+                        'value' => function ($model) { return Article::statuses()[$model->status]; }, //Article::statuses()[$model->status], 
+                        'contentOptions' => ['class' => 'non-print'],  'headerOptions' => ['class' => 'non-print'] ,  'footerOptions' => ['class' => 'non-print'],
+                    ],
+                // [
+                //     'class' => EnumColumn::class,
+                //     'attribute' => 'status',
+                //     'options' => ['style' => 'width: 10%'],
+                //     'enum' => Article::statuses(),
+                //     // 'filter' => Article::statuses(),
+                //     'filter' => [
+                //             1 => 'Submitted',
+                //             // 5 => 'Approved',
+                //             0 => 'Inactive'
+                //         ],
+                // ],
 //                [
 //                    'attribute' => 'published_at',
 //                    'options' => ['style' => 'width: 10%'],

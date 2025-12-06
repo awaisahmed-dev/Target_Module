@@ -227,7 +227,8 @@ class Schedule extends \yii\db\ActiveRecord
               $this->organization_id = Yii::$app->user->organization->id;
 
         }
-        if($this->date){//for one time entry
+        if($this->date and $this->day_of_week== null) $this->day_of_week = date('w', strtotime($this->date));
+        if($this->date and $this->schedule_type == null and $this->recurrence_interval == null){//for one time entry
                 $this->day_of_week = date('w', strtotime($this->date));
                 $this->start_date = $this->date;
                 $this->end_date = date('Y-m-d', strtotime($this->date."1 day"));

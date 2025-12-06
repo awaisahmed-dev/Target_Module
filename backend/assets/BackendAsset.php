@@ -31,7 +31,7 @@ class BackendAsset extends AssetBundle
      * @var array
      */
     public $js = [
-        '/js/app.js', '/plugins/chart.js/Chart.min.js', '/js/service-feedback-reports.js'
+        '/js/app.js', '/plugins/chart.js/Chart.min.js', '/js/service-feedback-reports.js', '/js/expense-form.js'
     ];
 
     public $publishOptions = [
