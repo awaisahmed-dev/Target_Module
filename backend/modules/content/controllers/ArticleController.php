@@ -38,7 +38,7 @@ class ArticleController extends Controller
         $dataProvider->sort = [
             'defaultOrder' => ['published_at' => SORT_DESC],
         ];
-
+        if(!Yii::$app->request->queryParams)
         $dataProvider->query
         ->orWhere(['or', [ '{{%article}}.[[created_by]]' => \Yii::$app->user->identity->id],
             //  ['{{%article}}.[[updated_by]]' => \Yii::$app->user->identity->id]
