@@ -77,12 +77,24 @@ $this->params['breadcrumbs'][] = $this->title;
                     },
                 ],
                 [
-                    'class' => EnumColumn::class,
-                    'attribute' => 'status',
-                    'options' => ['style' => 'width: 10%'],
-                    'enum' => Article::statuses(),
-                    'filter' => Article::statuses(),
-                ],
+                        'attribute' => 'status',
+                        
+                        'filter' =>  Article::statuses(),
+                        'value' => function ($model) { return Article::statuses()[$model->status]; }, //Article::statuses()[$model->status], 
+                        'contentOptions' => ['class' => 'non-print'],  'headerOptions' => ['class' => 'non-print'] ,  'footerOptions' => ['class' => 'non-print'],
+                    ],
+                // [
+                //     'class' => EnumColumn::class,
+                //     'attribute' => 'status',
+                //     'options' => ['style' => 'width: 10%'],
+                //     'enum' => Article::statuses(),
+                //     // 'filter' => Article::statuses(),
+                //     'filter' => [
+                //             1 => 'Submitted',
+                //             // 5 => 'Approved',
+                //             0 => 'Inactive'
+                //         ],
+                // ],
 //                [
 //                    'attribute' => 'published_at',
 //                    'options' => ['style' => 'width: 10%'],
