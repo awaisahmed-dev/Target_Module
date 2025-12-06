@@ -81,7 +81,7 @@ $this->params['breadcrumbs'][] = $this->title;
 					],
 
 					[
-						'attribute'=>'user_profile.full_name',
+						'attribute'=>'profile_full_name',
 						'filter'=>Html::activeInput('text', $searchModel, 'profile_full_name', ['class'=>'form-control']),
 						'label'=>UserManagementModule::t('back', 'Full Name'),
 						'value'=>function(User $model){

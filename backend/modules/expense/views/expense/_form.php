@@ -10,15 +10,17 @@ use common\models\ArticleCategory;
 use yii\grid\GridView;
 use rmrevin\yii\fontawesome\FAS;
 use backend\modules\expense\models\Expense;
+use yii\helpers\ArrayHelper;
 /**
  * @var yii\web\View $this
  * @var backend\modules\expense\models\Expense $model
  * @var yii\bootstrap4\ActiveForm $form
+ * @var array $contracts
  */
 ?>
 
 <div class="expense-form">
-    <?php $form = ActiveForm::begin(); ?>
+    <?php $form = ActiveForm::begin(['id' => 'expense-form']); ?>
         <div class="card">
             <div class="card-body">
                 <?php echo $form->errorSummary($model); ?>
@@ -56,6 +58,7 @@ use backend\modules\expense\models\Expense;
             'select' => new JsExpression("function( event, ui ) {
                 console.log('>>'+ui.item.class)
                 $('.expense-expense_report_by_user').val(ui.item.id);//#user_id is the id of hiddenInput.
+                $('.expense-expense_report_by_user').trigger('change'); // Trigger change to update contracts
                 $('#hash-button').click(); //$('form')[1].submit();
              }")
 
@@ -70,15 +73,46 @@ use backend\modules\expense\models\Expense;
             ?>
                 <?php echo $form->field($model, 'expense_report_by_user')->hiddenInput(['maxlength' => true, 'class'=> 'form-control expense-expense_report_by_user'])->label(false) ?>
                 <?php echo $form->field($model, 'subject')->textInput(['maxlength' => true]) ?>
-                
-                <?php 
-                echo $form->field($model, 'type')->dropDownList(Expense::TYPES, ['prompt' => 'Select Type']); 
-                ?>
+
+                <?php echo $form->field($model, 'billable_to')->dropDownList(
+                    Expense::getBillableOptions(),
+                    [
+                        'prompt' => 'Select Billable To',
+                        'id' => 'expense-billable_to',
+                        'value' => $model->billable_to ?: Expense::BILLABLE_INTERNAL
+                    ]
+                ) ?>
+
+                <?php echo $form->field($model, 'type')->dropDownList(
+                    Expense::TYPES,
+                    [
+                        'prompt' => 'Select Expense Type',
+                        'id' => 'expense-type'
+                    ]
+                ) ?>
+
+                <div id="contract-wrapper" style="display: <?= $model->billable_to === Expense::BILLABLE_CLIENT ? 'block' : 'none' ?>;">
+                    <div class="form-group">
+                        <label class="control-label" for="expense-contract_id">Clinic Group Contract <span class="text-danger">*</span></label>
+                        <select id="expense-contract_id" name="Expense[contract_id]" class="form-control">
+                            <option value="">Select Contract</option>
+                            <?php if (!empty($contracts)): foreach ($contracts as $contract): ?>
+                                <option value="<?= Html::encode($contract->id) ?>" 
+                                        data-client-id="<?= Html::encode($contract->client_id) ?>"
+                                        data-provider-id="<?= Html::encode($contract->provider ? $contract->provider->user_id : '') ?>"
+                                        <?= $model->contract_id == $contract->id ? 'selected' : '' ?>>
+                                    <?= Html::encode($contract->title) ?>
+                                </option>
+                            <?php endforeach; endif; ?>
+                        </select>
+                        <p class="help-block help-block-error"></p>
+                    </div>
+                </div>
+
+                <?php echo $form->field($model, 'client_id')->hiddenInput()->label(false) ?>
                 <?php echo $form->field($model, 'details_description')->textarea(['rows' => 6]) ?>
-                <?php //echo $form->field($model, 'client_id')->dropDownList(\yii\helpers\ArrayHelper::map(
-                //$clients,                'id',                'title'            ), ['prompt' => 'Select Client']) ?>
        
-        <?php echo $form->field($model, 'status')->dropDownList(Expense::getStatusOptions(), ['prompt' => 'Select Status','value' => $model->status ?? Expense::STATUS_DRAFT, ]) ?>
+                <?php echo $form->field($model, 'status')->dropDownList(Expense::getStatusOptions(), ['prompt' => 'Select Status','value' => $model->status ?? Expense::STATUS_DRAFT, ]) ?>
 
                 <?php echo $form->field($model, 'date')->widget(
                     DateTimePicker::class,
@@ -110,3 +144,10 @@ use backend\modules\expense\models\Expense;
         </div>
     <?php ActiveForm::end(); ?>
 </div>
+
+<?php
+$this->registerJsFile(
+    '@web/js/expense-form.js',
+    ['depends' => [\yii\web\JqueryAsset::class]]
+);
+?>

@@ -185,7 +185,7 @@ $this->params['breadcrumbs'][] = $this->title;
 						
 						$modelsFeedcacks[$key]->status = 1;
 						$modelsFeedcacks[$key]->time_entry_date = $modelSchedule['start'];
-						$modelsFeedcacks[$key]->location_id = $modelSchedule['location_id'];
+						$modelsFeedcacks[$key]->location_id = $modelSchedule['schedule']['location_id'];
                         
                         $modelsFeedcacks[$key]->status = 1;
                         

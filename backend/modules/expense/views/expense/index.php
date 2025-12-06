@@ -47,13 +47,35 @@ $this->params['breadcrumbs'][] = $this->title;
                     'filter' => ArrayHelper::map(Provider::find()->all(), 'id', 'title'),],
                     'subject',
                     // 'details_description:ntext',
-                    //['attribute' => 'type', 'value' => function($model) { return $model->types[$model->type]; }],
-                    ['attribute' => 'type', 'value' => function($model) { return Expense::TYPES[$model->type]; },
-                    'filter' => Expense::TYPES],
-
-                    // ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'visible'=> Yii::$app->user->role != "client",
-                    // 'filter' => ArrayHelper::map(Client::find()->all(), 'id', 'title'),
-                    // ],
+                    [
+                        'attribute' => 'billable_to',
+                        'label' => 'Billable To',
+                        'value' => function($model) {
+                            return Expense::getBillableOptions()[$model->billable_to] ?? $model->billable_to;
+                        },
+                        'filter' => Expense::getBillableOptions(),
+                        'filterInputOptions' => ['prompt' => 'All', 'class' => 'form-control'],
+                    ],
+                    [
+                        'attribute' => 'type',
+                        'label' => 'Expense Type',
+                        'value' => function($model) { return Expense::TYPES[$model->type] ?? 'Unknown'; },
+                        'filter' => Expense::TYPES
+                    ],
+                    [
+                        'attribute' => 'contract_id',
+                        'label' => 'Clinic Group Contract',
+                        'value' => function($model) {
+                            return $model->contract ? $model->contract->title : '-';
+                        },
+                        'filter' => \yii\helpers\ArrayHelper::map(
+                            \backend\modules\timetrack\models\Contract::find()->active()->orderBy(['title' => SORT_ASC])->all(),
+                            'id',
+                            'title'
+                        ),
+                        'filterInputOptions' => ['prompt' => 'All', 'class' => 'form-control'],
+                        'visible' => Yii::$app->user->role != "client",
+                    ],
                 //'status:expensestatuslabel',
                 [
                     'attribute' => 'status',
