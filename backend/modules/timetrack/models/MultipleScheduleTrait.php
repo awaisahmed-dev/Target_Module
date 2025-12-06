@@ -26,7 +26,7 @@ trait MultipleScheduleTrait{
             $endDay = $year.'-'.$month.'-'.cal_days_in_month(CAL_GREGORIAN,$month,$year);
         }
         
-        if(strtotime($startDay) > time() or (time()-strtotime($startDay))/ (60 * 60 * 24) >= 85) return []; // to restrict future time entries
+        if(strtotime($startDay) > time() or (time()-strtotime($startDay))/ (60 * 60 * 24) >= 46) return []; // to restrict future & past time entries
         $thisSchedules = [];
         
         $this->loadRecurringEvents(  $startDay, $endDay);
