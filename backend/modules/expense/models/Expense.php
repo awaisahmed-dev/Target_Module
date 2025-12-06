@@ -6,6 +6,8 @@ use yii\behaviors\TimestampBehavior;
 use yii\behaviors\BlameableBehavior;
 use backend\modules\timetrack\models\Client;
 use backend\modules\timetrack\models\Organization;
+use common\models\User;
+use common\commands\SendEmailCommand;
 
 use Yii;
 
@@ -155,6 +157,43 @@ class Expense extends \yii\db\ActiveRecord
     {
         return $this->hasOne(User::class, ['id' => 'created_by']);
     }
+    
+    public function getExpenseReportUser()
+    {
+        return $this->hasOne(User::class, ['id' => 'expense_report_by_user']);
+    }
+
+    public function sendEmailNotification() {
+        try {         
+            // Trigger email when status changes to SUBMITTED (2)
+            if ($this->status == self::STATUS_SUBMITTED) { 
+                // Get provider name
+                $providerName = 'Provider';
+                if ($this->expenseReportUser && $this->expenseReportUser->userProfile) {
+                    $providerName = $this->expenseReportUser->userProfile->full_name ?: $this->expenseReportUser->username;
+                }
+                
+                // Email to approvers: Cortney and Brandi
+                $to = [
+                    'brandi.t@pmpitelemed.com' => 'Brandi',
+                    'cortneys@pmpitelemed.com' => 'Cortney'
+                ];
+                
+                Yii::$app->commandBus->handle(new SendEmailCommand([
+                    'subject' => Yii::t('frontend', $providerName . ' has submitted a new expense for your review'),
+                    'view' => 'expense-submitted',
+                    'to' => $to,
+                    'from' => [Yii::$app->params['robotEmail'] => 'PMPI Time Track'],
+                    'params' => [
+                        'expense' => $this,
+                        'providerName' => $providerName
+                    ]
+                ]));
+            }
+        } catch(\Exception $e) {
+            // Silently fail to not interrupt the save process
+        }
+    }
 
     public function beforeSave($insert) {
         
@@ -170,5 +209,14 @@ class Expense extends \yii\db\ActiveRecord
         }
 
         return parent::beforeSave($insert);
+    }
+
+    public function afterSave($insert, $changedAttributes)
+    {
+        // Send email notification when expense is submitted
+        if (isset($changedAttributes['status']) || ($insert && $this->status == self::STATUS_SUBMITTED)) {
+            $this->sendEmailNotification();
+        }
+        parent::afterSave($insert, $changedAttributes);
     }
 }
