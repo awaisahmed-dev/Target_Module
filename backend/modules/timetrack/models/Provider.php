@@ -233,7 +233,7 @@ public function getSupervisor()
     public function getNewExpenses($isLocked = 0, $status=2)
     {   $lastMonth = ( date('m', strtotime('-1 month') ) );        $monthYear = ( date('Y', strtotime('-1 month') ) );
         $thisMonth = ( date('m', strtotime('this month') ) );        $thisYear = ( date('Y', strtotime('this month') ) );
-        return $this->hasMany(Expense::className(), ['expense_report_by_user' => 'user_id'])->where(['status' => $status, 'is_approved'=>1])
+        return $this->hasMany(Expense::className(), ['expense_report_by_user' => 'user_id'])->where(['status' => $status, 'is_approved'=>1, 'is_locked'=>$isLocked])
         ->andWhere(['Month(date)' => $lastMonth, 'Year(date)' => $monthYear])
         ;
     }

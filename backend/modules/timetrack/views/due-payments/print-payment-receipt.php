@@ -150,7 +150,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         <td><?php echo Yii::$app->formatter->asDecimal($ainitail);?> </td>
                         <td> </td>
                         <td><?php echo Yii::$app->formatter->asCurrency($addonTotal);?> </td>
-                        <td colspan="6" class="no-bottom-border float-right"><strong><?php echo Yii::$app->formatter->asCurrency($model->total_amount);?></strong></td>
+                        <td colspan="6" class="no-bottom-border float-right"><strong><?php echo Yii::$app->formatter->asCurrency($model->getTimeEntries()->andWhere('duration > 0' )->orderBy('start_time')->sum('total_fee')); Yii::$app->formatter->asCurrency($model->total_amount);?></strong></td>
                     </tr>
                 </table>
                 <!-- Expenses/Reimbursements Start	-->
@@ -164,7 +164,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         
                         <td>Amount</td>
                     </tr>
-                    <?php foreach($model->provider->getExpenses() // submisted and approved internal expense
+                    <?php foreach($model->getExpenses() // submisted and approved internal expense
                         ->where(['billable_to' => 'internal', 'status'=>2, 'is_approved'=>1])->all() as $expense):?>
                         <tr>
                             <td><?php echo Yii::$app->formatter->asDate($expense->date);?></td>
@@ -186,7 +186,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         
                         <td>Amount</td>
                     </tr>
-                    <?php foreach($model->provider->getExpenses()->where(['billable_to' => 'client', 'status'=>2, 'is_approved'=>1])->all() as $expense):?>
+                    <?php foreach($model->getExpenses()->where(['billable_to' => 'client', 'status'=>2, 'is_approved'=>1])->all() as $expense):?>
                         <tr>
                             <td><?php echo Yii::$app->formatter->asDate($expense->date);?></td>
                             <td><?php echo $expense->client->title;?></td>
@@ -198,8 +198,9 @@ $this->params['breadcrumbs'][] = $this->title;
                 </table>
 
                 <!-- Expenses/Reimbursements End	-->
-
-
+                <div class="row float-right" style="text-align: right;padding: 25px;">
+                <h2> Grand Total: <?php echo Yii::$app->formatter->asCurrency($model->total_amount);?></h2>        
+                </div>        
             <?php  DetailView::widget([
                 'model' => $model,
                 'attributes' => [

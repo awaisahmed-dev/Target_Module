@@ -1,6 +1,7 @@
 <?php
 namespace backend\modules\timetrack\models;
 
+use backend\modules\expense\models\Expense;
 use Yii;
 use backend\modules\timetrack\models\Contract;
 use backend\modules\timetrack\models\Schedule;
@@ -46,7 +47,7 @@ trait PaymentCalculation
         
             $this->thisProvider = $provider; 
             
-            if($this->thisProvider->getNewTimeEntries(0,5)->count() >0){
+            if($this->thisProvider->getNewTimeEntries(0,5)->count() >0  or $this->thisProvider->getNewExpenses(0,2)->count() >0){
                 $this->thisProvider = $provider;
                 $this->processProvider($provider);}
           }
@@ -61,7 +62,7 @@ trait PaymentCalculation
         
             $this->thisClient = $client;
             
-            if($this->thisClient->getNewTimeEntries(0,5)->count() >0){
+            if($this->thisClient->getNewTimeEntries(0,5)->count() >0 or $this->thisClient->getNewExpenses(0,2)->count() >0){
                 $this->thisClient = $client;
                 $this->processClient($client);}
           }
@@ -80,11 +81,13 @@ trait PaymentCalculation
     {      
         $this->genareteDuePayments($provider);
         $this->lockTimeEntries();
+        $this->lockExpenses();
     }
     public function processClient($client)
     {      
         $this->generateInvoices($client);
         $this->lockInvoiceTimeEntries(); 
+        $this->lockInvoiceExpense();
     }
 
     public function doHourlyDifferenceCalculation()
@@ -123,10 +126,10 @@ trait PaymentCalculation
         $duePayments->organization_id = $this->thisProvider->organization_id;
         
         $duePayments->provider_id = $this->thisProvider->id;
-        $duePayments->title = 'Due Payment created for '.$this->thisProvider->title. ", Time Entries: ". $this->thisProvider->getNewTimeEntries()->count();
+        $duePayments->title = 'Due Payment created for '.$this->thisProvider->title. ", Time Entries: ". $this->thisProvider->getNewTimeEntries(0,5)->count(). ", Expenses: ". $this->thisProvider->getNewExpenses()->count();
         
         $duePayments->date = date('Y-m-d');
-        $duePayments->total_amount = $this->thisProvider->getDuePaymentsAmount();
+        $duePayments->total_amount = $this->thisProvider->getDuePaymentsAmount()+ $this->thisProvider->getNewExpenses()->sum('total_amount');
         $duePayments->payment_status = 1;
         $duePayments->status = 1;
         $duePayments->save();
@@ -187,10 +190,22 @@ trait PaymentCalculation
         $thisMonth = ( date('m', strtotime('this month') ) );        $thisYear = ( date('Y', strtotime('this month') ) );
         TimeEntry::updateAll(['is_locked' => $this->paymentRecord->id], [ 'status'=>5, 'is_locked'=>0, 'Month(start_time)' => $lastMonth, 'Year(start_time)' => $monthYear, 'provider_id' => $this->thisProvider->id]);
     }
+    public function lockExpenses()
+    {
+        $lastMonth = ( date('m', strtotime('-1 month') ) );        $monthYear = ( date('Y', strtotime('-1 month') ) );
+        $thisMonth = ( date('m', strtotime('this month') ) );        $thisYear = ( date('Y', strtotime('this month') ) );
+        Expense::updateAll(['is_locked' => $this->paymentRecord->id], ['is_approved'=>1,  'status'=>2, 'is_locked'=>0, 'Month(date)' => $lastMonth, 'Year(date)' => $monthYear, 'expense_report_by_user' => $this->thisProvider->user_id]);
+    }
     public function lockInvoiceTimeEntries()
     {
         $lastMonth = ( date('m', strtotime('-1 month') ) );        $monthYear = ( date('Y', strtotime('-1 month') ) );
         $thisMonth = ( date('m', strtotime('this month') ) );        $thisYear = ( date('Y', strtotime('this month') ) );
         TimeEntry::updateAll(['invoice_locked' => $this->invoiceRecord->id], [ 'status'=>5, 'invoice_locked' =>0, 'Month(start_time)' => $lastMonth, 'Year(start_time)' => $monthYear, 'client_id' => $this->thisClient->id]);
+    }
+    public function lockInvoiceExpense()
+    {
+        $lastMonth = ( date('m', strtotime('-1 month') ) );        $monthYear = ( date('Y', strtotime('-1 month') ) );
+        $thisMonth = ( date('m', strtotime('this month') ) );        $thisYear = ( date('Y', strtotime('this month') ) );
+        Expense::updateAll(['invoice_locked' => $this->invoiceRecord->id], [ 'status'=>5, 'invoice_locked' =>0, 'Month(date)' => $lastMonth, 'Year(date)' => $monthYear, 'client_id' => $this->thisClient->id]);
     }
 }

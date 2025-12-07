@@ -2,10 +2,12 @@
 
 namespace backend\modules\timetrack\models;
 
+use backend\modules\expense\models\Expense;
 use Yii;
 use yii\behaviors\BlameableBehavior;
 use yii\behaviors\SluggableBehavior;
 use yii\behaviors\TimestampBehavior;
+
 /**
  * This is the model class for table "due_payments".
  *
@@ -124,6 +126,15 @@ class DuePayments extends \yii\db\ActiveRecord
     public function getTimeEntries()
     {
         return $this->hasMany(TimeEntry::className(), ['is_locked' => 'id']);
+    }
+    /**
+     * Gets query for [[Expense]].
+     *
+     * @return \yii\db\ActiveQuery|\backend\modules\expense\models\query\ExpenseQuery
+     */
+    public function getExpenses()
+    {
+        return $this->hasMany(Expense::className(), ['is_locked' => 'id']);
     }
 
     /**

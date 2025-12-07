@@ -9,6 +9,8 @@ use Yii;
 use backend\modules\UserManagement\models\iUser as User;
 use backend\modules\general_options\models\Location;
 use app\models\State;
+use backend\modules\expense\models\Expense;
+
 /**
  * This is the model class for table "client".
  *
@@ -198,6 +200,14 @@ public function getState()
     public function getExpenses()
     {
         return $this->hasMany(Expense::className(), ['client_id' => 'id']);
+    }
+
+    public function getNewExpenses($isInvoiceLocked = 0, $status=2)
+    {   $lastMonth = ( date('m', strtotime('-1 month') ) );        $monthYear = ( date('Y', strtotime('-1 month') ) );
+        $thisMonth = ( date('m', strtotime('this month') ) );        $thisYear = ( date('Y', strtotime('this month') ) );
+        return $this->hasMany(Expense::className(), ['client_id' => 'id'])->where(['status' => $status, 'is_approved'=>1, 'invoice_locked'=>$isInvoiceLocked])
+        ->andWhere(['Month(date)' => $lastMonth, 'Year(date)' => $monthYear])
+        ;
     }
 
     /**
