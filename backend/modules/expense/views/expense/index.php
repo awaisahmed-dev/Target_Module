@@ -39,6 +39,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 ],
                 'dataProvider' => $dataProvider,
                 'filterModel' => $searchModel,
+                'showFooter' =>true,
                 'columns' => [
                     ['class' => 'yii\grid\SerialColumn'],
 
@@ -62,6 +63,20 @@ $this->params['breadcrumbs'][] = $this->title;
                         'label' => 'Expense Type',
                         'value' => function($model) { return Expense::TYPES[$model->type] ?? 'Unknown'; },
                         'filter' => Expense::TYPES
+                    ],
+                    [
+                        'attribute' => 'client_id',
+                        'label' => 'Clinic Group',
+                        'value' => function($model) {
+                            return $model->contract ? $model->client->title : '-';
+                        },
+                        'filter' => \yii\helpers\ArrayHelper::map(
+                            \backend\modules\timetrack\models\Client::find()->active()->orderBy(['title' => SORT_ASC])->all(),
+                            'id',
+                            'title'
+                        ),
+                        'filterInputOptions' => ['prompt' => 'Client', 'class' => 'form-control'],
+                        'visible' => Yii::$app->user->role != "client",
                     ],
                     [
                         'attribute' => 'contract_id',
@@ -95,7 +110,12 @@ $this->params['breadcrumbs'][] = $this->title;
                 ],
                 
                 'date:date',
-                'total_amount:currency',
+               [ 'attribute' => 'total_amount',
+                'format' => 'currency',
+                'footer' => //Yii::$app->request->get('ExpenseSearch')['client_id'] && Yii::$app->request->get('ExpenseSearch')['expense_report_by_user']?
+                        Yii::$app->formatter->asCurrency( Expense::getTotal($dataProvider->models, 'total_amount')) 
+                        //:""
+                ],
                 [
                         'attribute' => 'is_locked',
                         

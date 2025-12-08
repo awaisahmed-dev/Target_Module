@@ -260,14 +260,15 @@ public function getState()
 
     public function getInvoiceAmount()
     {
-        // return $this->activeHours*$this->client_charges;
+        $lastMonth = ( date('m', strtotime('-1 month') ) );        $monthYear = ( date('Y', strtotime('-1 month') ) );
         $timeEntryRate = $this->getNewTimeEntries()
         ->where(['client_id' => $this->id])
         ->andWhere(['status' => 5, 'invoice_locked'=>0])
+       ->andWhere(['Month(start_time)' => $lastMonth, 'Year(start_time)' => $monthYear])// Added to filter only last month 
         ->sum('rate')
         // ->sum('((UNIX_TIMESTAMP(end_time)-UNIX_TIMESTAMP(start_time))/3600)*client_charge')
         ;
-        $monthlyContractFee = $this->getContracts()->sum('client_charges');
+        $monthlyContractFee = $this->getContracts()->where(['type_client_contract'=>4])->sum('client_charges');
         return $timeEntryRate+$monthlyContractFee;
     }
 

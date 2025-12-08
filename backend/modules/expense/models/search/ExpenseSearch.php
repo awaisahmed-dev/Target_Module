@@ -19,7 +19,7 @@ class ExpenseSearch extends Expense
     public function rules()
     {
         return [
-            [['id', 'status', 'created_by', 'updated_by', 'is_approved', 'approved_by', 'contract_id'], 'integer'],
+            [['id', 'status', 'created_by', 'updated_by', 'is_approved', 'approved_by', 'contract_id', 'client_id'], 'integer'],
             [[ 'created_at', 'updated_at'], 'filter', 'filter' => 'strtotime', 'skipOnEmpty' => true],
             [['created_at', 'updated_at'], 'default', 'value' => null],
             [['expense_report_by_user', 'subject', 'details_description', 'type', 'billable_to', 'client', 'date', 'upload_receipt'], 'safe'],
@@ -88,6 +88,8 @@ class ExpenseSearch extends Expense
             'total_amount' => $this->total_amount,
             'billable_to' => $this->billable_to,
             'contract_id' => $this->contract_id,
+            'contract_id' => $this->contract_id,
+            'client_id' => $this->client_id,
 
             
         ]);
@@ -96,7 +98,7 @@ class ExpenseSearch extends Expense
             ->andFilterWhere(['like', 'subject', $this->subject])
             ->andFilterWhere(['like', 'details_description', $this->details_description])
             ->andFilterWhere(['like', 'type', $this->type])
-            ->andFilterWhere(['like', 'client', $this->client])
+            
             ->andFilterWhere(['like', 'upload_receipt', $this->upload_receipt])
             ->andFilterWhere(['created_by' => $this->created_by])
             ->andFilterWhere(['updated_by' => $this->updated_by]);

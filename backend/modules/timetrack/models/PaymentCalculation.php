@@ -160,9 +160,9 @@ trait PaymentCalculation
         $invoice->organization_id = $this->thisClient->organization_id;
         
         $invoice->client_id = $this->thisClient->id;
-        $invoice->title = 'Invoice created for '.$this->thisClient->title. ", Time Entries: ". $this->thisClient->getNewTimeEntries(0,5)->count();;
+        $invoice->title = 'Invoice created for '.$this->thisClient->title. ", Time Entries: ". $this->thisClient->getNewTimeEntries(0,5)->count(). ", Expenses: ". $this->thisClient->getNewExpenses()->count();
         $invoice->date = date('Y-m-d');
-        $invoice->total_amount = $this->thisClient->getInvoiceAmount();
+        $invoice->total_amount = $this->thisClient->getInvoiceAmount()+ $this->thisClient->getNewExpenses()->sum('total_amount');
         $invoice->payment_status = 1;
         $invoice->status = 1;
         $invoice->save();
@@ -206,6 +206,6 @@ trait PaymentCalculation
     {
         $lastMonth = ( date('m', strtotime('-1 month') ) );        $monthYear = ( date('Y', strtotime('-1 month') ) );
         $thisMonth = ( date('m', strtotime('this month') ) );        $thisYear = ( date('Y', strtotime('this month') ) );
-        Expense::updateAll(['invoice_locked' => $this->invoiceRecord->id], [ 'status'=>5, 'invoice_locked' =>0, 'Month(date)' => $lastMonth, 'Year(date)' => $monthYear, 'client_id' => $this->thisClient->id]);
+        Expense::updateAll(['invoice_locked' => $this->invoiceRecord->id], [ 'is_approved'=>1,  'status'=>2, 'invoice_locked' =>0, 'Month(date)' => $lastMonth, 'Year(date)' => $monthYear, 'client_id' => $this->thisClient->id]);
     }
 }
