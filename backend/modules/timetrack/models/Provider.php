@@ -12,6 +12,7 @@ use backend\modules\timetrack\models\query\ProviderQuery;
 use backend\modules\UserManagement\models\UserProfile;
 use backend\modules\general_options\models\Location;
 use app\models\State;
+use backend\modules\expense\models\Expense;
 /**
  * This is the model class for table "provider".
  *
@@ -176,6 +177,15 @@ public function getSupervisor()
     {
         return $this->hasMany(DuePayments::className(), ['provider_id' => 'id']);
     }
+    /**
+     * Gets query for [[Expense]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getExpenses()
+    {
+        return $this->hasMany(Expense::className(), ['expense_report_by_user' => 'user_id']);
+    }
 
     /**
      * Gets query for [[Organization]].
@@ -217,6 +227,15 @@ public function getSupervisor()
         ->where(['provider_id' => $this->id])
         ->andWhere(['status' => 1, 'is_locked'=>0])
         ->sum('(UNIX_TIMESTAMP(end_time)-UNIX_TIMESTAMP(start_time))/3600')
+        ;
+    }
+
+    
+    public function getNewExpenses($isLocked = 0, $status=2)
+    {   $lastMonth = ( date('m', strtotime('-1 month') ) );        $monthYear = ( date('Y', strtotime('-1 month') ) );
+        $thisMonth = ( date('m', strtotime('this month') ) );        $thisYear = ( date('Y', strtotime('this month') ) );
+        return $this->hasMany(Expense::className(), ['expense_report_by_user' => 'user_id'])->where(['status' => $status, 'is_approved'=>1, 'is_locked'=>$isLocked])
+        ->andWhere(['Month(date)' => $lastMonth, 'Year(date)' => $monthYear])
         ;
     }
     // public function getCellNumber()

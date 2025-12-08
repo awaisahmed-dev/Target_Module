@@ -4,6 +4,8 @@ use api\modules\v1\models\definitions\Article;
 use backend\modules\timetrack\models\Contract;
 use yii\helpers\Html;
 use yii\widgets\DetailView;
+use backend\modules\expense\models\Expense;
+
 
 /**
  * @var yii\web\View $this
@@ -277,7 +279,33 @@ $this->params['breadcrumbs'][] = $this->title;
 
                     <?php endif;?>
 
-                <div>
+                     <h4> Expenses/Reimbursements - Clinic Billable	</h4>
+
+                <table class="voucher">
+                    <tr>
+                        <td>Date</td>
+                        <td>Client</td>
+                        <td>Type</td>
+                        
+                        <td>Amount</td>
+                    </tr>
+                    <?php foreach($model->getExpenses()->where(['billable_to' => 'client', 'status'=>2, 'is_approved'=>1])->all() as $expense):?>
+                        <tr>
+                            <td><?php echo Yii::$app->formatter->asDate($expense->date);?></td>
+                            <td><?php echo $expense->client->title;?></td>
+                            <td><?php echo Expense::TYPES[$expense->type];?></td>
+                            
+                            <td><?php echo Yii::$app->formatter->asCurrency($expense->total_amount);?></td>
+                        </tr>
+                    <?php endforeach;?>    
+                </table>
+
+                <!-- Expenses/Reimbursements End	-->
+                <div class="row float-right" style="text-align: right;padding: 25px;">
+                <h2> Grand Total: <?php echo Yii::$app->formatter->asCurrency($model->total_amount);?></h2> 
+                 </div>
+
+                
                     <h4>Contractor Signature: <img src="/img/organization/signature_<?php echo  $model->organization->id;?>.png" width="150px;" style="border-bottom: 2px solid gray ;"></h4>
                     <span style="margin-left: 150px;"> Jagdeep S. Garewal, MD</span>
                 </div>

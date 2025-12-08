@@ -186,6 +186,17 @@ class Expense extends \yii\db\ActiveRecord
         return $this->hasOne(User::class, ['id' => 'created_by']);
     }
 
+    public static function getTotal($provider, $fieldName)
+    {
+        $total = 0;
+
+        foreach ($provider as $item) {
+            $total += $item[$fieldName];
+        }
+
+        return $total;
+    }
+
     public function beforeSave($insert)
     {
         if (parent::beforeSave($insert)) {

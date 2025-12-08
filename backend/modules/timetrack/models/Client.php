@@ -9,6 +9,8 @@ use Yii;
 use backend\modules\UserManagement\models\iUser as User;
 use backend\modules\general_options\models\Location;
 use app\models\State;
+use backend\modules\expense\models\Expense;
+
 /**
  * This is the model class for table "client".
  *
@@ -200,6 +202,14 @@ public function getState()
         return $this->hasMany(Expense::className(), ['client_id' => 'id']);
     }
 
+    public function getNewExpenses($isInvoiceLocked = 0, $status=2)
+    {   $lastMonth = ( date('m', strtotime('-1 month') ) );        $monthYear = ( date('Y', strtotime('-1 month') ) );
+        $thisMonth = ( date('m', strtotime('this month') ) );        $thisYear = ( date('Y', strtotime('this month') ) );
+        return $this->hasMany(Expense::className(), ['client_id' => 'id'])->where(['status' => $status, 'is_approved'=>1, 'invoice_locked'=>$isInvoiceLocked])
+        ->andWhere(['Month(date)' => $lastMonth, 'Year(date)' => $monthYear])
+        ;
+    }
+
     /**
      * Gets query for [[Organization]].
      *
@@ -250,14 +260,15 @@ public function getState()
 
     public function getInvoiceAmount()
     {
-        // return $this->activeHours*$this->client_charges;
+        $lastMonth = ( date('m', strtotime('-1 month') ) );        $monthYear = ( date('Y', strtotime('-1 month') ) );
         $timeEntryRate = $this->getNewTimeEntries()
         ->where(['client_id' => $this->id])
         ->andWhere(['status' => 5, 'invoice_locked'=>0])
+       ->andWhere(['Month(start_time)' => $lastMonth, 'Year(start_time)' => $monthYear])// Added to filter only last month 
         ->sum('rate')
         // ->sum('((UNIX_TIMESTAMP(end_time)-UNIX_TIMESTAMP(start_time))/3600)*client_charge')
         ;
-        $monthlyContractFee = $this->getContracts()->sum('client_charges');
+        $monthlyContractFee = $this->getContracts()->where(['type_client_contract'=>4])->sum('client_charges');
         return $timeEntryRate+$monthlyContractFee;
     }
 
