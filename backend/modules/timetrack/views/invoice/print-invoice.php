@@ -125,6 +125,8 @@ $this->params['breadcrumbs'][] = $this->title;
                     <p>Invoice Year: <?php echo date('Y', strtotime($model->date. "- 1 month"));?></p>
                     <p>Invoice date: <?php echo Yii::$app->formatter->asDate($model->date);?></p>
                     <p>Invoice #: <?php echo $model->id;?></p>
+                    <strong>Pay To:</strong>    
+                    <Address style="margin-top: 15px;"> <?php echo $model->organization->details; ?></Address>
                     <h3>Sites</h3>
 
 
@@ -194,6 +196,7 @@ $this->params['breadcrumbs'][] = $this->title;
 
                         <?php foreach($model->client->locations as $site):?>
                         <p>Site: <?php echo $site->name;?></p>
+                        
                         <?php $providers = $model->getTimeEntries()->andWhere('duration > 0' )->select('provider_id')->distinct()->all(); ?>
                         
                         <?php foreach($providers as $pr):?>
@@ -305,8 +308,12 @@ $this->params['breadcrumbs'][] = $this->title;
                 
                     <h4>Contractor Signature: <img src="/img/organization/signature_<?php echo  $model->organization->id;?>.png" width="150px;" style="border-bottom: 2px solid gray ;"></h4>
                     <span style="margin-left: 150px;"> Jagdeep S. Garewal, MD</span>
-               
-                <Address style="margin-top: 15px;"> <?php echo $model->organization->details; ?></Address>
+                </div>
+                <Address style="margin-top: 15px;"> 
+                Maling Address:<br/>
+                Jagdeep S. Garewal, MD<br/>
+                P.O. Box 21314, Bakersfield, CA 93390
+                </Address>
                 
                 </div>  
                         

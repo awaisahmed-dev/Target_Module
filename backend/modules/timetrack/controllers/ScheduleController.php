@@ -331,12 +331,13 @@ class ScheduleController extends Controller
             
             if($rschedule->instructions != null){   $interval = $stDate->diff(new DateTime($endDay))->format('%d');
                 $rschedule->instructions = str_replace('1st', 'first', $rschedule->instructions);$rschedule->instructions = str_replace('2nd', 'second', $rschedule->instructions);$rschedule->instructions = str_replace('3rd', 'third', $rschedule->instructions);$rschedule->instructions = str_replace('4th', 'fourth', $rschedule->instructions); $rschedule->instructions = str_replace('5th', 'fifth', $rschedule->instructions);
-                if($interval > 5) { $dt = $rschedule->instructions." of ".date('F Y', strtotime($startDay ." 1 month") ) ; } else $dt = $rschedule->instructions." of ".date('F', strtotime($startDay) ) ; 
+               if($interval >= 5) { $dt = $rschedule->instructions." of ".date('F Y', strtotime($startDay ." 1 month") ) ; } else $dt = $rschedule->instructions." of ".date('F', strtotime($startDay) ) ; 
                 try{$date = new DateTime($dt);
-                if ($date >= $stDate ) {
+                // if ($date >= $stDate ) {
                    $this->events[] = ['title' =>"Recurring Event: ".$rschedule->title, 'id'=>$rschedule->id, 'color' => 'purple', 
                    'start'=>$date->format('Y-m-d').'T'.($rschedule->start_time), 'end'=>$date->format('Y-m-d').'T'.($rschedule->end_time), 'url' => "/time-track/schedule/update?id=".$rschedule->id]; 
-                }}catch(\Exception $e){;}
+                // }
+            }catch(\Exception $e){;}
                 // continue;
             }
             // else if($rschedule->instructions == null){
