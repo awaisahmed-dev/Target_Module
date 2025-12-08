@@ -97,6 +97,17 @@ $this->params['breadcrumbs'][] = $this->title;
                 'date:date',
                 'total_amount:currency',
                 [
+                        'attribute' => 'is_locked',
+                        
+                        'filter' => [
+                            1 => 'Locked',
+                            0 => 'New'
+                        ],
+                        'format' => 'locklabel',
+                        'contentOptions' => ['class' => 'non-print'],  'headerOptions' => ['class' => 'non-print'] ,  'footerOptions' => ['class' => 'non-print'],
+                         
+                ],
+                [
                     'attribute' => 'updated_by',
                     
                     'label' => 'Updated By',
