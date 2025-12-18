@@ -114,9 +114,9 @@ $this->params['breadcrumbs'][] = $this->title;
                             
                             <td>Start Time</td>
                             <td>End Time</td>
-                            <td>Scheduled Hours</td>
+                            <td style="text-align: center;">Scheduled Hours</td>
                             <td>Site/Location</td>
-                            <td>Billed Hours</td>
+                            <td style="text-align: center;">Billed Hours</td>
                             <td>Initial</td>
                             <td>Follow-up</td>
                             <td>Reason</td>

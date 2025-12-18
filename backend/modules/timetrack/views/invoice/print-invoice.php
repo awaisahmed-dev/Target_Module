@@ -134,7 +134,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         <tr>
                             <td>No.</td>
                             <td>Site Name</td>
-                            <td>Billed Hours</td>
+                            <td style="text-align: center;">Billed Hours</td>
                             <td>Total</td>
                             
                         </tr>
@@ -161,7 +161,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <!-- <td>Scheduled Hours</td> -->
                                 <td>Site</td>
                                 <td>Provider</td>
-                                <td>Billed Hours</td>
+                                <td style="text-align: center;">Billed Hours</td>
                                 <!--<td>Reason</td> -->
                                 <td>Total</td>
                             </tr>           
