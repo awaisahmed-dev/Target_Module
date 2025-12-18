@@ -195,13 +195,13 @@ $this->params['breadcrumbs'][] = $this->title;
                     <?php else:?> <!-- Site based template -->   
 
                         <?php foreach($model->client->locations as $site):?>
-                        <p>Site: <?php echo $site->name;?></p>
-                        
+                        <p>Site: <?php echo $site->name;?> </p>
+                        <u>Providers:</u> 
                         <?php $providers = $model->getTimeEntries()->andWhere('duration > 0' )->select('provider_id')->distinct()->all(); ?>
                         
-                        <?php foreach($providers as $pr):?>
+                        <?php foreach($providers as $pi=> $pr):?>
                             <?php if($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->andWhere('duration > 0 and rate is not null' )->orderBy('start_time')->count() == 0) continue;?>    
-                        <p>Provider: <?php print($pr->provider->title); ?></p>
+                        <p><?php print($pi+1 . ". " )?><?php print($pr->provider->title); ?></p>
                         
                     
                         <table class="voucher">
