@@ -236,12 +236,12 @@ $this->params['breadcrumbs'][] = $this->title;
                             <td>&nbsp; </td>
                             <td><?php echo $dhours ?> </td>
                             <!--<td>&nbsp; </td> -->
-                            <td  class="no-bottom-border"><strong><?php echo Yii::$app->formatter->asCurrency($model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->sum('addon_sum+rate'));?></strong></td>
+                            <td  class="no-bottom-border"><strong><?php echo Yii::$app->formatter->asCurrency($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->sum('addon_sum+rate'));?></strong></td>
                         </tr>
                     </table>
                     
                     <?php endforeach;?> 
-                    <?php if($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->andWhere('duration > 0 and rate is not null' )->orderBy('start_time')->count() == 0) echo "No records to list for this site.";?>    
+                    <?php if($model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->andWhere('duration > 0 and rate is not null' )->orderBy('start_time')->count() == 0) echo "No records to list for this site.";?>    
                     <?php if($site->id == 21):?>
                     <div class="my-page-break-element">
 
