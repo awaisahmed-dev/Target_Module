@@ -303,10 +303,13 @@ $this->params['breadcrumbs'][] = $this->title;
                 </table>
 
                 <!-- Expenses/Reimbursements End	-->
-                <div class="row float-right" style="text-align: right;padding: 25px;">
-                <h2> Grand Total: <?php echo Yii::$app->formatter->asCurrency($model->total_amount);?></h2> 
-                 </div>
+                
                 <?php endif?> 
+                
+                <div class="row float-right" style="text-align: right;padding: 25px;">
+                    <h2> Grand Total: <?php echo Yii::$app->formatter->asCurrency($model->total_amount);?></h2> 
+                </div>
+                
 
                 
                     <h4>Contractor Signature: <img src="/img/organization/signature_<?php echo  $model->organization->id;?>.png" width="150px;" style="border-bottom: 2px solid gray ;"></h4>

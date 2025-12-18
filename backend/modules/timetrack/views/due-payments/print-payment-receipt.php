@@ -202,12 +202,15 @@ $this->params['breadcrumbs'][] = $this->title;
                         </tr>
                     <?php endforeach;?>    
                 </table>
+                
+                <?php endif;?> 
 
                 <!-- Expenses/Reimbursements End	-->
+                
                 <div class="row float-right" style="text-align: right;padding: 25px;">
-                <h2> Grand Total: <?php echo Yii::$app->formatter->asCurrency($model->total_amount);?></h2>        
+                    <h2> Grand Total: <?php echo Yii::$app->formatter->asCurrency($model->total_amount);?></h2>        
                 </div>     
-                <?php endif;?>   
+                 
             <?php  DetailView::widget([
                 'model' => $model,
                 'attributes' => [
