@@ -154,6 +154,8 @@ $this->params['breadcrumbs'][] = $this->title;
                     </tr>
                 </table>
                 <!-- Expenses/Reimbursements Start	-->
+
+                <?php if($model->getExpenses()->where(['billable_to' => 'internal', 'status'=>2, 'is_approved'=>1])->exists()):?>
                 <h4> Expenses/Reimbursements - PMPI Billable	</h4>
 
                 <table class="voucher">
@@ -175,13 +177,17 @@ $this->params['breadcrumbs'][] = $this->title;
                         </tr>
                     <?php endforeach;?>    
                 </table>
-                
+                <?php endif; ?>
+
+                <!-- Expenses/Reimbursements End	-->
+
+                <?php if($model->getExpenses()->where(['billable_to' => 'client', 'status'=>2, 'is_approved'=>1])->exists()):?>
                 <h4> Expenses/Reimbursements - Clinic Billable	</h4>
 
                 <table class="voucher">
                     <tr>
                         <td>Date</td>
-                        <td>Client</td>
+                        <td>Clinic</td>
                         <td>Type</td>
                         
                         <td>Amount</td>
@@ -200,7 +206,8 @@ $this->params['breadcrumbs'][] = $this->title;
                 <!-- Expenses/Reimbursements End	-->
                 <div class="row float-right" style="text-align: right;padding: 25px;">
                 <h2> Grand Total: <?php echo Yii::$app->formatter->asCurrency($model->total_amount);?></h2>        
-                </div>        
+                </div>     
+                <?php endif;?>   
             <?php  DetailView::widget([
                 'model' => $model,
                 'attributes' => [

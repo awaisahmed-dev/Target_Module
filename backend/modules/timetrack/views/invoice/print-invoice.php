@@ -209,8 +209,8 @@ $this->params['breadcrumbs'][] = $this->title;
                                 
                                 <td>Start Time</td>
                                 <td>End Time</td>
-                                <!-- <td>Scheduled Hours</td> -->
-                                <td>Provider</td>
+                                <!-- <td>Scheduled Hours</td> 
+                                <!-- <td>Provider</td> -->
                                 <td>Billed Hours</td>
                                 <!--<td>Reason</td> -->
                                 <td>Total</td>
@@ -222,7 +222,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <td><?php echo Yii::$app->formatter->asTimelabel($entry->start_time);?></td>
                                 <td><?php echo Yii::$app->formatter->asTimelabel($entry->end_time);?></td>
                                 <!-- <td><?php //$shours +=$entry->schedule->hours; echo $entry->schedule->hours;?></td> -->
-                                <td><?php echo $entry->provider->title;?></td>
+                               <!-- <td><?php echo $entry->provider->title;?></td> -->
                                 
                                 <td><?php $dhours +=$entry->hours; echo $entry->hours;?><?php if($entry->in_person) echo " (In Person)";?></td>
                                 <!--<td><?php //echo $entry->reasons[$entry->reason_for_change];?></td> -->
@@ -231,8 +231,8 @@ $this->params['breadcrumbs'][] = $this->title;
                         <?php endforeach;?>    
                         <tr>
                             <td>Total Amount </td>
-                            <td> </td>
-                            <!-- <td><?php //echo $shours ?> </td> -->
+                            <!--<td> </td>
+                             <td><?php //echo $shours ?> </td> -->
                             <td>&nbsp; </td>
                             <td><?php echo $dhours ?> </td>
                             <!--<td>&nbsp; </td> -->
@@ -279,6 +279,8 @@ $this->params['breadcrumbs'][] = $this->title;
 
                     <?php endif;?>
 
+                <?php if($model->getExpenses()->where(['billable_to' => 'client', 'status'=>2, 'is_approved'=>1])->exists()): ?>    
+
                      <h4> Expenses/Reimbursements - Clinic Billable	</h4>
 
                 <table class="voucher">
@@ -304,6 +306,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 <div class="row float-right" style="text-align: right;padding: 25px;">
                 <h2> Grand Total: <?php echo Yii::$app->formatter->asCurrency($model->total_amount);?></h2> 
                  </div>
+                <?php endif?> 
 
                 
                     <h4>Contractor Signature: <img src="/img/organization/signature_<?php echo  $model->organization->id;?>.png" width="150px;" style="border-bottom: 2px solid gray ;"></h4>
