@@ -127,19 +127,21 @@ $this->params['breadcrumbs'][] = $this->title;
                     <p>Invoice #: <?php echo $model->id;?></p>
                     <strong>Pay To:</strong>    
                     <Address style="margin-top: 15px;"> <?php echo $model->organization->details; ?></Address>
-                    <h3>Sites</h3>
+                    <h3>Sites List (<?php echo ($model->client->getLocations()->where(['status' => 1])->count());?>)</h3>
 
 
                     <table class="voucher">
                         <tr>
+                            <td>No.</td>
                             <td>Site Name</td>
                             <td>Billed Hours</td>
                             <td>Total</td>
                             
                         </tr>
                             
-                    <?php foreach($model->client->locations as $site):?>                        
+                    <?php foreach($model->client->getLocations()->where(['status' => 1])->all() as $si=> $site):?>                        
                         <tr>
+                            <td><?php echo $si+1;?></td>
                             <td><?php echo $site->name;?></td>
                             <td><?php echo $model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->sum('duration');?></td>
                             <td><?php echo Yii::$app->formatter->asCurrency($model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->sum('addon_sum+rate'));?>  </td>
@@ -196,7 +198,7 @@ $this->params['breadcrumbs'][] = $this->title;
 
                         <?php foreach($model->client->locations as $site):?>
                         <p>Site: <?php echo $site->name;?> </p>
-                        <u>Providers:</u> 
+                        <u>Providers List (<?php echo $model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->andWhere('duration > 0 and rate is not null' )->select('provider_id')->distinct()->count();?>):</u> 
                         <?php $providers = $model->getTimeEntries()->andWhere('duration > 0' )->select('provider_id')->distinct()->all(); ?>
                         
                         <?php $pkey = 1;foreach($providers as $pi=> $pr):?>
