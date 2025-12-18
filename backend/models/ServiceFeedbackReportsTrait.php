@@ -178,13 +178,13 @@ trait ServiceFeedbackReportsTrait{
         $productivityPercentage = (($lastMonthlReport['new']* $clientEval->new_eval_time) + ($lastMonthlReport['follow_up']* $clientEval->follow_up_time))
         /(($maxNewMonthly* $clientEval->new_eval_time) + ($maxNewFollowup* $clientEval->follow_up_time))*100;
         
-        $unProductivityPercentage = (($unutilizedFollowup* $clientEval->new_eval_time) + ($unutilizedFollowup* $clientEval->follow_up_time))
+        $unProductivityPercentage = (($unutilizedNew* $clientEval->new_eval_time) + ($unutilizedFollowup* $clientEval->follow_up_time))
         /(($maxNewMonthly* $clientEval->new_eval_time) + ($maxNewFollowup* $clientEval->follow_up_time))*100;
         
         $providerNoShowPercentage = (($lastMonthlReport['no_show_new']* $clientEval->new_eval_time) + ($lastMonthlReport['no_show_follow_up']* $clientEval->follow_up_time))
         /(($maxNewMonthly* $clientEval->new_eval_time) + ($maxNewFollowup* $clientEval->follow_up_time))*100;
 
-        return ['productivityPercentage'=>round($productivityPercentage), 'unProductivityPercentage'=> round($unProductivityPercentage), 'providerNoShowPercentage' => round($providerNoShowPercentage)];
+        return ['productivityPercentage'=>round($productivityPercentage, 2), 'unProductivityPercentage'=> round($unProductivityPercentage), 'providerNoShowPercentage' => round($providerNoShowPercentage)];
         
     }
 
