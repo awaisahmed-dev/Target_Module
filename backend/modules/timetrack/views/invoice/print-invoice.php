@@ -143,7 +143,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         <tr>
                             <td><?php echo $si+1;?></td>
                             <td><?php echo $site->name;?></td>
-                            <td><?php echo $model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->sum('duration');?></td>
+                            <td style="text-align: center;"><?php echo $model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->sum('duration');?></td>
                             <td><?php echo Yii::$app->formatter->asCurrency($model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->sum('addon_sum+rate'));?>  </td>
                         </tr>    
                             
