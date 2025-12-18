@@ -117,6 +117,7 @@ class CustomFormatter extends \yii\i18n\Formatter{
             
     }
     public function asTimelabel($datetime){ return date( 'M d, Y, H:i', strtotime($datetime));}
+    public function asEndTimelabel($datetime){ return date( 'H:i', strtotime($datetime));}
     
     public function asResultformatted($result = null) {
         

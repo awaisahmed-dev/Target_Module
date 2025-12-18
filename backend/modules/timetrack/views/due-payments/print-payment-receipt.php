@@ -128,7 +128,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             <?php $abilledTotal +=floatval($entry->hours) ?><?php $ascheduleTotal +=floatval($entry->schedule->hours) ?>
                             <?php $addonTotal += floatval($entry->addon_sum) ?><?php $apatientTotal += floatval($entry->count) ?><?php $ainitail += floatval($entry->initial_count) ?>
                             <td><?php echo Yii::$app->formatter->asTimelabel($entry->start_time);?></td>
-                            <td><?php echo Yii::$app->formatter->asTimelabel($entry->end_time);?></td>
+                            <td><?php echo Yii::$app->formatter->asEndTimelabel($entry->end_time);?></td>
                             <td style="text-align: center;"><?php echo $entry->schedule->hours;?></td>
                             <td><?php echo $entry->location->name;?></td>
                             
