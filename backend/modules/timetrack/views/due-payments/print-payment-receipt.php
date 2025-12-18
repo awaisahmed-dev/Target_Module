@@ -145,7 +145,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         <td> </td>
                         <td><?php echo Yii::$app->formatter->asDecimal($ascheduleTotal);?> </td>
                         <td> </td>
-                        <td><?php echo Yii::$app->formatter->asDecimal($abilledTotal);?> </td>
+                        <td style="text-align: center;"><?php echo Yii::$app->formatter->asDecimal($abilledTotal);?> </td>
                         <td><?php echo Yii::$app->formatter->asDecimal($apatientTotal);?> </td>
                         <td><?php echo Yii::$app->formatter->asDecimal($ainitail);?> </td>
                         <td> </td>

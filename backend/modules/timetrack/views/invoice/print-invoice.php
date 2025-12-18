@@ -224,7 +224,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <!-- <td><?php //$shours +=$entry->schedule->hours; echo $entry->schedule->hours;?></td> -->
                                <!-- <td><?php echo $entry->provider->title;?></td> -->
                                 
-                                <td><?php $dhours +=$entry->hours; echo $entry->hours;?><?php if($entry->in_person) echo " (In Person)";?></td>
+                                <td style="text-align: center;"><?php $dhours +=$entry->hours; echo $entry->hours;?><?php if($entry->in_person) echo " (In Person)";?></td>
                                 <!--<td><?php //echo $entry->reasons[$entry->reason_for_change];?></td> -->
                                 <td><?php echo Yii::$app->formatter->asCurrency($entry->rate);?></td>
                             </tr>
