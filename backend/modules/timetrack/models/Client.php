@@ -239,6 +239,15 @@ public function getState()
     {
         return $this->hasMany(TimeEntry::className(), ['client_id' => 'id']);
     }
+    /**
+     * Gets query for [[ClientEvaluation]].
+     *
+     * @return \yii\db\ActiveQuery|\backend\modules\timetrack\models\query\ClientEvaluationQuery
+     */
+    public function getClientEvaluation()
+    {
+        return $this->hasOne(ClientEvaluation::className(), ['client_id' => 'id']);
+    }
 
     public function getNewTimeEntries($isLocked = 0, $status=1)
     {   $lastMonth = ( date('m', strtotime('-1 month') ) );        $monthYear = ( date('Y', strtotime('-1 month') ) );

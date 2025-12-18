@@ -156,10 +156,36 @@ trait ServiceFeedbackReportsTrait{
              $lastMonthlReport[$key]['hours'] =$priorMonthReport[$key]['hours'] <= 0 ? round($value['hours']) : $value['hours'].$this->setArrow($value, $this->getProviderReport($priorMonthReport, $lastMonthlReport[$key]['provider_id']));
              $lastMonthlReport[$key]['scheduled'] =$priorMonthReport[$key]['scheduled'] <= 0 ? round($value['scheduled']) : $value['scheduled']." ". $this->setArrow($value, $this->getProviderReport($priorMonthReport, $lastMonthlReport[$key]['provider_id']), 'scheduled');
              $lastMonthlReport[$key]['current_hours'] = $value['hours'];
+             if(Yii::$app->request->post('selectedLocation'))
+                $lastMonthlReport[$key]['productivity'] = $this->setProductivity($value);
         }
          
         return $lastMonthlReport;
 
+    }
+
+    function setProductivity($lastMonthlReport){
+        $lastMonthlReport['provider_id']*100;
+        $clientEval = Location::find()->where(['id' => Yii::$app->request->post('selectedLocation')])->one()->client->clientEvaluation;
+        if(!$clientEval) return [];
+        $maxNewMonthly = round(($lastMonthlReport['hours']/$clientEval->hours_standard)*$clientEval->max_evals);
+        $maxNewFollowup = round(($lastMonthlReport['hours']/$clientEval->hours_standard)*$clientEval->max_folllow_up);
+
+        $unutilizedNew = $maxNewMonthly - $lastMonthlReport['new'];
+        $unutilizedFollowup = $maxNewFollowup - $lastMonthlReport['follow_up'];
+        $unutilizedTotal = $unutilizedNew - $unutilizedFollowup;
+
+        $productivityPercentage = (($lastMonthlReport['new']* $clientEval->new_eval_time) + ($lastMonthlReport['follow_up']* $clientEval->follow_up_time))
+        /(($maxNewMonthly* $clientEval->new_eval_time) + ($maxNewFollowup* $clientEval->follow_up_time))*100;
+        
+        $unProductivityPercentage = (($unutilizedFollowup* $clientEval->new_eval_time) + ($unutilizedFollowup* $clientEval->follow_up_time))
+        /(($maxNewMonthly* $clientEval->new_eval_time) + ($maxNewFollowup* $clientEval->follow_up_time))*100;
+        
+        $providerNoShowPercentage = (($lastMonthlReport['no_show_new']* $clientEval->new_eval_time) + ($lastMonthlReport['no_show_follow_up']* $clientEval->follow_up_time))
+        /(($maxNewMonthly* $clientEval->new_eval_time) + ($maxNewFollowup* $clientEval->follow_up_time))*100;
+
+        return ['productivityPercentage'=>round($productivityPercentage), 'unProductivityPercentage'=> round($unProductivityPercentage), 'providerNoShowPercentage' => round($providerNoShowPercentage)];
+        
     }
 
     function setArrow($lastMonthlReport, $priorMonthReport, $field = 'hours'){
