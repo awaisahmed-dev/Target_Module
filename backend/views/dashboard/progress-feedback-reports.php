@@ -431,13 +431,15 @@ $dataProvider = new ArrayDataProvider([
             //                'filterModel' => $searchModel,
                     'columns' => [
                         ['class' => 'yii\grid\SerialColumn'],
+                        ['attribute'=>'selected_month', 'value' => function($model) { return date('M', strtotime("1-".$model['selected_month']."-".$model['selected_year'])); }, 'visible' => Yii::$app->request->get('selectedProvider')!="" or Yii::$app->request->get('selectedClient')!=""],
                         ['attribute'=> $reportBy, 
+
                         // 'label'=> function($model)  use ($reportBy) {
                         //   if($reportBy == 'provider_id') return 'Provider';
                         //   if($reportBy == 'location_id') return 'Location'; 
                         //   if($reportBy == 'clinic_id') return 'Clinic'; 
 
-                        // }, 
+                        // },
                         'value' => function($model) use ($reportBy) { 
                             if($reportBy == 'provider_id')
                             $title =  Html::a( Provider::findOne($model[$reportBy])->title, '?reportBy=provider_id&selectedLocation=&selectedProvider='.$model[$reportBy]);
@@ -463,6 +465,15 @@ $dataProvider = new ArrayDataProvider([
                         'no_show_new',
                         'no_show',
                         'canceled',
+                        ['label'=>'Productivity %', 'value' => function($model) { 
+                            return $model['productivity']['productivityPercentage']; }, 'visible' =>(Yii::$app->request->post('selectedLocation'))
+                        ],
+                        ['label'=>'Unproductivity %', 'value' => function($model) { 
+                            return $model['productivity']['unProductivityPercentage']; }, 'visible' =>(Yii::$app->request->post('selectedLocation'))
+                        ],
+                        ['label'=>'No-Show %', 'value' => function($model) { 
+                            return $model['productivity']['providerNoShowPercentage']; }, 'visible' =>(Yii::$app->request->post('selectedLocation'))
+                        ],
                     ]
                 ]);
             ?>
