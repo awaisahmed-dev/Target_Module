@@ -129,10 +129,10 @@ $this->params['breadcrumbs'][] = $this->title;
                             <?php $addonTotal += floatval($entry->addon_sum) ?><?php $apatientTotal += floatval($entry->count) ?><?php $ainitail += floatval($entry->initial_count) ?>
                             <td><?php echo Yii::$app->formatter->asTimelabel($entry->start_time);?></td>
                             <td><?php echo Yii::$app->formatter->asTimelabel($entry->end_time);?></td>
-                            <td><?php echo $entry->schedule->hours;?></td>
+                            <td style="text-align: center;"><?php echo $entry->schedule->hours;?></td>
                             <td><?php echo $entry->location->name;?></td>
                             
-                            <td><?php echo $entry->hours;?><?php if($entry->in_person) echo " (In Person)";?></td>
+                            <td style="text-align: center;"><?php echo $entry->hours;?><?php if($entry->in_person) echo " (In Person)";?></td>
                             <td><?php echo $entry->initial_count;?></td>
                             <td><?php echo $entry->count;?></td>
                             <td><?php echo $entry->reasons[$entry->reason_for_change];?></td>
