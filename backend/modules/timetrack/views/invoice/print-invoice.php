@@ -213,7 +213,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <td>End Time</td>
                                 <!-- <td>Scheduled Hours</td> 
                                 <!-- <td>Provider</td> -->
-                                <td>Billed Hours</td>
+                                <td style="text-align: center;">Billed Hours</td>
                                 <!--<td>Reason</td> -->
                                 <td>Total</td>
                             </tr>           
