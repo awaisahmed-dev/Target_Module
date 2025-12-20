@@ -29,7 +29,7 @@ trait MultipleScheduleTrait{
         if(strtotime($startDay) > time() or (time()-strtotime($startDay))/ (60 * 60 * 24) >= 46) return []; // to restrict future & past time entries
         $thisSchedules = [];
         
-        $this->loadRecurringEvents(  $startDay, $endDay);
+        $this->loadRecurringEvents(  $startDay, $endDay, $existingSchedules); 
         // $this->loadHolidays($startDay);
         //for loop through startdate and enddate to get all the days in between
         for($start = new \DateTime($startDay); $start <= new \DateTime($endDay); $start->modify('+1 day')){
@@ -157,7 +157,7 @@ trait MultipleScheduleTrait{
                             ->andWhere( [ 'provider_id' => $model->provider_id ] )->one();
                     if($serviceFeedback) {
                         $event['color'] =($timeEntry->status == 0 or $timeEntry->duration == 0) ? "grey" : "SeaGreen";
-                        $event['is_exists'] = 1;
+                        $event['is_exists'] = 1; $event['is_feedback_exists'] = 1;
                         $event['duration'] = $serviceFeedback->duration;
                         $event['scheduled_patients'] = $serviceFeedback->scheduled_patients;
                         $event['new_patients'] = $serviceFeedback->new_patients;
@@ -179,7 +179,7 @@ trait MultipleScheduleTrait{
 
     }
 
-    public function loadRecurringEvents($startDay, $endDay = null){
+    public function loadRecurringEvents($startDay, $endDay = null, $existingSchedules='TimeEntry'){
 
         if(Yii::$app->user->role == 'provider') $providerId =  Yii::$app->user->provider->id;
         if(Yii::$app->request->get('ScheduleSearch')['provider_id']) $providerId = Yii::$app->request->get('ScheduleSearch')['provider_id'];
@@ -212,14 +212,21 @@ trait MultipleScheduleTrait{
                 ->exists() 
                 ) $is_time_off = 1;
 
-                if( TimeEntry::find()->where(["start_time"=>($date->format('Y-m-d')." ". $rschedule->start_time), "contract_id"=>$contract->id])
+                if( $existingSchedules == 'TimeEntry' && TimeEntry::find()->where(["start_time"=>($date->format('Y-m-d')." ". $rschedule->start_time), "contract_id"=>$contract->id])
                             ->exists() ){ $is_exists = 1;
                         $timeEntry = TimeEntry::find()->where(["start_time"=>($date->format('Y-m-d')." ". $rschedule->start_time), "contract_id"=>$contract->id])->one();
+                        $url ="/time-track/time-entry/update?id=".$timeEntry->id;
+                 }
+                if( $existingSchedules == 'ServiceFeedback' && ServiceFeedback::find()->where(['(time_entry_date)'=> ($date->format('Y-m-d')." ". $rschedule->start_time)  , "provider_id"=>$contract->provider->id])
+                            ->exists() ){ $is_feedback_exists = 1;
+                
+                        $serviceFeedback = ServiceFeedback::find()->where(['(time_entry_date)'=> ($date->format('Y-m-d')." ". $rschedule->start_time) , "provider_id"=>$contract->provider->id])->one();
+                        $url ="/time-track/service-feedback/update?id=".$serviceFeedback->id;
                  }
 
 
-                   $this->thisSchedules[] = ['is_exists'=>$is_exists, 'is_time_off'=>$is_time_off, 'title' =>"Recurring Event: ".$rschedule->title, 'id'=>$rschedule->id, 'color' => 'purple', 'schedule'=> $rschedule,
-                   'start'=>$date->format('Y-m-d').'T'.($rschedule->start_time), 'end'=>$date->format('Y-m-d').'T'.($rschedule->end_time), 'url' => "/time-track/time-entry/update?id=".$timeEntry->id]; 
+                   $this->thisSchedules[] = ['is_exists'=>$is_exists, 'is_feedback_exists'=>$is_feedback_exists, 'is_time_off'=>$is_time_off, 'title' =>"Recurring Event: ".$rschedule->title, 'id'=>$rschedule->id, 'color' => 'purple', 'schedule'=> $rschedule, 'serviceFeedback'=>$serviceFeedback,
+                   'start'=>$date->format('Y-m-d').'T'.($rschedule->start_time), 'end'=>$date->format('Y-m-d').'T'.($rschedule->end_time), 'url' => $url]; 
                 }}catch(\Exception $e){;}
                 // continue;
             }else if($rschedule->instructions == null){ // monthly recurring
