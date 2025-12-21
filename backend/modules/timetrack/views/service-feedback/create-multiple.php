@@ -147,7 +147,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 </div>    
                 <?php continue; endif;?>
 
-                <?php if($modelSchedule["is_exists"] == 1 or $modelSchedule["is_time_off"] == 1): ?>   
+                <?php if($modelSchedule["is_feedback_exists"] == 1 or $modelSchedule["is_time_off"] == 1): ?>   
                     <div class="row <?php if($modelSchedule["is_exists"] == 1) echo "bg-light"; elseif($modelSchedule["is_time_off"] == 1) echo "bg-gray";      ?>">
                         <div class="col-md-1" style="font-size: 8px;">
                                 <?php echo $key+1 .". "; echo $modelSchedule['schedule']->location->name;?>
@@ -156,7 +156,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         
                         <div class="col-md-2">      
                             <?php echo date("m-d-Y, H:i", strtotime($modelSchedule['start'])) ?>
-                            <?php if($modelSchedule["is_exists"] == 1):?> <i class="fa fa-check text-success"></i>
+                            <?php if($modelSchedule["is_feedback_exists"] == 1):?> <i class="fa fa-check text-success"></i>
                                 <?php echo Html::a('<i class="fa fa-edit"></i>Update',$modelSchedule['url'], ['target' => '_blank'])?>
                                 <?php else:?><i class="fa fa-exclamation text-warning"></i>
                                 <?php echo Html::a('<i class="fa fa-multiply"></i>',$modelSchedule['url'], ['target' => '_blank'])?>    
@@ -165,15 +165,15 @@ $this->params['breadcrumbs'][] = $this->title;
                             <div class="col-md-1">
                                 <?php echo $modelSchedule['schedule']->weekday;?>
                             </div> 
-                        
-                                <div class="col-md-1"> <?php echo $modelSchedule['duration']?></div>
-                                <div class="col-md-1"> <?php echo $modelSchedule['scheduled_patients']?></div>
-                                <div class="col-md-1"> <?php echo $modelSchedule['new_patients']?></div>
-                                <div class="col-md-1"> <?php echo $modelSchedule['follow_up']?></div>
-                                <div class="col-md-1"> <?php echo $modelSchedule['no_show_new']?></div>
-                                <div class="col-md-1"> <?php echo $modelSchedule['no_show']?></div>
-                                <div class="col-md-1"> <?php echo $modelSchedule['cancelled_patients']?></div>
-                                <div class="col-md-1"> <?php echo $modelSchedule['unutilized_time']?></div>
+                                 <?php $existigFeedback = $modelSchedule['serviceFeedback']? $modelSchedule['serviceFeedback']:$modelSchedule?>   
+                                <div class="col-md-1"> <?php echo $existigFeedback['duration']?></div>
+                                <div class="col-md-1"> <?php echo $existigFeedback['scheduled_patients']?></div>
+                                <div class="col-md-1"> <?php echo $existigFeedback['new_patients']?></div>
+                                <div class="col-md-1"> <?php echo $existigFeedback['follow_up']?></div>
+                                <div class="col-md-1"> <?php echo $existigFeedback['no_show_new']?></div>
+                                <div class="col-md-1"> <?php echo $existigFeedback['no_show']?></div>
+                                <div class="col-md-1"> <?php echo $existigFeedback['canceled_patients']?></div>
+                                <div class="col-md-1"> <?php echo $existigFeedback['unutilized_time']?></div>
                                 
                             
                     </div>
@@ -200,7 +200,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     <?php echo $form->field($modelsFeedcacks[$key], "[{$key}]time_entry_date")->hiddenInput()->label(false)?>   
                     <?php echo $form->field($modelsFeedcacks[$key], "[{$key}]location_id")->hiddenInput()->label(false)?>   
                 
-                    <div class="row <?php if($modelSchedule["is_exists"] == 1) echo "bg-light";?>">
+                    <div class="row <?php if($modelSchedule["is_feedback_exists"] == 1) echo "bg-light";?>">
                         <div class="col-md-1" style="font-size: 12px;">
                                 <?php echo $key+1 .". "; echo $modelSchedule['schedule']->location->name;?>
                         
@@ -208,7 +208,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         
                         <div class="col-md-2">      
                         <?php echo date("m-d-Y, H:i", strtotime($modelsFeedcacks[$key]->time_entry_date)) ?>
-                        <?php if($modelSchedule["is_exists"] == 1):?> <i class="fa fa-check text-success"></i>
+                        <?php if($modelSchedule["is_feedback_exists"] == 1):?> <i class="fa fa-check text-success"></i>
                             <?php else:?><i class="fa fa-exclamation text-warning"></i>
                                 <?php echo Html::a('<i class="fa fa-times text-danger"></i>',null, ['title'=>'Remove', 'target' => '_blank', 'style'=>"cursor: pointer;", 'class' =>'remove-feedback-entry schedule_'.$modelSchedule['schedule']->id, 'data-id' => $modelSchedule['schedule']->id, 'data-date'=>$modelsFeedcacks[$key]->time_entry_date])?>    
                                 <?php echo Html::a('<i class="fa fa-plus text-success"></i>',null, ['title'=>'Revert', 'target' => '_blank', 'style'=>"cursor: pointer;", 'class' =>'d-none revert-feedback-entry re-schedule_'.$modelSchedule['schedule']->id, 'data-id' => $modelSchedule['schedule']->id, 'data-date'=>$modelsFeedcacks[$key]->time_entry_date])?>    
@@ -234,7 +234,7 @@ $this->params['breadcrumbs'][] = $this->title;
                  
                  
                
-             <?php  if($modelSchedule["is_exists"] != 1 and $modelSchedule["is_time_off"] != 1 ){  $key++;; } endforeach;?>     
+             <?php  if($modelSchedule["is_feedback_exists"] != 1 and $modelSchedule["is_time_off"] != 1 ){  $key++;; } endforeach;?>     
             </div>
             <div class="card-footer">
                 <?php echo Html::submitButton($model->isNewRecord ? 'Submit' : 'Update', ['class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-primary']) ?>
