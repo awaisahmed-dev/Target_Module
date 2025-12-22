@@ -143,8 +143,16 @@ $this->params['breadcrumbs'][] = $this->title;
                     // ['attribute'=> 'provider_fee', 'visible'=> Yii::$app->user->role != "client"],
                     // ['attribute' =>'client_charge',  'visible'=> Yii::$app->user->role != "provider"],
                     
-                    ['attribute' =>'initial_count', 'label'=>'Initial', 'visible'=> Yii::$app->request->get('TimeEntrySearch')['contract_id'] == null || Contract::findOne(Yii::$app->request->get('TimeEntrySearch')['contract_id'])->type ==1],
-                    ['attribute' =>'count', 'label'=>'Follow-up', 'visible'=> Yii::$app->request->get('TimeEntrySearch')['contract_id'] == null || Contract::findOne(Yii::$app->request->get('TimeEntrySearch')['contract_id'])->type ==1],
+                    ['attribute' =>'initial_count', 'label'=>'Initial', 'visible'=> Yii::$app->request->get('TimeEntrySearch')['contract_id'] == null || Contract::findOne(Yii::$app->request->get('TimeEntrySearch')['contract_id'])->type ==1,
+                        'footer' => (Yii::$app->request->get('TimeEntrySearch')['provider_id'] or Yii::$app->request->get('TimeEntrySearch')['client_id'])?
+                            TimeEntry::getTotal($dataProvider->models, 'initial_count')
+                            :""
+                    ],
+                    ['attribute' =>'count', 'label'=>'Follow-up', 'visible'=> Yii::$app->request->get('TimeEntrySearch')['contract_id'] == null || Contract::findOne(Yii::$app->request->get('TimeEntrySearch')['contract_id'])->type ==1,
+                        'footer' => (Yii::$app->request->get('TimeEntrySearch')['provider_id'] or Yii::$app->request->get('TimeEntrySearch')['client_id'])?
+                            TimeEntry::getTotal($dataProvider->models, 'count')
+                            :""
+                    ],
                     ['attribute'=>'reason_for_change',
                         'value'=> function($model) {  return $model->reasons[$model->reason_for_change]; }, 
                         'contentOptions' => ['class' => 'client-non-print'],  'headerOptions' => ['class' => 'client-non-print'] ,  'footerOptions' => ['class' => 'client-non-print'],
