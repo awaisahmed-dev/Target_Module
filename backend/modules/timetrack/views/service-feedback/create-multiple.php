@@ -141,7 +141,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         <div class="col-md-1">
                                 <?php echo $modelSchedule['schedule']->weekday;?>
                         </div> 
-                        <div class="col-md-1"> <?php echo $modelSchedule['te_duration']?>/<?php echo $modelSchedule['schedule']->hours?></div>
+                        <div class="col-md-1"> <?php echo $modelSchedule['feedback_duration']?>/<?php echo $modelSchedule['schedule']->hours?></div>
                         <div class="col-md-5"> <b> ---<?php echo $modelSchedule['reason_for_change_label']?>---</b></div>
 
                 </div>    

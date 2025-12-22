@@ -215,18 +215,18 @@ trait MultipleScheduleTrait{
                 if( $existingSchedules == 'TimeEntry' && TimeEntry::find()->where(["start_time"=>($date->format('Y-m-d')." ". $rschedule->start_time), "contract_id"=>$contract->id])
                             ->exists() ){ $is_exists = 1;
                         $timeEntry = TimeEntry::find()->where(["start_time"=>($date->format('Y-m-d')." ". $rschedule->start_time), "contract_id"=>$contract->id])->one();
-                        $url ="/time-track/time-entry/update?id=".$timeEntry->id;
+                        $url ="/time-track/time-entry/update?id=".$timeEntry->id;  $te_duration = $timeEntry->duration;
                  }
                 if( $existingSchedules == 'ServiceFeedback' && ServiceFeedback::find()->where(['(time_entry_date)'=> ($date->format('Y-m-d')." ". $rschedule->start_time)  , "provider_id"=>$contract->provider->id])
                             ->exists() ){ $is_feedback_exists = 1;
                 
                         $serviceFeedback = ServiceFeedback::find()->where(['(time_entry_date)'=> ($date->format('Y-m-d')." ". $rschedule->start_time) , "provider_id"=>$contract->provider->id])->one();
-                        $url ="/time-track/service-feedback/update?id=".$serviceFeedback->id;
+                        $url ="/time-track/service-feedback/update?id=".$serviceFeedback->id; $feedback_duration = $timeEntry->duration; 
                  }
 
 
                    $this->thisSchedules[] = ['is_exists'=>$is_exists, 'is_feedback_exists'=>$is_feedback_exists, 'is_time_off'=>$is_time_off, 'title' =>"Recurring Event: ".$rschedule->title, 'id'=>$rschedule->id, 'color' => 'purple', 'schedule'=> $rschedule, 'serviceFeedback'=>$serviceFeedback,
-                   'start'=>$date->format('Y-m-d').'T'.($rschedule->start_time), 'end'=>$date->format('Y-m-d').'T'.($rschedule->end_time), 'url' => $url]; 
+                   'start'=>$date->format('Y-m-d').'T'.($rschedule->start_time), 'end'=>$date->format('Y-m-d').'T'.($rschedule->end_time), 'url' => $url, 'te_duration'=>$te_duration, 'feedback_duration'=>$feedback_duration]; 
                 }}catch(\Exception $e){;}
                 // continue;
             }else if($rschedule->instructions == null){ // monthly recurring
