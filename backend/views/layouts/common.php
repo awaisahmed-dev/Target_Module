@@ -364,13 +364,7 @@ $logEntries[] = [
                                     'active' => Yii::$app->controller->id === 'provider',
                                     'visible' => Yii::$app->user->can('manage-client-evaluation'),
                                 ],
-                                [
-                                    'label' => Yii::t('backend', 'Holidays'),
-                                    'url' => ['/time-track/holiday/index'],
-                                    'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
-                                    'active' => Yii::$app->controller->id === 'holiday',
-                                    'visible' => Yii::$app->user->can('manage-timeoff'),
-                                ],
+                                
                             ]
                         ],
                         [
@@ -422,6 +416,13 @@ $logEntries[] = [
                                     'active' => Yii::$app->controller->id === 'time-off',
                                     'badge' => TimeOff::find()->active()->notapproved()->count() > 0 ?  TimeOff::find()->active()->notapproved()->count():'',
                                     'badgeBgClass' => 'badge-warning',
+                                    'visible' => Yii::$app->user->can('manage-timeoff'),
+                                ],
+                                [
+                                    'label' => Yii::t('backend', 'Holidays'),
+                                    'url' => ['/time-track/holiday/index'],
+                                    'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
+                                    'active' => Yii::$app->controller->id === 'holiday',
                                     'visible' => Yii::$app->user->can('manage-timeoff'),
                                 ],
                                 [

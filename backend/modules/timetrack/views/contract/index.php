@@ -27,7 +27,7 @@ $this->params['breadcrumbs'][] = $this->title;
     <div class="card">
         <div class="card-header">
             <!-- Hide Create Button  -->
-            <?php if (Yii::$app->user->role != "office-admin-scheduler" && Yii::$app->user->role != "operation-assistant-data-entry" && Yii::$app->user->role != "finance-manager" && Yii::$app->user->role != "client"): ?>
+            <?php if (Yii::$app->user->role != "operation-assistant-data-entry" && Yii::$app->user->role != "finance-manager" && Yii::$app->user->role != "client"): ?>
           
         <?php echo GhostHtml::a('Create Contract', ['create'], ['class' => 'btn btn-success']) ?>
     <?php endif; ?>
