@@ -161,7 +161,7 @@ trait MultipleScheduleTrait{
                         $event['duration'] = $serviceFeedback->duration;
                         $event['scheduled_patients'] = $serviceFeedback->scheduled_patients;
                         $event['new_patients'] = $serviceFeedback->new_patients;
-                        $event['cancelled_patients'] = $serviceFeedback->canceled_patients;
+                        $event['canceled_patients'] = $serviceFeedback->canceled_patients;
                         $event['unutilized_time'] = $serviceFeedback->unutilized_time;
                         $event['follow_up'] = $serviceFeedback->follow_up; $event['no_show_new'] = $serviceFeedback->no_show_new; $event['no_show'] = $serviceFeedback->no_show;
                         $event['borderColor'] = "LimeGreen";
