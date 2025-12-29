@@ -209,8 +209,8 @@ trait ServiceFeedbackReportsTrait{
 
     function getSelectedClinic(){
 
-        return Yii::$app->request->get('selectedClient') ?
-        Location::find()->select('id')->where(['client_id' => Yii::$app->request->get('selectedClient')])
+        return Yii::$app->request->post('selectedClient') ?
+        Location::find()->select('id')->where(['client_id' => Yii::$app->request->post('selectedClient')])
         :null;
     }
 
