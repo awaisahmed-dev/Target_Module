@@ -482,8 +482,8 @@ $timesheetChartLabels = [];
         $_year =(Yii::$app->request->post('_year')? Yii::$app->request->post('_year'):date('Y'));
         $_month =(Yii::$app->request->post('_month')? Yii::$app->request->post('_month'):null);
         $reportBy =(Yii::$app->request->get('reportBy')? Yii::$app->request->get('reportBy'):'provider_id');
-        $selectedLocation =(Yii::$app->request->post('selectedLocation')? Yii::$app->request->post('selectedLocation'):null);
-        $selectedProvider =(Yii::$app->request->post('selectedProvider')? Yii::$app->request->post('selectedProvider'):null);
+        $selectedLocation =(Yii::$app->request->post('selectedLocation')? Yii::$app->request->post('selectedLocation'):Yii::$app->request->get('selectedLocation'));
+        $selectedProvider =(Yii::$app->request->post('selectedProvider')? Yii::$app->request->post('selectedProvider'):Yii::$app->request->get('selectedProvider'));
 
         $lastMonthlReport = $this->processLastMonthData($reportBy, $_month, $_year, quarter: $_quarter);
         $lastMonthlReportSUM = $this->getMonthlyReportSUM($_year, $_month, quarter: $_quarter);

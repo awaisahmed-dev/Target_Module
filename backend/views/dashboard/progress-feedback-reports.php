@@ -77,7 +77,7 @@ $dataProvider = new ArrayDataProvider([
                           <?php 
                           echo Select2::widget([
                           'name' => 'selectedProvider',
-                          'value' => Yii::$app->request->post('selectedProvider') ,
+                          'value' => Yii::$app->request->post('selectedProvider')? Yii::$app->request->post('selectedProvider'):Yii::$app->request->get('selectedProvider') ,
                           'data' => ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->active()->all(), 'id', 'title'),
                           'options' => ['multiple' => true, 'placeholder' => 'Select Provider']
                       ]);
