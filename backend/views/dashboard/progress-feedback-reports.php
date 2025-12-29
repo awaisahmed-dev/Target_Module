@@ -474,15 +474,15 @@ $dataProvider = new ArrayDataProvider([
                         'no_show',
                         'canceled',
                         ['label'=>'Productivity %', 'value' => function($model) { 
-                            return $model['productivity']['productivityPercentage']; }, 'visible' =>( Yii::$app->request->post('selectedProvider')),
+                            return $model['productivity']['productivityPercentage']; }, 'visible' =>( Yii::$app->request->post('selectedProvider') or Yii::$app->request->post('selectedClient')),
                             'footer'=> ServiceFeedback::getWeighted($dataProvider->models, 'productivityPercentage') // /100*$model['weighted']
                         ],
                         ['label'=>'Unproductivity %', 'value' => function($model) { 
-                            return $model['productivity']['unProductivityPercentage']; }, 'visible' =>( Yii::$app->request->post('selectedProvider')),
+                            return $model['productivity']['unProductivityPercentage']; }, 'visible' =>( Yii::$app->request->post('selectedProvider')or Yii::$app->request->post('selectedClient')),
                             'footer'=> ServiceFeedback::getWeighted($dataProvider->models, 'unProductivityPercentage') 
                         ],
                         ['label'=>'No-Show %', 'value' => function($model) { 
-                            return $model['productivity']['providerNoShowPercentage']; }, 'visible' =>( Yii::$app->request->post('selectedProvider')),
+                            return $model['productivity']['providerNoShowPercentage']; }, 'visible' =>( Yii::$app->request->post('selectedProvider')or Yii::$app->request->post('selectedClient')),
                             'footer'=> ServiceFeedback::getWeighted($dataProvider->models, 'providerNoShowPercentage') 
                         ],
                     ]

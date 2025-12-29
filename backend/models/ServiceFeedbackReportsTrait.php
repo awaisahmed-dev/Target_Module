@@ -5,6 +5,7 @@ use Yii;
 use backend\modules\timetrack\models\Contract;
 use backend\modules\general_options\models\Location;
 use backend\modules\timetrack\models\ServiceFeedback;
+use backend\modules\timetrack\models\ClientEvaluation;
 
 trait ServiceFeedbackReportsTrait{
 
@@ -159,7 +160,7 @@ trait ServiceFeedbackReportsTrait{
              $lastMonthlReport[$key]['hours'] =$priorMonthReport[$key]['hours'] <= 0 ? round($value['hours']) : $value['hours'].$this->setArrow($value, $this->getProviderReport($priorMonthReport, $lastMonthlReport[$key]['provider_id']));
              $lastMonthlReport[$key]['scheduled'] =$priorMonthReport[$key]['scheduled'] <= 0 ? round($value['scheduled']) : $value['scheduled']." ". $this->setArrow($value, $this->getProviderReport($priorMonthReport, $lastMonthlReport[$key]['provider_id']), 'scheduled');
              $lastMonthlReport[$key]['current_hours'] = $value['hours'];
-             if(Yii::$app->request->post('selectedLocation') or Yii::$app->request->post('selectedProvider')){
+             if(Yii::$app->request->post('selectedLocation') or Yii::$app->request->post('selectedProvider') or Yii::$app->request->post('selectedClient')){
                 $lastMonthlReport[$key]['productivity'] = $this->setProductivity($value);
             }
         }
@@ -171,6 +172,7 @@ trait ServiceFeedbackReportsTrait{
     function setProductivity($lastMonthlReport){
         $lastMonthlReport['provider_id']*100;
         $clientEval = Location::find()->where(['id' => $lastMonthlReport['location_id']? $lastMonthlReport['location_id']:Yii::$app->request->post('selectedLocation')])->one()->client->clientEvaluation;
+        if(Yii::$app->request->post('selectedClient')) $clientEval = ClientEvaluation::find()->where(['client_id' => Yii::$app->request->post('selectedClient')])->one();
         if(!$clientEval) return [];
         $maxNewMonthly = round(($lastMonthlReport['hours']/$clientEval->hours_standard)*$clientEval->max_evals);
         $maxNewFollowup = round(($lastMonthlReport['hours']/$clientEval->hours_standard)*$clientEval->max_folllow_up);
