@@ -457,7 +457,7 @@ $dataProvider = new ArrayDataProvider([
                         [
                           'attribute'=> 'location_id',
                           'value' => function($model) use ($reportBy) { 
-                          return $title = (Location::findOne($model['location_id'])->name."-".Location::findOne($model[$reportBy])->client->title); 
+                          return $title = (Location::findOne($model['location_id'])->name."-".Location::findOne($model['location_id'])->client->title); 
                           },
                            'visible'=> (Yii::$app->request->post('selectedProvider'))
                         ],
