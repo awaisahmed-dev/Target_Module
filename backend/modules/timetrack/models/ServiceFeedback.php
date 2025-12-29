@@ -168,6 +168,20 @@ class ServiceFeedback extends \yii\db\ActiveRecord
             $this->addError($attribute, 'Date cannot be older than 45 days.');
     }
 
+    public static function getWeighted($provider, $fieldName){
+        $total = 0; $weighted = 0;
+
+        foreach ($provider as $item) {
+            // $total += $item[$fieldName];
+            $weightedPr += $item['productivity'][$fieldName]*$item['hours'];
+            
+            $weightedHours += $item['hours'];
+        }
+        $weighted = $weightedPr/$weightedHours;
+
+        return round($weighted, 2);
+    }
+
     /**
      * {@inheritdoc}
      * @return \backend\modules\timetrack\models\query\ServiceFeedbackQuery the active query used by this AR class.

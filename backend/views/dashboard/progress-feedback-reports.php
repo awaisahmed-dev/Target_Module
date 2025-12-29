@@ -15,7 +15,7 @@ use yii\data\ArrayDataProvider;
 use backend\modules\timetrack\models\Provider;
 use backend\modules\timetrack\models\Client;
 use backend\modules\general_options\models\Location;
-
+use backend\modules\timetrack\models\ServiceFeedback;
 use yii\bootstrap4\ActiveForm;
 use kartik\select2\Select2;
 
@@ -426,9 +426,10 @@ $dataProvider = new ArrayDataProvider([
                     ],
                     'tableOptions' => [
                         'class' => ['table', 'text-nowrap', 'table-striped', 'table-bordered', 'mb-0'],
-                    ],
+                    ], 
                     'dataProvider' => $dataProvider,
             //                'filterModel' => $searchModel,
+                    'showFooter' =>true,
                     'columns' => [
                         ['class' => 'yii\grid\SerialColumn'],
                         ['attribute'=>'selected_month', 'value' => function($model) { return date('M', strtotime("1-".$model['selected_month']."-".$model['selected_year'])); }, 'visible' => Yii::$app->request->get('selectedProvider')!="" or Yii::$app->request->get('selectedClient')!=""],
@@ -453,6 +454,13 @@ $dataProvider = new ArrayDataProvider([
                             }, 
                         'filter' => ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->active()->all(), 'id', 'title'), 
                         'format' => 'html'], 
+                        [
+                          'attribute'=> 'location_id',
+                          'value' => function($model) use ($reportBy) { 
+                          return $title = (Location::findOne($model['location_id'])->name."-".Location::findOne($model[$reportBy])->client->title); 
+                          },
+                           'visible'=> (Yii::$app->request->post('selectedProvider'))
+                        ],
                         ['attribute' =>  'selected_month', 'value' => function($model) { return Yii::$app->params['_months'][$model['selected_month']]. " " . $model['selected_year']; }, 
                         'visible'=> 
                         (Yii::$app->request->post('selectedProvider')!="" and $reportBy == 'provider_id')
@@ -466,13 +474,16 @@ $dataProvider = new ArrayDataProvider([
                         'no_show',
                         'canceled',
                         ['label'=>'Productivity %', 'value' => function($model) { 
-                            return $model['productivity']['productivityPercentage']; }, 'visible' =>(Yii::$app->request->post('selectedLocation'))
+                            return $model['productivity']['productivityPercentage']; }, 'visible' =>( Yii::$app->request->post('selectedProvider')),
+                            'footer'=> ServiceFeedback::getWeighted($dataProvider->models, 'productivityPercentage') // /100*$model['weighted']
                         ],
                         ['label'=>'Unproductivity %', 'value' => function($model) { 
-                            return $model['productivity']['unProductivityPercentage']; }, 'visible' =>(Yii::$app->request->post('selectedLocation'))
+                            return $model['productivity']['unProductivityPercentage']; }, 'visible' =>( Yii::$app->request->post('selectedProvider')),
+                            'footer'=> ServiceFeedback::getWeighted($dataProvider->models, 'unProductivityPercentage') 
                         ],
                         ['label'=>'No-Show %', 'value' => function($model) { 
-                            return $model['productivity']['providerNoShowPercentage']; }, 'visible' =>(Yii::$app->request->post('selectedLocation'))
+                            return $model['productivity']['providerNoShowPercentage']; }, 'visible' =>( Yii::$app->request->post('selectedProvider')),
+                            'footer'=> ServiceFeedback::getWeighted($dataProvider->models, 'providerNoShowPercentage') 
                         ],
                     ]
                 ]);

@@ -26,9 +26,9 @@ trait ServiceFeedbackReportsTrait{
             ->all();
         else if($groupBy == 'clinic_id')
             return $this->getClinicsMonthlyReport($groupBy, $month, $year, $quarter);    
-        else
+        else{ Yii::$app->request->post('selectedProvider') ? $groupBy .= ", location_id": $groupBy;
         return ServiceFeedback::find()
-        ->select($groupBy.', SUM(duration) hours, SUM(scheduled_patients) scheduled, SUM(new_patients) new, SUM(follow_up) follow_up, SUM(no_show_new) no_show_new, SUM(no_show) no_show, SUM(canceled_patients) canceled')
+        ->select($groupBy.', location_id, SUM(duration) hours, SUM(scheduled_patients) scheduled, SUM(new_patients) new, SUM(follow_up) follow_up, SUM(no_show_new) no_show_new, SUM(no_show) no_show, SUM(canceled_patients) canceled')
         ->where(['year(time_entry_date)' => $year,  'status' => 1])
          ->andWhere('provider_id IS NOT NULL and provider_id != "" and duration IS NOT NULL and duration != 0') 
          ->andWhere('location_id IS NOT NULL and location_id != "" and duration IS NOT NULL and duration != 0') 
@@ -39,9 +39,12 @@ trait ServiceFeedbackReportsTrait{
         ->andFilterWhere(['provider_id'=> Yii::$app->request->post('selectedProvider')?Yii::$app->request->post('selectedProvider'):Yii::$app->request->get('selectedProvider')])
         ->andFilterWhere(['location_id'=> Yii::$app->request->post('selectedLocation')])
         ->andFilterWhere(['in', 'location_id', $this->getSelectedClinic() ])
+        // ->groupBy('location_id')
         ->groupBy($groupBy)
+        
         ->asArray()
         ->all();
+        }
     }
 
     public function getMonthlyReportSUM($year, $month , $provider_id = null, $location_id = null, $quarter = null){ 
@@ -156,8 +159,9 @@ trait ServiceFeedbackReportsTrait{
              $lastMonthlReport[$key]['hours'] =$priorMonthReport[$key]['hours'] <= 0 ? round($value['hours']) : $value['hours'].$this->setArrow($value, $this->getProviderReport($priorMonthReport, $lastMonthlReport[$key]['provider_id']));
              $lastMonthlReport[$key]['scheduled'] =$priorMonthReport[$key]['scheduled'] <= 0 ? round($value['scheduled']) : $value['scheduled']." ". $this->setArrow($value, $this->getProviderReport($priorMonthReport, $lastMonthlReport[$key]['provider_id']), 'scheduled');
              $lastMonthlReport[$key]['current_hours'] = $value['hours'];
-             if(Yii::$app->request->post('selectedLocation'))
+             if(Yii::$app->request->post('selectedLocation') or Yii::$app->request->post('selectedProvider')){
                 $lastMonthlReport[$key]['productivity'] = $this->setProductivity($value);
+            }
         }
          
         return $lastMonthlReport;
@@ -166,7 +170,7 @@ trait ServiceFeedbackReportsTrait{
 
     function setProductivity($lastMonthlReport){
         $lastMonthlReport['provider_id']*100;
-        $clientEval = Location::find()->where(['id' => Yii::$app->request->post('selectedLocation')])->one()->client->clientEvaluation;
+        $clientEval = Location::find()->where(['id' => $lastMonthlReport['location_id']? $lastMonthlReport['location_id']:Yii::$app->request->post('selectedLocation')])->one()->client->clientEvaluation;
         if(!$clientEval) return [];
         $maxNewMonthly = round(($lastMonthlReport['hours']/$clientEval->hours_standard)*$clientEval->max_evals);
         $maxNewFollowup = round(($lastMonthlReport['hours']/$clientEval->hours_standard)*$clientEval->max_folllow_up);
