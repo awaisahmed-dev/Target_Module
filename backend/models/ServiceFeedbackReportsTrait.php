@@ -36,7 +36,7 @@ trait ServiceFeedbackReportsTrait{
         // ->andFilterWhere(['month(time_entry_date)'=> $month])
         ->andFilterWhere(['in', 'month(time_entry_date)', $month])
         // ->andFilterWhere(['quarter(time_entry_date)'=> $quarter])
-        ->andFilterWhere([ 'in', 'quarter(time_entry_dsate)', $quarter])
+        ->andFilterWhere([ 'in', 'quarter(time_entry_date)', $quarter])
         ->andFilterWhere(['provider_id'=> Yii::$app->request->post('selectedProvider')?Yii::$app->request->post('selectedProvider'):Yii::$app->request->get('selectedProvider')])
         ->andFilterWhere(['location_id'=> Yii::$app->request->post('selectedLocation')])
         ->andFilterWhere(['in', 'location_id', $this->getSelectedClinic() ])
@@ -156,14 +156,39 @@ trait ServiceFeedbackReportsTrait{
         //    print $groupBy;  die(count($lastMonthlReport)."is count");
         }
         foreach($lastMonthlReport as $key => $value){
-                                      
+            //  print_r($lastMonthlReport[$key]); print "<br>" ;                        
              $lastMonthlReport[$key]['hours'] =$priorMonthReport[$key]['hours'] <= 0 ? round($value['hours']) : $value['hours'].$this->setArrow($value, $this->getProviderReport($priorMonthReport, $lastMonthlReport[$key]['provider_id']));
              $lastMonthlReport[$key]['scheduled'] =$priorMonthReport[$key]['scheduled'] <= 0 ? round($value['scheduled']) : $value['scheduled']." ". $this->setArrow($value, $this->getProviderReport($priorMonthReport, $lastMonthlReport[$key]['provider_id']), 'scheduled');
              $lastMonthlReport[$key]['current_hours'] = $value['hours'];
-             if(Yii::$app->request->post('selectedLocation') or Yii::$app->request->post('selectedProvider') or Yii::$app->request->post('selectedClient')){
+             if(Yii::$app->request->post('selectedLocation') or Yii::$app->request->get('selectedProvider') or Yii::$app->request->post('selectedProvider') or Yii::$app->request->post('selectedClient')){
                 $lastMonthlReport[$key]['productivity'] = $this->setProductivity($value);
+            }else{
+                $productivity = 0; $weightedHours = 0; $unProductivity = 0; $providerNoShowPercentage = 0;
+                $providerMonthlyReport = $this->getProviderMonthlyReport($_year, $_month, $groupBy = 'provider_id, location_id', null, $value['provider_id']);
+                // print_r($providerMonthlyReport);     
+                foreach($providerMonthlyReport as $pKey => $pMonthly){
+                    // print "KEY".$key;
+
+                if(count($this->setProductivity($pMonthly)) > 0){
+                
+                 $productivity +=$this->setProductivity($pMonthly)['productivityPercentage']*$pMonthly['hours'] ;
+                 $unProductivity +=$this->setProductivity($pMonthly)['unProductivityPercentage']*$pMonthly['hours'] ;
+                 $providerNoShowPercentage +=$this->setProductivity($pMonthly)['providerNoShowPercentage']*$pMonthly['hours'] ;
+                 $weightedHours += $pMonthly['hours']; }
+                 // print_r($pMonthly); print "<br>"; die;
+                    // print_r($lastMonthlReport[$key]); print "<br>";
+                }
+                if($weightedHours > 0){
+                    $lastMonthlReport[$key]['productivity']['productivityPercentage'] = round($productivity/$weightedHours, 2);
+                    $lastMonthlReport[$key]['productivity']['unProductivityPercentage'] = round($unProductivity/$weightedHours, 2);
+                    $lastMonthlReport[$key]['productivity']['providerNoShowPercentage'] = round($providerNoShowPercentage/$weightedHours, 2);
+                }
+                 
             }
+
+            // print_r($lastMonthlReport[$key]); print "<br>"; //die;
         }
+            //   die;                        
          
         return $lastMonthlReport;
 
@@ -173,7 +198,7 @@ trait ServiceFeedbackReportsTrait{
         $lastMonthlReport['provider_id']*100;
         $clientEval = Location::find()->where(['id' => $lastMonthlReport['location_id']? $lastMonthlReport['location_id']:Yii::$app->request->post('selectedLocation')])->one()->client->clientEvaluation;
         if(Yii::$app->request->post('selectedClient')) $clientEval = ClientEvaluation::find()->where(['client_id' => Yii::$app->request->post('selectedClient')])->one();
-        if(!$clientEval) return [];
+        if(!$clientEval) return []; 
         $maxNewMonthly = round(($lastMonthlReport['hours']/$clientEval->hours_standard)*$clientEval->max_evals);
         $maxNewFollowup = round(($lastMonthlReport['hours']/$clientEval->hours_standard)*$clientEval->max_folllow_up);
 
@@ -265,6 +290,29 @@ trait ServiceFeedbackReportsTrait{
                 return $value;
             }
         }
+    }
+
+    public function getProviderMonthlyReport($year, $month, $groupBy = 'provider_id', $quarter = null, $provider_id= null){
+        if(!$provider_id)
+            $provider_id=Yii::$app->request->post('selectedProvider')?Yii::$app->request->post('selectedProvider'):Yii::$app->request->get('selectedProvider');
+
+        return ServiceFeedback::find()
+        ->select($groupBy.', location_id, SUM(duration) hours, SUM(scheduled_patients) scheduled, SUM(new_patients) new, SUM(follow_up) follow_up, SUM(no_show_new) no_show_new, SUM(no_show) no_show, SUM(canceled_patients) canceled')
+        ->where(['year(time_entry_date)' => $year,  'status' => 1])
+         ->andWhere('provider_id IS NOT NULL and provider_id != "" and duration IS NOT NULL and duration != 0') 
+         ->andWhere('location_id IS NOT NULL and location_id != "" and duration IS NOT NULL and duration != 0') 
+        // ->andFilterWhere(['month(time_entry_date)'=> $month])
+        ->andFilterWhere(['in', 'month(time_entry_date)', $month])
+        // ->andFilterWhere(['quarter(time_entry_date)'=> $quarter])
+        ->andFilterWhere([ 'in', 'quarter(time_entry_date)', $quarter])
+        ->andWhere(['provider_id'=> $provider_id])
+        ->andFilterWhere(['location_id'=> Yii::$app->request->post('selectedLocation')])
+        ->andFilterWhere(['in', 'location_id', $this->getSelectedClinic() ])
+        // ->groupBy('location_id')
+        ->groupBy($groupBy)
+        // ->createCommand()->getRawSql();
+        ->asArray()
+        ->all();
     }
 
 
