@@ -160,16 +160,16 @@ trait ServiceFeedbackReportsTrait{
              $lastMonthlReport[$key]['hours'] =$priorMonthReport[$key]['hours'] <= 0 ? round($value['hours']) : $value['hours'].$this->setArrow($value, $this->getProviderReport($priorMonthReport, $lastMonthlReport[$key]['provider_id']));
              $lastMonthlReport[$key]['scheduled'] =$priorMonthReport[$key]['scheduled'] <= 0 ? round($value['scheduled']) : $value['scheduled']." ". $this->setArrow($value, $this->getProviderReport($priorMonthReport, $lastMonthlReport[$key]['provider_id']), 'scheduled');
              $lastMonthlReport[$key]['current_hours'] = $value['hours'];
-             if(Yii::$app->request->post('selectedLocation') or Yii::$app->request->get('selectedProvider') or Yii::$app->request->post('selectedProvider') or Yii::$app->request->post('selectedClient')){
+             if(Yii::$app->request->post('selectedLocation') ){
                 $lastMonthlReport[$key]['productivity'] = $this->setProductivity($value);
-            }else{
+            }else{ //print $_month?? $lastMonthlReport[$key]['selected_month']."here";die;
                 $productivity = 0; $weightedHours = 0; $unProductivity = 0; $providerNoShowPercentage = 0;
-                $providerMonthlyReport = $this->getProviderMonthlyReport($_year, $_month, $groupBy = 'provider_id, location_id', null, $value['provider_id']);
+                $providerMonthlyReport = $this->getProviderMonthlyReport($_year?? $lastMonthlReport[$key]['selected_year'], $_month?? $lastMonthlReport[$key]['selected_month'], $groupBy = 'provider_id, location_id', null, $value['provider_id']);
                 // print_r($providerMonthlyReport);     
                 foreach($providerMonthlyReport as $pKey => $pMonthly){
                     // print "KEY".$key;
 
-                if(count($this->setProductivity($pMonthly)) > 0){
+                if(count($this->setProductivity($pMonthly)) > 0){ //print "here2";die;
                 
                  $productivity +=$this->setProductivity($pMonthly)['productivityPercentage']*$pMonthly['hours'] ;
                  $unProductivity +=$this->setProductivity($pMonthly)['unProductivityPercentage']*$pMonthly['hours'] ;
