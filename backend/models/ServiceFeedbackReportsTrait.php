@@ -77,8 +77,8 @@ trait ServiceFeedbackReportsTrait{
             ->asArray()
             ->all();
 
-           $lastMonthSum[0]['hours']= $priorMonthSum[0]['hours'] <= 0 ? round($lastMonthSum[0]['hours'],2) : round($lastMonthSum[0]['hours'],2)." ". $this->setArrow($lastMonthSum[0], $priorMonthSum[0]);
-           $lastMonthSum[0]['scheduled']= $priorMonthSum[0]['scheduled']<= 0 ? round($lastMonthSum[0]['scheduled'],2): $lastMonthSum[0]['scheduled']." ". $this->setArrow($lastMonthSum[0], $priorMonthSum[0], 'scheduled');
+           $lastMonthSum[0]['hours']= $priorMonthSum[0]['hours'] <= 0 ? round($lastMonthSum[0]['hours']) : round($lastMonthSum[0]['hours'])." ". $this->setArrow($lastMonthSum[0], $priorMonthSum[0]);
+           $lastMonthSum[0]['scheduled']= $priorMonthSum[0]['scheduled']<= 0 ? round($lastMonthSum[0]['scheduled']): $lastMonthSum[0]['scheduled']." ". $this->setArrow($lastMonthSum[0], $priorMonthSum[0], 'scheduled');
            
             return $lastMonthSum;
     }     
@@ -179,9 +179,9 @@ trait ServiceFeedbackReportsTrait{
                     // print_r($lastMonthlReport[$key]); print "<br>";
                 }
                 if($weightedHours > 0){
-                    $lastMonthlReport[$key]['productivity']['productivityPercentage'] = round($productivity/$weightedHours, 2);
-                    $lastMonthlReport[$key]['productivity']['unProductivityPercentage'] = round($unProductivity/$weightedHours, 2);
-                    $lastMonthlReport[$key]['productivity']['providerNoShowPercentage'] = round($providerNoShowPercentage/$weightedHours, 2);
+                    $lastMonthlReport[$key]['productivity']['productivityPercentage'] = round($productivity/$weightedHours);
+                    $lastMonthlReport[$key]['productivity']['unProductivityPercentage'] = round($unProductivity/$weightedHours);
+                    $lastMonthlReport[$key]['productivity']['providerNoShowPercentage'] = round($providerNoShowPercentage/$weightedHours);
                 }
                  
             }
@@ -215,14 +215,14 @@ trait ServiceFeedbackReportsTrait{
         $providerNoShowPercentage = (($lastMonthlReport['no_show_new']* $clientEval->new_eval_time) + ($lastMonthlReport['no_show_follow_up']* $clientEval->follow_up_time))
         /(($maxNewMonthly* $clientEval->new_eval_time) + ($maxNewFollowup* $clientEval->follow_up_time))*100;
 
-        return ['productivityPercentage'=>round($productivityPercentage, 2), 'unProductivityPercentage'=> round($unProductivityPercentage), 'providerNoShowPercentage' => round($providerNoShowPercentage)];
+        return ['productivityPercentage'=>round($productivityPercentage, 0), 'unProductivityPercentage'=> round($unProductivityPercentage), 'providerNoShowPercentage' => round($providerNoShowPercentage)];
         
     }
 
     function setArrow($lastMonthlReport, $priorMonthReport, $field = 'hours'){
         $arrow = ""; $difference = 0;
             if($lastMonthlReport[$field] > 0)
-            $difference = ( $priorMonthReport[$field] > 0 ? round($lastMonthlReport[$field]*100 / $priorMonthReport[$field],2) : 0)-100;
+            $difference = ( $priorMonthReport[$field] > 0 ? round($lastMonthlReport[$field]*100 / $priorMonthReport[$field]) : 0)-100;
             $priorMonthReport[$field]."--".$lastMonthlReport[$field];
             if($difference > 0){
                 $arrow = "<i class='fa fa-arrow-up text-success'></i>+".abs($difference)."%";
@@ -231,7 +231,7 @@ trait ServiceFeedbackReportsTrait{
             } else{
                 $arrow = "<i class='fa fa-arrow-right text-info'></i>".abs($difference)."%";
             }
-        return $arrow." of ".$priorMonthReport[$field];
+        return $arrow." of ".round($priorMonthReport[$field]);
     }
 
     function getSelectedClinic(){

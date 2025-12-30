@@ -485,6 +485,10 @@ $dataProvider = new ArrayDataProvider([
                             return $model['productivity']['providerNoShowPercentage']; }, 'visible' =>( Yii::$app->request->post('_month') or Yii::$app->request->get('selectedProvider') or Yii::$app->request->post('selectedProvider')or Yii::$app->request->post('selectedClient')),
                             'footer'=> ServiceFeedback::getWeighted($dataProvider->models, 'providerNoShowPercentage') 
                         ],
+                        ['label'=>'Unscheduled %', 'value' => function($model) { 
+                            return $model['productivity']['unProductivityPercentage']-$model['productivity']['providerNoShowPercentage']; }, 'visible' =>( Yii::$app->request->post('_month') or Yii::$app->request->get('selectedProvider') or Yii::$app->request->post('selectedProvider')or Yii::$app->request->post('selectedClient')),
+                            // 'footer'=> ServiceFeedback::getWeighted($dataProvider->models, 'providerNoShowPercentage') 
+                        ],
                     ]
                 ]);
             ?>

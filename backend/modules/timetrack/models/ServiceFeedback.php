@@ -181,7 +181,7 @@ class ServiceFeedback extends \yii\db\ActiveRecord
         if($weightedHours > 0)
             $weighted = $weightedPr/$weightedHours;
 
-        return round($weighted, 2);
+        return round($weighted);
     }
 
     /**
