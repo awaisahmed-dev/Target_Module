@@ -19,7 +19,7 @@ class TimeEntrySearch extends TimeEntry
     public function rules()
     {
         return [
-            [['id', 'organization_id', 'provider_id', 'client_id', 'location_id', 'contract_id', 'count', 'is_locked', 'status', 'created_by', 'updated_by'], 'integer'],
+            [['id', 'organization_id', 'provider_id', 'client_id', 'location_id', 'contract_id', 'count', 'type', 'is_locked', 'status', 'created_by', 'updated_by'], 'integer'],
             [[ 'created_at', 'updated_at'] ,'filter', 'filter' => 'strtotime', 'skipOnEmpty' => true],
             [['created_at', 'updated_at'], 'default', 'value' => null],
             [['title', 'details', 'start_time', 'end_time'], 'safe'],
@@ -86,6 +86,7 @@ class TimeEntrySearch extends TimeEntry
             'start_time' => $this->start_time,
             'end_time' => $this->end_time,
             'count' => $this->count,
+            'type' => $this->type,
             // 'is_locked' => $this->is_locked,
             'status' => $this->status,
            

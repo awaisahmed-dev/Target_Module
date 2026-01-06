@@ -25,35 +25,40 @@ use backend\modules\timetrack\models\Client;
         <h1 class="card-title"> Select to filter time entries</h1>
     </div>
     <div class="card-body">
-    <div class="row">
-        <div class="col-md-6">        
-        <?php echo  Html::label("Month"); ?>
-        <?php echo Html::dropDownList('_month', Yii::$app->request->get('_month')? Yii::$app->request->get('_month'):date('m'), Yii::$app->params['_months'],
-                        ['prompt' => 'Select Months', 'class' => 'form-control']) ?>                
+        <div class="row">
+            <div class="col-md-6">        
+            <?php echo  Html::label("Month"); ?>
+            <?php echo Html::dropDownList('_month', Yii::$app->request->get('_month')? Yii::$app->request->get('_month'):date('m'), Yii::$app->params['_months'],
+                            ['prompt' => 'Select Months', 'class' => 'form-control']) ?>                
+            </div>
+            <div class="col-md-6">
+            <?php echo Html::label("Year"); ?>
+            <?php echo Html::dropDownList('_year', Yii::$app->request->get('_year')?Yii::$app->request->get('_year'):date('Y') , Yii::$app->params['_years'],
+                            ['prompt' => 'Select Year', 'class' => 'form-control']) ?>                
+            </div>
         </div>
-        <div class="col-md-6">
-        <?php echo Html::label("Year"); ?>
-        <?php echo Html::dropDownList('_year', Yii::$app->request->get('_year')?Yii::$app->request->get('_year'):date('Y') , Yii::$app->params['_years'],
-                        ['prompt' => 'Select Year', 'class' => 'form-control']) ?>                
+        <?php if(Yii::$app->user->role != "client" and Yii::$app->user->role != "provider"):?>
+        <div class="row">
+            <div class="col-md-6">        
+            <?php echo $form->field($model, 'provider_id')
+                ->dropdownList(ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->active()->all(), 'id', 'title'),
+                    ['prompt' => 'Select Provider'])?>
+                        
+            </div>
+            <div class="col-md-6">
+            <?php echo $form->field($model, 'client_id')
+                ->dropdownList(ArrayHelper::map(Client::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'),
+                    ['prompt' => 'Select Client'])?>               
+            </div>
+        </div>
+        <?php endif; ?>
+        
+        <div class="row">
+            <div class="col-md-12">
+                <?php asort(Yii::$app->params['time-entry-types']);echo $form->field($model, 'type')->dropdownList(Yii::$app->params['time-entry-types'],['prompt' => 'Select Type']) ?>
+            </div>
         </div>
     </div>
-    <?php if(Yii::$app->user->role != "client" and Yii::$app->user->role != "provider"):?>
-    <div class="row">
-        <div class="col-md-6">        
-        <?php echo $form->field($model, 'provider_id')
-            ->dropdownList(ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->active()->all(), 'id', 'title'),
-                ['prompt' => 'Select Provider'])?>
-                    
-        </div>
-        <div class="col-md-6">
-        <?php echo $form->field($model, 'client_id')
-            ->dropdownList(ArrayHelper::map(Client::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'),
-                ['prompt' => 'Select Client'])?>               
-        </div>
-    </div>
-    <?php endif; ?>
-    </div>
-    
 
     <?php //echo $form->field($model, 'id') ?>
     <?php //echo $form->field($model, 'organization_id') ?>
