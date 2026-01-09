@@ -170,7 +170,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             <tr>
                                 
                                 <td><?php echo Yii::$app->formatter->asTimelabel($entry->start_time);?></td>
-                                <td><?php echo Yii::$app->formatter->asTimelabel($entry->end_time);?></td>
+                                <td><?php echo Yii::$app->formatter->asEndTimelabel($entry->end_time);?></td>
                                 <!-- <td><?php //$shours +=$entry->schedule->hours; echo $entry->schedule->hours;?></td> -->
                                 <td><?php echo $entry->location->name;?></td>
                                 <td><?php echo $entry->provider->title;?></td>
@@ -222,7 +222,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             <tr>
                                 
                                 <td><?php echo Yii::$app->formatter->asTimelabel($entry->start_time);?></td>
-                                <td><?php echo Yii::$app->formatter->asTimelabel($entry->end_time);?></td>
+                                <td><?php echo Yii::$app->formatter->asEndTimelabel($entry->end_time);?></td>
                                 <!-- <td><?php //$shours +=$entry->schedule->hours; echo $entry->schedule->hours;?></td> -->
                                <!-- <td><?php echo $entry->provider->title;?></td> -->
                                 
