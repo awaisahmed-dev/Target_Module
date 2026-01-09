@@ -12,6 +12,7 @@ use webvimark\extensions\GridPageSize\GridPageSize;
 use yii\helpers\Url;
 use yii\widgets\Pjax;
 use kartik\datetime\DateTimePicker;
+use yii\data\ArrayDataProvider;
 
 
 /**
@@ -60,10 +61,131 @@ $this->params['breadcrumbs'][] = $this->title;
         <?php yii\widgets\Pjax::begin([        'id'=>'time-entry-grid-pjax','timeout' => 5000 ]) ?>
 
         <div class="card-body p-0">
-
-            <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
-            
+             
             <?php  echo $this->render('_search', ['model' => $searchModel]); ?>
+
+
+             <?php if(Yii::$app->request->get('TimeEntrySearch')['type'] == 107):?>
+                <?php 
+                    $midlevel = Timeentry::find()
+                                ->where(['type'=>107, 'status'=>1]) // Met with Provider and status submitted
+                                ->sum('duration');
+                    $overage = Timeentry::find()
+                                ->where(['type'=>110, 'status'=>1]) // Met with Provider and status submitted
+                                ->sum('duration');
+                    $chartReviews = Timeentry::find()
+                                ->where(['type'=>109, 'status'=>1]) // Met with Provider and status submitted
+                                ->sum('duration');
+                                ?>
+            <div class="card-body p-0">
+            <!-- Key Metrics Section -->
+            <div class="p-3">
+                <h2>Supervision Summary</h2>
+                <!-- Summary Widgets: Providers, Clients, Locations -->
+                
+                <div class="row mb-4">
+                    <div class="col-lg-4">
+                        <div class="small-box bg-gradient-success">
+                            <div class="inner">
+                                <h3><?php echo $midlevel?></h3>
+                                <p>Mid-level Hours</p>
+                            </div>
+                            <div class="icon">
+                                <i class="ion ion-stats-bars"></i>
+                            </div>
+                            <!-- <a href="/time-track/provider" class="small-box-footer">Provider's Listing <i class="fas fa-arrow-circle-right"></i></a> -->
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="small-box bg-gradient-info">
+                            <div class="inner">
+                                <h3><?php echo $overage;?></h3>
+                                <p>Overage Hours</p>
+                            </div>
+                            <div class="icon">
+                                <i class="ion ion-stats-bars"></i>
+                            </div>
+                            <!-- <a href="/time-track/provider" class="small-box-footer">Provider's Listing <i class="fas fa-arrow-circle-right"></i></a> -->
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="small-box bg-gradient-danger">
+                            <div class="inner">
+                                <h3>0</h3>
+                                <p>Chart Reviewes Hours</p>
+                            </div>
+                            <div class="icon">
+                                <i class="ion ion-stats-bars"></i>
+                            </div>
+                            <!-- <a href="/time-track/provider" class="small-box-footer">Provider's Listing <i class="fas fa-arrow-circle-right"></i></a> -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-lg-4">
+                        <div class="small-box bg-gradient-secondary">
+                            <div class="inner">
+                                <h3><?php echo $midlevel+$overage+$chartReviewes;?></h3>
+                                <p>Total Hours</p>
+                            </div>
+                            <div class="icon">
+                                <i class="ion ion-stats-bars"></i>
+                            </div>
+                            <!-- <a href="/time-track/provider" class="small-box-footer">Provider's Listing <i class="fas fa-arrow-circle-right"></i></a> -->
+                        </div>
+                    </div>
+                </div>
+
+
+                 <div class="row mb-4">
+                        <div class="col-lg-12">
+                            <h2>Supervision Breakdown</h2>
+                            <?php 
+                                 $supervisionDataProvider = new ArrayDataProvider([
+                                    'allModels' => TimeEntry::find()->where(['type'=>107, 'status'=>1])
+                                    ->select('provider_id, sum(duration) as sum_hours')
+                                    ->groupBy('provider_id')
+                                    ->asArray()
+                                    ->all(),
+                                    'pagination' => [
+                                        'pageSize' => 10, // Items per page
+                                    ],
+                                    'sort' => [
+                                        'attributes' => ['provider_id', 'sum_hours'], // Allow sorting by these columns
+                                    ],
+                                ]);
+                            ?>
+                            <?php echo GridView::widget([
+                                    'layout' => "{items}\n{pager}",
+                                    'options' => [
+                                        'class' => ['gridview', 'table-responsive'],
+                                    ],
+                                    'tableOptions' => [
+                                        'class' => ['table', 'text-nowrap', 'table-striped', 'table-bordered', 'mb-0'],
+                                    ],
+                                    'id'=>'supervsion-provider-grid',
+                                    'dataProvider' => $supervisionDataProvider,
+                                    
+                                    
+                                    'columns' => [
+                                        ['class' => 'yii\grid\SerialColumn'],
+                                        
+                                        ['attribute'=> 'provider_id', 'label'=>'Provider', 'value'=> function($model) 
+                                            { return Provider::find()->where(['id'=>$model['provider_id']])->one()->title; 
+                                            },
+                                        ], 
+                                        
+                                        ['attribute'=> 'sum_hours', 'label'=>'Supervision Hours',]
+                                    ]
+                            ]);?>    
+
+                        </div>
+                 </div>
+            </div>
+
+
+            <?php endif;?>
     
             <?php echo GridView::widget([
                 'layout' => "{items}\n{pager}",
