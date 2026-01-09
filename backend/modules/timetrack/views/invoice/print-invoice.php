@@ -31,7 +31,7 @@ $this->params['breadcrumbs'][] = $this->title;
             page-break-before: always;
         }
         body{ margin: 0;  -webkit-print-color-adjust: exact;}
-        table { font-size: 14px;page-break-inside:auto; width: 98%; }
+        table { font-size: 14px;page-break-inside:auto; width: 95%; }
         table .no-bottom-border tr:last-child td{border-bottom: none !important;}
          td .no-bottom-border {border-bottom: none !important;}
             tr    { page-break-inside:avoid; page-break-after:auto }
