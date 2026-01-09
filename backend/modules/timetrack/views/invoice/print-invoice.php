@@ -316,13 +316,13 @@ $this->params['breadcrumbs'][] = $this->title;
                 
                     <h4>Contractor Signature: <img src="/img/organization/signature_<?php echo  $model->organization->id;?>.png" width="150px;" style="border-bottom: 2px solid gray ;"></h4>
                     <span style="margin-left: 150px;"> Jagdeep S. Garewal, MD</span>
-                </div>
+                
                 <Address style="margin-top: 15px;"> 
                 Maling Address:<br/>
                 Jagdeep S. Garewal, MD<br/>
                 P.O. Box 21314, Bakersfield, CA 93390
                 </Address>
-                
+                </div>
                 </div>  
                         
             <?php  DetailView::widget([
