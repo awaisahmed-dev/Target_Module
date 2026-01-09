@@ -58,12 +58,16 @@ class InvoiceSearch extends Invoice
 
         if(Yii::$app->request->get('_month') != null){
             $query->andWhere(new \yii\db\Expression('DATE_FORMAT(date, "%m") = :month'), [
-            ':month' => str_pad(Yii::$app->request->get('_month'), 2, '0', STR_PAD_LEFT),
+            ':month' => str_pad(Yii::$app->request->get('_month'), 2, '0', STR_PAD_LEFT)-1,
         ]);
         }
         if(Yii::$app->request->get('_year') != null){
-            $query->andWhere(new \yii\db\Expression('DATE_FORMAT(date, "%Y") = :year'), [
-            ':year' => str_pad(Yii::$app->request->get('_year'), 2, '0', STR_PAD_LEFT),
+            if(Yii::$app->request->get('_month') >1)
+                $query->andWhere(new \yii\db\Expression('DATE_FORMAT(date, "%Y") = :year'), [
+            ':year' => str_pad(Yii::$app->request->get('_year'), 2, '0', STR_PAD_LEFT), ]);
+            else
+                $query->andWhere(new \yii\db\Expression('DATE_FORMAT(date, "%Y") = :year'), [
+            ':year' => str_pad(Yii::$app->request->get('_year'), 2, '0', STR_PAD_LEFT)-1,
         ]);
         }
 
