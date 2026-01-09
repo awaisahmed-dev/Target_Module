@@ -130,7 +130,7 @@ $dataProvider = new ArrayDataProvider([
                   <div class="col-md-1 ">
                   <?php 
                       $selectedYear = Yii::$app->request->post('_year')? Yii::$app->request->post('_year') : date('Y');
-                      $years = range(2022, 2025);
+                      $years = range( date('Y'), 2024);
                   ?>
                   <?php echo Html::dropDownList('_year', $selectedYear ?: '', array_combine($years, $years), [
                       'prompt' => 'Year',  'required' => true,
