@@ -165,7 +165,8 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['attribute'=>'type',
                         'value'=> function($model) {  return $model->type> 0 ? Yii::$app->params['time-entry-types'][$model->type]: ""; }, 
                         'contentOptions' => ['class' => 'client-non-print'],  'headerOptions' => ['class' => 'client-non-print'] ,  'footerOptions' => ['class' => 'client-non-print'],
-                        'visible'=> ( Yii::$app->request->get('TimeEntrySearch')['provider_id'] != null)
+                        'visible'=> ( Yii::$app->request->get('TimeEntrySearch')['provider_id'] != null),
+                        'filter' => Yii::$app->params['time-entry-types']
                     ],    
                     ['attribute'=>'total_fee', 'format'=>'currency', 
                         'contentOptions' => ['class' => 'client-non-print'],  'headerOptions' => ['class' => 'client-non-print'] ,  'footerOptions' => ['class' => 'client-non-print'],
