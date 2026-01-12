@@ -245,8 +245,9 @@ class TimeEntry extends \yii\db\ActiveRecord
                     ->sum('duration');
 
         $npCount = Provider::find()->select('id')->where(['status'=>1 , 'supervisor_id'=>Yii::$app->request->get('TimeEntrySearch')['provider_id']])->count();     
+        $currentNpCount = is_array(self::getNPBreakDown($supervisor_id, $month, $year))?count(self::getNPBreakDown($supervisor_id, $month, $year)):0;
         $supervisor = Provider::find()->where(['id'=>$supervisor_id])->one();
-        $totalDueAmount = ($npCount*$supervisor->np_supervision_fee)+($overage*$supervisor->per_hour_fee)+($chartReviewes*$supervisor->per_hour_fee);       
+        $totalDueAmount = ($currentNpCount*$supervisor->np_supervision_fee)+($overage*$supervisor->per_hour_fee)+($chartReviewes*$supervisor->per_hour_fee);       
 
                     return ['midlevel'=>$midlevel, 'overage'=>$overage, 'chartReviewes'=>$chartReviewes, 'total'=>$midlevel+$overage+$chartReviewes, 'npCount'=>$npCount, 'totalDueAmount'=>$totalDueAmount];
         

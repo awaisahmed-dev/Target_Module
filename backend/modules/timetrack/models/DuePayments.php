@@ -127,6 +127,22 @@ class DuePayments extends \yii\db\ActiveRecord
     {
         return $this->hasMany(TimeEntry::className(), ['is_locked' => 'id']);
     }
+
+    public function getNPBreakDown(){
+
+        return TimeEntry::find()->where(['type'=>107, 'status'=>1])
+                                    ->select('provider_id, sum(duration) as sum_hours')
+                                    ->andFilterWhere(['month(start_time)'=>date('m', strtotime($this->date)), 'year(start_time)'=>date('Y', strtotime($this->date))])
+                                    ->andFilterWhere(['in', 'provider_id',
+                                
+                                Provider::find()->select('id')
+                                ->where(['supervisor_id'=>$this->provider_id
+                                ])])
+                                    ->groupBy('provider_id')
+                                    ->asArray()
+                                    ->all();
+    }
+
     /**
      * Gets query for [[Expense]].
      *
