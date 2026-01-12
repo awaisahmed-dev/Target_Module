@@ -42,6 +42,7 @@ class ProviderController extends Controller
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
+            'providers' => Provider::find()->where(['status' => Provider::STATUS_ACTIVE])->orderBy(['title' => SORT_ASC])->all(),
         ]);
     }
 

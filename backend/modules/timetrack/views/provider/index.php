@@ -17,10 +17,11 @@ $this->params['breadcrumbs'][] = $this->title;
     <div class="card">
         <div class="card-header">
             <?php echo Html::a('Create Provider', ['create'], ['class' => 'btn btn-success']) ?>
+            <?php echo Html::a('Search', '', ['class' => 'btn btn-success float-right', 'data-target'=>"#provider-search", 'data-toggle'=>"collapse"]) ?>
         </div>
 
         <div class="card-body p-0">
-            <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
+            <?php  echo $this->render('_search', ['model' => $searchModel, 'providers' => $providers]); ?>
     
             <?php echo GridView::widget([
                 'layout' => "{items}\n{pager}",

@@ -19,7 +19,7 @@ class ProviderSearch extends Provider
     public function rules()
     {
         return [
-            [['id', 'organization_id', 'status', 'created_by', 'updated_by'], 'integer'],
+            [['id', 'organization_id', 'supervisor_id', 'status', 'created_by', 'updated_by'], 'integer'],
             [[ 'created_at', 'updated_at'], 'filter', 'filter' => 'strtotime', 'skipOnEmpty' => true],
             [['created_at', 'updated_at'], 'default', 'value' => null],
             [['title', 'details'], 'safe'],
@@ -64,6 +64,7 @@ class ProviderSearch extends Provider
         $query->andFilterWhere([
             'id' => $this->id,
             'organization_id' => $this->organization_id,
+            'supervisor_id' => $this->supervisor_id,
             'per_hour_fee' => $this->per_hour_fee,
             'status' => $this->status,
             

@@ -65,17 +65,9 @@ $this->params['breadcrumbs'][] = $this->title;
             <?php  echo $this->render('_search', ['model' => $searchModel]); ?>
 
 
-             <?php if(Yii::$app->request->get('TimeEntrySearch')['type'] == 107):?>
-                <?php 
-                    $midlevel = Timeentry::find()
-                                ->where(['type'=>107, 'status'=>1]) // Met with Provider and status submitted
-                                ->sum('duration');
-                    $overage = Timeentry::find()
-                                ->where(['type'=>110, 'status'=>1]) // Met with Provider and status submitted
-                                ->sum('duration');
-                    $chartReviews = Timeentry::find()
-                                ->where(['type'=>109, 'status'=>1]) // Met with Provider and status submitted
-                                ->sum('duration');
+             <?php if(Yii::$app->request->get('TimeEntrySearch')['type'] == 110): // NP Supervision?>
+                <?php  $supervisor_id = Yii::$app->user->role == "provider"? Yii::$app->user->id: Yii::$app->request->get('TimeEntrySearch')['provider_id'];
+                    extract (TimeEntry::getNPStats($supervisor_id, Yii::$app->request->get('_month'), Yii::$app->request->get('_year')));
                                 ?>
             <div class="card-body p-0">
             <!-- Key Metrics Section -->
@@ -84,6 +76,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 <!-- Summary Widgets: Providers, Clients, Locations -->
                 
                 <div class="row mb-4">
+                    <?php if($midlevel):?>
                     <div class="col-lg-4">
                         <div class="small-box bg-gradient-success">
                             <div class="inner">
@@ -95,7 +88,9 @@ $this->params['breadcrumbs'][] = $this->title;
                             </div>
                             <!-- <a href="/time-track/provider" class="small-box-footer">Provider's Listing <i class="fas fa-arrow-circle-right"></i></a> -->
                         </div>
+                       
                     </div>
+                    <?php endif;?>
                     <div class="col-lg-4">
                         <div class="small-box bg-gradient-info">
                             <div class="inner">
@@ -111,7 +106,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     <div class="col-lg-4">
                         <div class="small-box bg-gradient-danger">
                             <div class="inner">
-                                <h3>0</h3>
+                                <h3><?php echo $chartReviewes?></h3>
                                 <p>Chart Reviewes Hours</p>
                             </div>
                             <div class="icon">
@@ -145,6 +140,10 @@ $this->params['breadcrumbs'][] = $this->title;
                                  $supervisionDataProvider = new ArrayDataProvider([
                                     'allModels' => TimeEntry::find()->where(['type'=>107, 'status'=>1])
                                     ->select('provider_id, sum(duration) as sum_hours')
+                                    ->andFilterWhere(['in', 'provider_id',
+                                
+                                Provider::find()->select('id')->where(['supervisor_id'=>Yii::$app->request->get('TimeEntrySearch')['provider_id']
+                                ])])
                                     ->groupBy('provider_id')
                                     ->asArray()
                                     ->all(),
@@ -165,6 +164,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                         'class' => ['table', 'text-nowrap', 'table-striped', 'table-bordered', 'mb-0'],
                                     ],
                                     'id'=>'supervsion-provider-grid',
+                                    'showFooter' => true,
                                     'dataProvider' => $supervisionDataProvider,
                                     
                                     
@@ -176,7 +176,9 @@ $this->params['breadcrumbs'][] = $this->title;
                                             },
                                         ], 
                                         
-                                        ['attribute'=> 'sum_hours', 'label'=>'Supervision Hours',]
+                                        ['attribute'=> 'sum_hours', 'label'=>'Supervision Hours',
+                                         'footer' => TimeEntry::getTotal($supervisionDataProvider->models, 'sum_hours'),
+                                        ]
                                     ]
                             ]);?>    
 
