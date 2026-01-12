@@ -12,6 +12,7 @@ use webvimark\extensions\GridPageSize\GridPageSize;
 use yii\helpers\Url;
 use yii\widgets\Pjax;
 use kartik\datetime\DateTimePicker;
+use yii\data\ArrayDataProvider;
 
 
 /**
@@ -60,10 +61,12 @@ $this->params['breadcrumbs'][] = $this->title;
         <?php yii\widgets\Pjax::begin([        'id'=>'time-entry-grid-pjax','timeout' => 5000 ]) ?>
 
         <div class="card-body p-0">
-
-            <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
-            
+             
             <?php  echo $this->render('_search', ['model' => $searchModel]); ?>
+            <?php  echo $this->render('_npsupervision', ['model' => $searchModel]); ?>
+
+
+             
     
             <?php echo GridView::widget([
                 'layout' => "{items}\n{pager}",
@@ -162,7 +165,8 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['attribute'=>'type',
                         'value'=> function($model) {  return $model->type> 0 ? Yii::$app->params['time-entry-types'][$model->type]: ""; }, 
                         'contentOptions' => ['class' => 'client-non-print'],  'headerOptions' => ['class' => 'client-non-print'] ,  'footerOptions' => ['class' => 'client-non-print'],
-                        'visible'=> ( Yii::$app->request->get('TimeEntrySearch')['provider_id'] != null)
+                        'visible'=> ( Yii::$app->request->get('TimeEntrySearch')['provider_id'] != null),
+                        'filter' => Yii::$app->params['time-entry-types']
                     ],    
                     ['attribute'=>'total_fee', 'format'=>'currency', 
                         'contentOptions' => ['class' => 'client-non-print'],  'headerOptions' => ['class' => 'client-non-print'] ,  'footerOptions' => ['class' => 'client-non-print'],

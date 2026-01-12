@@ -224,6 +224,30 @@ class TimeEntry extends \yii\db\ActiveRecord
         return $total;
     }
 
+    public static function getNPStats($supervisor_id, $month, $year)
+    {
+        $midlevel = Timeentry::find()
+                    ->where(['type'=>107, 'status'=>1]) // Met with Provider and status submitted
+                    ->andFilterWhere(['month(start_time)'=>$month, 'year(start_time)'=>$year])
+                    ->andFilterWhere(['in', 'provider_id', Provider::find()->select('id')->where(['supervisor_id'=>$supervisor_id]) ])
+                    ->sum('duration');
+        $overage = Timeentry::find()
+                    ->where(['type'=>110, 'status'=>1]) // NP Supervision with Provider and status submitted
+                    ->andFilterWhere(['month(start_time)'=>$month, 'year(start_time)'=>$year])
+                    ->andFilterWhere(['provider_id'=>$supervisor_id])
+                    ->sum('duration');
+        $chartReviewes = Timeentry::find()
+                    ->where(['type'=>109, 'status'=>1]) // Chart with Provider and status submitted
+                    ->andFilterWhere(['month(start_time)'=>$month, 'year(start_time)'=>$year])
+                    ->andFilterWhere(['provider_id'=>$supervisor_id])
+                    // ->andFilterWhere(['provider_id'=>
+                    // Yii::$app->user->role == "provider"? Yii::$app->user->id: Yii::$app->request->get('TimeEntrySearch')['provider_id']])
+                    ->sum('duration');
+
+                    return ['midlevel'=>$midlevel, 'overage'=>$overage, 'chartReviewes'=>$chartReviewes, 'total'=>$midlevel+$overage+$chartReviews];
+        
+    }
+
     public function validateOverlap($attribute, $params)
     {
     // Skip validation if the model is new and has no ID yet
