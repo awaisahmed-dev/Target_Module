@@ -7,8 +7,10 @@ use yii\data\ArrayDataProvider;
 use backend\modules\timetrack\models\Provider;
 ?>
 
-<?php if(Yii::$app->request->get('TimeEntrySearch')['type'] == 110): // NP Supervision?>
-                <?php  $supervisor_id = Yii::$app->user->role == "provider"? Yii::$app->user->id: Yii::$app->request->get('TimeEntrySearch')['provider_id'];
+<?php 
+        $supervisor_id = Yii::$app->user->role == "provider"? Yii::$app->user->id: Yii::$app->request->get('TimeEntrySearch')['provider_id'];
+        if(Yii::$app->request->get('TimeEntrySearch')['type'] == 110): // NP Supervision?>
+                <?php  
                     extract (TimeEntry::getNPStats($supervisor_id, Yii::$app->request->get('_month'), Yii::$app->request->get('_year')));
                                 ?>
             <div class="card-body p-0">
@@ -72,6 +74,22 @@ use backend\modules\timetrack\models\Provider;
                             <!-- <a href="/time-track/provider" class="small-box-footer">Provider's Listing <i class="fas fa-arrow-circle-right"></i></a> -->
                         </div>
                     </div>
+                <?php 
+                // Add check for dollar amount permission
+                if(Yii::$app->user->can('viewDollarAmount')):?>
+                    <div class="col-lg-4">
+                        <div class="small-box bg-gradient-secondary">
+                            <div class="inner">
+                                <h3>$<?php echo $totalDueAmount;?></h3>
+                                <p>Total Due Amount</p>
+                            </div>
+                            <div class="icon">
+                                <i class="ion ion-stats-bars"></i>
+                            </div>
+                            <!-- <a href="/time-track/provider" class="small-box-footer">Provider's Listing <i class="fas fa-arrow-circle-right"></i></a> -->
+                        </div>
+                    </div>
+                <?php endif;?>    
                 </div>
 
 
@@ -80,15 +98,7 @@ use backend\modules\timetrack\models\Provider;
                             <h2>Supervision Breakdown</h2>
                             <?php 
                                  $supervisionDataProvider = new ArrayDataProvider([
-                                    'allModels' => TimeEntry::find()->where(['type'=>107, 'status'=>1])
-                                    ->select('provider_id, sum(duration) as sum_hours')
-                                    ->andFilterWhere(['in', 'provider_id',
-                                
-                                Provider::find()->select('id')->where(['supervisor_id'=>Yii::$app->request->get('TimeEntrySearch')['provider_id']
-                                ])])
-                                    ->groupBy('provider_id')
-                                    ->asArray()
-                                    ->all(),
+                                    'allModels' => TimeEntry::getNPBreakDown($supervisor_id, Yii::$app->request->get('_month'), Yii::$app->request->get('_year')),
                                     'pagination' => [
                                         'pageSize' => 10, // Items per page
                                     ],
