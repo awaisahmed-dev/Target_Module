@@ -244,8 +244,27 @@ class TimeEntry extends \yii\db\ActiveRecord
                     // Yii::$app->user->role == "provider"? Yii::$app->user->id: Yii::$app->request->get('TimeEntrySearch')['provider_id']])
                     ->sum('duration');
 
-                    return ['midlevel'=>$midlevel, 'overage'=>$overage, 'chartReviewes'=>$chartReviewes, 'total'=>$midlevel+$overage+$chartReviews];
+        $npCount = Provider::find()->select('id')->where(['status'=>1 , 'supervisor_id'=>Yii::$app->request->get('TimeEntrySearch')['provider_id']])->count();     
+        $currentNpCount = is_array(self::getNPBreakDown($supervisor_id, $month, $year))?count(self::getNPBreakDown($supervisor_id, $month, $year)):0;
+        $supervisor = Provider::find()->where(['id'=>$supervisor_id])->one();
+        $totalDueAmount = ($currentNpCount*$supervisor->np_supervision_fee)+($overage*$supervisor->per_hour_fee)+($chartReviewes*$supervisor->per_hour_fee);       
+
+                    return ['midlevel'=>$midlevel, 'overage'=>$overage, 'chartReviewes'=>$chartReviewes, 'total'=>$midlevel+$overage+$chartReviewes, 'npCount'=>$npCount, 'totalDueAmount'=>$totalDueAmount];
         
+    }
+
+    public static function getNPBreakDown($supervisor_id, $month, $year){
+        return TimeEntry::find()->where(['type'=>107, 'status'=>1])
+                                    ->select('provider_id, sum(duration) as sum_hours')
+                                    ->andFilterWhere(['month(start_time)'=>$month, 'year(start_time)'=>$year])
+                                    ->andFilterWhere(['in', 'provider_id',
+                                
+                                Provider::find()->select('id')
+                                ->where(['supervisor_id'=>$supervisor_id
+                                ])])
+                                    ->groupBy('provider_id')
+                                    ->asArray()
+                                    ->all();
     }
 
     public function validateOverlap($attribute, $params)

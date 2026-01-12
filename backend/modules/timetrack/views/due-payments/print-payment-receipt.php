@@ -3,6 +3,7 @@
 use yii\helpers\Html;
 use yii\widgets\DetailView;
 use backend\modules\expense\models\Expense;
+use backend\modules\timetrack\models\Provider;
 
 /**
  * @var yii\web\View $this
@@ -207,6 +208,34 @@ $this->params['breadcrumbs'][] = $this->title;
 
                 <!-- Expenses/Reimbursements End	-->
                 
+                <!-- NP Supervision Start	-->
+                <?php 
+                if($model->getNPBreakDown()):?>
+                <table class="voucher">
+                        <tr>
+                            <td>Provider</td>
+                            <td>Hours</td>
+                            <td>Amount</td>
+                            
+                            
+                        </tr>
+                <?php foreach($model->getNPBreakDown() as $provider):
+                    $providerObj = Provider::find()->where(['id'=>$provider['provider_id']])->one()
+                    ?>
+                        <tr>
+                            <td><?php echo $providerObj->title;?></td>
+                            <td><?php echo $provider['sum_hours']?></td>
+                            <td>$<?php echo $model->provider->np_supervision_fee?></td>
+                            
+                            
+                        </tr>
+                
+                <?php endforeach?>
+                </table>        
+               <!-- Dispaly NP Supervision Stats and total here	-->     
+                <?php endif?>    
+                <!-- NP Supervision END	-->
+
                 <div class="row float-right" style="text-align: right;padding: 25px;">
                     <h2> Grand Total: <?php echo Yii::$app->formatter->asCurrency($model->total_amount);?></h2>        
                 </div>     
