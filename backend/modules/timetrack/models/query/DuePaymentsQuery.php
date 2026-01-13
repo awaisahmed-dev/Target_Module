@@ -41,7 +41,7 @@ class DuePaymentsQuery extends \yii\db\ActiveQuery
             if(isset(\Yii::$app->user->isSuperadmin) and \Yii::$app->user->isSuperadmin)
                 return parent::prepare($builder);
 			else 
-               $this->andWhere(['organization_id' => \Yii::$app->user->identity->organization_id]);
+               $this->andWhere(['due_payments.organization_id' => \Yii::$app->user->identity->organization_id]);
 
             if(\Yii::$app->user->role == 'provider')
                $this->andWhere(['provider_id' => \Yii::$app->user->provider->id]);   
