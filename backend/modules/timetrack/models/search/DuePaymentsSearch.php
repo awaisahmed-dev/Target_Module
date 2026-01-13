@@ -13,6 +13,7 @@ use common\models\User;
  */
 class DuePaymentsSearch extends DuePayments
 {
+    public $provider_title;
     /**
      * @inheritdoc
      */
@@ -22,7 +23,7 @@ class DuePaymentsSearch extends DuePayments
             [['id', 'organization_id', 'provider_id', 'payment_status', 'status', 'created_by', 'updated_by', 'contract_id'], 'integer'],
             [[ 'created_at', 'updated_at'], 'filter', 'filter' => 'strtotime', 'skipOnEmpty' => true],
             [['created_at', 'updated_at'], 'default', 'value' => null],
-            [['title', 'details', 'date'], 'safe'],
+            [['title', 'details', 'date', 'provider_title'], 'safe'],
             [['total_amount'], 'number'],
         ];
     }
@@ -51,10 +52,17 @@ class DuePaymentsSearch extends DuePayments
     {
         $query = DuePayments::find();
 
+        $query->joinWith(['provider']); 
+
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'sort'=>['defaultOrder'=>['id'=>SORT_DESC,],]
         ]);
+
+         $dataProvider->sort->attributes['provider_title'] = [
+            'asc' => ['provider.title' => SORT_ASC],  // 'provider' is the actual table name
+            'desc' => ['provider.title' => SORT_DESC],
+        ];
 
          if(Yii::$app->request->get('_month') != null){
             $query->andWhere(new \yii\db\Expression('DATE_FORMAT(date, "%m") = :month'), [
@@ -84,7 +92,7 @@ class DuePaymentsSearch extends DuePayments
 
         $query->andFilterWhere([
             'id' => $this->id,
-            'organization_id' => $this->organization_id,
+            'due_payments.organization_id' => $this->organization_id,
             'provider_id' => $this->provider_id,
             'date' => $this->date,
             'total_amount' => $this->total_amount,
@@ -95,6 +103,7 @@ class DuePaymentsSearch extends DuePayments
         ]);
 
         $query->andFilterWhere(['like', 'title', $this->title])
+            ->andFilterWhere(['like', 'provider.title', $this->provider_title])
             ->andFilterWhere(['like', 'details', $this->details])
             ->andFilterWhere(['created_by' => $this->created_by])
             ->andFilterWhere(['updated_by' => $this->updated_by]);

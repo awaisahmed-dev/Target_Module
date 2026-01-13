@@ -42,7 +42,14 @@ $this->params['breadcrumbs'][] = $this->title;
 
                     'id',
                     // 'organization_id',
-                    ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }, 'filter' => ArrayHelper::map(Provider::find()->active()->all(), 'id', 'title'), 'visible'=> Yii::$app->user->role != "provider"],
+                    // ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }, 'filter' => ArrayHelper::map(Provider::find()->active()->all(), 'id', 'title'), 'visible'=> Yii::$app->user->role != "provider"],
+                    [
+                    'attribute' => 'provider_title', // Must match the Search model property
+                    'value' => 'provider.title', // Path to the actual data
+                    'label' => 'Provider',
+                    'filter' => ArrayHelper::map(Provider::find()->active()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'),
+                    'visible'=> Yii::$app->user->role != "provider"
+                    ],
                     // ['attribute' => 'contract_id', 'value' => function($model) { return $model->contract->title; }, 'filter' => ArrayHelper::map(Contract::find()->getContractsList()->all(), 'id', 'title'),],
                     'total_amount:currency',
                     'title',
