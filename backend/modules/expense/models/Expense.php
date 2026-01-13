@@ -193,6 +193,7 @@ class Expense extends \yii\db\ActiveRecord
     }
 
     public function sendEmailNotification() {
+         $keyStorage = Yii::$app->keyStorage;
         try {         
             // Trigger email when status changes to SUBMITTED (2)
             if ($this->status == self::STATUS_SUBMITTED) { 
@@ -202,16 +203,11 @@ class Expense extends \yii\db\ActiveRecord
                     $providerName = $this->expenseReportUser->userProfile->full_name ?: $this->expenseReportUser->username;
                 }
                 
-                // Email to approvers: Cortney and Brandi
-                $to = [
-                    'brandi.t@pmpitelemed.com' => 'Brandi',
-                    'cortneys@pmpitelemed.com' => 'Cortney'
-                ];
-                
+                // Email to approvers: 
                 Yii::$app->commandBus->handle(new SendEmailCommand([
                     'subject' => Yii::t('frontend', $providerName . ' has submitted a new expense for your review'),
                     'view' => 'expense-submitted',
-                    'to' => $to,
+                    'to' => json_decode($keyStorage->get('timetrack.'.\Yii::$app->user->identity->organization_id.'.expense_approver.notificartion_to')) ,
                     'from' => [Yii::$app->params['robotEmail'] => 'PMPI Time Track'],
                     'params' => [
                         'expense' => $this,
