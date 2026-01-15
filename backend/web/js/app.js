@@ -1231,3 +1231,71 @@ function nthDate(date = new Date()) {
   nth += ["st", "nd", "rd"][((nth + 90) % 100 - 10) % 10 - 1] || "th";
   return `${nth} ${dayname}`;
 }
+
+const STORAGE_KEY = 'recentSearches';
+const MAX_ITEMS = 10;
+
+const month    = document.getElementById('_month');
+const year     = document.getElementById('_year');
+const provider = document.getElementById('provider');
+const client   = document.getElementById('client');
+
+function getText(select) {
+    if (!select || !select.selectedOptions.length) return '';
+    return select.selectedOptions[0].text;
+}
+
+function saveSearch() {
+    let searches = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+    searches.unshift({
+        month: month.value,
+        year: year.value,
+
+        provider_id: provider?.value || '',
+        provider_name: getText(provider),
+
+        client_id: client?.value || '',
+        client_name: getText(client)
+    });
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(searches.slice(0, MAX_ITEMS)));
+}
+
+
+/* Load searches */
+function loadRecentSearches() {
+    const box = document.getElementById('recentSearches');
+    if (!box) return;
+
+    const searches = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+    if (!searches.length) {
+        box.innerHTML = '<span class="dropdown-item text-muted">No recent searches</span>';
+        return;
+    }
+
+    box.innerHTML = searches.map((s, i) => `
+        <a href="#" class="dropdown-item" onclick='applySearch(${JSON.stringify(s)})'>
+            ${i + 1}. ${s.month}/${s.year}
+ - ${s.provider_name || 'All Providers'}
+ - ${s.client_name || 'All Clients'}
+        </a>
+    `).join('');
+}
+
+/* Apply search */
+function applySearch(s) {
+    if (month) month.value = s.month;
+    if (year) year.value = s.year;
+    if (provider) provider.value = s.provider_id;
+    if (client) client.value = s.client_id;
+
+    document.querySelector('form').submit();
+}
+
+/* Hook into filter submit */
+document.querySelector('form').addEventListener('submit', saveSearch);
+
+document.addEventListener('DOMContentLoaded', loadRecentSearches);
+

@@ -29,12 +29,12 @@ use backend\modules\timetrack\models\Client;
             <div class="col-md-6">        
             <?php echo  Html::label("Month"); ?>
             <?php echo Html::dropDownList('_month', Yii::$app->request->get('_month')? Yii::$app->request->get('_month'):date('m'), Yii::$app->params['_months'],
-                            ['prompt' => 'Select Months', 'class' => 'form-control']) ?>                
+                            ['prompt' => 'Select Months', 'class' => 'form-control', 'id' => '_month']) ?>                
             </div>
             <div class="col-md-6">
             <?php echo Html::label("Year"); ?>
             <?php echo Html::dropDownList('_year', Yii::$app->request->get('_year')?Yii::$app->request->get('_year'):date('Y') , Yii::$app->params['_years'],
-                            ['prompt' => 'Select Year', 'class' => 'form-control']) ?>                
+                            ['prompt' => 'Select Year', 'class' => 'form-control', 'id' => '_year']) ?>                
             </div>
         </div>
         <?php if(Yii::$app->user->role != "client" and Yii::$app->user->role != "provider"):?>
@@ -42,13 +42,13 @@ use backend\modules\timetrack\models\Client;
             <div class="col-md-6">        
             <?php echo $form->field($model, 'provider_id')
                 ->dropdownList(ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->active()->all(), 'id', 'title'),
-                    ['prompt' => 'Select Provider'])?>
+                    ['prompt' => 'Select Provider', 'id' => 'provider'])?>
                         
             </div>
             <div class="col-md-6">
             <?php echo $form->field($model, 'client_id')
                 ->dropdownList(ArrayHelper::map(Client::find()->orderBy(['title' => SORT_ASC])->all(), 'id', 'title'),
-                    ['prompt' => 'Select Client'])?>               
+                    ['prompt' => 'Select Client', 'id' => 'client'])?>               
             </div>
         </div>
         <?php endif; ?>
@@ -82,6 +82,15 @@ use backend\modules\timetrack\models\Client;
     <div class="card-footer form-group">
         <?php echo Html::submitButton('Filter', ['class' => 'btn btn-primary']) ?>
         <?php echo Html::resetButton('Reset', ['class' => 'btn btn-secondary']) ?>
+        <div class="dropdown float-left ml-1">
+                <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
+                <i class="fa fa-clock"></i> Recent Searches 
+                </button>
+                <div class="dropdown-menu" id="recentSearches">
+                    <a href="null"class="dropdown-item grid-print" data= '<?php echo GuzzleHttp\json_encode(array('grid_name'=>'time-entry-grid', 'hide_col' => '100', 'printType'=>'all', 
+                    'sub_title'=>'Time Entries List','logo_image' => Yii::$app->user->organization->id, 'main_title' => Yii::$app->user->organization->title)) ?>' >All</a>
+                </div>
+            </div>
     </div>
 
     <?php ActiveForm::end(); ?>
