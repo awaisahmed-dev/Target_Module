@@ -147,8 +147,8 @@ $this->params['breadcrumbs'][] = $this->title;
                         <td style="text-align: center;"><?php echo Yii::$app->formatter->asDecimal($ascheduleTotal);?> </td>
                         <td> </td>
                         <td style="text-align: center;"><?php echo Yii::$app->formatter->asDecimal($abilledTotal);?> </td>
-                        <td><?php echo Yii::$app->formatter->asDecimal($apatientTotal);?> </td>
                         <td><?php echo Yii::$app->formatter->asDecimal($ainitail);?> </td>
+                        <td><?php echo Yii::$app->formatter->asDecimal($apatientTotal);?> </td>
                         <td> </td>
                         <td><?php echo Yii::$app->formatter->asCurrency($addonTotal);?> </td>
                         <td colspan="6" class="no-bottom-border float-right"><strong><?php echo Yii::$app->formatter->asCurrency($model->getTimeEntries()->andWhere('duration > 0' )->orderBy('start_time')->sum('total_fee')); Yii::$app->formatter->asCurrency($model->total_amount);?></strong></td>
