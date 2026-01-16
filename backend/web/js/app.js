@@ -1217,6 +1217,10 @@ const clientCtx = document.getElementById('clientBreakdownChart')?.getContext('2
                 } 
         })
 
+     if(new URLSearchParams(window.location.search).get('rs') == '1') 
+        $('.recent_searches .provider-'+new URLSearchParams(window.location.search).get('TimeEntrySearch[provider_id]')+':first').trigger('click');    
+        // $('.recent_searches .dropdown-item :first').trigger('click');    
+
     }); // end reday
 
     function ordinal(n) {
@@ -1276,7 +1280,7 @@ function loadRecentSearches() {
     }
 
     box.innerHTML = searches.map((s, i) => `
-        <a href="#" class="dropdown-item" onclick='applySearch(${JSON.stringify(s)})'>
+        <a href="#" class="dropdown-item provider-${s.provider_id}" onclick='applySearch(${JSON.stringify(s)})'>
             ${i + 1}. ${s.month}/${s.year}
  - ${s.provider_name || 'All Providers'}
  - ${s.client_name || 'All Clients'}
@@ -1298,4 +1302,5 @@ function applySearch(s) {
 document.querySelector('form').addEventListener('submit', saveSearch);
 
 document.addEventListener('DOMContentLoaded', loadRecentSearches);
+
 

@@ -82,7 +82,7 @@ use backend\modules\timetrack\models\Client;
     <div class="card-footer form-group">
         <?php echo Html::submitButton('Filter', ['class' => 'btn btn-primary']) ?>
         <?php echo Html::resetButton('Reset', ['class' => 'btn btn-secondary']) ?>
-        <div class="dropdown float-left ml-1">
+        <div class="recent_searches dropdown float-left ml-1 mr-2">
                 <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown">
                 <i class="fa fa-clock"></i> Recent Searches 
                 </button>
