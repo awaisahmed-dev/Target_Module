@@ -1281,7 +1281,7 @@ function loadRecentSearches() {
 
     box.innerHTML = searches.map((s, i) => `
         <a href="#" class="dropdown-item provider-${s.provider_id}" onclick='applySearch(${JSON.stringify(s)})'>
-            ${i + 1}. ${s.month}/${s.year}
+            ${i + 1}. ${s.month}-${s.year}
  - ${s.provider_name || 'All Providers'}
  - ${s.client_name || 'All Clients'}
         </a>
