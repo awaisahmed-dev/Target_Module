@@ -91,9 +91,9 @@ class DuePaymentsSearch extends DuePayments
         }
 
         $query->andFilterWhere([
-            'id' => $this->id,
+            'due_payments.id' => $this->id,
             'due_payments.organization_id' => $this->organization_id,
-            'provider_id' => $this->provider_id,
+            'provider_id' => $this->provider_title,
             'date' => $this->date,
             'total_amount' => $this->total_amount,
             'payment_status' => $this->payment_status,
@@ -103,7 +103,7 @@ class DuePaymentsSearch extends DuePayments
         ]);
 
         $query->andFilterWhere(['like', 'title', $this->title])
-            ->andFilterWhere(['like', 'provider.title', $this->provider_title])
+            // ->andFilterWhere(['like', 'provider.title', $this->provider_title]) // commented as provider searchnot working
             ->andFilterWhere(['like', 'details', $this->details])
             ->andFilterWhere(['created_by' => $this->created_by])
             ->andFilterWhere(['updated_by' => $this->updated_by]);
