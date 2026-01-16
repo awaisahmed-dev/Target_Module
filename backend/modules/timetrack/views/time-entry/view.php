@@ -20,7 +20,7 @@ $this->params['breadcrumbs'][] = $this->title;
         <?php if (Yii::$app->user->role != "client"): ?>
             <?php echo Html::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
             <?php endif; ?>
-            <?php echo GhostHtml::a('Go to Start', ['index', '', 'TimeEntrySearch[provider_id]' => $model->provider_id], ['class' => 'btn btn-primary']) ?>
+            <?php echo GhostHtml::a('Go to Start', ['index', 'rs' => 1, 'TimeEntrySearch[provider_id]' => $model->provider_id], ['class' => 'btn btn-primary']) ?>
         </div>
         <div class="card-body">
             <?php //echo Yii::$app->timeZone; ?>
