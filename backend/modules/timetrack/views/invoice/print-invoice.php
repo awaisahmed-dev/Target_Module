@@ -139,15 +139,30 @@ $this->params['breadcrumbs'][] = $this->title;
                             
                         </tr>
                             
-                    <?php foreach($model->client->getLocations()->where(['status' => 1])->all() as $si=> $site):?>                        
+                    <?php 
+                        $clientTotal = 0; $billedHoursTotal =0;
+                        foreach($model->client->getLocations()->where(['status' => 1])->all() as $si=> $site):
+                            $siteTotal = $model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->sum('addon_sum+rate');
+                            $clientTotal += $siteTotal;
+                            $billedHours = $model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->sum('duration');
+                            $billedHoursTotal += $billedHours;
+                        ?>                        
                         <tr>
                             <td><?php echo $si+1;?></td>
                             <td><?php echo $site->name;?></td>
-                            <td style="text-align: center;"><?php echo $model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->sum('duration');?></td>
-                            <td><?php echo Yii::$app->formatter->asCurrency($model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->sum('addon_sum+rate'));?>  </td>
+                            <td style="text-align: center;"><?php echo $billedHours;?></td>
+                            <td><?php echo Yii::$app->formatter->asCurrency($siteTotal);?>  </td>
                         </tr>    
                             
                     <?php endforeach;?> 
+
+                       <tr>
+                            <td>&nbsp;</td>
+                            <td>Grand Total</td>
+                            <td style="text-align: center;"><?php echo $billedHoursTotal;?></td>
+                            <td><?php echo Yii::$app->formatter->asCurrency($clientTotal);?>  </td>
+                            
+                        </tr>     
                     </table>
 
                     <!-- If invoice template is simple -->
@@ -197,7 +212,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     <?php else:?> <!-- Site based template -->   
 
                         <?php foreach($model->client->locations as $site):?>
-                        <p>Site: <?php echo $site->name;?> </p>
+                        <p><h4>Site: <?php echo $site->name;?> </h4></p>
                         <u>Providers List (<?php echo $model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->andWhere('duration > 0 and rate is not null' )->select('provider_id')->distinct()->count();?>):</u> 
                         <?php $providers = $model->getTimeEntries()->andWhere('duration > 0' )->select('provider_id')->distinct()->all(); ?>
                         
