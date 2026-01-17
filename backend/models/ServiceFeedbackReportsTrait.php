@@ -162,6 +162,8 @@ trait ServiceFeedbackReportsTrait{
              $lastMonthlReport[$key]['current_hours'] = $value['hours'];
              if(Yii::$app->request->post('selectedLocation') ){
                 $lastMonthlReport[$key]['productivity'] = $this->setProductivity($value);
+             }else if(Yii::$app->request->post('selectedClient') ){
+                $lastMonthlReport[$key]['productivity'] = $this->setProductivity($value);
             }else{ //print $_month?? $lastMonthlReport[$key]['selected_month']."here";die;
                 $productivity = 0; $weightedHours = 0; $unProductivity = 0; $providerNoShowPercentage = 0;
                 $providerMonthlyReport = $this->getProviderMonthlyReport($_year?? $lastMonthlReport[$key]['selected_year'], $_month?? $lastMonthlReport[$key]['selected_month'], $groupBy = 'provider_id, location_id', null, $value['provider_id']);
@@ -197,6 +199,7 @@ trait ServiceFeedbackReportsTrait{
     function setProductivity($lastMonthlReport){
         $lastMonthlReport['provider_id']*100;
         $clientEval = Location::find()->where(['id' => $lastMonthlReport['location_id']? $lastMonthlReport['location_id']:Yii::$app->request->post('selectedLocation')])->one()->client->clientEvaluation;
+        
         if(Yii::$app->request->post('selectedClient')) $clientEval = ClientEvaluation::find()->where(['client_id' => Yii::$app->request->post('selectedClient')])->one();
         if(!$clientEval) return []; 
         $maxNewMonthly = round(($lastMonthlReport['hours']/$clientEval->hours_standard)*$clientEval->max_evals);
