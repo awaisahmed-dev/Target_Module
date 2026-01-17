@@ -105,6 +105,11 @@ class ClientEvaluation extends \yii\db\ActiveRecord
         return $this->hasOne(Organization::className(), ['id' => 'organization_id']);
     }
 
+    public function getMaxFollwUpExpected() {
+        $maxFollwUpExpected = ($this->max_folllow_up+$this->max_evals)/$this->hours_standard;
+        return $maxFollwUpExpected;
+    }
+
     /**
      * {@inheritdoc}
      * @return \backend\modules\timetrack\models\query\ClientEvaluationQuery the active query used by this AR class.

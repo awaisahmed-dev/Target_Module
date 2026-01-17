@@ -106,7 +106,11 @@ $this->params['breadcrumbs'][] = $this->title;
                         'label' => 'Total Pts Seen',
                         'value' => function($model) { return $model->new_patients + $model->follow_up; },
                     ],
-                    'unutilized_time',
+                    // 'unutilized_time',
+                    ['label' => 'Untilized Units', 
+                    'value'=> function($model) { return round($model->duration * ($model->location->client->clientEvaluation?$model->location->client->clientEvaluation->getMaxFollwUpExpected(): 0))-($model->new_patients + $model->follow_up);
+                        // Max Expected Pts -Total Pts Seen
+                    }, ],
                     [
                         'attribute' => 'status',
                         'filter' => [
