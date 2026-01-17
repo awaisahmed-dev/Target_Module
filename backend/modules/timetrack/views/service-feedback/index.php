@@ -108,9 +108,9 @@ $this->params['breadcrumbs'][] = $this->title;
                     ],
                     // 'unutilized_time',
                     ['label' => 'Untilized Units', 
-                    'value'=> function($model) { return round($model->duration * ($model->location->client->clientEvaluation?$model->location->client->clientEvaluation->getMaxFollwUpExpected(): 0))-($model->new_patients + $model->follow_up);
+                    'value'=> function($model) { return $model->getUnutilizedUnits(); },
                         // Max Expected Pts -Total Pts Seen
-                    }, ],
+                     ],
                     [
                         'attribute' => 'status',
                         'filter' => [

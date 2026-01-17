@@ -119,9 +119,9 @@ $this->params['breadcrumbs'][] = $this->title;
                     <div class="col-md-1">
                         <b> Cancelled Pts. </b>
                     </div>
-                    <div class="col-md-1">
+                    <!-- <div class="col-md-1">
                         <b> Un Utilized Units. </b>
-                    </div>
+                    </div> -->
                     
                 </div>   
                 <?php 
@@ -173,7 +173,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <div class="col-md-1"> <?php echo $existigFeedback['no_show_new']?></div>
                                 <div class="col-md-1"> <?php echo $existigFeedback['no_show']?></div>
                                 <div class="col-md-1"> <?php echo $existigFeedback['canceled_patients']?></div>
-                                <div class="col-md-1"> <?php echo $existigFeedback['unutilized_time']?></div>
+                                <!-- <div class="col-md-1"> <?php echo $existigFeedback['unutilized_time']?></div> -->
                                 
                             
                     </div>
@@ -226,7 +226,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]no_show_new")->textInput(['maxlength' => true, 'placeholder' => 'No Show New'])->label(false)?></div>
                         <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]no_show")->textInput(['maxlength' => true, 'placeholder' => 'No Show'])->label(false)?></div>
                         <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]canceled_patients")->textInput(['maxlength' => true, 'placeholder' => 'Canceled'])->label(false)?></div>
-                        <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]unutilized_time")->textInput(['maxlength' => true, 'placeholder' => 'Unutilized'])->label(false)?></div>
+                        <!-- <div class="col-md-1"> <?php echo  $form->field($modelsFeedcacks[$key], "[{$key}]unutilized_time")->textInput(['maxlength' => true, 'placeholder' => 'Unutilized'])->label(false)?></div> -->
                          
                             
                     </div>

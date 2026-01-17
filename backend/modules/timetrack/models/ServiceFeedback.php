@@ -184,6 +184,11 @@ class ServiceFeedback extends \yii\db\ActiveRecord
         return round($weighted);
     }
 
+    public function getUnutilizedUnits(){
+        return round($this->duration * ($this->location->client->clientEvaluation?$this->location->client->clientEvaluation->getMaxFollwUpExpected(): 0))-($this->new_patients + $this->follow_up);
+         // Max Expected Pts -Total Pts Seen
+    }
+
     /**
      * {@inheritdoc}
      * @return \backend\modules\timetrack\models\query\ServiceFeedbackQuery the active query used by this AR class.
