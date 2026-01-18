@@ -167,7 +167,7 @@ trait ServiceFeedbackReportsTrait{
             }else{ //print $_month?? $lastMonthlReport[$key]['selected_month']."here";die;
                 $productivity = 0; $weightedHours = 0; $unProductivity = 0; $providerNoShowPercentage = 0; $providerMonthlyReport = [];
                 if($groupBy == 'provider_id')   $providerMonthlyReport = $this->getProviderMonthlyReport($_year?? $lastMonthlReport[$key]['selected_year'], $_month?? $lastMonthlReport[$key]['selected_month'], $groupBy = 'provider_id, location_id', null, $value['provider_id']);
-                if($groupBy == 'clinic_id')     $providerMonthlyReport = $this->getClinicsMonthlyReport('clinic_id',  $_month?? $lastMonthlReport[$key]['selected_month'], $_year?? $lastMonthlReport[$key]['selected_year'],'',$value['client_id']); print "clientid b4 productivity:".$value['client_id']; 
+                if($groupBy == 'clinic_id')     $providerMonthlyReport = $this->getClinicsMonthlyReport('clinic_id',  $_month?? $lastMonthlReport[$key]['selected_month'], $_year?? $lastMonthlReport[$key]['selected_year'],'',$value['client_id']); 
                 
                 foreach($providerMonthlyReport as $pKey => $pMonthly){
                     // print_r($pMonthly);die;
