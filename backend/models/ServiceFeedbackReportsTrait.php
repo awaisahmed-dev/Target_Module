@@ -168,6 +168,11 @@ trait ServiceFeedbackReportsTrait{
                 $productivity = 0; $weightedHours = 0; $unProductivity = 0; $providerNoShowPercentage = 0; $providerMonthlyReport = [];
                 if($groupBy == 'provider_id')   $providerMonthlyReport = $this->getProviderMonthlyReport($_year?? $lastMonthlReport[$key]['selected_year'], $_month?? $lastMonthlReport[$key]['selected_month'], $groupBy = 'provider_id, location_id', null, $value['provider_id']);
                 if($groupBy == 'clinic_id')     $providerMonthlyReport = $this->getClinicsMonthlyReport('clinic_id',  $_month?? $lastMonthlReport[$key]['selected_month'], $_year?? $lastMonthlReport[$key]['selected_year'],'',$value['client_id']); 
+
+                    $productivityData = $this->setProductivity($value);
+                    $lastMonthlReport[$key]['productivity']['productivityPercentage'] = round($productivityData['productivityPercentage']);
+                    $lastMonthlReport[$key]['productivity']['unProductivityPercentage'] = round($productivityData['unProductivityPercentage']);
+                    $lastMonthlReport[$key]['productivity']['providerNoShowPercentage'] = round($productivityData['providerNoShowPercentage']);
                 
                 foreach($providerMonthlyReport as $pKey => $pMonthly){
                     // print_r($pMonthly);die;
@@ -204,6 +209,7 @@ trait ServiceFeedbackReportsTrait{
         
         if(Yii::$app->request->post('selectedClient') or $lastMonthlReport['client_id'])
              $clientEval = ClientEvaluation::find()->where(['client_id' =>$lastMonthlReport['client_id']?  $lastMonthlReport['client_id']: Yii::$app->request->post('selectedClient')])->one();
+        
         if(!$clientEval) return []; 
         $maxNewMonthly = round(($lastMonthlReport['hours']/$clientEval->hours_standard)*$clientEval->max_evals);
         $maxNewFollowup = round(($lastMonthlReport['hours']/$clientEval->hours_standard)*$clientEval->max_folllow_up);

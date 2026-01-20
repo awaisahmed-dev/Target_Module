@@ -73,7 +73,7 @@ $dataProvider = new ArrayDataProvider([
                       <!-- <a class="btn btn-success" href="/dashboard/progress-feedback-reports?reportBy=provider_id">Provider</a>
                       <a class="btn btn-success" href="/dashboard/progress-feedback-reports?reportBy=location_id">Location</a> -->
                   </div>
-                  <div class="col-md-2">
+                  <div class="col-md-3">
                           <?php 
                           echo Select2::widget([
                           'name' => 'selectedProvider',
@@ -98,7 +98,7 @@ $dataProvider = new ArrayDataProvider([
                       ]); ?>
                   </div>
                   
-                  <div class="col-md-2">
+                  <div class="col-md-1">
 
                   <?php $selectedMonth = Yii::$app->request->post('_month')? Yii::$app->request->post('_month') : '';?>
                   <?php echo Select2::widget([
