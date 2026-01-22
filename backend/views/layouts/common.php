@@ -407,7 +407,7 @@ $logEntries[] = [
                                     'url' => ['/time-track/service-feedback/index'],
                                     'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
                                     'active' => Yii::$app->controller->id === 'service-feedback',
-                                    'visible' => Yii::$app->user->can('manage-feedback'),
+                                    'visible' => Yii::$app->user->can('view-feedback'),
                                 ],
                                 [
                                     'label' => Yii::t('backend', 'Time Offs'),
@@ -423,7 +423,7 @@ $logEntries[] = [
                                     'url' => ['/time-track/holiday/index'],
                                     'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
                                     'active' => Yii::$app->controller->id === 'holiday',
-                                    'visible' => Yii::$app->user->can('manage-timeoff'),
+                                    'visible' => Yii::$app->user->can('view-holiday'),
                                 ],
                                 [
                                     'label' => Yii::t('backend', 'Expenses'),
