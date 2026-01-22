@@ -423,7 +423,7 @@ $logEntries[] = [
                                     'url' => ['/time-track/holiday/index'],
                                     'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
                                     'active' => Yii::$app->controller->id === 'holiday',
-                                    'visible' => Yii::$app->user->can('view-holiday'),
+                                    'visible' => Yii::$app->user->can('view-holidays'),
                                 ],
                                 [
                                     'label' => Yii::t('backend', 'Expenses'),
