@@ -432,6 +432,13 @@ $logEntries[] = [
                                     'active' => Yii::$app->controller->id === 'expense',
                                     // 'visible' => Yii::$app->user->can('viewInvoice'),
                                 ],
+                                [
+                                    'label' => Yii::t('backend', 'Client Evaluation'),
+                                    'url' => ['/time-track/client-evaluation/index'],
+                                    'icon' => FAR::icon('circle', ['class' => ['nav-icon']]),
+                                    'active' => Yii::$app->controller->id === 'provider',
+                                    'visible' => Yii::$app->user->can('manage-client-evaluation'),
+                                ],
                                 
                             ]
                         ], 
