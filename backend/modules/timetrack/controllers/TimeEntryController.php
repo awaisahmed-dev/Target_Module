@@ -160,7 +160,6 @@ class TimeEntryController extends AdminDefaultController
                             if(!$isExist and (($thisModel->contract->type == 0 and $thisModel->duration >= 0) or $thisModel->count > 0 or $thisModel->contract->type == 2)){ 
                                 $successCount++;
                                 if (! ($flag = $thisModel->save(false))) {
-                                    print_r($thisModel->errors);die;
                                     $transaction->rollBack();
                                     break;
                                 }
