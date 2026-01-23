@@ -157,10 +157,10 @@ class TimeEntryController extends AdminDefaultController
                         foreach ($modelsEntries as $key => $thisModel) {
                             // $thisModel->provider_id = Yii::$app->user->id;
                             $isExist = TimeEntry::findOne(["start_time"=>$thisModel->start_time, "contract_id"=>$thisModel->contract_id]);
-                            if(!$isExist and (($thisModel->contract->type == 0 and $thisModel->duration >= 0) or $thisModel->count > 0)){ 
+                            if(!$isExist and (($thisModel->contract->type == 0 and $thisModel->duration >= 0) or $thisModel->count > 0 or $thisModel->contract->type == 2)){ 
                                 $successCount++;
                                 if (! ($flag = $thisModel->save(false))) {
-                                    
+                                    print_r($thisModel->errors);die;
                                     $transaction->rollBack();
                                     break;
                                 }

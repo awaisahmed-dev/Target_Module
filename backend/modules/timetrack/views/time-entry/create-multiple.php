@@ -215,7 +215,10 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <div class="col-md-2">
                                 <?php echo $form->field($modelsEntries[$key], "[{$key}]duration")->textInput(['maxlength' => true, 'class'=>'form-control is-valid durationclass'])->label(false)->hint('Scheduled: '.$modelsEntries[$key]->duration.' Hours') ?></div>
                             <?php endif;?>
-                            <?php if($modelSchedule['schedule']->contract->type == 1):  ?>
+                            <?php if($modelSchedule['schedule']->contract->type == 2 ):  ?>
+                                <?php echo $form->field($modelsEntries[$key], "[{$key}]duration")->hiddenInput()->label(false)?>
+                            <?php endif?>
+                            <?php if($modelSchedule['schedule']->contract->type == 1  ):  ?>
                                 <?php echo $form->field($modelsEntries[$key], "[{$key}]duration")->hiddenInput()->label(false)?>
                                 <div class="col-md-1"> <?php echo  $form->field($modelsEntries[$key], "[{$key}]initial_count")->textInput(['maxlength' => true])->label(false)?></div>
                                 <div class="col-md-1"> <?php echo  $form->field($modelsEntries[$key], "[{$key}]count")->textInput(['maxlength' => true])->label(false)?></div>
