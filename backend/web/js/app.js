@@ -1152,7 +1152,7 @@ const clientCtx = document.getElementById('clientBreakdownChart')?.getContext('2
         if(typeof $('.remove-feedback-entry') !== 'undefined' &&  $('.remove-feedback-entry').length > 0) {
             $('.remove-feedback-entry').click(function(){
 
-                $(this).parent().parent().find('input').attr('disabled', 'disabled');
+                $(this).parent().parent().find('input, select').attr('disabled', 'disabled'); $(this).parent().parent().find('textarea').html('removed');
                 $(this).parent().parent().addClass('bg-gray')
                 var __id = $(this).data('id');console.log($(this).data('id'));
                 
@@ -1167,7 +1167,7 @@ const clientCtx = document.getElementById('clientBreakdownChart')?.getContext('2
 
             $('.revert-feedback-entry').click(function(){
 
-                $(this).parent().parent().find('input').removeAttr('disabled');
+                $(this).parent().parent().find('input, select').removeAttr('disabled');$(this).parent().parent().find('textarea').html('');
                 $(this).parent().parent().removeClass('bg-gray')
                 var __id = $(this).data('id'); var thisItem = $(this); console.log($(this).data('id'));
                 
@@ -1185,7 +1185,7 @@ const clientCtx = document.getElementById('clientBreakdownChart')?.getContext('2
             $.each(JSON.parse(localStorage.getItem('deletedFeedbacks'))[parseInt($('#schedule_month').val())], function(i, e){
                 $.each($('.schedule_'+e[0]), function(ii,ee){            
                     if($(this).data('date')== e[1]){
-                            $(this).parent().parent().find('input').attr('disabled', 'disabled');
+                            $(this).parent().parent().find('input, select').attr('disabled', 'disabled');$(this).parent().parent().find('textarea').html('removed');
                             $(this).parent().parent().addClass('bg-gray')
                             $(this).addClass('d-none');
                             $(this).parent().find('.re-schedule_'+e[0]).removeClass('d-none');

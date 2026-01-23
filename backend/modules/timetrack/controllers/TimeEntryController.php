@@ -140,7 +140,6 @@ class TimeEntryController extends AdminDefaultController
     public function actionCreateMultiple()
     {
         $model = new TimeEntry();
-
         if ($model->load(Yii::$app->request->post()) ) {
             //  $this->createMultipleRelations();
             $modelsEntries = Model::createMultiple(TimeEntry::classname());
@@ -157,7 +156,8 @@ class TimeEntryController extends AdminDefaultController
                         foreach ($modelsEntries as $key => $thisModel) {
                             // $thisModel->provider_id = Yii::$app->user->id;
                             $isExist = TimeEntry::findOne(["start_time"=>$thisModel->start_time, "contract_id"=>$thisModel->contract_id]);
-                            if(!$isExist and (($thisModel->contract->type == 0 and $thisModel->duration >= 0) or $thisModel->count > 0 or $thisModel->contract->type == 2)){ 
+                            if(!$isExist and ((($thisModel->contract->type == 0 or $thisModel->contract->type == 2) and $thisModel->details != 'removed' and (int) $thisModel->duration >= 0) or $thisModel->count > 0)){ 
+                                
                                 $successCount++;
                                 if (! ($flag = $thisModel->save(false))) {
                                     $transaction->rollBack();

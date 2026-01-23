@@ -43,8 +43,8 @@ $this->params['breadcrumbs'][] = $this->title;
             </div>
             <div class="row">
                 <div class="col-md-6">        
-                <?php echo  Html::label("Month"); ?>
-                <?php echo Html::dropDownList('schedule_month', Yii::$app->request->get('schedule_month')? Yii::$app->request->get('schedule_month'):date('m'), Yii::$app->params['_months'],
+                <?php echo Html::label("Month"); ?>
+                <?php echo Html::dropDownList('schedule_month', Yii::$app->request->get('schedule_month')? Yii::$app->request->get('schedule_month'):(int) date('m'), Yii::$app->params['_months'],
                                 ['prompt' => 'Select Months', 'class' => 'form-control', 'id' => 'schedule_month']) ?>                
                 </div>
                 <div class="col-md-6">
@@ -162,6 +162,9 @@ $this->params['breadcrumbs'][] = $this->title;
                     <?php echo $form->field($modelsEntries[$key], "[{$key}]start_time")->hiddenInput()->label(false)?>   
                     
                     <?php endif;?>
+                    <?php if($modelSchedule['schedule']->contract->type == 2 ):  ?>
+                                <?php echo $form->field($modelsEntries[$key], "[{$key}]duration")->hiddenInput()->label(false)?>
+                            <?php endif?>
                     
                 <?php if($modelSchedule["is_exists"] == 1 or $modelSchedule["is_time_off"] == 1 ):?>        
                     <div class="row <?php if($modelSchedule["is_exists"] == 1 and $modelSchedule["color"] != 'grey') :?> bg-success <?php elseif($modelSchedule["is_time_off"] == 1 or $modelSchedule["color"] == 'grey'): ?> bg-gray<?php endif;?>" >
@@ -177,11 +180,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <?php else: ?> <i class="fa fa-exclamation text-warning"></i>
                                 <?php endif; ?>
 
-                                <?php if($modelSchedule["is_exists"] == 1):?> <i class="fa fa-check text-success"></i>
-                                <?php else:?><i class="fa fa-exclamation text-warning"></i>
-                                    <?php echo Html::a('<i class="fa fa-times text-danger"></i>',null, ['title'=>'Remove', 'target' => '_blank', 'style'=>"cursor: pointer;", 'class' =>'remove-feedback-entry schedule_'.$modelSchedule['schedule']->id, 'data-id' => $modelSchedule['schedule']->id, 'data-date'=>date("m-d-Y", strtotime($modelsEntries[$key]->start_time))])?>    
-                                    <?php echo Html::a('<i class="fa fa-plus text-success"></i>',null, ['title'=>'Revert', 'target' => '_blank', 'style'=>"cursor: pointer;", 'class' =>'d-none revert-feedback-entry re-schedule_'.$modelSchedule['schedule']->id, 'data-id' => $modelSchedule['schedule']->id, 'data-date'=>date("m-d-Y", strtotime($modelsEntries[$key]->start_time))])?>    
-                                <?php endif; ?>
+                                
 
                             </div>
                             <div class="col-md-1">
@@ -213,8 +212,10 @@ $this->params['breadcrumbs'][] = $this->title;
                             <?php echo date("m-d-Y, H:i", strtotime($modelsEntries[$key]->start_time)) ?>
                             <?php if($modelSchedule["is_exists"] == 1):?> <i class="fa fa-check "></i>
                                 <?php else: ?> <i class="fa fa-exclamation text-warning"></i>
-                                    <?php echo Html::a('<i class="fa fa-times text-danger"></i>',null, ['title'=>'Remove', 'target' => '_blank', 'style'=>"cursor: pointer;", 'class' =>'remove-feedback-entry schedule_'.$modelSchedule['schedule']->id, 'data-id' => $modelSchedule['schedule']->id, 'data-date'=>date("m-d-Y", strtotime($modelsEntries[$key]->start_time))])?>    
+                                    <?php if($modelSchedule["schedule"]->contract->type == 2):
+                                        echo Html::a('<i class="fa fa-times text-danger"></i>',null, ['title'=>'Remove', 'target' => '_blank', 'style'=>"cursor: pointer;", 'class' =>'remove-feedback-entry schedule_'.$modelSchedule['schedule']->id, 'data-id' => $modelSchedule['schedule']->id, 'data-date'=>date("m-d-Y", strtotime($modelsEntries[$key]->start_time))])?>    
                                     <?php echo Html::a('<i class="fa fa-plus text-success"></i>',null, ['title'=>'Revert', 'target' => '_blank', 'style'=>"cursor: pointer;", 'class' =>'d-none revert-feedback-entry re-schedule_'.$modelSchedule['schedule']->id, 'data-id' => $modelSchedule['schedule']->id, 'data-date'=>date("m-d-Y", strtotime($modelsEntries[$key]->start_time))])?>    
+                                <?php endif; ?>
                                 <?php endif; ?>
                             </div>
                             <div class="col-md-1">
@@ -224,9 +225,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <div class="col-md-2">
                                 <?php echo $form->field($modelsEntries[$key], "[{$key}]duration")->textInput(['maxlength' => true, 'class'=>'form-control is-valid durationclass'])->label(false)->hint('Scheduled: '.$modelsEntries[$key]->duration.' Hours') ?></div>
                             <?php endif;?>
-                            <?php if($modelSchedule['schedule']->contract->type == 2 ):  ?>
-                                <?php echo $form->field($modelsEntries[$key], "[{$key}]duration")->hiddenInput()->label(false)?>
-                            <?php endif?>
+                            
                             <?php if($modelSchedule['schedule']->contract->type == 1  ):  ?>
                                 <?php echo $form->field($modelsEntries[$key], "[{$key}]duration")->hiddenInput()->label(false)?>
                                 <div class="col-md-1"> <?php echo  $form->field($modelsEntries[$key], "[{$key}]initial_count")->textInput(['maxlength' => true])->label(false)?></div>
@@ -242,8 +241,9 @@ $this->params['breadcrumbs'][] = $this->title;
                             </div>
                             
                     </div>    
-               <?php endif;?>
-            <?php  if($modelSchedule["is_exists"] != 1 and $modelSchedule["is_time_off"] != 1 ){  $key++;; } endforeach;?>    
+                <?php endif;?>
+                <?php  if($modelSchedule["is_exists"] != 1 and $modelSchedule["is_time_off"] != 1 ){  $key++;; }
+                endforeach;?>    
             </div>
             <?php if(Yii::$app->session->getFlash('success')):?>
            
