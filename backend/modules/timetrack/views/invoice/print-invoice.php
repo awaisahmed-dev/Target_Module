@@ -160,7 +160,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             <td>&nbsp;</td>
                             <td>Grand Total</td>
                             <td style="text-align: center;"><?php echo $billedHoursTotal;?></td>
-                            <td><?php echo Yii::$app->formatter->asCurrency($clientTotal);?>  </td>
+                            <td><b><?php echo Yii::$app->formatter->asCurrency($clientTotal);?> </b> </td>
                             
                         </tr>     
                     </table>
@@ -217,7 +217,9 @@ $this->params['breadcrumbs'][] = $this->title;
                         <?php $providers = $model->getTimeEntries()->andWhere('duration > 0' )->select('provider_id')->distinct()->all(); ?>
                         
                         <?php $pkey = 1;foreach($providers as $pi=> $pr):?>
-                            <?php if($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->andWhere('duration > 0 and rate is not null' )->orderBy('start_time')->count() == 0) continue;?>    
+                            <?php 
+                                $providerTimeEntries = $model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->andWhere('duration > 0 and rate is not null' )->orderBy('start_time');
+                                if($providerTimeEntries->count() == 0) continue;?>    
                         <p><?php print($pkey++ . ". " )?><?php print($pr->provider->title); ?></p>
                         
                     
@@ -230,14 +232,14 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <!-- <td>Provider</td> -->
                                 <td style="text-align: center;">Billed Hours</td>
                                 <!--<td>Reason</td> -->
-                                <?php if($entr->contract->type == 1): // Per Pts contract ?>
+                                <?php if($providerTimeEntries->one()->contract->type == 1): // Per Pts contract ?>
                                     <td>Initial Pts.</td>
                                     <td>Follow-up Pts.</td>
                                 <?php endif;?>
                                 <td>Total</td>
                             </tr>           
                         <?php $shours = 0; $dhours = 0; 
-                            foreach($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->andWhere('duration > 0 and rate is not null' )->orderBy('start_time')->all()  as $entry):?>
+                            foreach($providerTimeEntries->all()  as $entry):?>
                             <tr>
                                 
                                 <td><?php echo Yii::$app->formatter->asTimelabel($entry->start_time);?></td>
@@ -247,7 +249,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 
                                 <td style="text-align: center;"><?php $dhours +=$entry->hours; echo $entry->hours;?><?php if($entry->in_person) echo " (In Person)";?></td>
                                 <!--<td><?php //echo $entry->reasons[$entry->reason_for_change];?></td> -->
-                                <?php if($entr->contract->type == 1):?>
+                                <?php if($entry->contract->type == 1):?>
                                     <td><?php echo $entry->initial_count;?></td>
                                     <td><?php echo $entry->count;?></td>
                                 <?php endif;?>    
@@ -262,7 +264,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             <td>&nbsp; </td>
                             <td style="text-align: center;"><?php echo $dhours ?> </td>
                             <!--<td>&nbsp; </td> -->
-                            <?php if($entr->contract->type == 1):?>
+                            <?php if($entry->contract->type == 1):?>
                                 <td><?php echo $sitetimeEntries->sum('initial_count');?> </td>
                                 <td><?php echo $sitetimeEntries->sum('count');?> </td>
                             <?php endif;?>
@@ -337,7 +339,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 <?php endif?> 
                 
                 <div class="row float-right" style="text-align: right;padding: 25px;">
-                    <h2> Grand Total: <?php echo Yii::$app->formatter->asCurrency($model->total_amount);?></h2> 
+                    <h2> Grand Total: <b><?php echo Yii::$app->formatter->asCurrency($model->total_amount);?></b></h2> 
                 </div>
                 
 
