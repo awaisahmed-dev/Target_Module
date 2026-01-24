@@ -272,7 +272,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             <td  class="no-bottom-border"><strong><?php echo Yii::$app->formatter->asCurrency($sitetimeEntries->sum('addon_sum+rate'));?></strong></td>
                         </tr>
                     </table>
-                    
+                    <div><p>Site Total: <?php echo Yii::$app->formatter->asCurrency($model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->sum('addon_sum+rate'));?></p></div>
                     <?php endforeach;?> 
                     <?php if($model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->andWhere('duration > 0 and rate is not null' )->orderBy('start_time')->count() == 0) echo "No records to list for this site.";?>    
                     <?php if($site->id == 21):?>
