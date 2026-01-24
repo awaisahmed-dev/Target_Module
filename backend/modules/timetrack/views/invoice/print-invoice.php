@@ -226,7 +226,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         <table class="voucher">
                             <tr>
                                 
-                                <td>Start Time</td>
+                                <td style="width: 22%;">Start Time</td>
                                 <td>End Time</td>
                                 <!-- <td>Scheduled Hours</td> 
                                 <!-- <td>Provider</td> -->
