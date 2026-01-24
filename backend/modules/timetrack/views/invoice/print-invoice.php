@@ -230,6 +230,10 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <!-- <td>Provider</td> -->
                                 <td style="text-align: center;">Billed Hours</td>
                                 <!--<td>Reason</td> -->
+                                <?php if($entr->contract->type == 1): // Per Pts contract ?>
+                                    <td>Initial Pts.</td>
+                                    <td>Follow-up Pts.</td>
+                                <?php endif;?>
                                 <td>Total</td>
                             </tr>           
                         <?php $shours = 0; $dhours = 0; 
@@ -243,9 +247,14 @@ $this->params['breadcrumbs'][] = $this->title;
                                 
                                 <td style="text-align: center;"><?php $dhours +=$entry->hours; echo $entry->hours;?><?php if($entry->in_person) echo " (In Person)";?></td>
                                 <!--<td><?php //echo $entry->reasons[$entry->reason_for_change];?></td> -->
+                                <?php if($entr->contract->type == 1):?>
+                                    <td><?php echo $entry->initial_count;?></td>
+                                    <td><?php echo $entry->count;?></td>
+                                <?php endif;?>    
                                 <td><?php echo Yii::$app->formatter->asCurrency($entry->rate);?></td>
                             </tr>
-                        <?php endforeach;?>    
+                        <?php endforeach;?> 
+                        <?php $sitetimeEntries = $model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id]);?>   
                         <tr>
                             <td>Total Amount </td>
                             <!--<td> </td>
@@ -253,7 +262,11 @@ $this->params['breadcrumbs'][] = $this->title;
                             <td>&nbsp; </td>
                             <td style="text-align: center;"><?php echo $dhours ?> </td>
                             <!--<td>&nbsp; </td> -->
-                            <td  class="no-bottom-border"><strong><?php echo Yii::$app->formatter->asCurrency($model->getTimeEntries()->where('location_id = :location_id and provider_id= :provider_id', [':location_id' => $site->id, ':provider_id' => $pr->provider_id])->sum('addon_sum+rate'));?></strong></td>
+                            <?php if($entr->contract->type == 1):?>
+                                <td><?php echo $sitetimeEntries->sum('initial_count');?> </td>
+                                <td><?php echo $sitetimeEntries->sum('count');?> </td>
+                            <?php endif;?>
+                            <td  class="no-bottom-border"><strong><?php echo Yii::$app->formatter->asCurrency($sitetimeEntries->sum('addon_sum+rate'));?></strong></td>
                         </tr>
                     </table>
                     
