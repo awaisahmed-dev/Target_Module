@@ -212,6 +212,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     <?php else:?> <!-- Site based template -->   
 
                         <?php foreach($model->client->locations as $site):?>
+                        <div class="my-page-break-element">    
                         <p><h4>Site: <?php echo $site->name;?> </h4></p>
                         <u>Providers List (<?php echo $model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->andWhere('duration > 0 and rate is not null' )->select('provider_id')->distinct()->count();?>):</u> 
                         <?php $providers = $model->getTimeEntries()->andWhere('duration > 0' )->select('provider_id')->distinct()->all(); ?>
@@ -283,6 +284,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     ?>
                     </p>
                     </div>
+                    </div>
                     <?php endif;?>
                     <?php endforeach ?>
 
@@ -312,7 +314,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     <?php endif;?>
 
                 <?php if($model->getExpenses()->where(['billable_to' => 'client', 'status'=>2, 'is_approved'=>1])->exists()): ?>    
-
+                    <div class="my-page-break-element">
                      <h4> Expenses/Reimbursements - Clinic Billable	</h4>
 
                 <table class="voucher">
@@ -333,7 +335,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         </tr>
                     <?php endforeach;?>    
                 </table>
-
+                </div>        
                 <!-- Expenses/Reimbursements End	-->
                 
                 <?php endif?> 
