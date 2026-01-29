@@ -1236,6 +1236,7 @@ function nthDate(date = new Date()) {
   return `${nth} ${dayname}`;
 }
 
+//RECENT SEARCHES FEATURE FOR TIME ENTRIES 
 const STORAGE_KEY = 'recentSearches';
 const MAX_ITEMS = 10;
 
@@ -1249,25 +1250,45 @@ function getText(select) {
     return select.selectedOptions[0].text;
 }
 
+function getMonthName(monthNumber) {
+    const months = [
+        'January','February','March','April','May','June',
+        'July','August','September','October','November','December'
+    ];
+    return months[parseInt(monthNumber, 10) - 1] || '';
+}
+
+
 function saveSearch() {
     let searches = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+    // REMOVE DUPLICATES (same filters)
+    searches = searches.filter(s =>
+        s.month !== month.value ||
+        s.year !== year.value ||
+        s.provider_id !== (provider?.value || '') ||
+        s.client_id !== (client?.value || '')
+    );
 
     searches.unshift({
         month: month.value,
         year: year.value,
 
         provider_id: provider?.value || '',
-        provider_name: getText(provider),
-
         client_id: client?.value || '',
-        client_name: getText(client)
     });
 
     localStorage.setItem(STORAGE_KEY, JSON.stringify(searches.slice(0, MAX_ITEMS)));
 }
 
+function getNameFromSelect(selectEl, value) {
+    if (!selectEl || !value) return 'All';
+    const option = selectEl.querySelector(`option[value="${value}"]`);
+    return option ? option.text : 'All';
+}
 
-/* Load searches */
+
+// Load searches
 function loadRecentSearches() {
     const box = document.getElementById('recentSearches');
     if (!box) return;
@@ -1280,15 +1301,15 @@ function loadRecentSearches() {
     }
 
     box.innerHTML = searches.map((s, i) => `
-        <a href="#" class="dropdown-item provider-${s.provider_id}" onclick='applySearch(${JSON.stringify(s)})'>
-            ${i + 1}. ${s.month}-${s.year}
- - ${s.provider_name || 'All Providers'}
- - ${s.client_name || 'All Clients'}
+        <a href="#" class="dropdown-item" onclick='applySearch(${JSON.stringify(s)})'>
+            ${i + 1}. ${getMonthName(s.month)}-${s.year}
+    - ${getNameFromSelect(provider, s.provider_id)}
+    - ${getNameFromSelect(client, s.client_id)}
         </a>
     `).join('');
 }
 
-/* Apply search */
+// Apply search
 function applySearch(s) {
     if (month) month.value = s.month;
     if (year) year.value = s.year;
@@ -1298,7 +1319,7 @@ function applySearch(s) {
     document.querySelector('form').submit();
 }
 
-/* Hook into filter submit */
+// Hook into filter submit
 document.querySelector('form').addEventListener('submit', saveSearch);
 
 document.addEventListener('DOMContentLoaded', loadRecentSearches);
