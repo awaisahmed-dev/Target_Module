@@ -150,7 +150,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         <tr>
                             <td><?php echo $si+1;?></td>
                             <td><?php echo $site->name;?></td>
-                            <td style="text-align: center;"><?php echo $billedHours;?></td>
+                            <td style="text-align: center;"><?php echo Yii::$app->formatter->asDecimal($billedHours, 2);?></td>
                             <td><?php echo Yii::$app->formatter->asCurrency($siteTotal);?>  </td>
                         </tr>    
                             
@@ -159,7 +159,7 @@ $this->params['breadcrumbs'][] = $this->title;
                        <tr>
                             <td>&nbsp;</td>
                             <td>Grand Total</td>
-                            <td style="text-align: center;"><?php echo $billedHoursTotal;?></td>
+                            <td style="text-align: center;"><?php echo Yii::$app->formatter->asDecimal($billedHoursTotal, 2);?></td>
                             <td><b><?php echo Yii::$app->formatter->asCurrency($clientTotal);?> </b> </td>
                             
                         </tr>     
@@ -276,7 +276,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     <?php endforeach;?> 
                     
                     <?php if($model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->andWhere('duration > 0 and rate is not null' )->orderBy('start_time')->count() == 0): echo "No records to list for this site.";?>    
-                    <?php else:?> <div><p>Site Total: <?php echo Yii::$app->formatter->asCurrency($model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->sum('addon_sum+rate'));?></p></div>
+                    <?php else:?> <div><p><h5> Site Total: <?php echo Yii::$app->formatter->asCurrency($model->getTimeEntries()->where('location_id = :location_id ', [':location_id' => $site->id])->sum('addon_sum+rate'));?></h5></p></div>
                     <?php endif;?>    
                     <?php if($site->id == 21):?>
                     <div class="my-page-break-element">
