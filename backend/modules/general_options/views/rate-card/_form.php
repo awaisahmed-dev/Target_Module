@@ -9,7 +9,6 @@ use backend\modules\general_options\models\Provider;
 use backend\modules\general_options\models\Service;
 use backend\modules\general_options\models\Contract;
 
-
 /**
  * @var yii\web\View $this
  * @var backend\modules\general_options\models\RateCard $model
