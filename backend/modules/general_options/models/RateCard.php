@@ -2,6 +2,12 @@
 
 namespace backend\modules\general_options\models;
 
+use backend\modules\timetrack\models\Client;
+use backend\modules\timetrack\models\Provider;
+use backend\modules\general_options\models\Service;
+use yii\behaviors\BlameableBehavior;
+use yii\behaviors\SluggableBehavior;
+use yii\behaviors\TimestampBehavior;
 use Yii;
 
 /**
@@ -28,12 +34,22 @@ use Yii;
  */
 class RateCard extends \yii\db\ActiveRecord
 {
+
+const TYPES = [0=>'Per Hr', 1=>'Per Pt', 2=>'Per Day', 3=>'Per Week', 4=>'Per Month'];
     /**
      * {@inheritdoc}
      */
     public static function tableName()
     {
         return 'rate_card';
+    }
+
+        public function behaviors()
+    {
+        return [
+            TimestampBehavior::class,
+            BlameableBehavior::class,
+        ];    
     }
 
     /**
@@ -105,6 +121,8 @@ class RateCard extends \yii\db\ActiveRecord
     {
         return $this->hasOne(Service::className(), ['id' => 'service_id']);
     }
+
+    public function getTypes(){ return self::TYPES; }
 
     /**
      * {@inheritdoc}

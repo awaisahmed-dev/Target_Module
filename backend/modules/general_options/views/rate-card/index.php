@@ -3,6 +3,12 @@
 use yii\helpers\Html;
 use yii\grid\GridView;
 
+use backend\modules\timetrack\models\Client;
+use backend\modules\timetrack\models\Contract;
+use backend\modules\timetrack\models\Provider;
+use backend\modules\general_options\models\Service;
+use yii\helpers\ArrayHelper;
+
 /**
  * @var yii\web\View $this
  * @var backend\modules\general_options\models\search\RateCardSearch $searchModel
@@ -37,15 +43,30 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['class' => 'yii\grid\SerialColumn'],
 
                     'id',
+                    ['attribute' => 'service_id', 'value' => function($model) { return $model->service->name; }
+                    ,'filter' => ArrayHelper::map(Service::find()->active()->all(), 'id', 'name'),],
+                    ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'visible'=> Yii::$app->user->role != "client" and Yii::$app->user->role != "provider",
+                    'filter' => ArrayHelper::map(Client::find()->orderBy(['title' => SORT_ASC])->active()->all(), 'id', 'title'),
+                    ],
+                    ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }, 'visible'=> Yii::$app->user->role != "provider" and Yii::$app->user->role != "client",
+                    'filter' => ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->active()->all(), 'id', 'title'),],
                     'title',
-                    'service_id',
-                    'contract_type',
-                    'client_id',
-                    // 'provider_id',
-                    // 'amount',
-                    // 'start_date',
+                    
+                    // 'details:ntext',
+
+                    [
+                        'attribute' => 'contract_type',
+                        'value' => function($model) {
+                            return $model->Types[$model->contract_type];
+                        },
+                        'label' => 'Type',
+                        'filter' => \backend\modules\timetrack\models\Contract::TYPES, 
+                        
+                    ],
+                    'amount:currency',
+                    'start_date:date',
                     // 'end_date',
-                    // 'status',
+                    'status:statuslabel',
                     // 'created_by',
                     // 'updated_by',
                     // 'created_at',

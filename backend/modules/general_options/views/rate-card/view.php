@@ -30,18 +30,26 @@ $this->params['breadcrumbs'][] = $this->title;
                 'attributes' => [
                     'id',
                     'title',
-                    'service_id',
-                    'contract_type',
-                    'client_id',
-                    'provider_id',
-                    'amount',
-                    'start_date',
-                    'end_date',
-                    'status',
-                    'created_by',
-                    'updated_by',
-                    'created_at',
-                    'updated_at',
+                    'service.name',
+                    [
+                        'attribute' => 'contract_type',
+                        'value' => function($model) {
+                            return $model->Types[$model->contract_type];
+                        },
+                        'label' => 'Type',
+                        'filter' => \backend\modules\timetrack\models\Contract::TYPES, 
+                        
+                    ],
+                    'client.title',
+                    'provider.title',
+                    'amount:currency',
+                    'start_date:date',
+                    'end_date:date',
+                    'status:statuslabel',
+                    'created_by:userlabel',
+                    'updated_by:userlabel',
+                    'created_at:date',
+                    'updated_at:date',
                     
                 ],
             ]) ?>

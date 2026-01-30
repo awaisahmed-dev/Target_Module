@@ -25,9 +25,9 @@ use backend\modules\general_options\models\Contract;
                 <?php echo $form->field($model, 'title')->textInput(['maxlength' => true]) ?>
                 <?php echo $form->field($model, 'service_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                 $services,                'id',                'name'            ), ['prompt' => 'Select Service']) ?>
-                <?php echo $form->field($model, 'contract_type')->textInput() ?>
+                <?php echo $form->field($model, 'contract_type')->dropDownList(\backend\modules\general_options\models\RateCard::TYPES, ['prompt' => 'Select Contract Type']) ?>
                 <?php echo $form->field($model, 'client_id')->dropDownList(\yii\helpers\ArrayHelper::map(
-                $clients,                 'id',                'name'           ), ['prompt' => 'Select Client']) ?>
+                $clients,                 'id',                'title'           ), ['prompt' => 'Select Client']) ?>
 
                 <?php echo $form->field($model, 'provider_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                 $providers,                'id',                'title'            ), ['prompt' => 'Select Provider','id' => 'provider-dropdown']) ?>
@@ -35,8 +35,8 @@ use backend\modules\general_options\models\Contract;
                 <?php echo $form->field($model, 'start_date')->widget(
     DateTimePicker::class,
     [
-        'pluginOptions' => [
-            'format' => 'mm-dd-yyyy', 
+         'pluginOptions' => [
+            'format' => 'yyyy-mm-dd', 
             'autoclose' => true,
             'minView' => 2, 
             'todayBtn' => true,
@@ -48,12 +48,12 @@ use backend\modules\general_options\models\Contract;
     DateTimePicker::class,
     [
         'pluginOptions' => [
-            'format' => 'mm-dd-yyyy', 
+            'format' => 'yyyy-mm-dd', 
             'autoclose' => true,
             'minView' => 2, 
             'todayBtn' => true,
             'todayHighlight' => true,
-            'startDate' => date('m-d-Y')
+            'startDate' => date('Y-m-d')
         ]
     ]
 ) ?>

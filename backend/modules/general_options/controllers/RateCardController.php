@@ -69,6 +69,9 @@ public $freeAccess=true;
         }
         return $this->render('create', [
             'model' => $model,
+            'services' => \backend\modules\general_options\models\Service::find()->all(),
+            'clients' => \backend\modules\timetrack\models\Client::find()->all(),
+            'providers' => \backend\modules\timetrack\models\Provider::find()->all(),
         ]);
     }
 
@@ -87,6 +90,9 @@ public $freeAccess=true;
         }
         return $this->render('update', [
             'model' => $model,
+            'services' => \backend\modules\general_options\models\Service::find()->all(),
+            'clients' => \backend\modules\timetrack\models\Client::find()->all(),
+            'providers' => \backend\modules\timetrack\models\Provider::find()->all(),
         ]);
     }
 
