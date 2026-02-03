@@ -77,8 +77,8 @@ class Credentials extends \yii\db\ActiveRecord
             'malpractice_insurance' => 'Malpractice Insurance',
             'malpractice_expiration_date' => 'Malpractice Expiration ',
             'credentialing' => 'Credentialing',
-            'pave_username' => ' Medicaid /PAVE Username',
-            'pave_password' => ' Medicaid /PAVE Password',
+            'pave_username' => ' Medicaid Username',
+            'pave_password' => ' Medicaid Password',
             'provider_id' =>'Provider'
         ];
     }
