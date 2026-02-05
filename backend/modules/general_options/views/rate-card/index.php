@@ -14,16 +14,17 @@ use yii\helpers\ArrayHelper;
  * @var backend\modules\general_options\models\search\RateCardSearch $searchModel
  * @var yii\data\ActiveDataProvider $dataProvider
  */
-
-$this->title = Yii::t('backend', 'Rate Cards');
-$this->params['breadcrumbs'][] = $this->title;
+if(Yii::$app->controller->id == "rate-card"):
+    $this->title = Yii::t('backend', 'Rate Cards');
+    $this->params['breadcrumbs'][] = $this->title;
+endif;
 ?>
 <div class="rate-card-index">
     <div class="card">
         <div class="card-header">
             <?php echo Html::a(Yii::t('backend', 'Create {modelClass}', [
     'modelClass' => 'Rate Card',
-]), ['create'], ['class' => 'btn btn-success']) ?>
+]), ['/general-options/rate-card/create?object_type='.Yii::$app->controller->id], ['class' => 'btn btn-success', 'target' => '_blank']) ?>
         </div>
 
         <div class="card-body p-0">
@@ -47,9 +48,12 @@ $this->params['breadcrumbs'][] = $this->title;
                     ,'filter' => ArrayHelper::map(Service::find()->active()->all(), 'id', 'name'),],
                     ['attribute' => 'client_id', 'value' => function($model) { return $model->client->title; }, 'visible'=> Yii::$app->user->role != "client" and Yii::$app->user->role != "provider",
                     'filter' => ArrayHelper::map(Client::find()->orderBy(['title' => SORT_ASC])->active()->all(), 'id', 'title'),
+                    'visible'=> Yii::$app->user->role != "client" && Yii::$app->controller->id != "client" && Yii::$app->controller->id != "provider",
                     ],
                     ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }, 'visible'=> Yii::$app->user->role != "provider" and Yii::$app->user->role != "client",
-                    'filter' => ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->active()->all(), 'id', 'title'),],
+                    'filter' => ArrayHelper::map(Provider::find()->orderBy(['title' => SORT_ASC])->active()->all(), 'id', 'title'),
+                    'visible'=> Yii::$app->user->role != "provider" && Yii::$app->controller->id != "provider" && Yii::$app->controller->id != "client",
+                    ],
                     'title',
                     
                     // 'details:ntext',
@@ -64,7 +68,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         
                     ],
                     'amount:currency',
-                    'start_date:date',
+                    'start_date:datelabel',
                     // 'end_date',
                     'status:statuslabel',
                     // 'created_by',
@@ -72,7 +76,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     // 'created_at',
                     // 'updated_at',
                     
-                    ['class' => \common\widgets\ActionColumn::class],
+                    ['class' => \common\widgets\ActionColumn::class,'controller' => '/general-options/rate-card',],
                 ],
             ]); ?>
     
