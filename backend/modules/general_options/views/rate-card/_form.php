@@ -26,10 +26,10 @@ use backend\modules\general_options\models\Contract;
                 <?php echo $form->field($model, 'service_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                 $services,                'id',                'name'            ), ['prompt' => 'Select Service']) ?>
                 <?php echo $form->field($model, 'contract_type')->dropDownList(\backend\modules\general_options\models\RateCard::TYPES, ['prompt' => 'Select Contract Type']) ?>
-                <?php echo $form->field($model, 'client_id')->dropDownList(\yii\helpers\ArrayHelper::map(
+                <?php if(Yii::$app->request->get('object_type') == 'client') echo $form->field($model, 'client_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                 $clients,                 'id',                'title'           ), ['prompt' => 'Select Client']) ?>
 
-                <?php echo $form->field($model, 'provider_id')->dropDownList(\yii\helpers\ArrayHelper::map(
+                <?php if(Yii::$app->request->get('object_type') == 'provider' )echo $form->field($model, 'provider_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                 $providers,                'id',                'title'            ), ['prompt' => 'Select Provider','id' => 'provider-dropdown']) ?>
                 <?php echo $form->field($model, 'amount')->textInput() ?>
                 <?php echo $form->field($model, 'start_date')->widget(

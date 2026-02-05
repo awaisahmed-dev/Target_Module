@@ -13,6 +13,8 @@ use backend\modules\UserManagement\models\UserProfile;
 use backend\modules\general_options\models\Location;
 use app\models\State;
 use backend\modules\expense\models\Expense;
+use backend\modules\general_options\models\RateCard;
+
 /**
  * This is the model class for table "provider".
  *
@@ -113,6 +115,10 @@ class Provider extends \yii\db\ActiveRecord
     public function getContracts()
     {
         return $this->hasMany(Contract::className(), ['provider_id' => 'id']);
+    }
+    public function getRateCards()
+    {
+        return $this->hasMany(RateCard::className(), ['provider_id' => 'id']);
     }
     public function getSchedules()
     {

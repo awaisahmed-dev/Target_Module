@@ -5,6 +5,7 @@ use backend\modules\UserManagement\models\UserProfile;
 use yii\widgets\DetailView;
 use yii\bootstrap4\Tabs;
 use app\models\State;
+use backend\modules\general_options\models\RateCard;
 use miloschuman\highcharts\Highcharts;
 
 /**
@@ -209,6 +210,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                         <li class="nav-item"><a class="nav-link" href="#timeEntries" data-toggle="tab">Time Entries</a></li>
                                         <li class="nav-item"><a class="nav-link" href="#analytics" data-toggle="tab">Progress Feedback</a></li>
                                         <li class="nav-item"><a class="nav-link" href="#payments" data-toggle="tab">Payments</a></li>
+                                        <li class="nav-item"><a class="nav-link" href="#rateCard" data-toggle="tab">Rate Card <small class="badge badge-primary float-right">New</small></a></li>
                                         <li class="nav-item"><a class="nav-link" href="#profile" data-toggle="tab">Profile</a></li>
 
                                     </ul>
@@ -552,6 +554,16 @@ $this->params['breadcrumbs'][] = $this->title;
                                             <div class="card">
                                                 <div class="card-body">
                                                     <?php echo $this->render('@backend/views/user-management/user-profile/view', ['model' => $model->user->profile]); ?>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="tab-pane" id="rateCard">
+                                            <div class="card">
+                                                <div class="card-body">
+                                                    <?php echo $this->render('@backend/modules/general_options/views/rate-card/index', ['dataProvider' => new yii\data\ActiveDataProvider([
+                                                        'query' => RateCard::find()->where(['provider_id' => $model->id]),
+                                                        'sort'=>['defaultOrder'=>['id'=>SORT_DESC,],]
+                                                    ])]); ?>
                                                 </div>
                                             </div>
                                         </div>
