@@ -76,7 +76,7 @@ endif;
                     // 'created_at',
                     // 'updated_at',
                     
-                    ['class' => \common\widgets\ActionColumn::class],
+                    ['class' => \common\widgets\ActionColumn::class,'controller' => '/general-options/rate-card',],
                 ],
             ]); ?>
     

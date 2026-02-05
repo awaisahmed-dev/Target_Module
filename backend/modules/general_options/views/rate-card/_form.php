@@ -31,7 +31,8 @@ use backend\modules\general_options\models\Contract;
 
                 <?php if(Yii::$app->request->get('object_type') == 'provider' )echo $form->field($model, 'provider_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                 $providers,                'id',                'title'            ), ['prompt' => 'Select Provider','id' => 'provider-dropdown']) ?>
-                <?php echo $form->field($model, 'amount')->textInput() ?>
+                <?php echo $form->field($model, 'amount')->textInput(['placeholder' => 'Enter amount for Per hour or initial visit or per day ']) ?>
+                <?php echo $form->field($model, 'follow_up_rate')->textInput() ?>
                 <?php echo $form->field($model, 'start_date')->widget(
     DateTimePicker::class,
     [
