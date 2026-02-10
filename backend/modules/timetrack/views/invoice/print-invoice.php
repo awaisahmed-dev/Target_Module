@@ -116,14 +116,14 @@ $this->params['breadcrumbs'][] = $this->title;
                 <div class=" titles"><p>
                     <?php //echo $model->provider->title;?>
                     Clinic/Client: <?php echo $model->client->title;?><br />
-                    Address: <?php echo $model->client->address;?><br />
-                    Phone: <?php echo $model->client->phone;?>
+                    Address: <?php echo $model->client->address. " " . $model->client->city . " " . $model->client->state ;?><br />
+                    <!-- Phone: <?php echo $model->client->phone;?> -->
                     
                     </p>
 
                     <p>Invoice Month: <?php echo date('F', strtotime($model->date. "- 1 month"));?></p>
                     <p>Invoice Year: <?php echo date('Y', strtotime($model->date. "- 1 month"));?></p>
-                    <p>Invoice date2: <?php echo Yii::$app->formatter->asDatelabel($model->date);?></p>
+                    <p>Invoice date: <?php echo Yii::$app->formatter->asDatelabel($model->date);?></p>
                     <p>Invoice #: <?php echo $model->id;?></p>
                     <strong>Pay To:</strong>    
                     <Address style="margin-top: 15px;"> <?php echo $model->organization->details; ?></Address>
