@@ -172,7 +172,7 @@ class Client extends \yii\db\ActiveRecord
     return State::getStateList(); 
 }
     
-public function getState()
+public function getClientState()
 {
     return $this->hasOne(State::class, ['id' => 'state_id'])->from(['state' => 'states']);
 }

@@ -1,6 +1,7 @@
 <?php
 
 use api\modules\v1\models\definitions\Article;
+use app\models\State;
 use backend\modules\timetrack\models\Contract;
 use yii\helpers\Html;
 use yii\widgets\DetailView;
@@ -116,7 +117,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 <div class=" titles"><p>
                     <?php //echo $model->provider->title;?>
                     Clinic/Client: <?php echo $model->client->title;?><br />
-                    Address: <?php echo $model->client->address. " " . $model->client->city . " " . $model->client->state ;?><br />
+                    Address: <?php echo $model->client->address. ", " . $model->client->city . ", " . State::find()->where(['id' => $model->client->state_id])->one()->state_abbreviation. ", " . $model->client->postal_code ;?><br />
                     <!-- Phone: <?php echo $model->client->phone;?> -->
                     
                     </p>
