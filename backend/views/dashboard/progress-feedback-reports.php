@@ -15,6 +15,7 @@ use yii\data\ArrayDataProvider;
 use backend\modules\timetrack\models\Provider;
 use backend\modules\timetrack\models\Client;
 use backend\modules\general_options\models\Location;
+use backend\modules\timetrack\models\ClientEvaluation;
 use backend\modules\timetrack\models\ServiceFeedback;
 use yii\bootstrap4\ActiveForm;
 use kartik\select2\Select2;
@@ -142,10 +143,27 @@ $dataProvider = new ArrayDataProvider([
                   <button type="submit" class="btn btn-primary">Submit</button>
                   </div>
           
-              <?php ActiveForm::end(); ?>
+              
           </div>
-        </div>
+        
+        <?php if(Yii::$app->request->post('selectedClient')):?>
+          <div class="row">
+            <div class="col-12">
+              <div class="card">
+                <?php echo Html::dropDownList('__evaluation',Yii::$app->request->post('__evaluation')?? Yii::$app->request->post('__evaluation'),
+                ArrayHelper::map( ClientEvaluation::find()->andWhere(['client_id' => Yii::$app->request->post('selectedClient')])->orderBy(['type' => SORT_ASC])->all(), 'id', 'type' ), [
+                        'prompt' => 'Evaluation Type',  
+                        'class' => 'form-control',
+                        'id' => '__evaluation'
+                    ]); ?>
+             </div>
+            </div>
+          </div>
           <?php endif; ?>
+
+          <?php ActiveForm::end(); ?>
+        </div>
+        <?php endif; ?>
         <div class="card-body p-0">
           <?php //if(!Yii::$app->request->post('selectedProvider') and !Yii::$app->request->post('selectedLocation')): ?>    
             <div class="row m-3">

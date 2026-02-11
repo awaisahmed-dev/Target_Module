@@ -208,7 +208,8 @@ trait ServiceFeedbackReportsTrait{
         $clientEval = Location::find()->where(['id' => $lastMonthlReport['location_id']? $lastMonthlReport['location_id']:Yii::$app->request->post('selectedLocation')])->one()->client->clientEvaluation;
         
         if(Yii::$app->request->post('selectedClient') or $lastMonthlReport['client_id'])
-             $clientEval = ClientEvaluation::find()->where(['client_id' =>$lastMonthlReport['client_id']?  $lastMonthlReport['client_id']: Yii::$app->request->post('selectedClient')])->one();
+             $clientEval = ClientEvaluation::find()->where(['client_id' =>$lastMonthlReport['client_id']?  $lastMonthlReport['client_id']: Yii::$app->request->post('selectedClient')])
+            ->andFilterWhere(['id'=>Yii::$app->request->post('__evaluation')])->one();
         
         if(!$clientEval) return []; 
         $maxNewMonthly = round(($lastMonthlReport['hours']/$clientEval->hours_standard)*$clientEval->max_evals);
