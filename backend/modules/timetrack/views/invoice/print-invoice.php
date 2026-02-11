@@ -124,7 +124,7 @@ $this->params['breadcrumbs'][] = $this->title;
 
                     <p>Invoice Month: <?php echo date('F', strtotime($model->date. "- 1 month"));?></p>
                     <p>Invoice Year: <?php echo date('Y', strtotime($model->date. "- 1 month"));?></p>
-                    <p>Invoice date: <?php echo Yii::$app->formatter->asDatelabel($model->date);?></p>
+                    <p>Invoice Date: <?php echo Yii::$app->formatter->asDatelabel($model->date);?></p>
                     <p>Invoice #: <?php echo $model->id;?></p>
                     <strong>Pay To:</strong>    
                     <Address style="margin-top: 15px;"> <?php echo $model->organization->details; ?></Address>
