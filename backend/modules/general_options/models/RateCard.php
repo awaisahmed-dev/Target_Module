@@ -35,7 +35,9 @@ use Yii;
 class RateCard extends \yii\db\ActiveRecord
 {
 
-const TYPES = [0=>'Per Hr', 1=>'Per Pt', 2=>'Per Day', 3=>'Per Week', 4=>'Per Month'];
+    const TYPES = [0=>'Per Hr', 1=>'Per Pt', 2=>'Per Day', 3=>'Per Week', 4=>'Per Month'];
+    const STATUS_INACTIVE = 0;
+    const STATUS_ACTIVE = 1;
     /**
      * {@inheritdoc}
      */

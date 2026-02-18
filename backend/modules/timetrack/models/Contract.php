@@ -68,7 +68,7 @@ class Contract extends \yii\db\ActiveRecord
     {
         return [
             [[ 'client_id', 'provider_id', 'type', 'type_client_contract', 'in_person_charge_method'], 'required'],
-            [['organization_id', 'service_id',  'client_id', 'provider_id', 'type', 'currency', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['organization_id', 'service_id',  'client_id', 'provider_id', 'type', 'currency', 'provider_rate_card_id', 'client_rate_card_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['details'], 'string'],
             [['provider_fee', 'additional_fee', 'client_charges', 'threshold', 'per_occurence_initial_fee'], 'number'],
             [['start_date', 'end_date'], 'safe'],
@@ -111,6 +111,8 @@ class Contract extends \yii\db\ActiveRecord
             'client_id' => 'Clinic Group/Clients',
             'service_id'=> 'Service',
             'provider_id' => 'Provider',
+            'provider_rate_card_id' => 'Provider Rate Card',
+            'client_rate_card_id' => 'Client Rate Card',
             'title' => 'Contract Title',
             'details' => 'Details',
             'type' => ' Type',

@@ -17,6 +17,7 @@ $this->params['breadcrumbs'][] = 'Update';
         'services' => $services,
         'clients' => $clients,
         'providers' => $providers,
+        'rateCards' => $rateCards,
         'types' => $types, 
         'currencies' => $currencies
     ]) ?>

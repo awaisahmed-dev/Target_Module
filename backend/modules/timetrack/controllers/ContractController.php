@@ -2,6 +2,7 @@
 
 namespace backend\modules\timetrack\controllers;
 
+use backend\modules\general_options\models\RateCard;
 use Yii;
 use backend\modules\general_options\models\Service;
 use backend\modules\timetrack\models\Contract;
@@ -116,6 +117,7 @@ class ContractController extends Controller
             'services' => Service::find()->where(['status' => Service::STATUS_ACTIVE])->all(),
             'clients' => Client::find()->where(['status' => Client::STATUS_ACTIVE])->all(),
             'providers' => Provider::find()->where(['status' => Provider::STATUS_ACTIVE])->all(),
+            'rateCards' => RateCard::find()->where(['status' => RateCard::STATUS_ACTIVE])->all(),
             'types' => Contract::TYPES,
             'currencies' => Contract::CURRENCIES,
         ]);
@@ -171,6 +173,7 @@ class ContractController extends Controller
             'services' => Service::find()->where(['status' => Service::STATUS_ACTIVE])->all(),
             'clients' => Client::find()->where(['status' => Client::STATUS_ACTIVE])->all(),
             'providers' => Provider::find()->where(['status' => Provider::STATUS_ACTIVE])->all(),
+            'rateCards' => RateCard::find()->where(['status' => RateCard::STATUS_ACTIVE])->all(),
             'types' => Contract::TYPES, 'currencies' => Contract::CURRENCIES
         ]);
     }
