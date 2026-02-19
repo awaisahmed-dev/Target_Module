@@ -2,6 +2,8 @@
 
 namespace backend\modules\general_options\controllers;
 
+use api\modules\v1\resources\Client;
+use api\modules\v1\resources\Provider;
 use Yii;
 use backend\modules\general_options\models\RateCard;
 use backend\modules\general_options\models\search\RateCardSearch;
@@ -67,8 +69,12 @@ public $freeAccess=true;
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
             return $this->redirect(['view', 'id' => $model->id]);
         }
+
+        if(Yii::$app->request->get('object_type') == 'client') $object = Client::find()->where(['id' => Yii::$app->request->get('objectid')])->one(); 
+        if(Yii::$app->request->get('object_type') == 'provider')  $object = Provider::find()->where(['id' => Yii::$app->request->get('objectid')])->one(); 
         return $this->render('create', [
             'model' => $model,
+             'object' => $object,
             'services' => \backend\modules\general_options\models\Service::find()->all(),
             'clients' => \backend\modules\timetrack\models\Client::find()->all(),
             'providers' => \backend\modules\timetrack\models\Provider::find()->all(),

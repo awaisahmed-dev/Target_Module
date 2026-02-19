@@ -105,9 +105,9 @@ class TimeEntryController extends AdminDefaultController
                 
                 $model->contract_id =  $thisContract->id;
                 $model->provider_id = $thisContract->provider_id; // == Yii::$app->user->provider->id ;
-                $model->provider_fee = $thisContract->provider_fee ;
+                $model->provider_fee = $thisContract->providerRateCard ? $thisContract->providerRateCard->amount :$thisContract->provider_fee ;
                 $model->client_id = $thisContract->client_id ;
-                $model->client_charge = $thisContract->client_charges ;//die;
+                $model->client_charge = $thisContract->clientRateCard ? $thisContract->clientRateCard->amount :$thisContract->client_charges ;//die;
 
                 if($schedule_id){ 
                     // $model->start_time = date('Y-m-d', strtotime("this ". Schedule::WEEKDAYS[$thisSchedule->day_of_week])). "T". $thisSchedule->start_time; 

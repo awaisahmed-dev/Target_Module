@@ -24,7 +24,7 @@ endif;
         <div class="card-header">
             <?php echo Html::a(Yii::t('backend', 'Create {modelClass}', [
     'modelClass' => 'Rate Card',
-]), ['/general-options/rate-card/create?object_type='.Yii::$app->controller->id], ['class' => 'btn btn-success', 'target' => '_blank']) ?>
+]), ['/general-options/rate-card/create?objectid='.Yii::$app->request->get('id').'&object_type='.Yii::$app->controller->id], ['class' => 'btn btn-success', 'target' => '_blank']) ?>
         </div>
 
         <div class="card-body p-0">

@@ -35,7 +35,9 @@ use Yii;
 class RateCard extends \yii\db\ActiveRecord
 {
 
-const TYPES = [0=>'Per Hr', 1=>'Per Pt', 2=>'Per Day', 3=>'Per Week', 4=>'Per Month'];
+    const TYPES = [0=>'Per Hr', 1=>'Per Pt', 2=>'Per Day', 3=>'Per Week', 4=>'Per Month'];
+    const STATUS_INACTIVE = 0;
+    const STATUS_ACTIVE = 1;
     /**
      * {@inheritdoc}
      */
@@ -59,7 +61,7 @@ const TYPES = [0=>'Per Hr', 1=>'Per Pt', 2=>'Per Day', 3=>'Per Week', 4=>'Per Mo
     {
         return [
             [['service_id', 'amount'], 'required'],
-            [['service_id', 'contract_type', 'client_id', 'provider_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [['service_id', 'contract_type', 'client_id', 'provider_id', 'in_person_rate', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['amount', 'follow_up_rate'], 'number'],
             [['start_date', 'end_date'], 'safe'],
             [['title'], 'string', 'max' => 255],

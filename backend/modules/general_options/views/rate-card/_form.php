@@ -22,17 +22,28 @@ use backend\modules\general_options\models\Contract;
             <div class="card-body">
                 <?php echo $form->errorSummary($model); ?>
 
-                <?php echo $form->field($model, 'title')->textInput(['maxlength' => true]) ?>
+                
                 <?php echo $form->field($model, 'service_id')->dropDownList(\yii\helpers\ArrayHelper::map(
                 $services,                'id',                'name'            ), ['prompt' => 'Select Service']) ?>
                 <?php echo $form->field($model, 'contract_type')->dropDownList(\backend\modules\general_options\models\RateCard::TYPES, ['prompt' => 'Select Contract Type']) ?>
-                <?php if(Yii::$app->request->get('object_type') == 'client') echo $form->field($model, 'client_id')->dropDownList(\yii\helpers\ArrayHelper::map(
-                $clients,                 'id',                'title'           ), ['prompt' => 'Select Client']) ?>
+                <?php if(Yii::$app->request->get('object_type') == 'client') { 
+                $model->client_id = Yii::$app->request->get('objectid');
+                echo $form->field($model, 'client_id')->dropDownList(\yii\helpers\ArrayHelper::map(
+                $clients,                 'id',                'title'           ), ['prompt' => 'Select Client' , 'id' => 'rate-card-client-dropdown']);
+                } ?>
 
-                <?php if(Yii::$app->request->get('object_type') == 'provider' )echo $form->field($model, 'provider_id')->dropDownList(\yii\helpers\ArrayHelper::map(
-                $providers,                'id',                'title'            ), ['prompt' => 'Select Provider','id' => 'provider-dropdown']) ?>
+                <?php if(Yii::$app->request->get('object_type') == 'provider' ){
+                $model->provider_id = Yii::$app->request->get('objectid');
+                echo $form->field($model, 'provider_id')->dropDownList(\yii\helpers\ArrayHelper::map(
+                $providers,                'id',                'title'            ), ['prompt' => 'Select Provider','id' => 'rate-card-provider-dropdown']);
+                 }?>
                 <?php echo $form->field($model, 'amount')->textInput(['placeholder' => 'Enter amount for Per hour or initial visit or per day ']) ?>
+                
                 <?php echo $form->field($model, 'follow_up_rate')->textInput() ?>
+                <?php $object->in_person > 0 ? $model->in_person_rate = $object->in_person: null;
+                 echo $form->field($model, 'in_person_rate')->textInput() ?>
+                 
+                <?php echo $form->field($model, 'title')->textInput(['maxlength' => true, 'id' => 'rate-card-title-input']) ?>
                 <?php echo $form->field($model, 'start_date')->widget(
     DateTimePicker::class,
     [
