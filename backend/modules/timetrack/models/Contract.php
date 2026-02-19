@@ -3,6 +3,7 @@
 namespace backend\modules\timetrack\models;
 
 use backend\modules\general_options\models\Service;
+use backend\modules\general_options\models\RateCard;
 use backend\modules\timetrack\models\query\ContractQuery;
 use Yii;
 use yii\behaviors\BlameableBehavior;
@@ -165,6 +166,17 @@ class Contract extends \yii\db\ActiveRecord
     {
         return $this->hasOne(Client::className(), ['id' => 'client_id']);
     }
+
+    /**
+     * Gets query for [[RateCard]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getClientRateCard()
+    {
+        return $this->hasOne(RateCard::className(), ['id' => 'client_rate_card_id']);
+    }
+
     /**
      * Gets query for [[Organization]].
      *
@@ -184,9 +196,18 @@ class Contract extends \yii\db\ActiveRecord
     {
         return $this->hasOne(Provider::className(), ['id' => 'provider_id']);
     }
+    /**
+     * Gets query for [[RateCard]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getProviderRateCard()
+    {
+        return $this->hasOne(RateCard::className(), ['id' => 'provider_rate_card_id']);
+    }
 
     /**
-     * Gets query for [[Clients]].
+     * Gets query for [[Schedules]].
      *
      * @return \yii\db\ActiveQuery
      */
@@ -197,7 +218,7 @@ class Contract extends \yii\db\ActiveRecord
 
 
     /**
-     * Gets query for [[Clients]].
+     * Gets query for [[TimeEntries]].
      *
      * @return \yii\db\ActiveQuery
      */
