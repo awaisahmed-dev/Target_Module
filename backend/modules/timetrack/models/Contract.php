@@ -67,21 +67,31 @@ class Contract extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [[ 'client_id', 'provider_id', 'type', 'type_client_contract', 'in_person_charge_method'], 'required'],
+            [[ 'client_id', 'provider_id', 'in_person_charge_method'], 'required'],
             [['organization_id', 'service_id',  'client_id', 'provider_id', 'type', 'currency', 'provider_rate_card_id', 'client_rate_card_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['details'], 'string'],
             [['provider_fee', 'additional_fee', 'client_charges', 'threshold', 'per_occurence_initial_fee'], 'number'],
             [['start_date', 'end_date'], 'safe'],
-        ['end_date', 'required', 'when' => function ($model) {
-            return !empty($model->start_date);
-        }, 'whenClient' => "function (attribute, value) {
-            return $('#startDate').val() !== '';
-        }"],
-        ['end_date', 'compare', 
-            'compareAttribute' => 'start_date', 
-            'operator' => '>=',
-            'message' => 'End date must be greater than or equal to start date.'
-        ],
+            ['type', 'required', 'when' => function ($model) {
+                return empty($model->provider_rate_card_id);
+            }, 'whenClient' => "function (attribute, value) {
+                return $('#contract-provider_rate_card_id').val() == '';
+            }"],
+            ['type_client_contract', 'required', 'when' => function ($model) {
+                return empty($model->client_rate_card_id);
+            }, 'whenClient' => "function (attribute, value) {
+                return $('#contract-client_rate_card_id').val() == '';
+            }"],
+            ['end_date', 'required', 'when' => function ($model) {
+                return !empty($model->start_date);
+            }, 'whenClient' => "function (attribute, value) {
+                return $('#startDate').val() !== '';
+            }"],
+            ['end_date', 'compare', 
+                'compareAttribute' => 'start_date', 
+                'operator' => '>=',
+                'message' => 'End date must be greater than or equal to start date.'
+            ],
         
             [['title', 'additional_fee_label'], 'string', 'max' => 255],
             [['client_id'], 'exist', 'skipOnError' => true, 'targetClass' => Client::className(), 'targetAttribute' => ['client_id' => 'id']],
