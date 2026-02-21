@@ -180,36 +180,69 @@ class TimeEntry extends \yii\db\ActiveRecord
 
     public function calculateTotalFee(){
         
-        $totalFee =  (float) ($this->duration * $this->provider_fee); // Per Hour
-        if($this->contract->type == 1){  // Per Pt
-            $totalFee = ( ( (int) $this->count* $this->provider_fee + (int) $this->initial_count* $this->provider->per_occurence_initial_fee) );
-        }
-        if($this->contract->type == 2){  // Per Day
-            $totalFee = ( (int)  $this->provider_fee  );
-        }
-        if($this->type == 110){ //NP Supervision/Mo
-            $totalFee = $this->provider->np_supervision_fee;  ;
+        $totalFee =  (float) ( (float) $this->duration * (float) $this->provider_fee); // Per Hour
+        if($this->contract->providerRateCard){
+            if($this->contract->providerRateCard->contract_type == 1){  // Per Pt
+                $totalFee = ( ( (int) $this->count* $this->provider_fee + (int) $this->initial_count* $this->provider->per_occurence_initial_fee) );
+            }
+            if($this->contract->providerRateCard->contract_type == 2){  // Per Day
+                $totalFee = ( (int)  $this->provider_fee  );
+            }
+            if($this->contract->providerRateCard->contract_type == 110){ //NP Supervision/Mo
+                $totalFee = $this->provider->np_supervision_fee;  ;
+            }
+        }else{ // Contract amounts 
+            if($this->contract->type == 1){  // Per Pt
+                $totalFee = ( ( (int) $this->count* $this->provider_fee + (int) $this->initial_count* $this->provider->per_occurence_initial_fee) );
+            }
+            if($this->contract->type == 2){  // Per Day
+                $totalFee = ( (int)  $this->provider_fee  );
+            }
+            if($this->type == 110){ //NP Supervision/Mo
+                $totalFee = $this->provider->np_supervision_fee;  ;
+            }
         }
         return $totalFee;
     }
     public function calculateTotalRate(){
         
         $totalFee = (float) ( (float) $this->duration * (float)  $this->client_charge); // Per Hour
-        if($this->contract->type == 1 && ($this->contract->type_client_contract == 1 or $this->contract->type_client_contract == null)){
-            $totalFee = ( ( (int) $this->count + (int) $this->initial_count) * $this->client_charge); // per hour
-        }else{
-            if($this->contract->type_client_contract == 4 or $this->contract->type_client_contract == 3){ // per month, do not set rate
-                $totalFee = null;
+        if($this->contract->clientRateCard){
+
+         if($this->contract->clientRateCard->contract_type == 1 ){
+                $totalFee = ( ( (int) $this->count + (int) $this->initial_count) * $this->client_charge); // per hour
+            }else{
+                if($this->contract->clientRateCard->contract_type == 4 or $this->contract->clientRateCard->contract_type == 3){ // per month, do not set rate
+                    $totalFee = null;
+                }
+
             }
 
-        }
+            if($this->contract->clientRateCard->contract_type == 2){  // Per Day
+                $totalFee = ( (int)  $this->client_charge  );
+            }
 
-        if($this->contract->type == 2){  // Per Day
-            $totalFee = ( (int)  $this->client_charge  );
-        }
+            if($this->type == 110){ //NP Supervision/Mo
+                $totalFee = $this->provider->np_supervision_fee;  ;
+            }
 
-         if($this->type == 110){ //NP Supervision/Mo
-            $totalFee = $this->provider->np_supervision_fee;  ;
+        }else{ // For Contract amounts
+            if($this->contract->type == 1 && ($this->contract->type_client_contract == 1 or $this->contract->type_client_contract == null)){
+                $totalFee = ( ( (int) $this->count + (int) $this->initial_count) * $this->client_charge); // per hour
+            }else{
+                if($this->contract->type_client_contract == 4 or $this->contract->type_client_contract == 3){ // per month, do not set rate
+                    $totalFee = null;
+                }
+
+            }
+
+            if($this->contract->type == 2){  // Per Day
+                $totalFee = ( (int)  $this->client_charge  );
+            }
+
+            if($this->type == 110){ //NP Supervision/Mo
+                $totalFee = $this->provider->np_supervision_fee;  ;
+            }
         }
         return $totalFee;
     }
