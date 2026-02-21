@@ -17,6 +17,7 @@ $(function() {
     
     // if(document.getElementById('rate-card-type')) document.getElementById('rate-card-type').addEventListener('change', updateRateCardTitle);
     if(document.getElementById('ratecard-amount')) document.getElementById('ratecard-amount').addEventListener('change', updateRateCardTitle);
+    if(document.getElementById('ratecard-in_person_rate')) document.getElementById('ratecard-in_person_rate').addEventListener('change', updateRateCardTitle);
     loadRateCards();
 });
 
@@ -33,11 +34,11 @@ function updateRateCardTitle() {
 
             var abbreviatedClientName = clientName.split(' ').map(word => word.charAt(0).toUpperCase()).join('');
 
-            titleInput.value = providerName + " " + abbreviatedClientName+" $"+ $('#ratecard-amount').val()+ " "+ typeName ;
+            titleInput.value = providerName + " " + abbreviatedClientName+" $"+ $('#ratecard-amount').val()+ " "+ typeName+", $"+$('#ratecard-in_person_rate').val()+" In Person" ;
         }
-    }
+}
 
-function loadRateCards() {
+function loadRateCards() { // to load rate cards for the selected provider or client on the contrat form.
         // hide all options where data-provider is not the selected provider
     if($('#provider-dropdown').val() != " "){ 
         $('#contract-provider_rate_card_id option').hide();
