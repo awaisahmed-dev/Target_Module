@@ -3,6 +3,7 @@
 namespace backend\modules\timetrack\models;
 
 use backend\modules\general_options\models\Service;
+use backend\modules\general_options\models\RateCard;
 use backend\modules\timetrack\models\query\ContractQuery;
 use Yii;
 use yii\behaviors\BlameableBehavior;
@@ -67,21 +68,31 @@ class Contract extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [[ 'client_id', 'provider_id', 'type', 'type_client_contract', 'in_person_charge_method'], 'required'],
-            [['organization_id', 'service_id',  'client_id', 'provider_id', 'type', 'currency', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
+            [[ 'client_id', 'provider_id', 'in_person_charge_method'], 'required'],
+            [['organization_id', 'service_id',  'client_id', 'provider_id', 'type', 'currency', 'provider_rate_card_id', 'client_rate_card_id', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
             [['details'], 'string'],
             [['provider_fee', 'additional_fee', 'client_charges', 'threshold', 'per_occurence_initial_fee'], 'number'],
             [['start_date', 'end_date'], 'safe'],
-        ['end_date', 'required', 'when' => function ($model) {
-            return !empty($model->start_date);
-        }, 'whenClient' => "function (attribute, value) {
-            return $('#startDate').val() !== '';
-        }"],
-        ['end_date', 'compare', 
-            'compareAttribute' => 'start_date', 
-            'operator' => '>=',
-            'message' => 'End date must be greater than or equal to start date.'
-        ],
+            ['type', 'required', 'when' => function ($model) {
+                return empty($model->provider_rate_card_id);
+            }, 'whenClient' => "function (attribute, value) {
+                return $('#contract-provider_rate_card_id').val() == '';
+            }"],
+            ['type_client_contract', 'required', 'when' => function ($model) {
+                return empty($model->client_rate_card_id);
+            }, 'whenClient' => "function (attribute, value) {
+                return $('#contract-client_rate_card_id').val() == '';
+            }"],
+            ['end_date', 'required', 'when' => function ($model) {
+                return !empty($model->start_date);
+            }, 'whenClient' => "function (attribute, value) {
+                return $('#startDate').val() !== '';
+            }"],
+            ['end_date', 'compare', 
+                'compareAttribute' => 'start_date', 
+                'operator' => '>=',
+                'message' => 'End date must be greater than or equal to start date.'
+            ],
         
             [['title', 'additional_fee_label'], 'string', 'max' => 255],
             [['client_id'], 'exist', 'skipOnError' => true, 'targetClass' => Client::className(), 'targetAttribute' => ['client_id' => 'id']],
@@ -111,6 +122,8 @@ class Contract extends \yii\db\ActiveRecord
             'client_id' => 'Clinic Group/Clients',
             'service_id'=> 'Service',
             'provider_id' => 'Provider',
+            'provider_rate_card_id' => 'Provider Rate Card',
+            'client_rate_card_id' => 'Client Rate Card',
             'title' => 'Contract Title',
             'details' => 'Details',
             'type' => ' Type',
@@ -153,6 +166,17 @@ class Contract extends \yii\db\ActiveRecord
     {
         return $this->hasOne(Client::className(), ['id' => 'client_id']);
     }
+
+    /**
+     * Gets query for [[RateCard]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getClientRateCard()
+    {
+        return $this->hasOne(RateCard::className(), ['id' => 'client_rate_card_id']);
+    }
+
     /**
      * Gets query for [[Organization]].
      *
@@ -172,9 +196,18 @@ class Contract extends \yii\db\ActiveRecord
     {
         return $this->hasOne(Provider::className(), ['id' => 'provider_id']);
     }
+    /**
+     * Gets query for [[RateCard]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getProviderRateCard()
+    {
+        return $this->hasOne(RateCard::className(), ['id' => 'provider_rate_card_id']);
+    }
 
     /**
-     * Gets query for [[Clients]].
+     * Gets query for [[Schedules]].
      *
      * @return \yii\db\ActiveQuery
      */
@@ -185,7 +218,7 @@ class Contract extends \yii\db\ActiveRecord
 
 
     /**
-     * Gets query for [[Clients]].
+     * Gets query for [[TimeEntries]].
      *
      * @return \yii\db\ActiveQuery
      */

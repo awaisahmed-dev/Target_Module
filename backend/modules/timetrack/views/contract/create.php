@@ -16,6 +16,7 @@ $this->params['breadcrumbs'][] = $this->title;
         'services' => $services,
         'clients' => $clients,
         'providers' => $providers,
+        'rateCards' => $rateCards,
         'types' => $types, 
         'currencies' => $currencies
     ]) ?>

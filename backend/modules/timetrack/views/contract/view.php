@@ -32,13 +32,15 @@ $this->params['breadcrumbs'][] = $this->title;
                     ['attribute' => 'provider_id', 'value' => function($model) { return $model->provider->title; }, 'visible'=> Yii::$app->user->role != "provider"],
                     'title',
                     'details:ntext',
-                    ['attribute' =>  'type', 'value' => function($model) { return Contract::TYPES[$model->type]; }],
+                    ['attribute' =>  'type', 'value' => function($model) { return Contract::TYPES[$model->type]; }, 'visible'=> !$model->clientRateCard],
                     
-                    ['attribute' => 'provider_fee', 'visible'=> Yii::$app->user->role != "client" && Yii::$app->user->can('viewDollarAmount'), 'format'=>'currency'],
+                    ['attribute' => 'provider_rate_card_id', 'value' => function($model) { return $model->providerRateCard->title; },  'visible'=> $model->providerRateCard && Yii::$app->user->role != "client" && Yii::$app->user->can('viewDollarAmount')],
+                    ['attribute' => 'client_rate_card_id', 'value' => function($model) { return $model->clientRateCard->title; }, 'visible'=> $model->providerRateCard &&Yii::$app->user->role != "provider" && Yii::$app->user->can('viewDollarAmount')],
+                    ['attribute' => 'provider_fee', 'visible'=> !$model->providerRateCard && Yii::$app->user->role != "client" && Yii::$app->user->can('viewDollarAmount'), 'format'=>'currency'],
                     
                     // ['attribute' => 'per_occurence_initial_fee', 'visible'=> Yii::$app->user->role != "client", 'format'=>'currency'],
-                    ['attribute' =>  'type_client_contract', 'value' => function($model) { return Contract::TYPES[$model->type_client_contract]; }],
-                    [ 'attribute' =>'client_charges', 'visible'=> Yii::$app->user->role != "provider" && Yii::$app->user->can('viewDollarAmount') , 'format'=>'currency'],
+                    ['attribute' =>  'type_client_contract', 'value' => function($model) { return Contract::TYPES[$model->type_client_contract]; }, 'visible'=> !$model->clientRateCard],
+                    [ 'attribute' =>'client_charges', 'visible'=> !$model->clientRateCard &&  Yii::$app->user->role != "provider" && Yii::$app->user->can('viewDollarAmount') , 'format'=>'currency'],
                     // 'additional_fee_label',
                     // 'additional_fee:currency',
                     

@@ -14,7 +14,7 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="rate-card-create">
 
     <?php echo $this->render('_form', [
-        'model' => $model,
+        'model' => $model, 'object'=> $object,
         'services' => $services,
         'clients' => $clients,
         'providers' => $providers,
