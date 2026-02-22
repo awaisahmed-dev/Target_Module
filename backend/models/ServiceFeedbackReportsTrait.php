@@ -225,7 +225,7 @@ trait ServiceFeedbackReportsTrait{
         $unProductivityPercentage = (($unutilizedNew* $clientEval->new_eval_time) + ($unutilizedFollowup* $clientEval->follow_up_time))
         /(($maxNewMonthly* $clientEval->new_eval_time) + ($maxNewFollowup* $clientEval->follow_up_time))*100;
         
-        $providerNoShowPercentage = (($lastMonthlReport['no_show_new']* $clientEval->new_eval_time) + ($lastMonthlReport['no_show_follow_up']* $clientEval->follow_up_time))
+        $providerNoShowPercentage = (($lastMonthlReport['no_show_new']* $clientEval->new_eval_time) + ($lastMonthlReport['no_show']* $clientEval->follow_up_time))
         /(($maxNewMonthly* $clientEval->new_eval_time) + ($maxNewFollowup* $clientEval->follow_up_time))*100;
 
         return ['productivityPercentage'=>round($productivityPercentage, 0), 'unProductivityPercentage'=> round($unProductivityPercentage), 'providerNoShowPercentage' => round($providerNoShowPercentage)];
