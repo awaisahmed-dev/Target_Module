@@ -95,7 +95,7 @@ $this->params['breadcrumbs'][] = $this->title;
                        <b> Day </b>
                     </div>
                     <?php if($schedules[0]['schedule']->contract->type == 0 or $schedules[0]['schedule']->contract->providerRateCard->contract_type == 0):?> 
-                            <div class="col-md-2"><b> Hours (Duration) (Billed/Scheduled)</b>  </div>
+                            <div class="col-md-1"><b> Hours (Duration) (Billed/Scheduled)</b>  </div>
                     <?php endif;?>
                     <?php if($schedules[0]['schedule']->contract->type == 1 or $schedules[0]['schedule']->contract->providerRateCard->contract_type == 1): ?>
                             <div class="col-md-1">
@@ -162,7 +162,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     <?php echo $form->field($modelsEntries[$key], "[{$key}]start_time")->hiddenInput()->label(false)?>   
                     
                     <?php endif;?>
-                    <?php if($modelSchedule['schedule']->contract->type == 2 or $modelSchedule[0]['schedule']->contract->providerRateCard->contract_type == 2):  ?>
+                    <?php if($modelSchedule['schedule']->contract->type == 2 or $modelSchedule['schedule']->contract->providerRateCard->contract_type == 2):  ?>
                                 <?php echo $form->field($modelsEntries[$key], "[{$key}]duration")->hiddenInput()->label(false)?>
                             <?php endif?>
                     
@@ -186,10 +186,10 @@ $this->params['breadcrumbs'][] = $this->title;
                             <div class="col-md-1">
                                 <?php echo $modelSchedule['schedule']->weekday;?>
                             </div> 
-                            <?php if($modelSchedule['schedule']->contract->type == 0 or $modelSchedule[0]['schedule']->contract->providerRateCard->contract_type == 0): ?>
-                                <div class="col-md-2">  <?php if($modelSchedule["is_time_off"] == 1) echo "Time Off / Holiday"; else {echo $modelSchedule['te_duration']?> / <?php echo $modelSchedule['schedule']->hours; ?> Hours <?php }?></div>
+                            <?php if($modelSchedule['schedule']->contract->type == 0 or $modelSchedule['schedule']->contract->providerRateCard->contract_type == 0): ?>
+                                <div class="col-md-1">  <?php if($modelSchedule["is_time_off"] == 1) echo "Time Off / Holiday"; else {echo $modelSchedule['te_duration']?> / <?php echo $modelSchedule['schedule']->hours; ?> Hours <?php }?></div>
                             <?php endif;?>
-                            <?php if($modelSchedule['schedule']->contract->type == 1 or $modelSchedule[0]['schedule']->contract->providerRateCard->contract_type == 1):  ?>
+                            <?php if($modelSchedule['schedule']->contract->type == 1 or $modelSchedule['schedule']->contract->providerRateCard->contract_type == 1):  ?>
                                 <div class="col-md-1"> <?php echo $modelsEntries[$key]->initial_count;?> </div>
                                 <div class="col-md-1"> <?php echo $modelsEntries[$key]->count;?> </div>
                             <?php endif;?>
@@ -212,7 +212,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             <?php echo date("m-d-Y, H:i", strtotime($modelsEntries[$key]->start_time)) ?>
                             <?php if($modelSchedule["is_exists"] == 1):?> <i class="fa fa-check "></i>
                                 <?php else: ?> <i class="fa fa-exclamation text-warning"></i>
-                                    <?php if($modelSchedule["schedule"]->contract->type == 2 or $modelSchedule[0]['schedule']->contract->providerRateCard->contract_type == 2): ?>
+                                    <?php if($modelSchedule["schedule"]->contract->type == 2 or $modelSchedule['schedule']->contract->providerRateCard->contract_type == 2): ?>
                                         <?php echo Html::a('<i class="fa fa-times text-danger"></i>',null, ['title'=>'Remove', 'target' => '_blank', 'style'=>"cursor: pointer;", 'class' =>'remove-feedback-entry schedule_'.$modelSchedule['schedule']->id, 'data-id' => $modelSchedule['schedule']->id, 'data-date'=>date("m-d-Y", strtotime($modelsEntries[$key]->start_time))])?>    
                                     <?php echo Html::a('<i class="fa fa-plus text-success"></i>',null, ['title'=>'Revert', 'target' => '_blank', 'style'=>"cursor: pointer;", 'class' =>'d-none revert-feedback-entry re-schedule_'.$modelSchedule['schedule']->id, 'data-id' => $modelSchedule['schedule']->id, 'data-date'=>date("m-d-Y", strtotime($modelsEntries[$key]->start_time))])?>    
                                 <?php endif; ?>
@@ -221,12 +221,12 @@ $this->params['breadcrumbs'][] = $this->title;
                             <div class="col-md-1">
                                 <?php echo $modelSchedule['schedule']->weekday;?>
                             </div> 
-                            <?php if($modelSchedule['schedule']->contract->type == 0 or $modelSchedule[0]['schedule']->contract->providerRateCard->contract_type == 0): ?>
-                                <div class="col-md-2">
+                            <?php if($modelSchedule['schedule']->contract->type == 0 or $modelSchedule['schedule']->contract->providerRateCard->contract_type == 0): ?>
+                                <div class="col-md-1">
                                 <?php echo $form->field($modelsEntries[$key], "[{$key}]duration")->textInput(['maxlength' => true, 'class'=>'form-control is-valid durationclass'])->label(false)->hint('Scheduled: '.$modelsEntries[$key]->duration.' Hours') ?></div>
                             <?php endif;?>
                             
-                            <?php if($modelSchedule['schedule']->contract->type == 1  or $modelSchedule[0]['schedule']->contract->providerRateCard->contract_type == 1):  ?>
+                            <?php if($modelSchedule['schedule']->contract->type == 1  or $modelSchedule['schedule']->contract->providerRateCard->contract_type == 1):  ?>
                                 <?php echo $form->field($modelsEntries[$key], "[{$key}]duration")->hiddenInput()->label(false)?>
                                 <div class="col-md-1"> <?php echo  $form->field($modelsEntries[$key], "[{$key}]initial_count")->textInput(['maxlength' => true])->label(false)?></div>
                                 <div class="col-md-1"> <?php echo  $form->field($modelsEntries[$key], "[{$key}]count")->textInput(['maxlength' => true])->label(false)?></div>
