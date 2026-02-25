@@ -40,9 +40,21 @@ $this->params['breadcrumbs'][] = $this->title;
                         'filter' => \backend\modules\timetrack\models\Contract::TYPES, 
                         
                     ],
-                    'client.title',
-                    'provider.title',
+                    // 'client.title',
+                    //hide client if null
+                    ['attribute' => 'client', 'visible' => $model->client_id != null, 'value' => function($model) {
+                        return $model->client->title;
+                    }],
+                    // 'provider.title',
+                    //hide provider if null
+                    ['attribute' => 'provider', 'visible' => $model->provider_id != null, 'value' => function($model) {
+                        return $model->provider->title; 
+                    }],
                     'amount:currency',
+                    // 'follow_up_rate:currency',
+                    // hide follw up rate if type is not 1 (per pts)
+                    ['attribute' => 'follow_up_rate', 'visible' => $model->contract_type == 1, 'format' => 'currency'],
+                    'in_person_rate:currency',
                     'start_date:date',
                     'end_date:date',
                     'status:statuslabel',

@@ -62,7 +62,7 @@ class RateCard extends \yii\db\ActiveRecord
         return [
             [['service_id', 'amount'], 'required'],
             [['service_id', 'contract_type', 'client_id', 'provider_id', 'in_person_rate', 'status', 'created_by', 'updated_by', 'created_at', 'updated_at'], 'integer'],
-            [['amount', 'follow_up_rate'], 'number'],
+            [['amount', 'follow_up_rate', 'in_person_rate'], 'number'],
             [['start_date', 'end_date'], 'safe'],
             [['title'], 'string', 'max' => 255],
             //[['client_id'], 'exist', 'skipOnError' => true, 'targetClass' => Client::className(), 'targetAttribute' => ['client_id' => 'id']],

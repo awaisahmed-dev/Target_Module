@@ -1,6 +1,6 @@
 $(function() {
 
-    $('.field-ratecard-follow_up_rate').hide();
+    if($('#ratecard-contract_type').val() != 1) $('.field-ratecard-follow_up_rate').hide();
 
     $('#ratecard-contract_type').change(function() { //updateRateCardTitle();
         if($('#ratecard-contract_type').val() == 1) {
