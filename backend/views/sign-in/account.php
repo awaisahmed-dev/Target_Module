@@ -16,8 +16,10 @@ $this->title = Yii::t('backend', 'Edit account')
 <?php $form = ActiveForm::begin() ?>
 <div class="user-profile-form card">
     <div class="card-body">
+        <?php if(Yii::$app->request->get('force_password_change') != 1): ?>
         <?php echo $form->field($model, 'username') ?>
         <?php echo $form->field($model, 'email')->input('email') ?>
+        <?php endif;?>
         <?php echo $form->field($model, 'password')->passwordInput() ?>
         <?php echo $form->field($model, 'password_confirm')->passwordInput() ?>
     </div>
