@@ -25,6 +25,16 @@ class BaseController extends \yii\web\Controller
 	{
 		if ( parent::beforeAction($action) )
 		{
+
+        if(\Yii::$app->user->role != 'trackAdmin' and !str_contains( \Yii::$app->user->profile->information, 'Changed Password:') ) 
+           {
+            // Set Falsh messae and guide user to set new password
+              \Yii::$app->session->setFlash('alert', [
+                'body' => \Yii::t('backend', 'Please set new password and keep it safe!'),
+                'options' => ['class' => 'alert-info'],
+            ]);
+             return $this->redirect('/sign-in/account?force_password_change=1');
+        }
 //                    print "jawwad"; die;
                     // get the cookie collection (yii\web\CookieCollection) from the "request" component
                     $cookies = Yii::$app->request->cookies;

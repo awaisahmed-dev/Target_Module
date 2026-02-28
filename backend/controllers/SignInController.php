@@ -95,7 +95,8 @@ class SignInController extends Controller
     public function actionAccount()
     {
         $user = Yii::$app->user->identity;
-        $model = new AccountForm();
+        $model = (Yii::$app->request->get('force_password_change') == 1)? 
+        new AccountForm(['scenario'=>'changePassword']): new AccountForm();
         $model->username = $user->username;
         $model->email = $user->email;
         if ($model->load($_POST) && $model->validate()) {
@@ -103,8 +104,10 @@ class SignInController extends Controller
             $user->email = $model->email;
             if ($model->password) {
                 $user->setPassword($model->password);
+                $user->profile->information= 'Changed Password: '.date('Y-m-d H:i:s');
             }
             $user->save();
+            $user->profile->save();
             Yii::$app->session->setFlash('alert', [
                 'options' => ['class' => 'alert-success'],
                 'body' => Yii::t('backend', 'Your account has been successfully saved')
