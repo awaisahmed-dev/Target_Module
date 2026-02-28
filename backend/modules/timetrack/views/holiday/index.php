@@ -75,6 +75,7 @@ $this->params['breadcrumbs'][] = $this->title;
 
                     [
                         'class' => 'yii\grid\ActionColumn',
+                        'visible' => Yii::$app->user->role != 'provider',
                         'template' => '{view} {update} {delete}',
                         'buttons' => [
                             'view' => function ($url, $model, $key) {

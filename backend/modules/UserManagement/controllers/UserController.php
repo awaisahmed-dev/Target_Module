@@ -131,7 +131,7 @@ class UserController extends AdminDefaultController
 		{
 			return $this->redirect(['view',	'id' => $model->id]);
 		}
-		print_r($model->getErrors());
+		
 		return $this->renderIsAjax('changePassword', compact('model'));
 	}
 
