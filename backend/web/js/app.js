@@ -207,9 +207,9 @@ function updateTitle() {
 
       var abbreviatedClientName = clientName.split(' ').map(word => word.charAt(0).toUpperCase()).join('');
       if(clientName.length > 15)  
-      titleInput.value = "For " + providerName + " with " + abbreviatedClientName;
+      titleInput.value =  providerName + " with " + abbreviatedClientName;
       else
-      titleInput.value = "For " + providerName + " with " + clientName;
+      titleInput.value =  providerName + " with " + clientName;
   }
 }
 
