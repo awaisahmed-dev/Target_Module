@@ -206,8 +206,10 @@ function updateTitle() {
       var providerName = providerSelect.options[providerSelect.selectedIndex].text;
 
       var abbreviatedClientName = clientName.split(' ').map(word => word.charAt(0).toUpperCase()).join('');
-
+      if(clientName.length > 15)  
       titleInput.value = "For " + providerName + " with " + abbreviatedClientName;
+      else
+      titleInput.value = "For " + providerName + " with " + clientName;
   }
 }
 

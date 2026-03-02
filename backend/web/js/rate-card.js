@@ -34,7 +34,10 @@ function updateRateCardTitle() {
 
             var abbreviatedClientName = clientName.split(' ').map(word => word.charAt(0).toUpperCase()).join('');
 
-            titleInput.value = providerName + " " + abbreviatedClientName+" $"+ $('#ratecard-amount').val()+ " "+ typeName+", $"+$('#ratecard-in_person_rate').val()+" In Person" ;
+            if(clientName.length > 15)
+                titleInput.value = providerName + " " + abbreviatedClientName+" $"+ $('#ratecard-amount').val()+ " "+ typeName+", $"+$('#ratecard-in_person_rate').val()+" In Person" ;
+            else
+            titleInput.value = providerName + " " + clientName+" $"+ $('#ratecard-amount').val()+ " "+ typeName+", $"+$('#ratecard-in_person_rate').val()+" In Person" ;
         }
 }
 
