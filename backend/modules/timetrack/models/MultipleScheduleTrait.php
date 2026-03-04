@@ -76,8 +76,8 @@ trait MultipleScheduleTrait{
             $contract = Contract::findOne(Yii::$app->request->get('schedule_contract'));
         
             
-        }
-        foreach ($schedules as $key=> $model) { 
+        } 
+        foreach ($schedules as $key=> $model) { $serviceFeedback = []; $timeEntry = [];
              if($model->schedule_type > 0 ) continue; // skip recurrence events as processed separately
 
              if( TimeOff::find()->where(['provider_id' => $contract? $contract->provider_id: Yii::$app->user->provider->id])
