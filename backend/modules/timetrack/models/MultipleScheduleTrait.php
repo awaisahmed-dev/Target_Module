@@ -230,7 +230,7 @@ trait MultipleScheduleTrait{
                 }}catch(\Exception $e){;}
                 // continue;
             }else if($rschedule->instructions == null){ // monthly recurring
-                while ($date <= $until && $date <= new DateTime(Yii::$app->request->get('end'))) {//print "\n am in while ".$rschedule->id.">>".$date->format('Y-m-d H:i:s')." < ".Yii::$app->request->get('end');
+                while ($date <= $until && $date <= $endDay && $date <= new DateTime(Yii::$app->request->get('end'))) {//print "\n am in while ".$rschedule->id.">>".$date->format('Y-m-d H:i:s')." < ".Yii::$app->request->get('end');
                     if ($date >= new DateTime($startDay) && $date->format('Y-m-d') <= date('Y-m-d') && $date->format('Y-m-d') <= $endDay ){
                          if( TimeOff::find()->where(['provider_id' => $rschedule->provider_id])
                      ->andWhere( [ '<=', 'start_time', $date->format('Y-m-d')." ". $rschedule->start_time ] )
