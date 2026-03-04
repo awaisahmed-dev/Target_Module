@@ -20,7 +20,7 @@ class TimelineEventController extends AdminDefaultController
      */
     public function actionIndex()
     {
-        if(Yii::$app->user->role != 'trackAdmin' and !str_contains( Yii::$app->user->profile->information, 'Changed Password:') ) 
+        if(Yii::$app->user->role == 'provider' and !str_contains( Yii::$app->user->profile->information, 'Changed Password:') ) 
            {
             // Set Falsh messae and guide user to set new password
               Yii::$app->session->setFlash('alert', [
