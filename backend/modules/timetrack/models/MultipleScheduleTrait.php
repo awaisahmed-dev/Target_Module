@@ -32,7 +32,7 @@ trait MultipleScheduleTrait{
         $this->loadRecurringEvents(  $startDay, $endDay, $existingSchedules); 
         // $this->loadHolidays($startDay);
         //for loop through startdate and enddate to get all the days in between
-        for($start = new \DateTime($startDay); $start <= new \DateTime($endDay); $start->modify('+1 day')){
+        for($start = new \DateTime($startDay); $start <= new \DateTime($endDay); $start->modify('+1 day')){ //reverted
            
               if(strtotime($start->format('Y-m-d')) > time() or strtotime($start->format('Y-m-d')) > $endDay) return [];// to limit the recorder to not load future time entries
               $this->loadTodayEvents( $start->format('Y-m-d'), $endDay, $existingSchedules); 
