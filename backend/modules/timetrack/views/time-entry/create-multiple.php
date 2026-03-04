@@ -115,6 +115,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 <?php 
                 $key = 0;
                 foreach($schedules as $ikey=> $modelSchedule): ?>
+                <?php if(date("m", strtotime($modelSchedule['start'])) !=  (Yii::$app->request->get('schedule_month')? Yii::$app->request->get('schedule_month'):date('m') )) break; // restrict to load only valid recrords as per selection. ?>     
                      <?php  $modelsEntries[$key] = new backend\modules\timetrack\models\TimeEntry();
                         
 						$modelsEntries[$key]->schedule_id = $modelSchedule["schedule"]->id;
