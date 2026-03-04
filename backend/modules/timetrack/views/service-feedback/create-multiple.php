@@ -127,7 +127,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 <?php 
                 $key = 0;
                 foreach($schedules as $ikey=> $modelSchedule): ?>
-                     
+                <?php if(date("m-d-Y, H:i", strtotime($modelSchedule['start'])) !=  (Yii::$app->request->get('schedule_month')? Yii::$app->request->get('schedule_month'):date('m') )) break;?>     
                 <?php if($modelSchedule["is_timeentry_exists"] == 1 and $modelSchedule["te_duration"] == 0): ?>  
                         <div class="row bg-gray">
                         <div class="col-md-1" style="font-size: 8px;">
