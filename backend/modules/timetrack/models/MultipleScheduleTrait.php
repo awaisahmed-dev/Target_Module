@@ -34,7 +34,7 @@ trait MultipleScheduleTrait{
         //for loop through startdate and enddate to get all the days in between
         for($start = new \DateTime($startDay); $start <= new \DateTime($endDay); $start->modify('+1 day')){
            
-              if(strtotime($start->format('Y-m-d')) > time()) return [];// to limit the recorder to not load future time entries
+              if(strtotime($start->format('Y-m-d')) > time() or strtotime($start->format('Y-m-d')) > $endDay) return [];// to limit the recorder to not load future time entries
               $this->loadTodayEvents( $start->format('Y-m-d'), $endDay, $existingSchedules); 
               
             
@@ -198,7 +198,7 @@ trait MultipleScheduleTrait{
             $until = $rschedule->follow_contract_dates = 1 ? new DateTime($rschedule->contract->end_date) : new DateTime($rschedule->expiry_date);
             $interval = new DateInterval('P'.($rschedule->recurrence_interval+1).'W'); // new DateInterval('P' . $row->interval . 'W');
             //print "<br />foreach:";print $until->format('Y-m-d H:i:s');
-            if ($date->format('Y-m-d') > $endDay) break; // break if date is greater than end date
+            
             if($rschedule->instructions != null){ // 
                 $rschedule->instructions = str_replace('1st', 'first', $rschedule->instructions);$rschedule->instructions = str_replace('2nd', 'second', $rschedule->instructions);$rschedule->instructions = str_replace('3rd', 'third', $rschedule->instructions);$rschedule->instructions = str_replace('4th', 'fourth', $rschedule->instructions); $rschedule->instructions = str_replace('5th', 'fifth', $rschedule->instructions);
                 $dt = $rschedule->instructions." of ".date('F', strtotime($startDay) ) ; 
@@ -230,7 +230,7 @@ trait MultipleScheduleTrait{
                 }}catch(\Exception $e){;}
                 // continue;
             }else if($rschedule->instructions == null){ // monthly recurring
-                while ($date <= $until && $date <= $endDay && $date <= new DateTime(Yii::$app->request->get('end'))) {//print "\n am in while ".$rschedule->id.">>".$date->format('Y-m-d H:i:s')." < ".Yii::$app->request->get('end');
+                while ($date <= $until && $date <= new DateTime(Yii::$app->request->get('end'))) {//print "\n am in while ".$rschedule->id.">>".$date->format('Y-m-d H:i:s')." < ".Yii::$app->request->get('end');
                     if ($date >= new DateTime($startDay) && $date->format('Y-m-d') <= date('Y-m-d') && $date->format('Y-m-d') <= $endDay ){
                          if( TimeOff::find()->where(['provider_id' => $rschedule->provider_id])
                      ->andWhere( [ '<=', 'start_time', $date->format('Y-m-d')." ". $rschedule->start_time ] )
