@@ -108,10 +108,10 @@ use yii\web\JsExpression;
                 
                 <div class="row" >
                     <div class="col-md-6">
-                <?php echo $form->field($model, 'pave_username')->textInput(['maxlength' => true]) ?>
+                <?php echo $form->field($model, 'pave_username')->textInput(['maxlength' => true])->label('Medicaid Username') ?>
                     </div>
                     <div class="col-md-6">
-                <?php echo $form->field($model, 'pave_password')->textInput(['maxlength' => true]) ?>
+                <?php echo $form->field($model, 'pave_password')->textInput(['maxlength' => true])->label('Medicaid Password') ?>
                     </div>
                 </div>
                 <div class="row" >
