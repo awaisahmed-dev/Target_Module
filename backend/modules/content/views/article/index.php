@@ -136,7 +136,17 @@ $this->params['breadcrumbs'][] = $this->title;
                             },
                             
                         ],
-    'template' => in_array(Yii::$app->user->role, ["provider", "finance-manager","client"]) ? '{delete}' : '{update} {delete}',
+    // 'template' => in_array(Yii::$app->user->role, ["provider", "finance-manager","client"]) ? '{delete}' : '{update} {delete}',
+
+    'template' => in_array(Yii::$app->user->role, [
+                        "provider",
+                        "finance-manager",
+                        "client",
+                        "medical-assistant",          // Added
+                        "office-admin-scheduler" ,    // Added
+                        "executive-manager"           // Added
+                    ]) ? '' : '{update} {delete}',
+
 ],
             ],
         ]); ?>
