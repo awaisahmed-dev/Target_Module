@@ -134,18 +134,22 @@ $this->params['breadcrumbs'][] = $this->title;
                             'update' => function ($model) {
                                 return (Yii::$app->user->role == "trackAdmin" and Yii::$app->user->identity->organization_id == 15) or (Yii::$app->user->role != "provider" and Yii::$app->user->identity->organization_id == common\models\User::findOne($model->created_by)->organization_id); 
                             },
-                            
+                            'delete' => function ($model) {
+                                return in_array(Yii::$app->user->role, ['trackAdmin']);
+                            },
                         ],
     // 'template' => in_array(Yii::$app->user->role, ["provider", "finance-manager","client"]) ? '{delete}' : '{update} {delete}',
 
     'template' => in_array(Yii::$app->user->role, [
-                        "provider",
-                        "finance-manager",
-                        "client",
-                        "medical-assistant",          // Added
-                        "office-admin-scheduler" ,    // Added
-                        "executive-manager"           // Added
-                    ]) ? '' : '{update} {delete}',
+        "medical-assistant",          
+        "office-admin",
+        "health-care-coordinator",
+        "scheduler",
+        "provider",
+        "finance-manager",
+        "client",    
+        "executive-manager"
+    ]) ? '{view}' : '{view} {update} {delete}',
 
 ],
             ],

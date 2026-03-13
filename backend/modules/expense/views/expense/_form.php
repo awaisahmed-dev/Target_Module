@@ -91,6 +91,11 @@ use yii\helpers\ArrayHelper;
                     ]
                 ) ?>
 
+		<p class="text-muted">
+		Please submit each expense separately by expense type (e.g., License, DEA, etc.). 
+		Also, remember that all expenses must include a receipt in order to be processed for payment.
+		</p>
+
                 <div id="contract-wrapper" style="display: <?= $model->billable_to === Expense::BILLABLE_CLIENT ? 'block' : 'none' ?>;">
                     <div class="form-group">
                         <label class="control-label" for="expense-contract_id">Clinic Group Contract <span class="text-danger">*</span></label>
@@ -135,6 +140,11 @@ use yii\helpers\ArrayHelper;
                    'url' => ['/file/storage/upload'],
                 ]
                 ) ?>
+
+		<p class="text-muted">
+		If you have more than one page to upload, please scan them together as one pdf
+		</p>
+
                 <?php if((Yii::$app->user->role == 'trackAdmin' or Yii::$app->user->role != 'executive-manager') and $model->status == 2)
                     echo $form->field($model, 'is_approved')->checkbox() ?>    
             </div>
