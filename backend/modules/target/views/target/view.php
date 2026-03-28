@@ -1,0 +1,46 @@
+<?php
+
+use yii\helpers\Html;
+use yii\widgets\DetailView;
+
+/**
+ * @var yii\web\View $this
+ * @var backend\modules\target\models\Target $model
+ */
+
+$this->title = $model->title;
+$this->params['breadcrumbs'][] = ['label' => 'Targets', 'url' => ['index']];
+$this->params['breadcrumbs'][] = $this->title;
+?>
+<div class="target-view">
+    <div class="card">
+        <div class="card-header">
+            <?php echo Html::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
+            <?php echo Html::a('Delete', ['delete', 'id' => $model->id], [
+                'class' => 'btn btn-danger',
+                'data' => [
+                    'confirm' => 'Are you sure you want to delete this item?',
+                    'method' => 'post',
+                ],
+            ]) ?>
+        </div>
+        <div class="card-body">
+            <?php echo DetailView::widget([
+                'model' => $model,
+                'attributes' => [
+                    'id',
+                    'title',
+                    'year',
+                    'organization_id',
+                    'account_id',
+                    'status',
+                    'created_by',
+                    'updated_by',
+                    'created_at',
+                    'updated_at',
+                    
+                ],
+            ]) ?>
+        </div>
+    </div>
+</div>

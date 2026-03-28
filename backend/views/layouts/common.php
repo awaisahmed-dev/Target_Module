@@ -369,6 +369,7 @@ $logEntries[] = [
                         ],
                         [
                             'label' => Yii::t('backend', 'Time Tracks'),
+                            'visible' => false,
                             'url' => '#',
                             'icon' => FAS::icon('clock', ['class' => ['nav-icon']]),
                             'options' => ['class' => 'nav-item has-treeview'],
@@ -484,7 +485,8 @@ $logEntries[] = [
                                
                             ],
                             // 'visible' => Yii::$app->user->can('administrator'),
-                            'visible' => Yii::$app->user->can('viewDuePayments') || Yii::$app->user->can('viewInvoice'),
+                            // 'visible' => Yii::$app->user->can('viewDuePayments') || Yii::$app->user->can('viewInvoice'),
+                            'visible' => false,
                         ],
                         [
                             'label' => Yii::t('backend', 'Issue Tracker'),
@@ -493,6 +495,15 @@ $logEntries[] = [
                             'encode' => false, // Ensure HTML is not escaped
                             'visible' => !Yii::$app->user->isGuest,
                         ],
+
+                    
+[
+    'label' => 'Target',
+    'icon' => \rmrevin\yii\fontawesome\FAS::icon('bullseye', ['class' => ['nav-icon']]), // target module added
+    'url' => ['/target/target/index'],
+],                        
+                
+
                         [
                             'label' => Yii::t('backend', 'Articles'),
                             'url' => '#',
